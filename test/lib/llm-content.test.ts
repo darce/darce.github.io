@@ -75,9 +75,8 @@ describe('generated text exports reflect the current source inventory', () => {
         const evidence = [...(content.match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
         for (const block of evidence) expect(full).toContain(block)
     })
-    it('links to the full export and studio', () => {
+    it('links to the full export', () => {
         expect(index).toContain('https://darce.xyz/llms-full.txt')
-        expect(index).toContain('https://meanbias.com')
     })
     it('retains the About body rather than only its wrapper or an arbitrary character count', () => {
         const about = allContentFiles.find(file => path.basename(path.dirname(file)) === 'about')!
@@ -111,6 +110,9 @@ it('test-only generation updates text exports idempotently without touching the 
                 : id.startsWith('.') ? nodeRequire(path.resolve(root, 'scripts', id)) : nodeRequire(id),
         })
         generate('--skip-sitemap')
+        const generatedIndex = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8')
+        expect(generatedIndex).toContain('https://darce.xyz/llms-full.txt')
+        expect(generatedIndex).not.toContain('meanbias.com')
         const first = fs.readFileSync(path.join(root, 'public/llms-full.txt'), 'utf8')
         expect(first).toContain('Fresh evidence.')
         generate('--skip-sitemap')

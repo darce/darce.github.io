@@ -59,7 +59,7 @@ $project-icon: $s-x-large * 2 + $s-large;
     font-size: 1.4rem;
     line-height: 2.2rem;
     font-weight: 400;
-    margin: 0 0 $s-medium;
+    margin: 0 0 $s-large;
 
     @include themeComponent($themes) {
         color: t('text');
@@ -68,23 +68,6 @@ $project-icon: $s-x-large * 2 + $s-large;
     @media (max-width: $tabletMax) {
         font-size: 1.1rem;
         line-height: 1.8rem;
-    }
-}
-
-.studioNote {
-    margin: 0 0 $s-large;
-    line-height: 1.5;
-
-    @include themeComponent($themes) {
-        color: t('text');
-    }
-
-    a {
-        text-decoration: underline;
-
-        @include themeComponent($themes) {
-            color: t('link');
-        }
     }
 }
 

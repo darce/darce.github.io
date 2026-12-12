@@ -15,7 +15,6 @@ export const personJsonLd = {
     email: 'mailto:daniel.arce@gmail.com',
     sameAs: [
         'https://github.com/darce',
-        'https://meanbias.com',
         'https://www.linkedin.com/in/danarce/',
     ],
     knowsAbout: [
