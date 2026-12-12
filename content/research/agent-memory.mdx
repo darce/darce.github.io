@@ -3,11 +3,11 @@ index: 3
 articleLayout: flow
 year: 2026
 title: The Record Outlives the Chat
-subtitle: Storing architectural decisions and review logs where a fresh session can read them
+subtitle: How an old decision finds its way into a new coding session
 type: method
 status: running
-description: In WorkBay, a fresh coding session can pick up earlier decisions and review findings from a local project record.
-details: SQLite holds the evidence. Direct lookups and search supply candidates for a compact context packet.
+description: WorkBay keeps the reasons behind a project’s decisions in a local record that a fresh coding session can read.
+details: A new question can lead back to an old note even when the two have no words in common.
 thumbnail:
   src: research/dec-29-1977-on-kawara.jpg
   alt: A red canvas reads “DEC. 29, 1977” in white, above a box holding a newspaper front page.
@@ -30,106 +30,102 @@ tags:
 
 <section>
 
-A fresh coding session can see which approach the repository uses. The reason I chose it may be buried in a chat the session never saw. I keep that rationale in a project record with [WorkBay](/projects/workbay/), where a later session can find it and check whether it still applies.
+Suppose a capable colleague takes over a project and spots an obvious fix. They can read every file, yet the reason you ruled out that fix three weeks ago is still buried in a conversation they never saw. A fresh coding chat starts in much the same position. I save those reasons in [WorkBay](/projects/workbay/).
 
-The **record** stores the decisions and their evidence. The **retrieval layer** finds entries that may matter to the task, and a **context packet** gives the next session a selection to read.
+The **record** is a notebook for each repository, kept in a SQLite file on my machine at `.task-state/handoff.db`. It holds task details along with decisions, review findings, blockers and test records. **Retrieval** finds entries that might matter to the next task. A **context packet** gives the new session a short selection to read alongside the code.
 
 <Diagram
     src="/images/research/memory-loop.svg?v=2"
-    layout="inset"
+    layout="wide"
     width={520}
     height={310}
     alt="Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet."
-    caption="The database connects sessions: the next conversation receives a selection of recorded work without needing the earlier transcript."
+    caption="The next session gets a selection from the project record. The earlier transcript can stay where it is."
 />
 
-In [Five Questions for a Cold Log](/research/interrogating-agent-memory/), I use that record to check an earlier fix and trace a completion claim back to its tests.
+</section>
+
+<section>
+
+## The record keeps the reasons and the checks
+
+A decision entry keeps the reason for a choice. A review finding shows whether the issue is still open and can record how it was resolved. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
+
+A test entry gives a claim like “the tests passed” something to stand on. It ties the command and its result to a task and a commit, a specific saved version of the code. I follow that trail in [Five Questions for a Cold Log](/research/interrogating-agent-memory/).
 
 </section>
 
 <section>
 
-## The record preserves decisions and evidence
+## A search can follow the meaning
 
-Each repository in my WorkBay setup keeps its project record in a local SQLite file at `.task-state/handoff.db`. It holds tasks, decisions, review findings, blockers, and test records. WorkBay documents [what persists between sessions](https://github.com/darce/workbay#what-persists-exactly).
+If I know the ID of a task or finding, I can go straight to its entry. When I remember a phrase, I can search the text of the notes. A new session might have a good question and no idea which words someone used to write down the answer.
 
-A decision carries its rationale. A finding has a status and can carry a resolution. Task and commit information connect a test command and its result to the work it checked. The next session can read the relevant entry directly when it needs to reopen a decision or verify a result.
+With optional **semantic search**, the question and each indexed note go through the same small neural model. It turns each piece of text into a list of numbers called an **embedding**. Those numbers act as coordinates on a mathematical map, where texts with similar meanings tend to sit near each other. Reimers and Gurevych describe this way of comparing sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
-</section>
-
-<section>
-
-## Choose retrieval by what you know
-
-I look up a task or finding directly when I have its ID and use full-text search when I remember the wording. If the question uses different terms from the record, optional semantic search compares the query embedding with record embeddings to find candidates.
-
-Reimers and Gurevych show how to compare sentence embeddings for similarity in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
+Suppose I ask “Why did keyboard focus vanish?” A search might turn up “Shadow DOM tab trapping,” an old note about pressing Tab and getting stuck in one part of a page. The phrases share no words. Their points can still land near each other because both are about trouble moving around a page with the keyboard. That closeness gives me a note to read. I’d check where Tab takes me in the current code before using the old explanation.
 
 <Diagram
     src="/images/research/memory-vector.svg?v=2"
-    layout="inset"
+    layout="wide"
     width={420}
     height={382}
     alt="A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note."
-    caption="The nearby rationale is a candidate to read. This simplified view shows similarity, which does not establish that the earlier constraint still applies."
+    caption="Here the question is about an earlier retry decision. A nearby rationale gives the session something to read and check."
 />
 
-When a search turns up the reason I ruled out an approach, I check the constraint it names against the current implementation.
+### Each match leads back to a note
 
-### Keep the index tied to the record
+Each point on the map links back to the note it came from. The index also keeps a fingerprint of the text it used. If I edit the note, the changed fingerprint shows which coordinates need to be recalculated. The notes are still there if I need to rebuild the index.
 
-The index design links each embedding to its source row and keeps a fingerprint of the indexed text to detect edits. The source rows remain available independently, so I can rebuild the index from the project record.
+An empty list can mean there were no embeddings to search, or that none of the matches came close enough. If the model is unavailable or the index was made with an incompatible model, the session can try full-text search. Those outcomes are reported separately by the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py).
 
-The [related-prior-work tool](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py) is meant to surface candidates for review. My rule is to check the underlying evidence before marking findings as duplicates, closing a finding, or authorising a merge.
-
-The lookup should distinguish an empty store from a completed search with no hit meeting the similarity cutoff. If it fails, it should say whether the embedding service is unavailable or the index is incompatible. The session can then try full-text search before drawing conclusions about the record.
+Before marking two findings as duplicates, I read both entries and check the evidence for the overlap. I also check the underlying evidence before closing a finding or approving a merge.
 
 </section>
 
 <section>
 
-## Give the session only the records it needs
+## The packet leaves room for the code
 
-A context packet shares a context window with the task and the code it touches. I keep the packet small to leave room for the work itself.
+Either search path can supply entries for the context packet. Every note I include takes some of the space the model also needs for the task and its code. A short packet leaves room for the files the session needs to read.
 
 <Diagram
     src="/images/research/memory-layers.svg?v=2"
-    layout="inset"
+    layout="wide"
     width={520}
     height={378}
     alt="The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows."
-    caption="Read from the top down: preserve the record, choose a retrieval path, then select what the session needs. Semantic search is optional."
+    caption="Either search path can supply a context packet with entries from the same record. The semantic index is optional."
 />
 
-In a snapshot across my repositories, review findings made up roughly four fifths of the embedded entries, with decision rationales accounting for most of the rest. What I include in a packet depends on the decision ahead. An unresolved finding that bears on the task can matter more than several notes that merely sound related.
-
-I compare recorded packet sizes with task totals in [The Cost of Remembering](/research/economics-of-agent-memory/).
+In one snapshot across my repositories, review findings made up roughly four fifths of the embedded entries. The reasons behind decisions accounted for most of the rest. When I make a packet, a single open finding that could change the patch earns space ahead of several notes that happen to sound similar.
 
 </section>
 
 <section>
 
-## Portability follows the record
+## The record can move between tools
 
-I can export the structured record and read it in another supported coding tool. The new tool starts with its own setup and authentication, and its capabilities may differ.
+I can export the record as structured data and read it in another coding tool that supports WorkBay. Each tool has its own setup and sign-in and may offer different features.
 
-WorkBay keeps the database out of version control by default because it can hold sensitive project material. An export carries the records I include, and a hosted model provider receives the records I put in its context packet.
+WorkBay keeps the database out of version control by default because the notes can contain sensitive project details. Sharing an export takes the records I include outside my machine. Sending a context packet to a hosted model gives its provider the records in that packet.
 
 <Diagram
     src="/images/research/memory-boundary.svg?v=2"
-    layout="inset"
+    layout="wide"
     width={520}
     height={300}
     alt="A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model."
-    caption="Local storage and model use have different boundaries. Sending a context packet to a hosted model sends those selected records to its provider."
+    caption="The database stays local by default. A shared export or a packet sent to a hosted model carries selected records out."
 />
 
 </section>
 
 <section>
 
-## Test what the record changes
+## Measure what the packet changes
 
-A session can use only the reasoning I recorded and the records retrieval turns up. In [The Cost of Remembering](/research/economics-of-agent-memory/), I propose running matched tasks with and without a packet to see whether supplying that history reduces effort at comparable quality.
+A packet can spare a session from investigating an old decision again if someone wrote down the reason and the search finds it. Measuring that benefit takes matched runs with and without a packet, with the results judged against the same quality standard. I compare recorded packet sizes with task totals and set out that trial in [The Cost of Remembering](/research/economics-of-agent-memory/).
 
 </section>

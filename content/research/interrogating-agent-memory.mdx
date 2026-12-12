@@ -3,11 +3,11 @@ index: 4
 articleLayout: flow
 year: 2026
 title: Five Questions for a Cold Log
-subtitle: Interrogating past fixes, dead ends, and rationale before writing new code
+subtitle: Reading the project log before changing the code
 type: note
 status: running
 description: I use WorkBay’s project record to see what earlier sessions learned before deciding what to change.
-details: Five lookups trace repeat failures, find earlier fixes, recover decision rationale, check completion claims, and revisit abandoned approaches.
+details: An old fix is worth revisiting when you can see what made it work and check whether those conditions still hold.
 thumbnail:
   src: research/swimmers-under-orange-moon-katherine-bradford.jpg
   alt: Five loosely painted figures in turquoise water beneath a dark, speckled sky and an orange moon.
@@ -29,9 +29,9 @@ tags:
 
 <section>
 
-I open the [WorkBay](/projects/workbay/) record when the next change depends on work outside the current chat. If a failure looks familiar, I pull earlier findings. If a task is ready to close, I go straight to its test records.
+Before I change code, I sometimes need an answer from a conversation the current session never saw. A familiar failure sends me to the earlier findings. To see whether a task is ready to close, I go straight to its test records. What I need to decide tells me where to look in the [WorkBay project record](/projects/workbay/).
 
-I describe how those records reach a fresh session in [The Record Outlives the Chat](/research/agent-memory/).
+Those entries live in a local project file, where another session can find them well after the chat ends. I describe how they reach that session in [The Record Outlives the Chat](/research/agent-memory/).
 
 </section>
 
@@ -39,18 +39,18 @@ I describe how those records reach a fresh session in [The Record Outlives the C
 
 ## Where does trouble repeat?
 
-A review usually deals with one task. Putting reviews from several tasks side by side lets me see which failures keep coming back.
+A review usually tells me how one task went. With reviews from several tasks side by side, I can see whether the same part of the code keeps drawing findings.
 
 <Diagram
     src="/images/research/memory-window.svg?v=2"
-    layout="inset"
+    layout="wide"
     width={380}
     height={360}
     alt="A column of records marks failed reviews in coral. One session sees only two rows, while a cluster of failures appears farther down the complete record."
-    caption="A session sees a small slice; the record can reveal repetition across tasks. The rows are schematic, not the audit sample."
+    caption="These schematic rows show how a small slice of the log can miss a cluster of failures across tasks."
 />
 
-When I looked through the log for one small project, roughly three quarters of the recorded reviews had failed. That sent me back to the architecture. The mix of tasks and the way they were reviewed could also have contributed to the rate, so I read the findings to see whether the failures shared a constraint or had separate causes.
+On one small project, roughly three quarters of the recorded reviews had failed. I stepped back from the individual patches to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. To justify a design change on those findings, I’d need to see that cause in the current code.
 
 </section>
 
@@ -58,9 +58,9 @@ When I looked through the log for one small project, roughly three quarters of t
 
 ## Does a useful fix already exist?
 
-Semantic retrieval can surface an earlier resolution even when a new finding uses different words.
+A new bug report can describe an old problem in different words. Searching by meaning can turn up an earlier finding with a resolution that says what the patch changed and why.
 
-The resolution can tell me what made a patch necessary or why a simpler change failed. Before reusing the fix, I check the finding’s recorded status and whether the same constraints hold in the current code.
+Suppose a report says, “After I close the dialog, Tab starts at the top of the page.” A search could bring up an older finding called “Restore focus to opener.” Its resolution might say the patch returned focus to the button that opened the dialog, so you could keep tabbing from there. I’d check the finding’s status, then follow the same keystrokes in the current code before reusing the fix.
 
 </section>
 
@@ -68,7 +68,9 @@ The resolution can tell me what made a patch necessary or why a simpler change f
 
 ## Why was this approach chosen?
 
-If a session asks why a site uses static output, I look up the decision. Its rationale can recover the requirements that made static output preferable to server rendering. I compare those requirements with the current ones before reopening the choice. A changed requirement gives the discussion a specific reason to start again.
+The code shows the choice someone made. The decision entry can show what would have to change for another approach to make sense.
+
+Suppose a site serves pages from files built ahead of time. The decision entry might say the web host could only serve files. If the host can now generate a page on request, I have a specific reason to reconsider the choice.
 
 </section>
 
@@ -76,9 +78,9 @@ If a session asks why a site uses static output, I look up the decision. Its rat
 
 ## What supports the completion claim?
 
-I check a completion claim against the task and commit. WorkBay keeps test commands, results, and review verdicts alongside those identifiers. I can see which revision each check covered after the code moves on.
+By the time I read “the tests passed,” the code may already have changed. I look up the task and commit to see exactly which version each check covered. WorkBay keeps the test command, its result and the review verdict alongside those identifiers.
 
-I can give a second model the changed code and exact check records without passing along the author’s chat. Semantic search can point the reviewer to the earlier discussion if there’s a decision to follow up on.
+I can give a second model the changed code and the exact check records so it can review the work independently of the author’s chat. A search by meaning can point it to an earlier decision if it needs the reasoning. If a pass belongs to an earlier version, I can rerun the recorded command on the one I’m about to ship.
 
 </section>
 
@@ -86,18 +88,14 @@ I can give a second model the changed code and exact check records without passi
 
 ## What has already failed?
 
-I read the blocker or abandoned attempt to find out why an approach was dropped. If a dependency was unavailable, I check whether I can use it now. If the approach produced the wrong result, I check whether the constraint it exposed still applies.
-
-The recorded reason tells me what needs to change before another attempt is worth making.
+An abandoned attempt is worth reading for the reason it stopped. Suppose a change needed a library the project couldn’t install at the time. The blocker tells me what to check with today’s setup. If the attempt had run and produced the wrong result, its notes would tell me which case to test before giving the approach another try.
 
 </section>
 
 <section>
 
-## Measure what a lookup saves
+## Measure what the record saves
 
-These lookups show how I use a record once I find it. I have yet to measure how often retrieval finds the right one.
-
-In [The Cost of Remembering](/research/economics-of-agent-memory/), I propose testing whether supplying those records reduces task effort at comparable quality.
+Once I find the right entry, it gives me something specific to check against the code. How often a search finds that entry is still open. To see whether supplying the right records saves work at comparable quality, I propose a paired trial in [The Cost of Remembering](/research/economics-of-agent-memory/).
 
 </section>
