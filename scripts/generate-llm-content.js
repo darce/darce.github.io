@@ -85,6 +85,23 @@ function generateLlmsTxt(projects, research) {
 // Generate llms-full.txt
 // ---------------------------------------------------------------------------
 
+function absolutizeLocalLinks(content, siteUrl = SITE_URL) {
+    const protectedCode = []
+    let marker = '\uE000'
+    while (content.includes(marker)) marker += '\uE000'
+    const protect = code => {
+        const placeholder = `${marker}${protectedCode.length}\uE001`
+        protectedCode.push(code)
+        return placeholder
+    }
+    const baseUrl = siteUrl.replace(/\/$/, '')
+    return content
+        .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*$/gm, protect)
+        .replace(/`[^`\n]+`/g, protect)
+        .replace(/\]\(\/(?!\/)([^)\s]+)/g, `](${baseUrl}/$1`)
+        .replace(new RegExp(`${marker}(\\d+)\uE001`, 'g'), (_, index) => protectedCode[Number(index)])
+}
+
 function generateLlmsFullTxt(projects, research, about) {
     const sections = []
 
@@ -95,7 +112,7 @@ function generateLlmsFullTxt(projects, research, about) {
     // About
     if (about.length > 0) {
         sections.push('## About')
-        sections.push(stripMdxComponents(about[0].content))
+        sections.push(absolutizeLocalLinks(stripMdxComponents(about[0].content), SITE_URL))
         sections.push('')
     }
 
@@ -110,7 +127,7 @@ function generateLlmsFullTxt(projects, research, about) {
         if (p.data.description) sections.push(`Summary: ${p.data.description}`)
         if (p.data.details) sections.push(p.data.details)
         sections.push('')
-        sections.push(stripMdxComponents(p.content))
+        sections.push(absolutizeLocalLinks(stripMdxComponents(p.content), SITE_URL))
         sections.push('')
     }
 
@@ -124,7 +141,7 @@ function generateLlmsFullTxt(projects, research, about) {
         if (r.data.description) sections.push(`Summary: ${r.data.description}`)
         if (r.data.details) sections.push(r.data.details)
         sections.push('')
-        sections.push(stripMdxComponents(r.content))
+        sections.push(absolutizeLocalLinks(stripMdxComponents(r.content), SITE_URL))
         sections.push('')
     }
 
@@ -189,22 +206,31 @@ ${urls}
 // Main
 // ---------------------------------------------------------------------------
 
-const projects = readSection('projects')
-const research = readSection('research')
-const about = readSection('about')
+function main() {
+    const projects = readSection('projects')
+    const research = readSection('research')
+    const about = readSection('about')
 
-const llmsTxt = generateLlmsTxt(projects, research)
-const llmsFullTxt = generateLlmsFullTxt(projects, research, about)
+    const llmsTxt = generateLlmsTxt(projects, research)
+    const llmsFullTxt = generateLlmsFullTxt(projects, research, about)
 
-fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt)
-fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt)
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt)
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt)
 
-console.log(`Generated llms.txt (${llmsTxt.length} bytes)`)
-console.log(`Generated llms-full.txt (${llmsFullTxt.length} bytes)`)
-// Test prerequisites still refresh both text exports, but must not rewrite
-// canonical history-derived dates in a shallow or synthetic lane checkout.
-// Production generation (including prebuild) retains sitemap generation.
-if (!process.argv.includes('--skip-sitemap')) {
-    fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), generateSitemap(projects, research))
-    console.log(`Generated sitemap.xml (${STATIC_PAGES.length + projects.length + research.length} URLs)`)
+    console.log(`Generated llms.txt (${llmsTxt.length} bytes)`)
+    console.log(`Generated llms-full.txt (${llmsFullTxt.length} bytes)`)
+    // Test prerequisites still refresh both text exports, but must not rewrite
+    // canonical history-derived dates in a shallow or synthetic lane checkout.
+    // Production generation (including prebuild) retains sitemap generation.
+    if (!process.argv.includes('--skip-sitemap')) {
+        fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), generateSitemap(projects, research))
+        console.log(`Generated sitemap.xml (${STATIC_PAGES.length + projects.length + research.length} URLs)`)
+    }
+}
+
+if (typeof module !== 'undefined') {
+    module.exports = { absolutizeLocalLinks }
+}
+if (typeof module === 'undefined' || require.main === module) {
+    main()
 }
