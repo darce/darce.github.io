@@ -13,6 +13,13 @@ interface AboutPageProps {
     aboutData: MarkdownData[]
 }
 
+const aboutPersonJsonLd = {
+    ...personJsonLd,
+    sameAs: personJsonLd.sameAs.filter(profile =>
+        profile.startsWith('https://github.com/') || profile.startsWith('https://www.linkedin.com/'),
+    ),
+}
+
 const Headshot = ({ image }: { image: MetaImage }) => (
     <figure className={styles.headshot}>
         <picture>
@@ -36,7 +43,7 @@ const AboutPage: NextPageWithLayout<AboutPageProps> = ({ aboutData }) => {
     const aboutContent = aboutData[0]
     const headShotObj = aboutContent.metaData.images ? aboutContent.metaData.images[0] : null
 
-    const aboutPageDescription = 'About Daniel Arcé — Software and interfaces for media, photography, and archives. Based in Toronto, working with teams in New York.'
+    const aboutPageDescription = 'Daniel Arcé builds interfaces for newsrooms, photographers, and archives. Based in Toronto, he regularly works with teams in New York.'
 
     const mdxComponents = useMemo(() => ({
         Intro: ({ children }: { children?: ReactNode }) => (
@@ -57,7 +64,7 @@ const AboutPage: NextPageWithLayout<AboutPageProps> = ({ aboutData }) => {
                 <meta key="og:url" property="og:url" content={`${SITE_URL}/about/`} />
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPersonJsonLd) }}
                 />
             </Head>
             <article className={styles.source}>
