@@ -289,13 +289,17 @@ for (const slug of researchSlugs) {
                 }
             }
             if (viewportWidth >= 1280 && /^masthead:/m.test(source)) {
-                const masthead = article.locator(':scope > div:has(+ [data-article-body]) > figure img')
+                const mastheadFigure = article.locator('figure[data-article-masthead]')
+                const masthead = mastheadFigure.locator('img')
                 await expect(masthead).toHaveCount(1)
                 await expectImagesReady(masthead)
                 const { width, height } = (await masthead.boundingBox())!
-                expect(height, 'the masthead image height stays bounded on desktop').toBeLessThanOrEqual(380)
+                expect(height, 'the masthead image height stays bounded on desktop').toBeLessThanOrEqual(420)
                 const ratio = await masthead.evaluate((image: HTMLImageElement) => image.naturalWidth / image.naturalHeight)
                 expect(width / height, 'the masthead keeps its original proportions').toBeCloseTo(ratio, 2)
+                const figureBox = (await mastheadFigure.boundingBox())!
+                const metaBox = (await article.locator('div:has(+ figure[data-article-masthead])').boundingBox())!
+                expect(Math.abs(figureBox.width - metaBox.width), 'the masthead spans the metadata column').toBeLessThanOrEqual(2)
             }
             expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
         })

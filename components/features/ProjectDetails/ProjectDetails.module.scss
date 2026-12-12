@@ -40,40 +40,43 @@
     }
 
     .lede {
+        display: grid;
+        grid-template-columns: minmax(0, $type-measure);
+        gap: $s-large;
         margin: 0 0 $s-x-large;
-
-        &:has(.masthead) {
-            display: grid;
-            grid-template-columns: minmax(0, max-content) minmax(0, $type-measure);
-            align-items: start;
-            gap: $s-large;
-
-            @media (max-width: $tabletMax) {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
     }
 
     .masthead {
         margin: 0;
-        inline-size: fit-content;
-        max-inline-size: min(100%, 30rem);
+        inline-size: 100%;
+        max-inline-size: $type-measure;
+
+        figcaption {
+            margin-top: $s-small;
+        }
+    }
+
+    .mastheadPlate {
+        display: grid;
+        place-items: center;
+        padding: $s-large;
+
+        @include themeComponent($themes) {
+            background-color: t('surface');
+            box-shadow: inset 0 0 0 $s-line t('inactiveBg');
+        }
+
+        @media (max-width: $tabletMax) {
+            padding: $s-medium;
+        }
 
         img {
             display: block;
             inline-size: auto;
             block-size: auto;
             max-inline-size: 100%;
-            max-block-size: 22rem;
+            max-block-size: 26rem;
             object-fit: contain;
-        }
-
-        figcaption {
-            contain: inline-size;
-        }
-
-        @media (max-width: $tabletMax) {
-            max-inline-size: 100%;
         }
     }
 

@@ -127,26 +127,29 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
             <h2>{project.metaData.title}</h2>
             {editorialMeta && <p className={styles.editorialMeta}>{editorialMeta}</p>}
             <div className={styles.lede}>
-                {project.metaData.masthead && (
-                    <figure className={styles.masthead}>
-                        <ResponsiveImage
-                            src={project.metaData.masthead.src}
-                            alt={project.metaData.masthead.alt}
-                            priority
-                            sizes="(max-width: 1024px) 100vw, 480px"
-                        />
-                        <figcaption>{project.metaData.masthead.caption ?? project.metaData.masthead.alt}</figcaption>
-                    </figure>
-                )}
                 <div className={styles.metadata}>
-                    {subtitle && subtitle !== details && <p className={styles.deck}>{subtitle}</p>}
-                    <p>{details}</p>
                     {project.metaData.links && (
                         <div className={styles.links}>
                             <a target="_blank" rel="noopener noreferrer" href={project.metaData.links[0].url}>{project.metaData.links[0].label}</a>
                         </div>
                     )}
+                    {subtitle && subtitle !== details && <p className={styles.deck}>{subtitle}</p>}
+                    <p>{details}</p>
                 </div>
+                {project.metaData.masthead && (
+                    <figure className={styles.masthead} data-article-masthead>
+                        <div className={styles.mastheadPlate}>
+                            <ResponsiveImage
+                                src={project.metaData.masthead.src}
+                                alt={project.metaData.masthead.alt}
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 680px"
+                                style={{ width: 'auto', height: 'auto' }}
+                            />
+                        </div>
+                        <figcaption>{project.metaData.masthead.caption ?? project.metaData.masthead.alt}</figcaption>
+                    </figure>
+                )}
             </div>
 
             <div
