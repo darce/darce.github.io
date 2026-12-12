@@ -63,6 +63,8 @@ const AppShell = ({ Component, pageProps }: AppPropsWithLayout) => {
         }
     }, [router.asPath, router.events])
 
+    const rawPath = (router.asPath || '/').split(/[?#]/)[0] || '/'
+    const canonicalPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`
     const getLayout = Component.getLayout ?? ((page) => page)
 
     return (
@@ -75,14 +77,15 @@ const AppShell = ({ Component, pageProps }: AppPropsWithLayout) => {
                 next={pageProps.breadcrumbNext ?? null}
             >
                 <Head>
-                    <meta name="description" content={SITE_DESCRIPTION} />
+                    <meta key="description" name="description" content={SITE_DESCRIPTION} />
                     <meta name="author" content={SITE_NAME} />
                     <meta property="og:site_name" content={SITE_NAME} />
                     <meta property="og:type" content="website" />
-                    <meta property="og:title" content={SITE_TITLE} />
-                    <meta property="og:description" content={SITE_DESCRIPTION} />
-                    <meta property="og:url" content={SITE_URL} />
-                    <link rel="canonical" href={`${SITE_URL}${router.asPath}`} />
+                    <meta key="og:title" property="og:title" content={SITE_TITLE} />
+                    <meta key="og:description" property="og:description" content={SITE_DESCRIPTION} />
+                    <meta key="og:url" property="og:url" content={SITE_URL} />
+                    <link rel="canonical" href={`${SITE_URL}${canonicalPath}`} />
+                    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index" />
                     <link
                         rel="preload"
                         href="/fonts/GeistMonoVariableVF.woff2"

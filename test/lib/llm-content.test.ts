@@ -39,7 +39,7 @@ describe('generated text exports reflect the current source inventory', () => {
     })
     it.each(articles)('$section/$slug retains its metadata, body, technical examples, and diagram alternatives', ({ file, section, slug }) => {
         const { data, content } = matter(fs.readFileSync(file, 'utf8'))
-        expect(index).toContain(buildItemPath(section, slug) + '/')
+        expect(index).toContain(`https://darce.xyz${buildItemPath(section, slug)}/`)
         expect(index).toContain(data.description ?? data.title)
         expect(full).toContain(`### ${data.title}`)
         expect(full).toContain(data.subtitle)
@@ -47,6 +47,10 @@ describe('generated text exports reflect the current source inventory', () => {
         expect(full).toContain(stripMdxComponents(content).trim())
         const evidence = [...(content.match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
         for (const block of evidence) expect(full).toContain(block)
+    })
+    it('links to the full export and studio', () => {
+        expect(index).toContain('https://darce.xyz/llms-full.txt')
+        expect(index).toContain('https://meanbias.com')
     })
     it('retains the About body rather than only its wrapper or an arbitrary character count', () => {
         const about = allContentFiles.find(file => path.basename(path.dirname(file)) === 'about')!

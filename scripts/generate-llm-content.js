@@ -19,7 +19,7 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'public')
 const STATIC_PAGES = [
     { loc: '/', priority: '1.0', label: 'Home' },
     { loc: '/work/', priority: '0.9', label: 'Index of project case studies' },
-    { loc: '/about/', priority: '0.8', label: 'Bio, role focus, strengths' },
+    { loc: '/about/', priority: '0.8', label: 'Background, practice, and contact' },
     { loc: '/research/', priority: '0.7', label: 'Index of technical writing and experiments' },
     { loc: '/privacy/', priority: '0.3', label: 'Privacy policy' },
 ]
@@ -57,22 +57,25 @@ function generateLlmsTxt(projects, research) {
         '## Pages',
         ...STATIC_PAGES
             .filter(p => p.loc !== '/privacy/')
-            .map(p => `- ${p.loc} — ${p.label}`),
+            .map(p => `- ${SITE_URL}${p.loc} — ${p.label}`),
+        '',
+        `- ${SITE_URL}/llms-full.txt — Full plain-text copy of About, Projects, and Research`,
         '',
         '## Projects',
         ...projects.map(p =>
-            `- /projects/${p.slug}/ — ${p.data.description || p.data.title}`
+            `- ${SITE_URL}/projects/${p.slug}/ — ${p.data.description || p.data.title}`
         ),
         '',
         '## Research',
         ...research.map(r =>
-            `- /research/${r.slug}/ — ${r.data.description || r.data.title}`
+            `- ${SITE_URL}/research/${r.slug}/ — ${r.data.description || r.data.title}`
         ),
         '',
         '## Contact',
         `- Email: ${CONTACT.email}`,
         `- GitHub: ${CONTACT.github}`,
         `- LinkedIn: ${CONTACT.linkedin}`,
+        `- Studio: https://meanbias.com`,
         '',
     ]
     return lines.join('\n')
