@@ -3,11 +3,11 @@ index: 6
 articleLayout: flow
 year: 2026
 title: Against Vague Critique
-subtitle: Anchoring interface and code reviews to inspectable rules and precedents
+subtitle: How to turn a vague review comment into a claim someone can check
 type: method
 status: running
-description: Heuristics Canon gives design, code, and writing reviews rules another reviewer can check against the work.
-details: I use the Canon with people and AI tools to tie a finding to the artifact, the rule version, and the evidence for a change.
+description: Heuristics Canon gives people and AI reviewers a shared set of rules for design, code and writing critique.
+details: A photo map shows how I use two rules in a design review. Checking an AI review by hand narrowed a list of fixes.
 links:
 - url: https://github.com/darce/heuristics-canon
   label: Heuristics Canon on GitHub
@@ -33,57 +33,55 @@ tags:
 
 <section>
 
-“Improve the navigation” leaves the designer guessing which part of the flow to inspect. A finding that names two conflicting destinations gives them somewhere to start.
+“Improve the navigation” can sound decisive coming from a colleague or an AI reviewer. The designer still has to guess which screen to open. If the reviewer names a screen with two buttons labelled “Continue” that lead to different places, the designer can follow both routes and decide whether someone would get lost.
 
-I maintain Heuristics Canon for that kind of review. The reviewer can cite a rule alongside what they observed. Anyone taking up the finding can check both the issue and the reason to change it.
-
-</section>
-
-<section>
-
-## Make the rule inspectable
-
-Each rule starts with a **trigger** a reviewer can observe. It proposes an **action** and asks a **question** to check whether the case warrants that action.
-
-A stable ID and a source reference make the rule recoverable. The examples here use **v0.25.6**. In that release, **B** marks a blocking rule, **S** marks a strong default that requires a named exemption, and **J** calls for contextual judgment. I check the trigger and its exemptions before applying the rule. The Canon marks provisional rules and unsourced practice so I can see what each rule rests on.
-
-The lexicons cover interaction design, accessibility, engineering, and writing. An interface review can draw on more than one lexicon when the problem in a flow depends on how it was implemented.
+I maintain Heuristics Canon so reviewers can show what they saw and why they think it needs changing. The person doing the work can inspect the same thing and challenge the suggestion.
 
 </section>
 
 <section>
 
-## Review a map and the images it represents
+## What a rule gives the reviewer
 
-Visual Search Workbench connects a Similarity map with an image grid. I can review that connection by following a selection from one view to the other and checking what the map lets its caption claim.
+A rule starts with something you can point to in the work. The Canon calls it a **trigger**. The rule suggests a remedy and gives you a question for deciding whether there’s a problem to fix. A short ID lets you find the rule again. Where a rule draws on a published source, the reference lets you read the original argument. The Canon marks provisional rules and rules based on practice alone.
 
-I select a region on the map and check whether the same photographs are recognisable in the grid. That’s the coordination problem in [VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15) (*Visualization Analysis and Design (Munzner)*).
+In **v0.25.6**, the release I use for these examples, a rule marked **B** stops the work until the issue is resolved. An **S** is a strong default you can set aside if you can name the exception that fits. A **J** asks the reviewer to decide what fits the situation. With all three I first check whether the trigger is there.
 
-Treating a gap between UMAP groups as an exact measure of visual difference overstates what the projection preserves. I check the caption against [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18) (*UMAP: Uniform Manifold Approximation and Projection*).
-
-The [VSW design article](/research/visual-search-workbench-process/) takes up the question of whether the map helps people explore a collection.
+The collection spans interaction design, accessibility, engineering and writing. A designer and a developer can use the same review to trace a problem from the screen back to the code that produced it.
 
 </section>
 
 <section>
 
-## Carry the finding into the work
+## Follow the photographs from map to grid
 
-With [WorkBay](/projects/workbay/), I can inventory an interface in a UX map and render it as text screens or flow diagrams. A reviewer can use those views to locate a problem in the flow and check the running interface for visual or interactive details the map leaves out.
+Visual Search Workbench can put thousands of photographs on a flat map, one dot per photo. The method it uses, UMAP, tries to keep similar photos near one another. Flattening those relationships can stretch or squeeze the gaps between groups, much as a paper atlas distorts the globe.
 
-I attach the finding to the task that carries the fix. The finding names the artifact, the defect I observed, the rule’s ID and name, its source and locator, and the release version.
+I select a patch of dots on the map and look for those same photos in the grid. If I lose track of the selection, I can point to the two views and ask for a cue, such as a shared highlight, that lets me follow it. That check comes from Munzner’s *Visualization Analysis and Design*, cited in [VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15).
 
-If a caption treats a UMAP gap as a measured distance, I cite VIZ-18 and ask for wording that fits the method’s limits. The next reviewer can check the revised caption and record whether the issue is resolved.
+A caption could call the widest gap the biggest visual difference in the collection. Since the layout can stretch that gap, I’d ask for a measurement in the data the map was built from. On the map I can look for neighbours and inspect them in the grid. The UMAP paper is the source for that distinction in [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18).
+
+I take up the question of whether that map helps people explore a collection in the [Visual Search Workbench design article](/research/visual-search-workbench-process/).
 
 </section>
 
 <section>
 
-## Question the finding before changing the product
+## Give the next reviewer a place to look
 
-A citation gives me a place to start checking. In one review, an agent flagged roughly forty places in the codebase as defective. I checked them by hand and found that about a third were false positives, which narrowed the refactor.
+When I’m trying to locate a problem in an interface, it helps to see how the screens connect. I can lay out those screens in text or draw the routes between them with [WorkBay](/projects/workbay/).
 
-On another pass, a reported production bug turned out to exist only in a synthetic test fixture. I check the running code before deciding what to change.
+I open the live interface to check details the diagram leaves out, such as what lights up when I make a selection. If I found a caption treating a gap as a measured distance, I’d quote it in the task for the fix and point to the distance claim. I’d include VIZ-18 by ID and name, the release and where to find its source. The next reviewer could check what the revised caption says about distance and record whether the issue is resolved.
+
+</section>
+
+<section>
+
+## Check the claim in the running code
+
+In one review, an AI flagged roughly forty places in the code as broken. I checked them against the running code by hand. About a third were false positives I could take off the fix list.
+
+On another pass, what the AI reported as a bug in the live product turned up only in a setup built for a test. I paired this essay with Jasper Johns’s *Ventriloquist* for that reason. A reviewer can borrow the voice of a published source and sound certain. I still have to see whether the problem is there.
 
 </section>
 
@@ -91,11 +89,13 @@ On another pass, a reported production bug turned out to exist only in a synthet
 
 ## Keep the source and version with the reasoning
 
-An ID can stay the same when a rule’s wording or source changes. I keep the release version with the finding so the next reviewer can recover the rule I used.
+An ID can survive a change in wording or source. When I come back to a finding, the release number lets me read the rule as it stood when the reviewer used it.
 
-Some rules are provisional even when the trigger fits. A rule about repeated topics gives me a way to check whether the repetition helps the reader follow a passage. A claim about authorship would need evidence of how the text was produced.
+I treat a provisional rule as a reason to look closer. With a rule about repeated topics, I can ask whether returning to the topic helps a reader follow the passage. To make a claim about authorship I’d need evidence of how the text was written.
 
-I pull the rules whose triggers fit the artifact and read each full row, the related principles, and every reasoning card that cites one of those rules. The [public repository](https://github.com/darce/heuristics-canon) holds those materials. To recover the basis of an earlier critique, I get the release files and check their digests using the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
+When a trigger fits what I see, I read the rule in full. The related principles and the reasoning notes that cite the rule help me understand when to apply it. Those are in the [public repository](https://github.com/darce/heuristics-canon).
+
+For an older finding I can check that the files I have match the release the reviewer cited. The steps for comparing file checksums are in the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
 
 </section>
 
@@ -103,8 +103,8 @@ I pull the rules whose triggers fit the artifact and read each full row, the rel
 
 ## Measure which defects the review catches
 
-I have yet to measure whether the Canon improves reviews over a smaller checklist or another reviewer. I’d compare reviews of similar artifacts and check which consequential defects each review caught or missed, how often it flagged a false positive, and how much effort it took.
+I have yet to measure whether the Canon helps a reviewer catch problems a short checklist or another reviewer would miss. I’d compare reviews of similar work and check which consequential defects each review caught, which it missed, how often it raised a false alarm and how much effort it took.
 
-Citation counts show how often reviewers cited the Canon. Checking the findings against the work is how I’d tell whether the reviews got better.
+A citation count would tell me how often reviewers reached for the Canon. I’d judge the reviews by what I could confirm in the work.
 
 </section>
