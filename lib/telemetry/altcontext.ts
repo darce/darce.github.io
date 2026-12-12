@@ -1,5 +1,6 @@
 import type { NextWebVitalsMetric } from 'next/app'
 
+import type { OutboundClickProps } from './outbound-attribution'
 import { getEffectiveTrafficClass, type TrafficClass } from './traffic-mode'
 
 const ANON_ID_STORAGE_KEY = 'altctx_anon_id'
@@ -219,6 +220,10 @@ const mapMetricToPayload = (metric: NextWebVitalsMetric): Partial<WebVitalsPaylo
 
 export const trackAltContextPageView = (): void => {
     sendEvent('page_view')
+}
+
+export const trackAltContextOutboundClick = (props: OutboundClickProps): void => {
+    sendEvent('outbound_click', { props })
 }
 
 export const initAltContextEngagementTracking = (): (() => void) => {

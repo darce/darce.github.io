@@ -3,10 +3,12 @@ import type { NextWebVitalsMetric } from 'next/app'
 import {
     initAltContextEngagementTracking,
     initAltContextScrollTracking,
+    trackAltContextOutboundClick,
     trackAltContextPageView,
     trackAltContextWebVital,
 } from './altcontext'
 import { installGaTrafficModeOptOut, isGaEnabled, trackGaPageView, trackGaWebVital } from './ga'
+import { initOutboundAttribution } from './outbound-attribution'
 import { initTrafficMode } from './traffic-mode'
 
 const parseEnabledProviders = (): Set<string> => {
@@ -39,6 +41,7 @@ export const initAnalytics = (): (() => void) => {
     if (analyticsConfig.altContextEnabled) {
         cleanups.push(initAltContextEngagementTracking())
         cleanups.push(initAltContextScrollTracking())
+        cleanups.push(initOutboundAttribution(trackAltContextOutboundClick))
     }
 
     return () => {
