@@ -1,13 +1,15 @@
 import React from 'react'
+import Link from 'next/link'
 import { ContentIndexData } from '../../../types'
-import { ContentSection } from '../../../lib/routes'
+import { ContentSection, buildItemPath } from '../../../lib/routes'
 import SectionCards from '../SectionCards/SectionCards'
 import styles from './PortfolioGroups.module.scss'
 
 export interface GroupDefinition {
     id: string
     title: string
-    description: string
+    description?: string
+    presentation?: 'cards' | 'list'
     slugs: string[]
 }
 
@@ -38,6 +40,7 @@ export function groupPortfolioItems(
                 id: definition.id,
                 title: definition.title,
                 description: definition.description,
+                presentation: definition.presentation,
                 items: selected,
             })
         }
@@ -87,9 +90,22 @@ const PortfolioGroups: React.FC<PortfolioGroupsProps> = ({ section, title, descr
                 <section key={group.id} className={styles.group} aria-labelledby={group.id}>
                     <header className={styles.groupIntro}>
                         <h3 id={group.id} tabIndex={-1}>{group.title}</h3>
-                        <p>{group.description}</p>
+                        {group.description?.trim() && <p>{group.description}</p>}
                     </header>
-                    <SectionCards section={section} items={group.items} headingLevel={4} />
+                    {group.presentation === 'list' ? (
+                        <ul className={styles.studyList} role="list">
+                            {group.items.map(item => (
+                                <li key={item.slug}>
+                                    <Link href={buildItemPath(section, item.slug)} className={styles.studyLink}>
+                                        <h4 className={styles.studyTitle}>{item.metaData.title}</h4>
+                                        <p className={styles.studySubtitle}>{item.metaData.subtitle}</p>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <SectionCards section={section} items={group.items} headingLevel={4} />
+                    )}
                     {showJumpNav && (
                         <p className={styles.backToTop}>
                             <a href={`#${topId}`}>Back to top</a>

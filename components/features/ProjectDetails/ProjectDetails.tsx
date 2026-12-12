@@ -12,7 +12,7 @@ import 'katex/dist/katex.min.css'
 import 'highlight.js/styles/github.css'
 
 import cubeStyles from '../../common/Cube/Cube.module.scss'
-import { formatResearchBadge } from '../../../lib/researchEvidenceLabels'
+import { formatResearchMeta } from '../../../lib/researchEvidenceLabels'
 import styles from './ProjectDetails.module.scss'
 
 // Dynamic imports for MDX components — render noscript fallback when JS is unavailable
@@ -119,17 +119,12 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
         return null
     }
 
+    const editorialMeta = formatResearchMeta(project.metaData.type, project.metaData.status)
+
     return (
         <article className={`${styles.projectDetails} ${className || ''} `}>
             <h2>{project.metaData.title}</h2>
-            {project.metaData.type && (
-                <p className={styles.badges}>
-                    <span className={styles.badge}>{formatResearchBadge('type', project.metaData.type)}</span>
-                    {project.metaData.status && (
-                        <span className={`${styles.badge} ${styles.badgeStatus}`}>{formatResearchBadge('status', project.metaData.status)}</span>
-                    )}
-                </p>
-            )}
+            {editorialMeta && <p className={styles.editorialMeta}>{editorialMeta}</p>}
             <div className={styles.lede}>
                 {project.metaData.masthead && (
                     <figure className={styles.masthead}>

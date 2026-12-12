@@ -1,21 +1,30 @@
 const TYPE_LABELS: Record<string, string> = {
-    method: 'Format: method',
-    note: 'Format: field note',
-    experiment: 'Format: hypothesis test',
+    method: 'Method',
+    note: 'Field note',
+    experiment: 'Proposed evaluation',
 }
 
 const STATUS_LABELS: Record<string, string> = {
-    running: 'Evidence: in daily use',
-    measured: 'Evidence: measurement complete',
-    registered: 'Evidence: evaluation proposed',
-    rerun: 'Evidence: rerun planned',
-    closed: 'Evidence: closed',
+    running: 'In daily use',
+    measured: 'Measured',
+    registered: 'Evaluation proposed',
+    rerun: 'Rerun planned',
+    closed: 'Archive',
 }
 
-/** Translate machine-readable research taxonomy into reader-facing badge copy. */
+/** Translate research metadata into editorial labels. */
 export function formatResearchBadge(kind: 'type' | 'status', value: string): string {
-    if (kind === 'type') {
-        return TYPE_LABELS[value] ?? `Format: ${value}`
-    }
-    return STATUS_LABELS[value] ?? `Evidence: ${value}`
+    const labels = kind === 'type' ? TYPE_LABELS : STATUS_LABELS
+    if (Object.hasOwn(labels, value)) return labels[value]
+    return kind === 'type' ? `Format: ${value}` : `Status: ${value}`
+}
+
+export function formatResearchMeta(type?: string, status?: string): string | null {
+    if (type === 'experiment' && status === 'registered') return TYPE_LABELS.experiment
+    if (type === 'note' && status === 'closed') return 'Interactive study'
+
+    const labels = []
+    if (type) labels.push(formatResearchBadge('type', type))
+    if (status) labels.push(formatResearchBadge('status', status))
+    return labels.join(' · ') || null
 }

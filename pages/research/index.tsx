@@ -9,32 +9,23 @@ import { SITE_URL, SITE_NAME } from '../../lib/seo'
 
 const GROUPS: GroupDefinition[] = [
     {
-        "id": "visual-exploration",
-        "title": "Visual exploration",
-        "description": "Search, UMAP maps, and linked image grids offer different routes through a photo collection. These studies explain the method and the controls.",
-        "slugs": [
-            "visual-search-workbench-process",
-            "visual-search-workbench-screen-reference"
-        ]
+        id: 'essays',
+        title: 'Essays',
+        presentation: 'cards',
+        slugs: [
+            'agent-memory',
+            'interrogating-agent-memory',
+            'economics-of-agent-memory',
+            'heuristics-canon',
+            'visual-search-workbench-process',
+        ],
     },
     {
-        "id": "project-memory",
-        "title": "Project memory",
-        "description": "Stored decisions and review findings can inform a later coding session. The implementation and field observations are available; a controlled savings comparison is still proposed.",
-        "slugs": [
-            "agent-memory",
-            "interrogating-agent-memory",
-            "economics-of-agent-memory"
-        ]
+        id: 'studies-and-references',
+        title: 'Studies & references',
+        presentation: 'list',
+        slugs: ['visual-search-workbench-screen-reference', 'rotation-matrices', 'order-book'],
     },
-    {
-        "id": "design-review",
-        "title": "Design and engineering review",
-        "description": "A critique needs a specific issue and a reason to act. Heuristics Canon connects findings to questions and references that another reviewer can examine.",
-        "slugs": [
-            "heuristics-canon"
-        ]
-    }
 ]
 
 interface ResearchProps {
@@ -42,8 +33,12 @@ interface ResearchProps {
 }
 
 const Research: NextPageWithLayout<ResearchProps> = ({ researchData }) => {
-    const description = "Research by Daniel Arcé on visual exploration with UMAP, project memory for coding agents, and source-linked design review."
-    const groups = groupPortfolioItems(researchData, GROUPS, {"id": "further-studies", "title": "Further studies", "description": "Other experiments and technical studies."})
+    const description = 'Notes on visual search, persistent project memory, and interface critique from daily engineering practice.'
+    const groups = groupPortfolioItems(researchData, GROUPS, {
+        id: 'further-studies',
+        title: 'Further studies',
+        presentation: 'list',
+    })
     const orderedItems = groups.flatMap(group => group.items)
     const itemListJsonLd = {
         '@context': 'https://schema.org',
@@ -60,16 +55,16 @@ const Research: NextPageWithLayout<ResearchProps> = ({ researchData }) => {
         <>
             <Head>
                 <title>Research — {SITE_NAME}</title>
-                <meta name="description" content={description} />
-                <meta property="og:title" content={`Research — ${SITE_NAME}`} />
-                <meta property="og:description" content={description} />
-                <meta property="og:url" content={`${SITE_URL}/research/`} />
+                <meta key="description" name="description" content={description} />
+                <meta key="og:title" property="og:title" content={`Research — ${SITE_NAME}`} />
+                <meta key="og:description" property="og:description" content={description} />
+                <meta key="og:url" property="og:url" content={`${SITE_URL}/research/`} />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
             </Head>
             <PortfolioGroups
                 section="research"
                 title="Research"
-                description="Visual search, project memory, and source-linked review recur in my development work. These essays explain their mechanisms, examine observations from my practice, and describe evaluations still to be run. The browser studies make market depth and rotation mathematics interactive."
+                description="Notes on visual search, persistent project memory, and interface critique—written from daily engineering practice rather than theory. Essays on memory and critique are paired with works of contemporary art."
                 groups={groups}
             />
         </>
