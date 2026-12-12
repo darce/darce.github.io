@@ -8,23 +8,23 @@ I design and build software and interfaces for newsrooms, photography, and archi
 
 ### Front-end work
 
-A mockup can show a focus ring. A running interface shows where it goes when someone presses Tab. In [PhotoShelter](/projects/photoshelter/), the browser’s default focus handling broke down inside nested Shadow DOM. I rebuilt keyboard navigation across Polymer components and worked with four developers on accessible patterns while leading fixes from a WCAG 2.1 audit. A React workflow prototype I built with the Chief Architect exposed integration issues and informed Smart Galleries.
+A mockup can show a focus ring. A running interface shows where it goes when someone presses Tab. In [PhotoShelter](https://darce.xyz/projects/photoshelter/), the browser’s default focus handling broke down inside nested Shadow DOM. I rebuilt keyboard navigation across Polymer components and worked with four developers on accessible patterns while leading fixes from a WCAG 2.1 audit. A React workflow prototype I built with the Chief Architect exposed integration issues and informed Smart Galleries.
 
-To work out how readers could keep watching a live broadcast on [MSNBC](/projects/msnbc/), I proposed and prototyped panels that could collapse around the player. Readers could open coverage or comments while the broadcast kept playing. I helped the internal team and outside vendors ship the AngularJS interface within the six-month launch window.
+To work out how readers could keep watching a live broadcast on [MSNBC](https://darce.xyz/projects/msnbc/), I proposed and prototyped panels that could collapse around the player. Readers could open coverage or comments while the broadcast kept playing. I helped the internal team and outside vendors ship the AngularJS interface within the six-month launch window.
 
-I implemented responsive iPhone X launch pages for [Apple](/projects/apple/) and automated campaign build and preview steps so the team could check the pages before publishing. At Catch I built React and TypeScript interfaces and connected them to authentication and APIs. I wrote Cypress tests to check the production work.
+I implemented responsive iPhone X launch pages for [Apple](https://darce.xyz/projects/apple/) and automated campaign build and preview steps so the team could check the pages before publishing. At Catch I built React and TypeScript interfaces and connected them to authentication and APIs. I wrote Cypress tests to check the production work.
 
 ### Photographs and archives
 
-Photographer Liam Maloney supplied the photographs, text and translations for [Texting Syria](/projects/texting-syria/). I built the exhibition software that paired the photographs with real messages delivered to visitors’ phones by SMS. My archive work also includes recovering [Barbara Beirne’s Flash archive](/projects/barbarabeirne/) and working on the documentation of Debra McCall’s [Bauhaus Dances](/projects/bauhausdances/).
+Photographer Liam Maloney supplied the photographs, text and translations for [Texting Syria](https://darce.xyz/projects/texting-syria/). I built the exhibition software that paired the photographs with real messages delivered to visitors’ phones by SMS. My archive work also includes recovering [Barbara Beirne’s Flash archive](https://darce.xyz/projects/barbarabeirne/) and working on the documentation of Debra McCall’s [Bauhaus Dances](https://darce.xyz/projects/bauhausdances/).
 
-A single photograph can be a way into a whole folder. In [Visual Search Workbench](/projects/visual-search-workbench/), you can start with that photograph and follow related images through a similarity map and a linked grid. I built and released the app for macOS. It processes photos on the device, and I tested it on an 8 GB Apple Silicon Mac.
+A single photograph can be a way into a whole folder. In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), you can start with that photograph and follow related images through a similarity map and a linked grid. I built and released the app for macOS. It processes photos on the device, and I tested it on an 8 GB Apple Silicon Mac.
 
-Leading the WCAG fixes at PhotoShelter meant following the steps a keyboard user actually takes. The workflow prototype let us follow an action through to the systems it touched. I bring both habits to [AltContext](/projects/altcontext/), a tool I’m developing for editors who write image descriptions in WordPress. An editor can check a suggested identity against reference photographs from the publisher’s roster. They decide which names to use and review the draft before saving it. I build the interface in React and TypeScript, with PHP for the WordPress integration and Python for the services.
+Leading the WCAG fixes at PhotoShelter meant following the steps a keyboard user actually takes. The workflow prototype let us follow an action through to the systems it touched. I bring both habits to [AltContext](https://darce.xyz/projects/altcontext/), a tool I’m developing for editors who write image descriptions in WordPress. An editor can check a suggested identity against reference photographs from the publisher’s roster. They decide which names to use and review the draft before saving it. I build the interface in React and TypeScript, with PHP for the WordPress integration and Python for the services.
 
 ### How I work
 
-I built [WorkBay](/projects/workbay/) to keep task history and review records outside coding chats, where I can pick them up in another session. I maintain [Heuristics Canon](/research/heuristics-canon/) so reviews of interfaces and code can point to specific rules and the sources behind them. I check proposed interface changes in the running software.
+I built [WorkBay](https://darce.xyz/projects/workbay/) to keep task history and review records outside coding chats, where I can pick them up in another session. I maintain [Heuristics Canon](https://darce.xyz/research/heuristics-canon/) so reviews of interfaces and code can point to specific rules and the sources behind them. I check proposed interface changes in the running software.
 
 My independent tools, writing and contemporary art are at [Mean Bias](https://meanbias.com).
 
@@ -49,7 +49,7 @@ I built Visual Search Workbench around the point where finding a photograph turn
 
 The app searches photographs in folders you choose. You can start with words or a reference image, inspect the results, and use a promising photograph to find related pictures. Explore adds a similarity map linked to an image grid, with Places and Timeline views for examining the same selection by location or date.
 
-![A search for flowers returns photographs from a film-scan collection, with a selected image open for inspection.](/images/work/sis-search-layer.png)
+![A search for flowers returns photographs from a film-scan collection, with a selected image open for inspection.](https://darce.xyz/images/work/sis-search-layer.png)
 
 *These application captures show version 0.2.0, under the earlier name Semantic Image Search. The downloadable release documented here is 0.2.10.*
 
@@ -61,7 +61,7 @@ A text query is useful when you can describe what you remember. A reference imag
 
 When a photograph becomes the query, a banner names the reference. **Back to text results** returns to the earlier search. Those controls make the change of query visible and give it a way back, so following one image does not require starting over.
 
-![A flower photograph is named as the reference for Find similar, above the resulting images.](/images/work/sis-similarity-search.png)
+![A flower photograph is named as the reference for Find similar, above the resulting images.](https://darce.xyz/images/work/sis-similarity-search.png)
 
 A search for flowers, for example, might turn up a picture worth following for its colour. That photograph can then lead to references that would have been difficult to request with the original search terms.
 
@@ -71,13 +71,13 @@ I used UMAP for the **Similarity** view. It takes the images’ numerical repres
 
 The map is linked to the grid. Select a region and the photographs behind it appear below, where you can judge the images themselves and choose one to follow. That connection is important: the layout offers an overview, but the photographs are still what the person needs to inspect.
 
-![A Similarity map of a 2,314-photo collection, with photographs from a selected region shown in the grid.](/images/work/sis-layers-umap.png)
+![A Similarity map of a 2,314-photo collection, with photographs from a selected region shown in the grid.](https://darce.xyz/images/work/sis-layers-umap.png)
 
 *Selecting a region connects the overview to the photographs it contains.*
 
-The regions are not automatically named categories, and distances on the map are not exact measurements of visual difference. [Finding a Visual Direction with UMAP](/research/visual-search-workbench-process/) develops the design idea; the [interaction reference](/research/visual-search-workbench-screen-reference/) follows the individual views and controls.
+The regions are not automatically named categories, and distances on the map are not exact measurements of visual difference. [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) develops the design idea; the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) follows the individual views and controls.
 
-### Look at the selection by place or time
+Look at the selection by place or time
 
 A selection carries between **Similarity**, **Places**, and **Timeline**. Places uses recorded coordinates, while Timeline lets you examine wider or narrower periods. Each view retains its zoom and pan when you change tabs. Selecting a photograph opens the available metadata, including camera information, capture time, and location.
 
@@ -91,7 +91,7 @@ The same release fixed a preview crash caused by the people-name reader misinter
 
 Search can lead to a photograph whose subject would be useful in a composition. I added an experimental cutout feature that proposes subject layers with transparent backgrounds. The layers can be inspected and saved for use elsewhere.
 
-![A cat photograph with proposed cutout layers, each marked experimental.](/images/work/sis-cat-layers-detail.png)
+![A cat photograph with proposed cutout layers, each marked experimental.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
 
 The proposed separation still needs judgment. An edge can be rough or a label can be wrong. Cutouts remain a secondary experiment alongside the search and exploration work.
 
@@ -142,7 +142,7 @@ I am responsible for the interaction design and the implementation behind it. Th
 
 The service is designed around tenant-scoped recognition data and API isolation between publishers. I use task briefs and acceptance tests to define the work, and code review as part of the versioned delivery process. An interface change has to be considered alongside the WordPress integration and supporting service it uses.
 
-I also use [WorkBay’s UX-map workflow](/projects/workbay/#review-the-interface-as-well-as-the-code) to inventory an existing interface or examine a proposed change. The resulting screens and flows can be reviewed by people and AI tools, and findings can be checked in the running interface after implementation. This supports review of structure and behaviour; it does not replace evaluation with editors and readers.
+I also use [WorkBay’s UX-map workflow](https://darce.xyz/projects/workbay/#review-the-interface-as-well-as-the-code) to inventory an existing interface or examine a proposed change. The resulting screens and flows can be reviewed by people and AI tools, and findings can be checked in the running interface after implementation. This supports review of structure and behaviour; it does not replace evaluation with editors and readers.
 
 ### Try the decisions in a practice copy
 
@@ -181,13 +181,13 @@ I led the WCAG 2.1 audit and front-end remediation. Some repairs concerned the i
 
 That work also addressed a commercial risk. Institutional contracts associated with $9.2M in annual recurring revenue depended on the product demonstrating the required accessibility compliance. The remediation helped reduce the risk to those existing contracts.
 
-![Keyboard navigation for the main menu](/images/photoshelter-keyboard-navigation.gif)
+![Keyboard navigation for the main menu](https://darce.xyz/images/photoshelter-keyboard-navigation.gif)
 
 *Keyboard navigation for PhotoShelter’s main menu.*
 
 The interface used Polymer and Web Components, with interactive elements inside Shadow DOM boundaries. Those boundaries organised the implementation, but keyboard users still needed to move through a menu as a continuous interaction. Focus and keyboard events did not move cleanly between the components.
 
-![The main menu goes from mouse to keyboard control](/images/photoshelter-empty-trash.gif)
+![The main menu goes from mouse to keyboard control](https://darce.xyz/images/photoshelter-empty-trash.gif)
 
 *Moving from mouse to keyboard control without a mode switch.*
 
@@ -242,11 +242,11 @@ The panels also had to work within responsive layouts. A desktop could accommoda
 
 I worked through those arrangements in the prototypes and helped carry them into the production interface. The desktop arrangement could not simply shrink to fit. The surrounding recommendations needed a different layout while the player retained its place as the main activity.
 
-![MSNBC video interface with a large player, clip details and an Up next row on the left, and a list of latest videos on the right.](/images/msnbc-interface.png)
+![MSNBC video interface with a large player, clip details and an Up next row on the left, and a list of latest videos on the right.](https://darce.xyz/images/msnbc-interface.png)
 
 *Surviving interface capture from December 2016, rather than launch day. The player, next-video choices, and broader browsing list share the same viewing surface.*
 
-![MSNBC video mockup showing phone, tablet and desktop layouts: the player remains prominent, recommendations stack at narrower widths, and a discussion panel sits beside the desktop player.](/images/msnbc-watch-full-mockup.webp)
+![MSNBC video mockup showing phone, tablet and desktop layouts: the player remains prominent, recommendations stack at narrower widths, and a discussion panel sits beside the desktop player.](https://darce.xyz/images/msnbc-watch-full-mockup.webp)
 
 *Responsive interface mockup showing the player and surrounding content at different screen widths.*
 
@@ -263,11 +263,11 @@ Tags: Developer Tooling, AI-Assisted Development, MCP, Python, SQLite, Review Wo
 Summary: Built WorkBay to preserve task decisions, review findings, and test evidence across AI coding sessions, with SQLite records, MCP retrieval, and checks on the normal Git development path.
 I built WorkBay to keep task decisions, review findings, and test evidence available across AI coding sessions. I use it in my own development practice; its public source documents the task database and checks on the normal Git development path.
 
-I move coding work between AI tools and sessions. While developing projects such as [AltContext](/projects/altcontext/), I found that a recap could describe a task as nearly finished while leaving out the review finding that still blocked it. The next session needed the finding and its evidence, not just an account of progress.
+I move coding work between AI tools and sessions. While developing projects such as [AltContext](https://darce.xyz/projects/altcontext/), I found that a recap could describe a task as nearly finished while leaving out the review finding that still blocked it. The next session needed the finding and its evidence, not just an account of progress.
 
 I built WorkBay to keep that record outside the conversation. It stores the active task and the decisions made against it, along with review findings and test evidence. A later session can retrieve what remains unresolved, including when I change coding tools.
 
-![Plan, task, work, review, gate, and merge share one durable record. Sessions can end between stages; review findings persist into the gate.](/images/projects/workbay-journey.svg)
+![Plan, task, work, review, gate, and merge share one durable record. Sessions can end between stages; review findings persist into the gate.](https://darce.xyz/images/projects/workbay-journey.svg)
 
 *The task record carries decisions, findings, and evidence through the development workflow.*
 
@@ -301,21 +301,21 @@ Review the interface as well as the code
 
 A code review may miss a problem that only becomes apparent when the interface is considered as a sequence of screens and states. I use WorkBay’s UX-map workflow to inventory an existing interface or examine a proposed change. The inventory describes screen regions, the states they can show, and the actions and flows between them.
 
-It can be rendered as ASCII screens, Mermaid flow diagrams, and Markdown. People and AI tools can inspect these representations against [Heuristics Canon](/research/heuristics-canon/). Findings can then be attached to the task, addressed in implementation, and checked again after the change.
+It can be rendered as ASCII screens, Mermaid flow diagrams, and Markdown. People and AI tools can inspect these representations against [Heuristics Canon](https://darce.xyz/research/heuristics-canon/). Findings can then be attached to the task, addressed in implementation, and checked again after the change.
 
-![An inventory of jobs, screens, states, and flows feeds a renderer. It produces ASCII wireframes, Mermaid flows, and Markdown tables for critique by canon rule ID.](/images/projects/workbay-uxmap.svg)
+![An inventory of jobs, screens, states, and flows feeds a renderer. It produces ASCII wireframes, Mermaid flows, and Markdown tables for critique by canon rule ID.](https://darce.xyz/images/projects/workbay-uxmap.svg)
 
 *The UX-map workflow makes the inventory and review material inspectable before implementation.*
 
 Validation checks whether the map has an acceptable structure. Rendering makes it readable, while critique considers the decisions represented in it. A limited automated check pack can catch an action pointing to a nonexistent screen. None of those operations implements the proposed repair or establishes that the interface will work for its users.
 
-The public WorkBay repository contains the workflow instructions. The renderer and critique implementation belong to a companion Design Canvas package outside the public mirror. The [VSW interaction reference](/research/visual-search-workbench-screen-reference/) shows how text drawings can accompany a product explanation.
+The public WorkBay repository contains the workflow instructions. The renderer and critique implementation belong to a companion Design Canvas package outside the public mirror. The [VSW interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) shows how text drawings can accompany a product explanation.
 
 ### Use and evaluation
 
 I use WorkBay in my own development practice. Wider adoption and quantified effort savings have not been established. The useful evidence available so far concerns persistence, retrieval, and checks against the recorded state.
 
-[Project Memory Outside the Conversation](/research/agent-memory/) explains the mechanism. [Five Questions I Ask the Project Record](/research/interrogating-agent-memory/) follows its use, and [Testing Whether Project Memory Saves Work](/research/economics-of-agent-memory/) sets out the proposed evaluation. Installation instructions and current package details are in the [WorkBay repository](https://github.com/darce/workbay).
+[The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) explains the mechanism. [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/) follows its use, and [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) sets out the proposed evaluation. Installation instructions and current package details are in the [WorkBay repository](https://github.com/darce/workbay).
 
 ### Apple: iPhone X Launch & Marketing Tooling
 *Responsive front-end implementation and campaign automation*
@@ -386,7 +386,7 @@ The surviving file was a compiled `.SWF`. It contained the images, but it was no
 
 I used [FFDec](https://blog.free-decompiler.com/), an open-source Flash decompiler, to extract the images embedded in the binary. Getting clean exports took additional work, but I recovered the full embedded image set and used it for the initial rebuild.
 
-![Black and white image of three Cambodian teens standing in front of high school lockers](/images/barbara-beirne-extracted-image.png)
+![Black and white image of three Cambodian teens standing in front of high school lockers](https://darce.xyz/images/barbara-beirne-extracted-image.png)
 
 *Image extracted from the compiled Flash file using FFDec.*
 
@@ -404,7 +404,7 @@ We chose a minimal, stark design to give Barbara’s photographs room. The navig
 
 The full-screen carousel provides a larger view of a photograph, while the navigation supports moving through the archive. That made room for sustained viewing as well as moving on to the next photograph.
 
-![A group of children climbing on a large pile of debris, one waving the Ulster Banner. Image by Barbara Beirne](/images/barbara-beirne-custom-carousel-belfast-8.jpg)
+![A group of children climbing on a large pile of debris, one waving the Ulster Banner. Image by Barbara Beirne](https://darce.xyz/images/barbara-beirne-custom-carousel-belfast-8.jpg)
 
 ### Feedback on the recovery
 
@@ -427,7 +427,7 @@ Debra McCall wanted a new website for the films of her 1982 reconstruction of Os
 
 The visual direction came from the Hoop Dance sequence. White rings form changing geometric arrangements around the dancer against a dark stage. I used those rings as the basis for the site’s visual treatment and interaction language, connecting the surrounding design to a specific passage in the films.
 
-![Hoop Dance performance. A dancer stands on one foot with her left foot stretched back, holding five white rings. Two rings form concentric circles near her head, three form concentric circles below her hips.](/images/bauhaus-dances-hoop-dance.jpg)
+![Hoop Dance performance. A dancer stands on one foot with her left foot stretched back, holding five white rings. Two rings form concentric circles near her head, three form concentric circles below her hips.](https://darce.xyz/images/bauhaus-dances-hoop-dance.jpg)
 
 A subtle ring-based interaction carries that idea into the interface. The motion refers back to the filmed performance while leaving the films as the main material to watch. The same film sequence therefore informed both the graphic treatment and the motion I implemented.
 
@@ -453,13 +453,13 @@ A design study of what search ranking and the Similarity map each contribute to 
 
 A useful picture can change what you are looking for. You might search for a subject and find a colour relationship or composition worth following.
 
-[Visual Search Workbench](/projects/visual-search-workbench/) lets you use a result as the next query. You can also select a region of the UMAP map to see its photographs together in the linked grid.
+[Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) lets you use a result as the next query. You can also select a region of the UMAP map to see its photographs together in the linked grid.
 
 Chosen photo folders supply an index. Words or a reference image query that index to produce candidate photographs.
 
 _Search is a path into the collection; the candidates still need visual judgment._
 
-![The Similarity map in Visual Search Workbench, with photographs from a selected region available in the grid.](/images/work/sis-layers-umap.png)
+![The Similarity map in Visual Search Workbench, with photographs from a selected region available in the grid.](https://darce.xyz/images/work/sis-layers-umap.png)
 
 *Application capture from version 0.2.0. The companion interaction reference draws on the 0.2.3 product record.*
 
@@ -475,7 +475,7 @@ Text results contain photograph B. Open B, choose Find similar to use it as a re
 
 _A chosen photograph changes the query; the return path recovers the earlier text results._
 
-![A photograph used as a Find similar reference, with the reference named and a return to text results available.](/images/work/sis-similarity-search.png)
+![A photograph used as a Find similar reference, with the reference named and a return to text results available.](https://darce.xyz/images/work/sis-similarity-search.png)
 
 ## The map makes related images browsable
 
@@ -527,11 +527,11 @@ Compare composition, colour, and subject in the grid. A promising photograph can
 
 I designed the app to run locally from the start. Photographs stay in your folders, and the models ship with the app. I tested it on an 8 GB Apple Silicon Mac.
 
-The [case study](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes how the plot and timeline fill in as metadata arrives and how the timeline keeps the latest range you choose. Those changes shipped in [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6). I still need to measure speed and peak memory with larger libraries as the app moves beyond 0.2.x.
+The [case study](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes how the plot and timeline fill in as metadata arrives and how the timeline keeps the latest range you choose. Those changes shipped in [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6). I still need to measure speed and peak memory with larger libraries as the app moves beyond 0.2.x.
 
 ## Test retrieval and exploration separately
 
-I use the running app and the [interaction reference](/research/visual-search-workbench-screen-reference/) to review the path from query to selection to next action, with support from WorkBay and [Heuristics Canon](/research/heuristics-canon/).
+I use the running app and the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) to review the path from query to selection to next action, with support from WorkBay and [Heuristics Canon](https://darce.xyz/research/heuristics-canon/).
 
 In a future study with people outside the project, I would measure **retrieval** by whether they find a remembered photograph, how much effort it takes, and where they get stuck. For **exploration**, I would look at the references they keep for a creative brief and why they follow one picture to another. Comparing sessions with and without the map would help show what it contributes when a useful selection takes someone beyond the subject they first searched for.
 
@@ -541,7 +541,7 @@ Tags: Visual Search, UMAP, Interaction Design, Interface Reference
 Summary: Start with words or an image, then explore selected photographs by similarity, place, or time.
 Application captures and diagrams show how queries and selections move between views.
 
-In [Visual Search Workbench](/projects/visual-search-workbench/), a photograph you find in one search can become the starting point for the next. The Similarity map gives you another route to photographs you can inspect in the grid.
+In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), a photograph you find in one search can become the starting point for the next. The Similarity map gives you another route to photographs you can inspect in the grid.
 
 These captures come from the 0.2.x series, and 0.2.10 is the current public macOS download while a broader interface rework is underway. The schematics use letters for photographs to focus on how queries and selections move between views.
 
@@ -565,15 +565,15 @@ Screen storyboard: open photograph B from text results. Find similar makes B the
 
 _Schematic: B is the new query._
 
-![Find similar results with a flower photograph identified as the reference image.](/images/work/sis-similarity-search.png)
+![Find similar results with a flower photograph identified as the reference image.](https://darce.xyz/images/work/sis-similarity-search.png)
 
 ## 3. Explore a region on the Similarity map
 
-![The Similarity view and the photographs associated with a selected region.](/images/work/sis-layers-umap.png)
+![The Similarity view and the photographs associated with a selected region.](https://darce.xyz/images/work/sis-layers-umap.png)
 
 The **Similarity** view uses UMAP to lay out neighbourhoods of related images on a two-dimensional map.
 
-The projection can change the apparent distance between groups. The [design article](/research/visual-search-workbench-process/) explains how to read the map alongside a search ranking.
+The projection can change the apparent distance between groups. The [design article](https://darce.xyz/research/visual-search-workbench-process/) explains how to read the map alongside a search ranking.
 
 Linked views: selecting a map region containing A, B, and C shows the same photographs in the image grid. The outlined region and outlined grid items identify the same selection; other map points remain outside it.
 
@@ -597,7 +597,7 @@ A selection in **Places** can include photographs outside the current text resul
 
 ## 5. Inspect a photograph or use a cutout
 
-![A cat image with experimental cutout layers available for inspection.](/images/work/sis-cat-layers-detail.png)
+![A cat image with experimental cutout layers available for inspection.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
 
 Open a photograph to see its available file metadata. The experimental cutout tool can propose subject layers with transparent backgrounds.
 
@@ -607,7 +607,7 @@ Inspect the separation and check the edges before saving a layer for use elsewhe
 
 I use this sequence to check what you can do with a selection and how you get back to the earlier search. I check behaviour and layout in the running app, with text wireframes when placement needs a closer look.
 
-[Browsing Without Keywords](/research/visual-search-workbench-process/) follows the design from query to map to grid. For installation and release details, see the [product page](/projects/visual-search-workbench/).
+[Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) follows the design from query to map to grid. For installation and release details, see the [product page](https://darce.xyz/projects/visual-search-workbench/).
 
 ### The Record Outlives the Chat
 *Storing architectural decisions and review logs where a fresh session can read them*
@@ -615,15 +615,15 @@ Tags: Agent Workflows, SQLite, Semantic Retrieval, Research
 Summary: In WorkBay, a fresh coding session can pick up earlier decisions and review findings from a local project record.
 SQLite holds the evidence. Direct lookups and search supply candidates for a compact context packet.
 
-A fresh coding session can see which approach the repository uses. The reason I chose it may be buried in a chat the session never saw. I keep that rationale in a project record with [WorkBay](/projects/workbay/), where a later session can find it and check whether it still applies.
+A fresh coding session can see which approach the repository uses. The reason I chose it may be buried in a chat the session never saw. I keep that rationale in a project record with [WorkBay](https://darce.xyz/projects/workbay/), where a later session can find it and check whether it still applies.
 
 The **record** stores the decisions and their evidence. The **retrieval layer** finds entries that may matter to the task, and a **context packet** gives the next session a selection to read.
 
-![Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet.](/images/research/memory-loop.svg?v=2)
+![Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet.](https://darce.xyz/images/research/memory-loop.svg?v=2)
 
 *The database connects sessions: the next conversation receives a selection of recorded work without needing the earlier transcript.*
 
-In [Five Questions for a Cold Log](/research/interrogating-agent-memory/), I use that record to check an earlier fix and trace a completion claim back to its tests.
+In [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/), I use that record to check an earlier fix and trace a completion claim back to its tests.
 
 ## The record preserves decisions and evidence
 
@@ -637,7 +637,7 @@ I look up a task or finding directly when I have its ID and use full-text search
 
 Reimers and Gurevych show how to compare sentence embeddings for similarity in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
-![A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note.](/images/research/memory-vector.svg?v=2)
+![A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note.](https://darce.xyz/images/research/memory-vector.svg?v=2)
 
 *The nearby rationale is a candidate to read. This simplified view shows similarity, which does not establish that the earlier constraint still applies.*
 
@@ -655,13 +655,13 @@ The lookup should distinguish an empty store from a completed search with no hit
 
 A context packet shares a context window with the task and the code it touches. I keep the packet small to leave room for the work itself.
 
-![The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows.](/images/research/memory-layers.svg?v=2)
+![The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows.](https://darce.xyz/images/research/memory-layers.svg?v=2)
 
 *Read from the top down: preserve the record, choose a retrieval path, then select what the session needs. Semantic search is optional.*
 
 In a snapshot across my repositories, review findings made up roughly four fifths of the embedded entries, with decision rationales accounting for most of the rest. What I include in a packet depends on the decision ahead. An unresolved finding that bears on the task can matter more than several notes that merely sound related.
 
-I compare recorded packet sizes with task totals in [The Cost of Remembering](/research/economics-of-agent-memory/).
+I compare recorded packet sizes with task totals in [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/).
 
 ## Portability follows the record
 
@@ -669,13 +669,13 @@ I can export the structured record and read it in another supported coding tool.
 
 WorkBay keeps the database out of version control by default because it can hold sensitive project material. An export carries the records I include, and a hosted model provider receives the records I put in its context packet.
 
-![A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model.](/images/research/memory-boundary.svg?v=2)
+![A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model.](https://darce.xyz/images/research/memory-boundary.svg?v=2)
 
 *Local storage and model use have different boundaries. Sending a context packet to a hosted model sends those selected records to its provider.*
 
 ## Test what the record changes
 
-A session can use only the reasoning I recorded and the records retrieval turns up. In [The Cost of Remembering](/research/economics-of-agent-memory/), I propose running matched tasks with and without a packet to see whether supplying that history reduces effort at comparable quality.
+A session can use only the reasoning I recorded and the records retrieval turns up. In [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/), I propose running matched tasks with and without a packet to see whether supplying that history reduces effort at comparable quality.
 
 ### Five Questions for a Cold Log
 *Interrogating past fixes, dead ends, and rationale before writing new code*
@@ -683,15 +683,15 @@ Tags: Agent Workflows, Project Memory, Field Notes
 Summary: I use WorkBay’s project record to see what earlier sessions learned before deciding what to change.
 Five lookups trace repeat failures, find earlier fixes, recover decision rationale, check completion claims, and revisit abandoned approaches.
 
-I open the [WorkBay](/projects/workbay/) record when the next change depends on work outside the current chat. If a failure looks familiar, I pull earlier findings. If a task is ready to close, I go straight to its test records.
+I open the [WorkBay](https://darce.xyz/projects/workbay/) record when the next change depends on work outside the current chat. If a failure looks familiar, I pull earlier findings. If a task is ready to close, I go straight to its test records.
 
-I describe how those records reach a fresh session in [The Record Outlives the Chat](/research/agent-memory/).
+I describe how those records reach a fresh session in [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/).
 
 ## Where does trouble repeat?
 
 A review usually deals with one task. Putting reviews from several tasks side by side lets me see which failures keep coming back.
 
-![A column of records marks failed reviews in coral. One session sees only two rows, while a cluster of failures appears farther down the complete record.](/images/research/memory-window.svg?v=2)
+![A column of records marks failed reviews in coral. One session sees only two rows, while a cluster of failures appears farther down the complete record.](https://darce.xyz/images/research/memory-window.svg?v=2)
 
 *A session sees a small slice; the record can reveal repetition across tasks. The rows are schematic, not the audit sample.*
 
@@ -723,7 +723,7 @@ The recorded reason tells me what needs to change before another attempt is wort
 
 These lookups show how I use a record once I find it. I have yet to measure how often retrieval finds the right one.
 
-In [The Cost of Remembering](/research/economics-of-agent-memory/), I propose testing whether supplying those records reduces task effort at comparable quality.
+In [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/), I propose testing whether supplying those records reduces task effort at comparable quality.
 
 ### The Cost of Remembering
 *What an honest audit of agent memory would actually have to measure*
@@ -748,7 +748,7 @@ I looked across three project `handoff.db` databases. The aggregates below give 
 
 The resolution rate tells me there is material to retrieve. Its usefulness depends on which resolutions a packet contains and whether the agent can apply them to the task.
 
-![On a logarithmic ruler, the average packet is around three hundred tokens and the median recorded task around three hundred thousand, about three tenfold steps apart.](/images/research/econ-scale.svg?v=3)
+![On a logarithmic ruler, the average packet is around three hundred tokens and the median recorded task around three hundred thousand, about three tenfold steps apart.](https://darce.xyz/images/research/econ-scale.svg?v=3)
 
 *Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory.*
 
@@ -758,7 +758,7 @@ The rough ratio is `300 / 300,000 = 0.001`, or 0.1%. That puts a mean packet siz
 
 The worker lanes also did different work from the interactive sessions. To estimate the effect of a packet on an interactive task, I need the same meter in an interactive session with the packet and a cold session doing the same task.
 
-![Interactive sessions have packet marks but no audited token meter. Orchestrated lanes have meter marks but no packets. A crossed-out connection shows the missing overlap.](/images/research/econ-gap.svg?v=2)
+![Interactive sessions have packet marks but no audited token meter. Orchestrated lanes have meter marks but no packets. A crossed-out connection shows the missing overlap.](https://darce.xyz/images/research/econ-gap.svg?v=2)
 
 *In this audit, one group received the intervention and the other supplied the measurement. Neither group supplies both sides needed to estimate the effect.*
 
@@ -766,7 +766,7 @@ The worker lanes also did different work from the interactive sessions. To estim
 
 I’d start both runs of a pair at the same base commit and give them the same task specification, model configuration, and resource limits. I’d randomise their order and hold shared memory fixed until the pair is complete.
 
-![Four stages: calibrate variation with A/A pairs, compare relevant and unrelated packets, run matched memory-versus-cold pairs, then report token effects alongside blinded quality.](/images/research/econ-design.svg?v=4)
+![Four stages: calibrate variation with A/A pairs, compare relevant and unrelated packets, run matched memory-versus-cold pairs, then report token effects alongside blinded quality.](https://darce.xyz/images/research/econ-design.svg?v=4)
 
 *The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality.*
 
@@ -794,7 +794,7 @@ Changing any of those choices after looking at the runs could change whether the
 
 I use WorkBay to resume work across coding sessions and inspect what retrieval brings back for a task. I have yet to run the trial or register it externally.
 
-[The Record Outlives the Chat](/research/agent-memory/) describes the setup. In [Five Questions for a Cold Log](/research/interrogating-agent-memory/), I use it to check what earlier sessions learned before I change the code.
+[The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) describes the setup. In [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/), I use it to check what earlier sessions learned before I change the code.
 
 ### Against Vague Critique
 *Anchoring interface and code reviews to inspectable rules and precedents*
@@ -822,11 +822,11 @@ I select a region on the map and check whether the same photographs are recognis
 
 Treating a gap between UMAP groups as an exact measure of visual difference overstates what the projection preserves. I check the caption against [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18) (*UMAP: Uniform Manifold Approximation and Projection*).
 
-The [VSW design article](/research/visual-search-workbench-process/) takes up the question of whether the map helps people explore a collection.
+The [VSW design article](https://darce.xyz/research/visual-search-workbench-process/) takes up the question of whether the map helps people explore a collection.
 
 ## Carry the finding into the work
 
-With [WorkBay](/projects/workbay/), I can inventory an interface in a UX map and render it as text screens or flow diagrams. A reviewer can use those views to locate a problem in the flow and check the running interface for visual or interactive details the map leaves out.
+With [WorkBay](https://darce.xyz/projects/workbay/), I can inventory an interface in a UX map and render it as text screens or flow diagrams. A reviewer can use those views to locate a problem in the flow and check the running interface for visual or interactive details the map leaves out.
 
 I attach the finding to the task that carries the fix. The finding names the artifact, the defect I observed, the rule’s ID and name, its source and locator, and the release version.
 
@@ -874,11 +874,11 @@ Angles below are in **radians**: a quarter turn is $\pi/2$. Coordinates are mult
 
 Each axis has its own matrix. In the plane perpendicular to that axis the picture is a 2D rotation: counterclockwise when $y$ points up (the math convention), clockwise when $y$ points down (the screen).
 
-![A coral arrow starting on the x-axis and turning left by an angle theta, with y pointing up.](/images/research/rotation-ccw.svg?v=7)
+![A coral arrow starting on the x-axis and turning left by an angle theta, with y pointing up.](https://darce.xyz/images/research/rotation-ccw.svg?v=7)
 
 *θ measured left from +x. This is the usual math picture, with y pointing up.*
 
-![A coral arrow starting on the x-axis and turning right by an angle theta, with y pointing down.](/images/research/rotation-cw.svg?v=7)
+![A coral arrow starting on the x-axis and turning right by an angle theta, with y pointing down.](https://darce.xyz/images/research/rotation-cw.svg?v=7)
 
 *θ measured right from +x. Screens number y downward, so the same matrix looks clockwise.*
 
@@ -942,7 +942,7 @@ For example, $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$: positive $x$ turns to positive $
 
 The result $(x', y', z')$ is the rotated position. Do that for every vertex and the whole shape turns. The origin stays put.
 
-![A flat x-y plane. A dashed L sits on the x-axis; a coral L is the same figure turned by theta. The turn arc has an arrow.](/images/research/rotation-apply.svg?v=7)
+![A flat x-y plane. A dashed L sits on the x-axis; a coral L is the same figure turned by theta. The turn arc has an arrow.](https://darce.xyz/images/research/rotation-apply.svg?v=7)
 
 *Apply R to every corner. Same L, turned by θ. Ghost is before, coral is after.*
 
@@ -969,21 +969,21 @@ This demo uses **column vectors** and $v' = Mv$ (matrix on the left). Compositio
 
 Order matters. Rotating first around $z$ then around $x$ is not the same as $x$ then $z$. Matrix multiplication is not commutative. Walk it one turn at a time:
 
-![Step 1. An L lies on the xy plane. Axes x, y, and z meet at the origin.](/images/research/rotation-combine-1.svg?v=7)
+![Step 1. An L lies on the xy plane. Axes x, y, and z meet at the origin.](https://darce.xyz/images/research/rotation-combine-1.svg?v=7)
 
 *1 · Start. The L sits on the xy plane.*
-![Step 2. The L has turned around z. Ghost shows the start pose. The L is still on the floor.](/images/research/rotation-combine-2.svg?v=7)
+![Step 2. The L has turned around z. Ghost shows the start pose. The L is still on the floor.](https://darce.xyz/images/research/rotation-combine-2.svg?v=7)
 
 *2 · Apply Rz. It turns around z and stays on the floor.*
 
-![Step 3. The L from step 2 has now tipped around x. Ghost is the after-Rz pose.](/images/research/rotation-combine-3.svg?v=7)
+![Step 3. The L from step 2 has now tipped around x. Ghost is the after-Rz pose.](https://darce.xyz/images/research/rotation-combine-3.svg?v=7)
 
 *3 · Then Rx. That pose tips around x.*
-![Step 4. Other order: the L first tipped around x, then turned around z. A coral arrow marks the last turn. The pose does not match step 3.](/images/research/rotation-combine-4.svg?v=7)
+![Step 4. Other order: the L first tipped around x, then turned around z. A coral arrow marks the last turn. The pose does not match step 3.](https://darce.xyz/images/research/rotation-combine-4.svg?v=7)
 
 *4 · Other order: Rx first, then Rz. Same two turns, different pose.*
 
-![Two coral L poses side by side. Left is Rz then Rx. Right is Rx then Rz. A not-equals sign sits between them.](/images/research/rotation-combine-5.svg?v=7)
+![Two coral L poses side by side. Left is Rz then Rx. Right is Rx then Rz. A not-equals sign sits between them.](https://darce.xyz/images/research/rotation-combine-5.svg?v=7)
 
 *5 · The two finals. Same turns, opposite order — not the same pose.*
 
@@ -1018,7 +1018,7 @@ $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
 
 Depth here is $d - z$. Farther away means a larger depth, so a smaller mark. In coordinates measured from the eye, the same horizontal construction is $B_x = A_x \cdot d / A_z$: $A_z$ then denotes eye-relative depth, rather than the demo's world-space $z$.
 
-![An eye in front of a screen. A coral tree in space spans height in space; its projection on the screen spans height on screen. A ray through both tops. Braces mark d and depth. The equation height on screen = height in space times d over depth sits at the top left.](/images/research/rotation-perspective.svg?v=17)
+![An eye in front of a screen. A coral tree in space spans height in space; its projection on the screen spans height on screen. A ray through both tops. Braces mark d and depth. The equation height on screen = height in space times d over depth sits at the top left.](https://darce.xyz/images/research/rotation-perspective.svg?v=17)
 
 *Height on screen is a shrink of height in space. Same colors as the braces.*
 
@@ -1026,7 +1026,7 @@ The demo stores $d$ as `eyeDistance` and uses a normalized **perspective scale**
 
 The next plate keeps the physical screen-plane construction: its scale is $d/(d - z)$. The long brace runs from the eye to the near object's depth, not from the screen to the object. Dividing the drawn screen coordinates by $d$ gives the demo's normalized coordinates.
 
-![An eye at world z = d, a screen at world z = 0, and two same-size coral trees behind it at negative world z. The depth axis points away from the eye. Green rays intersect the physical screen: solid rays show the larger near image, dashed rays the smaller far image. A short brace marks eye-to-screen distance d; a long brace marks the whole eye-to-near-object depth d minus z. The equation is screen-plane scale = d/(d − z). Divide screen coordinates by d for the demo’s normalized scale.](/images/research/rotation-f-projection.svg?v=17)
+![An eye at world z = d, a screen at world z = 0, and two same-size coral trees behind it at negative world z. The depth axis points away from the eye. Green rays intersect the physical screen: solid rays show the larger near image, dashed rays the smaller far image. A short brace marks eye-to-screen distance d; a long brace marks the whole eye-to-near-object depth d minus z. The equation is screen-plane scale = d/(d − z). Divide screen coordinates by d for the demo’s normalized scale.](https://darce.xyz/images/research/rotation-f-projection.svg?v=17)
 
 *Physical screen-plane scale = d/(d − z). Solid rays = near, dashed = far. Farther away → smaller on the screen, closer to the middle. Divide screen coordinates by d to get the demo’s normalized projection.*
 
