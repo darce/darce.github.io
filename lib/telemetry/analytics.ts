@@ -6,7 +6,8 @@ import {
     trackAltContextPageView,
     trackAltContextWebVital,
 } from './altcontext'
-import { isGaEnabled, trackGaPageView, trackGaWebVital } from './ga'
+import { installGaTrafficModeOptOut, isGaEnabled, trackGaPageView, trackGaWebVital } from './ga'
+import { initTrafficMode } from './traffic-mode'
 
 const parseEnabledProviders = (): Set<string> => {
     const raw = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDERS?.trim()
@@ -27,7 +28,12 @@ export const analyticsConfig = {
     altContextEnabled: enabledProviders.has('altcontext'),
 }
 
+if (analyticsConfig.gaEnabled) {
+    installGaTrafficModeOptOut()
+}
+
 export const initAnalytics = (): (() => void) => {
+    initTrafficMode()
     const cleanups: Array<() => void> = []
 
     if (analyticsConfig.altContextEnabled) {
@@ -41,6 +47,7 @@ export const initAnalytics = (): (() => void) => {
 }
 
 export const trackPageView = (path: string): void => {
+    initTrafficMode()
     if (analyticsConfig.altContextEnabled) {
         trackAltContextPageView()
     }

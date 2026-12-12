@@ -38,12 +38,11 @@ const PrivacyPage: NextPageWithLayout = () => {
             <h3>How it is collected</h3>
             <p>
                 This site uses Google Analytics and AltContext analytics, a service
-                operated by the site owner and hosted on Fly.io. It is separate from the
-                AltContext image-description product. AltContext analytics stores a randomly
-                generated identifier in your
-                browser&rsquo;s localStorage and includes it with usage events, so visits
-                from that browser can be linked. The analytics code does not ask for your
-                name or email address.
+                operated by the site owner at marketing.altcontext.com. It is separate from
+                the AltContext image-description product. AltContext analytics stores a
+                randomly generated identifier in your browser&rsquo;s localStorage and
+                includes it with usage events, so visits from that browser can be linked.
+                The analytics code does not ask for your name or email address.
             </p>
 
             <h3>Third parties</h3>
@@ -52,18 +51,20 @@ const PrivacyPage: NextPageWithLayout = () => {
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
                     Google&rsquo;s Privacy Policy
                 </a>.
-                {' '}Google Analytics cookies are not disabled by this site.
-                The site owner operates the AltContext analytics application on Fly.io. This page
-                describes the events sent by the browser; server retention and network logs
-                have not been verified for this policy.
+                {' '}Google Analytics cookies may be set on public visits. This page describes
+                the events sent by the browser. Server retention and network logs have not
+                been verified for this policy.
             </p>
 
             <h3>Your choices</h3>
             <p>
                 A browser content blocker can prevent analytics requests. This site does
-                not check the browser&rsquo;s Do Not Track setting. You can remove the
-                AltContext identifier by clearing localStorage for this domain; a new
-                identifier is created on a later visit if analytics can run.
+                not check the browser&rsquo;s Do Not Track setting. Add <code>?acx_mode=off</code>{' '}
+                to a page URL to turn off both analytics services. The site saves the
+                preference in a cookie and localStorage. Add <code>?acx_mode=public</code> to
+                clear that preference. You can remove the AltContext identifier by clearing
+                localStorage for this domain. A new identifier is created on a later visit
+                if analytics can run.
             </p>
 
             <h3>Contact</h3>

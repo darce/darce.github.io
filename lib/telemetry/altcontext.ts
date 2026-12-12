@@ -1,10 +1,12 @@
 import type { NextWebVitalsMetric } from 'next/app'
 
+import { getEffectiveTrafficClass, type TrafficClass } from './traffic-mode'
+
 const ANON_ID_STORAGE_KEY = 'altctx_anon_id'
 const PROPERTY_ID = 'darce.xyz'
 const backendUrl = (
     process.env.NEXT_PUBLIC_ALTCTX_BACKEND_URL?.trim()
-    ?? 'https://marketing-altcontext.fly.dev'
+    ?? 'https://marketing.altcontext.com'
 ).replace(/\/$/, '')
 // API key is optional while bootstrap tenant resolution handles single-tenant
 // ingest via origin/referer check. Set NEXT_PUBLIC_ALTCTX_INGEST_API_KEY when
@@ -27,6 +29,7 @@ interface WebVitalsPayload {
 
 interface EventTrafficPayload {
     propertyId: string
+    trafficClass?: TrafficClass
     engagedTimeMs?: number
     scrollDepthPercent?: number
     webVitals?: WebVitalsPayload
@@ -34,7 +37,7 @@ interface EventTrafficPayload {
 
 interface EventPayloadOptions {
     props?: Record<string, unknown>
-    traffic?: Omit<EventTrafficPayload, 'propertyId'>
+    traffic?: Omit<EventTrafficPayload, 'propertyId' | 'trafficClass'>
 }
 
 let pendingWebVitals: WebVitalsPayload = {}
@@ -43,7 +46,7 @@ let flushWebVitalsTimeout: ReturnType<typeof setTimeout> | null = null
 const canTrack = (): boolean =>
     typeof window !== 'undefined'
     && backendUrl.length > 0
-    && process.env.NODE_ENV === 'production'
+    && (process.env.NODE_ENV === 'production' || process.env.NEXT_PUBLIC_ALTCTX_TRACK_DEV === '1')
 
 const randomId = (): string =>
     `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`
@@ -105,12 +108,18 @@ const shouldSample = (eventType: string): boolean => {
 }
 
 const sendEvent = (eventType: string, options?: EventPayloadOptions): void => {
-    if (!canTrack() || !shouldSample(eventType)) {
+    if (!canTrack()) {
+        return
+    }
+
+    const trafficClass = getEffectiveTrafficClass()
+    if (trafficClass === 'off' || !shouldSample(eventType)) {
         return
     }
 
     const trafficPayload: EventTrafficPayload = {
         propertyId: PROPERTY_ID,
+        trafficClass,
         ...(options?.traffic ?? {}),
     }
 
@@ -129,6 +138,7 @@ const sendEvent = (eventType: string, options?: EventPayloadOptions): void => {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
+            'X-ACX-Traffic-Class': trafficClass,
             ...(ingestApiKey ? { 'x-api-key': ingestApiKey } : undefined),
         },
         body: payload,
@@ -302,6 +312,10 @@ export const initAltContextScrollTracking = (): (() => void) => {
 }
 
 export const trackAltContextWebVital = (metric: NextWebVitalsMetric): void => {
+    if (!canTrack() || getEffectiveTrafficClass() === 'off') {
+        return
+    }
+
     const mappedMetric = mapMetricToPayload(metric)
     if (!mappedMetric) {
         return
