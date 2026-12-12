@@ -2,16 +2,16 @@
 index: 5
 articleLayout: flow
 year: 2026
-title: Testing Whether Project Memory Saves Work
-subtitle: What an audit shows, what a comparison must test, and what would count as a useful result
+title: The Cost of Remembering
+subtitle: What an honest audit of agent memory would actually have to measure
 type: experiment
 status: registered
-description: An audit snapshot describes WorkBay context packets. A proposed paired comparison tests whether they
-  reduce task token use without lowering quality.
-details: An author-reported audit supplies descriptive figures with incomplete provenance. A proposed paired trial would test a 20% token-reduction target at comparable quality.
+description: Interactive sessions got WorkBay context packets. Worker lanes supplied task token totals. A paired trial would measure what the packets change.
+details: I looked at packet sizes and task totals across three WorkBay databases. I propose testing for at least 20% fewer task tokens at comparable quality.
 thumbnail:
   src: research/stripe-drawing-danica-phelps.jpg
   alt: Looping grey lines overlap a car drawing; handwritten numbers and two rows of red, dark, and pale stripes sit below.
+  credit: Danica Phelps, Stripe Drawing, 2013
   caption: Danica Phelps, stripe drawing, 2013. Graphite and watercolor on paper. © Danica Phelps.
   position: center
 masthead:
@@ -28,19 +28,17 @@ tags:
 
 <section>
 
-Project history is worth supplying to a coding session when it helps the session complete the task. It may prevent a repeated investigation or bring an important constraint back into view. It may also distract the agent or revive a decision that no longer applies.
+The interactive sessions in my WorkBay audit got context packets but lacked audited task-level token totals. The orchestrated worker lanes had those totals and ran without the packets. To find out whether project history saves work, I need to meter the same task both ways.
 
-A task-relevant context packet is useful if it reduces total token use **without lowering outcome quality**. Fewer tokens alone would not establish a useful result if the agent completed less of the task or introduced more errors.
-
-The audit gives a starting point for that test: the recorded size and contents of context packets. It cannot establish their effect on task outcomes.
+A packet can spare an agent a repeat investigation by bringing back an old constraint. If the constraint has changed, that same note can send the agent down the wrong path. I’d count the tokens the task takes and check the quality of the result.
 
 </section>
 
 <section>
 
-## The audit snapshot describes cost and contents
+## A rough scale for packets and tasks
 
-My summary of an earlier audit describes three project `handoff.db` databases. The audit date and reproducible extract are unavailable here. A **token** is a unit of text processed by a model; task totals can include many requests and retries. Its summary reported small initial context packets alongside much larger recorded task totals. It also found that most findings marked resolved had a written resolution.
+I looked across three project `handoff.db` databases. The aggregates below give me a rough sense of packet size, the range of task totals, and how often a resolved finding had a written resolution. A reproducible benchmark would need a dated extract with the rows and counts for each measure, as well as comparable tasks.
 
 | Audit observation | What it describes |
 | --- | --- |
@@ -49,7 +47,7 @@ My summary of an earlier audit describes three project `handoff.db` databases. T
 | Recorded tasks ranging from a few thousand to hundreds of millions of tokens | A heterogeneous workload, including very large tasks split across worker lanes. |
 | About 99% of resolved findings carrying a written resolution; no audited codebase below 97% | Whether a resolution was recorded, not whether another task would benefit from it. |
 
-These figures are unverified, author-reported aggregates from that audit. The summary does not provide the underlying rows or per-measure sample sizes, so the figures should not be treated as a general performance benchmark.
+The resolution rate tells me there is material to retrieve. Its usefulness depends on which resolutions a packet contains and whether the agent can apply them to the task.
 
 <Diagram
     src="/images/research/econ-scale.svg?v=3"
@@ -60,11 +58,11 @@ These figures are unverified, author-reported aggregates from that audit. The su
     caption="Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory."
 />
 
-Dividing those two summary figures gives `300 / 300,000 = 0.001`, or 0.1%. This compares a mean packet size with a median task total across different observations; it is neither a matched-task overhead estimate nor a savings measurement. Retrieval, later context use, and decisions made from stale material can add costs beyond that initial packet. These token aggregates do not establish a monetary return.
+The rough ratio is `300 / 300,000 = 0.001`, or 0.1%. That puts a mean packet size beside a median task total from a different set of runs. An overhead estimate would need the full cost of memory on the same task, including retrieval, repeated context, and work prompted by stale records. Measuring savings would also require a cold run for comparison.
 
-### The audit cannot establish an effect
+### Meter the sessions that get the packets
 
-The audit’s main limitation is an instrumentation mismatch. Interactive sessions received context packets but lacked the audited task-level token measurement used in the analysis. Orchestrated worker lanes supplied token measurements but did not receive those packets.
+The worker lanes also did different work from the interactive sessions. To estimate the effect of a packet on an interactive task, I need the same meter in an interactive session with the packet and a cold session doing the same task.
 
 <Diagram
     src="/images/research/econ-gap.svg?v=2"
@@ -75,17 +73,13 @@ The audit’s main limitation is an instrumentation mismatch. Interactive sessio
     caption="In this audit, one group received the intervention and the other supplied the measurement. Neither group supplies both sides needed to estimate the effect."
 />
 
-That mismatch prevents a meaningful treated-versus-untreated comparison. The two groups differ in their work and measurement as well as their use of project history. A controlled comparison must record both the intervention and its cost for the same assigned tasks.
-
-The resolution figures have a similar boundary. A written resolution establishes that material exists to retrieve. It does not establish that retrieval selects the right resolution, or that an agent uses it well. Those effects belong in the comparison.
-
 </section>
 
 <section>
 
-## The comparison tests whether the packet changes the work
+## Compare runs from the same base commit
 
-The proposed comparison runs each selected task twice from the same base commit: once with a frozen, task-relevant packet and once without that packet. Both runs receive the same task specification, model configuration, and resource limits. Their order is randomised, and neither updates shared memory until the pair is complete.
+I’d start both runs of a pair at the same base commit and give them the same task specification, model configuration, and resource limits. I’d randomise their order and hold shared memory fixed until the pair is complete.
 
 <Diagram
     src="/images/research/econ-design.svg?v=4"
@@ -96,25 +90,23 @@ The proposed comparison runs each selected task twice from the same base commit:
     caption="The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality."
 />
 
-**Calibration** uses A/A pairs: two cold runs with the same starting conditions. The variation between those attempts estimates how much results can differ without the memory intervention. That variation informs the sample-size procedure for the main comparison.
+Calibration starts with A/A pairs. Two cold runs under the same conditions estimate ordinary run-to-run variation. I’d use that variation to size the main comparison.
 
-**The content probe** compares a relevant packet with an equally sized unrelated packet. This tests whether relevant content makes a difference beyond merely adding text. A relevant-versus-unrelated result would not, by itself, establish a benefit over receiving no packet.
+The content probe holds packet size fixed. I’d give one run a relevant packet and the other an unrelated packet of the same size to see whether the content matters. The main comparison needs a cold run to estimate the effect of supplying the packet at all.
 
-**Matched task pairs** provide the no-packet comparison. Each pair contains one run with the relevant packet and one without it. A reviewer who does not know which condition produced the work scores both results against a fixed rubric. The system records total tokens per assigned task, including unsuccessful attempts. The protocol must count packet preparation, embedding and retrieval, repeated context input, output, retries, and review effort consistently. For money rather than tokens, each category needs its applicable rate; cached input and output may cost different amounts. This article supplies no provider-price forecast.
-
-Keeping unsuccessful attempts in the analysis matters because a quick failure can use fewer tokens than a completed task. The quality assessment and failure rate must therefore accompany the token result.
+For the matched pairs, I’d give one run a frozen, task-relevant packet and run the other cold. I’d record total tokens per assigned task, including unsuccessful attempts. The accounting has to cover packet preparation, embedding and retrieval, repeated context input, output, retries, and review effort consistently in both runs. A dollar estimate would also need the rate for each billed category, since cached input and output can have different prices.
 
 </section>
 
 <section>
 
-## The decision criterion includes quality
+## Read token use alongside blinded quality scores
 
-The proposal uses a **quality margin**: the largest acceptable deterioration on a predefined review rubric. It sets a target of at least a **20% reduction in token use**, with blinded quality kept within an acceptable margin declared before the trial. This is a proposed decision criterion; no controlled savings result has been measured.
+I’d ask a reviewer to score both results against the same rubric without knowing which run got the packet. The target is at least a **20% reduction in token use**. Any drop in blinded scores would have to stay within the preset **quality margin**. A quick failure can use fewer tokens than a completed task, so I’d report failure rates alongside the token and quality results.
 
-The readout should report the paired effect with an uncertainty interval, alongside the quality comparison and failure rate. A reduction in tokens would qualify only if the quality condition also holds. For each task, compare the memory-run total with the cold-run total before aggregating; report absolute totals as well as ratios, since a small-task percentage can hide a large-task cost. An inconclusive interval would remain inconclusive rather than being presented as a savings result.
+I’d compare token totals within each task before aggregating and report absolute totals as well as ratios. A small-task percentage can hide a large-task cost. I’d report the paired effect with an uncertainty interval and call the result inconclusive if I couldn’t tell whether both conditions held.
 
-The initial comparison would concern one repository’s workload. A result there would not establish the same effect for other projects, models, or teams without further evaluation.
+The first comparison would cover one repository’s workload. I’d need more runs to learn whether the result carries over to other projects, models, or teams.
 
 </section>
 
@@ -122,20 +114,18 @@ The initial comparison would concern one repository’s workload. A result there
 
 ## Specify the measurement before running it
 
-The protocol still needs its operational definitions completed. The interactive task meter and packet-selection rule must be recorded and frozen. The quality rubric, acceptable quality margin, and sample-size procedure (how many task pairs the uncertainty target requires) must be specified before the main comparison.
+Before running the trial, I need to freeze what the interactive meter counts, how I select the packet, and how I score the results. I’d record the rubric and quality margin along with the procedure for using A/A variation to choose enough pairs for the target precision.
 
-Those definitions determine what the result will mean. Changing them after inspecting the results could change which runs count as successful or which apparent saving meets the target. Fixing them first makes the eventual decision checkable.
-
-This is a proposed evaluation, not a completed or externally registered study. Canon v0.25.6 supplies review prompts, not empirical validation: [UXR-01 **Match claim to validation level**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#uxr-01) (*Visualization Analysis and Design (Munzner)*; *Spatial Semiotics and Spatial Mental Models*, ch. 3) keeps the method aligned with the claim. [EXP-01 **Base-rate idea failure**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/epistemics.md#exp-01) (*Trustworthy Online Controlled Experiments*, ch. 1) asks for a controlled comparison or an explicitly lower-trust method.
+Changing any of those choices after looking at the runs could change whether the trial appears to meet the target. Fixing them up front gives another reviewer a record of what counted and how I reached the decision.
 
 </section>
 
 <section>
 
-## The decision in the meantime
+## What I use the record for today
 
-I use WorkBay to retain inspectable project history and resume work across coding sessions. Until the comparison is run, I can assess the recorded history and retrieval behaviour, but cannot claim measured effort savings.
+I use WorkBay to resume work across coding sessions and inspect what retrieval brings back for a task. I have yet to run the trial or register it externally.
 
-[Project Memory Outside the Conversation](/research/agent-memory/) describes that implementation. [Five Questions I Ask the Project Record](/research/interrogating-agent-memory/) describes how I use it in practice.
+[The Record Outlives the Chat](/research/agent-memory/) describes the setup. In [Five Questions for a Cold Log](/research/interrogating-agent-memory/), I use it to check what earlier sessions learned before I change the code.
 
 </section>

@@ -2,16 +2,16 @@
 index: 4
 articleLayout: flow
 year: 2026
-title: Five Questions I Ask the Project Record
-subtitle: Look for recurring trouble, earlier fixes, decision reasons, completion evidence, and failed approaches
+title: Five Questions for a Cold Log
+subtitle: Interrogating past fixes, dead ends, and rationale before writing new code
 type: note
 status: running
-description: Five recurring questions show how I use WorkBay’s project record to examine an earlier decision before
-  making the next one.
-details: These are field observations from my development practice, not a controlled productivity study.
+description: I use WorkBay’s project record to see what earlier sessions learned before deciding what to change.
+details: Five lookups trace repeat failures, find earlier fixes, recover decision rationale, check completion claims, and revisit abandoned approaches.
 thumbnail:
   src: research/swimmers-under-orange-moon-katherine-bradford.jpg
   alt: Five loosely painted figures in turquoise water beneath a dark, speckled sky and an orange moon.
+  credit: Katherine Bradford, Swimmers Under Orange Moon, 2025
   caption: Katherine Bradford, Swimmers Under Orange Moon, 2025. Acrylic on canvas, 203.4 × 172.7 cm. Whitney Museum
     of American Art, New York; gift of Avo Samuelian and Hector Manuel Gonzalez. © Katherine Bradford.
   position: center
@@ -29,11 +29,9 @@ tags:
 
 <section>
 
-I use the project record when the next coding decision depends on work outside the current conversation. The record can bring back an earlier rationale or show that a new-looking failure has already occurred across several tasks.
+I open the [WorkBay](/projects/workbay/) record when the next change depends on work outside the current chat. If a failure looks familiar, I pull earlier findings. If a task is ready to close, I go straight to its test records.
 
-In [WorkBay](/projects/workbay/), I look up decisions, findings, test records, or blockers according to what the current task needs.
-
-[Project Memory Outside the Conversation](/research/agent-memory/) explains how those records are stored and retrieved.
+I describe how those records reach a fresh session in [The Record Outlives the Chat](/research/agent-memory/).
 
 </section>
 
@@ -41,7 +39,7 @@ In [WorkBay](/projects/workbay/), I look up decisions, findings, test records, o
 
 ## Where does trouble repeat?
 
-A review usually concerns the work in front of it. A sequence of reviews can reveal trouble that keeps returning across tasks. The project record makes that sequence available even when no single session has seen all of it.
+A review usually deals with one task. Putting reviews from several tasks side by side lets me see which failures keep coming back.
 
 <Diagram
     src="/images/research/memory-window.svg?v=2"
@@ -52,9 +50,7 @@ A review usually concerns the work in front of it. A sequence of reviews can rev
     caption="A session sees a small slice; the record can reveal repetition across tasks. The rows are schematic, not the audit sample."
 />
 
-In my summary of an earlier audit, roughly three quarters of the recorded reviews in a small project had failed. The audit date, review count, and underlying rows are not available here; this remains an author-reported observation. That pattern prompted a closer look at the architecture. The count did not establish the cause: task selection and review practice could also have affected the proportion.
-
-I inspected the findings behind the count to see whether they shared a constraint or arose from different causes. The proportion directed that investigation; the findings had to support the diagnosis.
+When I looked through the log for one small project, roughly three quarters of the recorded reviews had failed. That sent me back to the architecture. The mix of tasks and the way they were reviewed could also have contributed to the rate, so I read the findings to see whether the failures shared a constraint or had separate causes.
 
 </section>
 
@@ -62,11 +58,9 @@ I inspected the findings behind the count to see whether they shared a constrain
 
 ## Does a useful fix already exist?
 
-A new finding may resemble a problem recorded under different wording. Semantic retrieval—searching by similarity between numerical text representations—can surface an earlier resolution, which a human or agent can compare with the current code.
+Semantic retrieval can surface an earlier resolution even when a new finding uses different words.
 
-The resolution may contain more than a patch. It can preserve the constraint that made the patch necessary or the reason a simpler change failed. That explanation helps determine whether the earlier fix applies now.
-
-An earlier fix remains a candidate until its conditions and recorded status have been checked. Copying the patch without that check would replace repeated investigation with a different risk: applying the right answer to the wrong problem.
+The resolution can tell me what made a patch necessary or why a simpler change failed. Before reusing the fix, I check the finding’s recorded status and whether the same constraints hold in the current code.
 
 </section>
 
@@ -74,11 +68,7 @@ An earlier fix remains a candidate until its conditions and recorded status have
 
 ## Why was this approach chosen?
 
-A decision record preserves the reasons behind a choice. Those reasons give a later discussion a starting point even when the people or tools involved were absent from the original conversation.
-
-For example, a later session may question why a site uses static output rather than server rendering. The recorded rationale can identify the requirements the choice addressed. Those requirements can then be compared with the needs of the current work.
-
-A changed requirement may justify a changed decision. The record should make that change deliberate, not keep the original choice closed forever. Its value is distinguishing a new reason from an old debate whose reasoning has been forgotten.
+If a session asks why a site uses static output, I look up the decision. Its rationale can recover the requirements that made static output preferable to server rendering. I compare those requirements with the current ones before reopening the choice. A changed requirement gives the discussion a specific reason to start again.
 
 </section>
 
@@ -86,11 +76,9 @@ A changed requirement may justify a changed decision. The record should make tha
 
 ## What supports the completion claim?
 
-A completion claim needs evidence tied to the work being assessed. In my WorkBay workflow, review verdicts (the reviewer’s pass or fail decision) and test records sit alongside task and commit information. A commit identifies a particular revision of the code. That information lets another reviewer inspect which commands ran, what they returned, and which revision they concern.
+I check a completion claim against the task and commit. WorkBay keeps test commands, results, and review verdicts alongside those identifiers. I can see which revision each check covered after the code moves on.
 
-The revision matters because a test result from earlier code does not automatically establish the state of the current code. A useful review follows the evidence back to the change instead of relying on a summary saying that the task passed.
-
-A second model can be given that evidence without inheriting the author’s conversation. Independence of the conversation does not guarantee a correct review; the reviewer still needs to examine the changed code and the relevant checks. Semantic search may help locate the relevant discussion, but the completion assessment depends on the exact records and the code.
+I can give a second model the changed code and exact check records without passing along the author’s chat. Semantic search can point the reviewer to the earlier discussion if there’s a decision to follow up on.
 
 </section>
 
@@ -98,20 +86,18 @@ A second model can be given that evidence without inheriting the author’s conv
 
 ## What has already failed?
 
-A failed approach leaves information that can disappear from a recap of the eventual success. Blockers and abandoned attempts preserve that information, including why the approach was set aside.
+I read the blocker or abandoned attempt to find out why an approach was dropped. If a dependency was unavailable, I check whether I can use it now. If the approach produced the wrong result, I check whether the constraint it exposed still applies.
 
-The reason distinguishes an option that was temporarily unavailable from one that produced incorrect results. An unavailable dependency may later become usable. An incorrect result may expose a constraint that still applies.
-
-The history therefore does not forbid another attempt. It makes the next attempt answer a specific question: what has changed since this failed?
+The recorded reason tells me what needs to change before another attempt is worth making.
 
 </section>
 
 <section>
 
-## From a useful lookup to an evaluated benefit
+## Measure what a lookup saves
 
-My use of these lookups has not established how often retrieval finds the right material or how much work it saves.
+These lookups show how I use a record once I find it. I have yet to measure how often retrieval finds the right one.
 
-[Testing Whether Project Memory Saves Work](/research/economics-of-agent-memory/) proposes a comparison of task effort and quality to evaluate that benefit.
+In [The Cost of Remembering](/research/economics-of-agent-memory/), I propose testing whether supplying those records reduces task effort at comparable quality.
 
 </section>
