@@ -3,14 +3,14 @@ index: 1
 articleLayout: flow
 year: 2026
 title: Browsing Without Keywords
-subtitle: Using UMAP neighbourhoods and linked image grids to explore a photo archive by eye
+subtitle: Exploring a photo archive by eye with a map of similar images
 type: method
 status: running
 description: Follow a visual lead through a photo archive by turning a promising image into the next query.
 details: A design study of what search ranking and the Similarity map each contribute to finding visual references.
 thumbnail:
   src: work/sis-layers-umap.png
-  alt: Visual Search Workbench showing its Similarity map and photographs from the selected region.
+  alt: Visual Search Workbench showing highlighted photographs on the Similarity map and matches in the grid below.
   position: center
 tags:
 - Visual Search
@@ -22,17 +22,17 @@ tags:
 
 <section>
 
-A useful picture can change what you are looking for. You might search for a subject and find a colour relationship or composition worth following.
+You have thousands of untagged photographs and a colour in mind, something like the blue of a room at dusk. You might recognise it in a photograph of a lake. A search for rooms could send you right past it.
 
-[Visual Search Workbench](/projects/visual-search-workbench/) lets you use a result as the next query. You can also select a region of the UMAP map to see its photographs together in the linked grid.
+[Visual Search Workbench](/projects/visual-search-workbench/) lets you search with a photograph that catches your eye. It also gives you a map where you can browse groups of related pictures and see them together in a grid.
 
-<SearchWorkflow kind="entry" label="Chosen photo folders supply an index. Words or a reference image query that index to produce candidate photographs.">Search is a path into the collection; the candidates still need visual judgment.</SearchWorkflow>
+<SearchWorkflow kind="entry" label="Chosen photo folders supply an index. Words or a reference image query that index to produce candidate photographs.">Both ways of searching draw from the same folders.</SearchWorkflow>
 
 <Figure
   src="work/sis-layers-umap.png"
   layout="wide"
-  alt="The Similarity map in Visual Search Workbench, with photographs from a selected region available in the grid."
-  caption="Application capture from version 0.2.0. The companion interaction reference draws on the 0.2.3 product record."
+  alt="An open portrait above the Similarity map, with highlighted photographs on the map and a grid of matches below."
+  caption="The Similarity map shows where matches for the open portrait sit in the collection. The grid below gives you a closer look at those photographs."
 />
 
 </section>
@@ -41,13 +41,13 @@ A useful picture can change what you are looking for. You might search for a sub
 
 ## Search can lead somewhere you did not expect
 
-When you want to find a photograph you remember, a description can bring it into view even if you have forgotten the filename. Once you recognise the picture, the search has done its job.
+If you remember a photograph of a red canoe, typing those words may bring it into view. You can recognise the picture you came for even if the filename is a string of digits.
 
-In a reference collection, a photograph can suggest what to look for next. When a search for flowers turns up a palette you like, you can use the photograph to find other subjects in similar colours.
+If you’re gathering references, a good result can change what you’re looking for. A search for flowers might turn up a picture with the colours you want. Use it as a reference and the next search can bring up similar colours in other subjects.
 
 Choose **Find similar** to rank photographs against the selected image. Its name appears above the new results, and **Back to text results** returns you to the earlier search.
 
-<SearchWorkflow kind="similar" label="Text results contain photograph B. Open B, choose Find similar to use it as a reference, then return with Back to text results.">A chosen photograph changes the query; the return path recovers the earlier text results.</SearchWorkflow>
+<SearchWorkflow kind="similar" label="Text results contain photograph B. Open B, choose Find similar to use it as a reference, then return with Back to text results.">Follow the photograph that catches your eye, then pick up the search where you left it.</SearchWorkflow>
 
 <Figure
   src="work/sis-similarity-search.png"
@@ -61,21 +61,19 @@ Choose **Find similar** to rank photographs against the selected image. Its name
 
 ## The map makes related images browsable
 
-A ranked list orders candidates by how closely they match a query. UMAP gives the Similarity view a map you can browse one region at a time.
+A ranked list brings the closest matches to the top. The **Similarity** map gives you a way to browse several neighbourhoods of photographs without picking a query first.
 
 ### How UMAP builds the map
 
-The image model produces an embedding for each photograph. The app compares embeddings to find related images in an untagged collection.
+The app’s image model turns each photograph into a list of numbers called an **embedding**. Think of the numbers as coordinates for the patterns the model picks out in the image. To find similar photographs, the app looks for nearby points in that space. Each point has many more than the two coordinates you can show on paper.
 
-UMAP builds a weighted graph from neighbouring embeddings, then looks for a two-dimensional layout that preserves those local relationships. The [UMAP authors’ explanation](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html) follows those steps from graph to layout.
+To draw the map, UMAP links each photograph to its neighbours in that space, giving closer neighbours more weight. It then looks for a flat layout that keeps many of those neighbours together. Think of a cartographer flattening a globe onto paper. Familiar neighbours can still sit together even as the space between distant groups stretches. The authors trace the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
 
 ### What the arrangement means
 
-A neighbourhood gives you a group of photographs to inspect together. The images themselves tell you whether the resemblance matters to your brief.
+Nearby points give you a place to start looking. One group can bunch closer together while another spreads out. A single neighbourhood can even appear to split in two. Those changes make the spacing a poor measure of how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
 
-The projection can change the spacing between groups, distort density, and introduce apparent splits. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) illustrates those effects.
-
-Two parameters shape the layout. **Neighbourhood size** sets how broadly UMAP looks around each image, shifting emphasis between local detail and wider structure. **Minimum distance** affects how tightly points can pack on the map. The [parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) illustrates both effects. The app uses fixed defaults for both.
+Two settings help explain why the same photographs can produce different maps. **Neighbourhood size** sets how many neighbours UMAP considers around each photograph. A smaller neighbourhood brings out local detail, while a larger one takes more of the collection into account. **Minimum distance** shapes how tightly points can pack on the finished map. See both settings change the same data in the [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html).
 
 </section>
 
@@ -83,7 +81,7 @@ Two parameters shape the layout. **Neighbourhood size** sets how broadly UMAP lo
 
 ## The image grid makes the map usable
 
-Select a region to bring its photographs into the linked grid at a size you can inspect.
+Select a patch of the map and its photographs appear together in the grid.
 
 <AsciiScreen label="Conceptual map-to-grid relationship, not a reconstruction of the application: selecting a region containing photographs A, B, and C shows those same photographs in the linked grid. Other regions remain outside the selection.">
 
@@ -109,7 +107,7 @@ Similarity overview
 
 </AsciiScreen>
 
-Compare composition, colour, and subject in the grid. A promising photograph can become the reference for another search.
+In the grid you can see whether two pictures really share that dusk blue, or whether something else about them caught the model’s eye. If one has the colour you came for, it can become the reference for another search.
 
 </section>
 
@@ -117,9 +115,9 @@ Compare composition, colour, and subject in the grid. A promising photograph can
 
 ## Keep the exploration on an everyday Mac
 
-I designed the app to run locally from the start. Photographs stay in your folders, and the models ship with the app. I tested it on an 8 GB Apple Silicon Mac.
+I designed the macOS app to process photographs on the Mac. The files stay in your folders and the models come with the app. I tested it on an 8 GB Apple Silicon Mac. Speed and peak memory still need measuring with larger libraries.
 
-The [case study](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes how the plot and timeline fill in as metadata arrives and how the timeline keeps the latest range you choose. Those changes shipped in [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6). I still need to measure speed and peak memory with larger libraries as the app moves beyond 0.2.x.
+Places and Timeline now fill in as the app reads dates and locations from the files. If you move the time slider while that work is underway, Timeline keeps the latest range you chose. The [case study](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes the changes that shipped in [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6).
 
 </section>
 
@@ -127,8 +125,8 @@ The [case study](/projects/visual-search-workbench/#look-at-the-selection-by-pla
 
 ## Test retrieval and exploration separately
 
-I use the running app and the [interaction reference](/research/visual-search-workbench-screen-reference/) to review the path from query to selection to next action, with support from WorkBay and [Heuristics Canon](/research/heuristics-canon/).
+I use the running app to check what you can do with a photograph once it catches your eye. The [interaction reference](/research/visual-search-workbench-screen-reference/) traces those steps, and [Heuristics Canon](/research/heuristics-canon/) informs how I review them.
 
-In a future study with people outside the project, I would measure **retrieval** by whether they find a remembered photograph, how much effort it takes, and where they get stuck. For **exploration**, I would look at the references they keep for a creative brief and why they follow one picture to another. Comparing sessions with and without the map would help show what it contributes when a useful selection takes someone beyond the subject they first searched for.
+I still need to see how people outside the project use the app. For **retrieval**, I’d ask them to find a photograph they remember and see how long it takes and where they get stuck. For **exploration**, I’d give them a creative brief and ask what led them from one photograph to the next. Comparing browsing sessions with and without the map could show whether it helps people find references they would have passed by.
 
 </section>
