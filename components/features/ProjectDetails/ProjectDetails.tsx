@@ -120,6 +120,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
     }
 
     const editorialMeta = formatResearchMeta(project.metaData.type, project.metaData.status)
+    const { subtitle, details } = project.metaData
 
     return (
         <article className={`${styles.projectDetails} ${className || ''} `}>
@@ -132,19 +133,19 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                             src={project.metaData.masthead.src}
                             alt={project.metaData.masthead.alt}
                             priority
-                            sizes="(max-width: 1024px) 100vw, 640px"
-                            style={{ width: '100%', height: 'auto' }}
+                            sizes="(max-width: 1024px) 100vw, 480px"
                         />
                         <figcaption>{project.metaData.masthead.caption ?? project.metaData.masthead.alt}</figcaption>
                     </figure>
                 )}
                 <div className={styles.metadata}>
+                    {subtitle && subtitle !== details && <p className={styles.deck}>{subtitle}</p>}
+                    <p>{details}</p>
                     {project.metaData.links && (
                         <div className={styles.links}>
                             <a target="_blank" rel="noopener noreferrer" href={project.metaData.links[0].url}>{project.metaData.links[0].label}</a>
                         </div>
                     )}
-                    <p>{project.metaData.details}</p>
                 </div>
             </div>
 

@@ -5,6 +5,17 @@ import { auditBrowser, changeTheme, expectCodeContrast, expectImagesReady, prima
 
 const route = '/research/visual-search-workbench-screen-reference/'
 
+async function currentTheme(page: Page) {
+    const body = page.locator('body')
+    await expect(body).toHaveAttribute('data-theme', /^(light|dark)$/)
+    return (await body.getAttribute('data-theme')) === 'dark' ? 'dark' : 'light'
+}
+
+async function ensureTheme(page: Page, theme: 'light' | 'dark') {
+    if (await currentTheme(page) !== theme) await changeTheme(page)
+    await expect(page.locator('body')).toHaveAttribute('data-theme', theme)
+}
+
 async function firstLine(paragraph: Locator) {
     return paragraph.evaluate(element => {
         const node = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!
@@ -167,7 +178,7 @@ test('screen reference stacks at narrow widths and enlarged text while retaining
 test('screen reference retains labelled schematics and image inspection in both themes', async ({ page }, testInfo) => {
     await page.goto(route)
     for (const theme of ['light', 'dark'] as const) {
-        if (theme === 'dark') await changeTheme(page)
+        await ensureTheme(page, theme)
         await auditBrowser(page)
         const body = page.getByRole('article').locator('[data-article-body]')
         const diagrams = body.locator('figure[role="img"]')
@@ -197,17 +208,20 @@ test('theme switching preserves the preference and article across both direction
     await page.goto('/research/rotation-matrices/')
     const body = page.getByRole('article').locator('[data-article-body]')
     const originalCode = await body.locator('pre').allTextContents()
-    for (const appearance of ['dark', 'light', 'dark'] as const) {
+    const start = await currentTheme(page)
+    const other = start === 'dark' ? 'light' : 'dark'
+    for (const appearance of [other, start, other]) {
         await changeTheme(page)
         expect(await page.evaluate(() => localStorage.getItem('theme-preference'))).toBe(appearance)
         expect(await body.locator('pre').allTextContents()).toEqual(originalCode)
     }
     await page.reload()
-    await expect(themeButton(page)).toHaveAttribute('aria-label', 'Switch to light mode')
+    await expect(themeButton(page)).toHaveAttribute('aria-label', `Switch to ${start} mode`)
+    await expect(page.locator('body')).toHaveAttribute('data-theme', other)
     await auditBrowser(page)
     await expectCodeContrast(body.locator('pre code'))
     await changeTheme(page)
-    expect(await page.evaluate(() => localStorage.getItem('theme-preference'))).toBe('light')
+    expect(await page.evaluate(() => localStorage.getItem('theme-preference'))).toBe(start)
 })
 
 for (const slug of researchSlugs) {
@@ -217,16 +231,19 @@ for (const slug of researchSlugs) {
             await page.routeWebSocket(/binance/, socket => socket.close())
             await page.goto(`/research/${slug}/`)
             await page.evaluate(() => document.fonts.ready)
-            const body = page.getByRole('article').locator('[data-article-body]')
+            const article = page.getByRole('article')
+            const body = article.locator('[data-article-body]')
             await expect(body).toHaveAttribute('data-article-layout', 'flow')
             const source = fs.readFileSync(path.join(process.cwd(), 'content/research', slug + '.mdx'), 'utf8')
             const fences = [...source.matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)].map(match => match[1])
             const blocks = body.locator('pre')
             await expect(blocks).toHaveCount(fences.length)
-            if (theme === 'dark') await changeTheme(page)
+            await ensureTheme(page, theme)
             await expectImagesReady(body.locator('img'))
             await auditBrowser(page)
             await expectCodeContrast(blocks.locator('code'))
+            const viewportWidth = page.viewportSize()!.width
+            const canvas = (await body.boundingBox())!
             for (const [index, block] of (await blocks.all()).entries()) {
                 expect(await block.textContent(), 'all code bytes survive highlighting in source order').toBe(fences[index])
                 await expect(block).toHaveCSS('white-space', 'pre')
@@ -239,9 +256,8 @@ for (const slug of researchSlugs) {
                     await expect(block).toHaveAttribute('data-code-layout', 'wide')
                     await expect(block).toHaveCSS('float', 'none')
                     const box = (await block.boundingBox())!
-                    const canvas = (await body.boundingBox())!
                     expect(box.width).toBeCloseTo(canvas.width, 0)
-                    if (page.viewportSize()!.width >= 1440) {
+                    if (viewportWidth >= 1440) {
                         expect(await block.evaluate(element => element.scrollWidth - element.clientWidth), 'complete long lines fit when the canvas is wide enough').toBeLessThanOrEqual(1)
                     }
                 }
@@ -259,8 +275,27 @@ for (const slug of researchSlugs) {
                 await expect(image).toHaveAttribute('alt', /\S/)
                 await expect(figure.locator('figcaption')).toContainText(/\S/)
                 const box = (await image.boundingBox())!
-                const ratio = await image.evaluate((element: HTMLImageElement) => element.naturalWidth / element.naturalHeight)
+                const { nativeWidth, ratio } = await image.evaluate((element: HTMLImageElement) => ({
+                    nativeWidth: Number(element.getAttribute('width')) || element.naturalWidth,
+                    ratio: element.naturalWidth / element.naturalHeight,
+                }))
                 expect(box.width / box.height).toBeCloseTo(ratio, 1)
+                if (viewportWidth >= 1280 && nativeWidth <= canvas.width) {
+                    const trigger = figure.getByRole('button', { name: /^Expand image:/ })
+                    const alt = await image.getAttribute('alt')
+                    const overflow = await trigger.evaluate(element => element.scrollWidth - element.clientWidth)
+                    expect(overflow, `${alt}: the full image is visible when it fits the article canvas`).toBeLessThanOrEqual(1)
+                    expect((await figure.boundingBox())!.width, `${alt}: the figure has room for the native image width`).toBeGreaterThanOrEqual(nativeWidth - 2)
+                }
+            }
+            if (viewportWidth >= 1280 && /^masthead:/m.test(source)) {
+                const masthead = article.locator(':scope > div:has(+ [data-article-body]) > figure img')
+                await expect(masthead).toHaveCount(1)
+                await expectImagesReady(masthead)
+                const { width, height } = (await masthead.boundingBox())!
+                expect(height, 'the masthead image height stays bounded on desktop').toBeLessThanOrEqual(380)
+                const ratio = await masthead.evaluate((image: HTMLImageElement) => image.naturalWidth / image.naturalHeight)
+                expect(width / height, 'the masthead keeps its original proportions').toBeCloseTo(ratio, 2)
             }
             expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
         })
@@ -268,7 +303,7 @@ for (const slug of researchSlugs) {
             await page.routeWebSocket(/binance/, socket => socket.close())
             await page.goto(`/research/${slug}/`)
             await page.evaluate(() => document.fonts.ready)
-            if (theme === 'dark') await changeTheme(page)
+            await ensureTheme(page, theme)
             const body = page.getByRole('article').locator('[data-article-body]')
             await captureArticleEvidence(page, body, testInfo, slug, theme)
         })
