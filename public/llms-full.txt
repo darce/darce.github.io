@@ -4,35 +4,37 @@ Daniel Arcé — Software and interfaces for media, photography, and archives. P
 ## About
 Hello, I’m Daniel Arcé.
 
-I design and build software and interfaces for newsrooms, photography, and archives. I want the people using an interface to see what the software is doing and decide what happens next.
+I build interfaces for newsrooms, photographers and archives. I want people to see what the software is doing and stay in charge of what happens next.
 
-### Front-end work
+### Software for working with photographs
 
-A mockup can show a focus ring. A running interface shows where it goes when someone presses Tab. In [PhotoShelter](https://darce.xyz/projects/photoshelter/), the browser’s default focus handling broke down inside nested Shadow DOM. I rebuilt keyboard navigation across Polymer components and worked with four developers on accessible patterns while leading fixes from a WCAG 2.1 audit. A React workflow prototype I built with the Chief Architect exposed integration issues and informed Smart Galleries.
+In [PhotoShelter](https://darce.xyz/projects/photoshelter/), the browser’s default focus handling broke across nested Shadow DOM boundaries. I rebuilt keyboard navigation across the Polymer Web Components to keep menu items reachable. I led the fixes from a WCAG 2.1 audit and mentored four developers on accessibility. A React workflow prototype I built with the Chief Architect exposed integration issues and helped shape Smart Galleries.
 
-To work out how readers could keep watching a live broadcast on [MSNBC](https://darce.xyz/projects/msnbc/), I proposed and prototyped panels that could collapse around the player. Readers could open coverage or comments while the broadcast kept playing. I helped the internal team and outside vendors ship the AngularJS interface within the six-month launch window.
+The audit and the prototype both took me from an action on screen into the systems behind it. I take the same approach in [AltContext](https://darce.xyz/projects/altcontext/), a tool I’m building for WordPress editors. It drafts image descriptions from the photograph, the page copy and a people roster that editors maintain. An editor checks the names and wording before anything is saved to WordPress. The interface uses React and TypeScript, with PHP for WordPress and Python for the services.
 
-I implemented responsive iPhone X launch pages for [Apple](https://darce.xyz/projects/apple/) and automated campaign build and preview steps so the team could check the pages before publishing. At Catch I built React and TypeScript interfaces and connected them to authentication and APIs. I wrote Cypress tests to check the production work.
+A photograph can also be a way into a folder. In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), you can choose a region of the similarity map and see its photographs in a linked grid. From there, you can pick an image and look for others that resemble it. I built the macOS app in SwiftUI. It processes photographs on the device, and I tested it on an 8 GB Apple Silicon Mac.
 
-### Photographs and archives
+### Front-end work in production
 
-Photographer Liam Maloney supplied the photographs, text and translations for [Texting Syria](https://darce.xyz/projects/texting-syria/). I built the exhibition software that paired the photographs with real messages delivered to visitors’ phones by SMS. My archive work also includes recovering [Barbara Beirne’s Flash archive](https://darce.xyz/projects/barbarabeirne/) and working on the documentation of Debra McCall’s [Bauhaus Dances](https://darce.xyz/projects/bauhausdances/).
+Readers on [MSNBC](https://darce.xyz/projects/msnbc/) needed to open coverage or comments while the live broadcast kept playing. I proposed and prototyped collapsible panels around the player so they could do both. I helped ship the AngularJS interface alongside internal teams and outside vendors in a six-month launch window.
 
-A single photograph can be a way into a whole folder. In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), you can start with that photograph and follow related images through a similarity map and a linked grid. I built and released the app for macOS. It processes photos on the device, and I tested it on an 8 GB Apple Silicon Mac.
+On a six- to nine-month contract through an embedded agency, I implemented responsive iPhone X launch pages for [Apple](https://darce.xyz/projects/apple/) and automated campaign build and preview steps. For Catch I built React and TypeScript interfaces connected to authentication and APIs, with Cypress tests.
 
-Leading the WCAG fixes at PhotoShelter meant following the steps a keyboard user actually takes. The workflow prototype let us follow an action through to the systems it touched. I bring both habits to [AltContext](https://darce.xyz/projects/altcontext/), a tool I’m developing for editors who write image descriptions in WordPress. An editor can check a suggested identity against reference photographs from the publisher’s roster. They decide which names to use and review the draft before saving it. I build the interface in React and TypeScript, with PHP for the WordPress integration and Python for the services.
+### Exhibitions and archives
+
+Photographer Liam Maloney documented Syrians who had fled to Lebanon and used SMS to keep in touch with family in Homs. For [Texting Syria](https://darce.xyz/projects/texting-syria/), he supplied the photographs, text and translations. I built the exhibition software that paired the photographs with those recorded exchanges and sent the messages to visitors’ phones.
+
+I recovered the photographs in [Barbara Beirne’s Flash archive](https://darce.xyz/projects/barbarabeirne/) from the published site when the original source files were unavailable. I also built the site documenting Debra McCall’s [Bauhaus Dances](https://darce.xyz/projects/bauhausdances/) around the films she supplied.
 
 ### How I work
 
-I built [WorkBay](https://darce.xyz/projects/workbay/) to keep task history and review records outside coding chats, where I can pick them up in another session. I maintain [Heuristics Canon](https://darce.xyz/research/heuristics-canon/) so reviews of interfaces and code can point to specific rules and the sources behind them. I check proposed interface changes in the running software.
-
-My independent tools, writing and contemporary art are at [Mean Bias](https://meanbias.com).
+I built [WorkBay](https://darce.xyz/projects/workbay/) to keep task history and review findings in a local SQLite database outside coding chats. That gives me a place to pick up a project across sessions. I maintain [Heuristics Canon](https://darce.xyz/research/heuristics-canon/) so a critique of design, code or writing can point to a rule and the published source behind it.
 
 ### Get in touch
 
-I’m available for senior engineering roles, select advisory work and collaborations. I’m based in Toronto and regularly work with teams in New York.
+I’m based in Toronto and regularly work with teams in New York. I’m available for senior engineering roles, advisory work and collaborations.
 
-[Email me](mailto:daniel.arce@gmail.com) about a role or a project.
+[Email me](mailto:daniel.arce@gmail.com)
 
 Portrait by Liam Maloney.
 
@@ -446,58 +448,56 @@ The result was a WordPress site built around McCall’s supplied films, with the
 ## Research
 
 ### Browsing Without Keywords
-*Using UMAP neighbourhoods and linked image grids to explore a photo archive by eye*
+*Exploring a photo archive by eye with a map of similar images*
 Tags: Visual Search, UMAP, Interaction Design, On-Device ML, Research
 Summary: Follow a visual lead through a photo archive by turning a promising image into the next query.
 A design study of what search ranking and the Similarity map each contribute to finding visual references.
 
-A useful picture can change what you are looking for. You might search for a subject and find a colour relationship or composition worth following.
+You have thousands of untagged photographs and a colour in mind, something like the blue of a room at dusk. You might recognise it in a photograph of a lake. A search for rooms could send you right past it.
 
-[Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) lets you use a result as the next query. You can also select a region of the UMAP map to see its photographs together in the linked grid.
+[Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) lets you search with a photograph that catches your eye. It also gives you a map where you can browse groups of related pictures and see them together in a grid.
 
 Chosen photo folders supply an index. Words or a reference image query that index to produce candidate photographs.
 
-_Search is a path into the collection; the candidates still need visual judgment._
+_Both ways of searching draw from the same folders._
 
-![The Similarity map in Visual Search Workbench, with photographs from a selected region available in the grid.](https://darce.xyz/images/work/sis-layers-umap.png)
+![An open portrait above the Similarity map, with highlighted photographs on the map and a grid of matches below.](https://darce.xyz/images/work/sis-layers-umap.png)
 
-*Application capture from version 0.2.0. The companion interaction reference draws on the 0.2.3 product record.*
+*The Similarity map shows where matches for the open portrait sit in the collection. The grid below gives you a closer look at those photographs.*
 
 ## Search can lead somewhere you did not expect
 
-When you want to find a photograph you remember, a description can bring it into view even if you have forgotten the filename. Once you recognise the picture, the search has done its job.
+If you remember a photograph of a red canoe, typing those words may bring it into view. You can recognise the picture you came for even if the filename is a string of digits.
 
-In a reference collection, a photograph can suggest what to look for next. When a search for flowers turns up a palette you like, you can use the photograph to find other subjects in similar colours.
+If you’re gathering references, a good result can change what you’re looking for. A search for flowers might turn up a picture with the colours you want. Use it as a reference and the next search can bring up similar colours in other subjects.
 
 Choose **Find similar** to rank photographs against the selected image. Its name appears above the new results, and **Back to text results** returns you to the earlier search.
 
 Text results contain photograph B. Open B, choose Find similar to use it as a reference, then return with Back to text results.
 
-_A chosen photograph changes the query; the return path recovers the earlier text results._
+_Follow the photograph that catches your eye, then pick up the search where you left it._
 
 ![A photograph used as a Find similar reference, with the reference named and a return to text results available.](https://darce.xyz/images/work/sis-similarity-search.png)
 
 ## The map makes related images browsable
 
-A ranked list orders candidates by how closely they match a query. UMAP gives the Similarity view a map you can browse one region at a time.
+A ranked list brings the closest matches to the top. The **Similarity** map gives you a way to browse several neighbourhoods of photographs without picking a query first.
 
 ### How UMAP builds the map
 
-The image model produces an embedding for each photograph. The app compares embeddings to find related images in an untagged collection.
+The app’s image model turns each photograph into a list of numbers called an **embedding**. Think of the numbers as coordinates for the patterns the model picks out in the image. To find similar photographs, the app looks for nearby points in that space. Each point has many more than the two coordinates you can show on paper.
 
-UMAP builds a weighted graph from neighbouring embeddings, then looks for a two-dimensional layout that preserves those local relationships. The [UMAP authors’ explanation](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html) follows those steps from graph to layout.
+To draw the map, UMAP links each photograph to its neighbours in that space, giving closer neighbours more weight. It then looks for a flat layout that keeps many of those neighbours together. Think of a cartographer flattening a globe onto paper. Familiar neighbours can still sit together even as the space between distant groups stretches. The authors trace the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
 
 ### What the arrangement means
 
-A neighbourhood gives you a group of photographs to inspect together. The images themselves tell you whether the resemblance matters to your brief.
+Nearby points give you a place to start looking. One group can bunch closer together while another spreads out. A single neighbourhood can even appear to split in two. Those changes make the spacing a poor measure of how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
 
-The projection can change the spacing between groups, distort density, and introduce apparent splits. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) illustrates those effects.
-
-Two parameters shape the layout. **Neighbourhood size** sets how broadly UMAP looks around each image, shifting emphasis between local detail and wider structure. **Minimum distance** affects how tightly points can pack on the map. The [parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) illustrates both effects. The app uses fixed defaults for both.
+Two settings help explain why the same photographs can produce different maps. **Neighbourhood size** sets how many neighbours UMAP considers around each photograph. A smaller neighbourhood brings out local detail, while a larger one takes more of the collection into account. **Minimum distance** shapes how tightly points can pack on the finished map. See both settings change the same data in the [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html).
 
 ## The image grid makes the map usable
 
-Select a region to bring its photographs into the linked grid at a size you can inspect.
+Select a patch of the map and its photographs appear together in the grid.
 
 ```text
 Similarity overview
@@ -521,19 +521,19 @@ Similarity overview
 
 _Conceptual map-to-grid relationship, not a reconstruction of the application: selecting a region containing photographs A, B, and C shows those same photographs in the linked grid. Other regions remain outside the selection._
 
-Compare composition, colour, and subject in the grid. A promising photograph can become the reference for another search.
+In the grid you can see whether two pictures really share that dusk blue, or whether something else about them caught the model’s eye. If one has the colour you came for, it can become the reference for another search.
 
 ## Keep the exploration on an everyday Mac
 
-I designed the app to run locally from the start. Photographs stay in your folders, and the models ship with the app. I tested it on an 8 GB Apple Silicon Mac.
+I designed the macOS app to process photographs on the Mac. The files stay in your folders and the models come with the app. I tested it on an 8 GB Apple Silicon Mac. Speed and peak memory still need measuring with larger libraries.
 
-The [case study](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes how the plot and timeline fill in as metadata arrives and how the timeline keeps the latest range you choose. Those changes shipped in [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6). I still need to measure speed and peak memory with larger libraries as the app moves beyond 0.2.x.
+Places and Timeline now fill in as the app reads dates and locations from the files. If you move the time slider while that work is underway, Timeline keeps the latest range you chose. The [case study](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes the changes that shipped in [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6).
 
 ## Test retrieval and exploration separately
 
-I use the running app and the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) to review the path from query to selection to next action, with support from WorkBay and [Heuristics Canon](https://darce.xyz/research/heuristics-canon/).
+I use the running app to check what you can do with a photograph once it catches your eye. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) traces those steps, and [Heuristics Canon](https://darce.xyz/research/heuristics-canon/) informs how I review them.
 
-In a future study with people outside the project, I would measure **retrieval** by whether they find a remembered photograph, how much effort it takes, and where they get stuck. For **exploration**, I would look at the references they keep for a creative brief and why they follow one picture to another. Comparing sessions with and without the map would help show what it contributes when a useful selection takes someone beyond the subject they first searched for.
+I still need to see how people outside the project use the app. For **retrieval**, I’d ask them to find a photograph they remember and see how long it takes and where they get stuck. For **exploration**, I’d give them a creative brief and ask what led them from one photograph to the next. Comparing browsing sessions with and without the map could show whether it helps people find references they would have passed by.
 
 ### Visual Search Workbench: Interaction Reference
 *Follow a query through similar images, the map, and the linked grid*
@@ -541,338 +541,328 @@ Tags: Visual Search, UMAP, Interaction Design, Interface Reference
 Summary: Start with words or an image, then explore selected photographs by similarity, place, or time.
 Application captures and diagrams show how queries and selections move between views.
 
-In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), a photograph you find in one search can become the starting point for the next. The Similarity map gives you another route to photographs you can inspect in the grid.
+Say a search for flowers turns up a photograph with a colour you want to follow. You can use that picture as a query, or browse the Similarity map and bring a group of photographs into the grid. Both are ways to follow a lead in [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/).
 
-These captures come from the 0.2.x series, and 0.2.10 is the current public macOS download while a broader interface rework is underway. The schematics use letters for photographs to focus on how queries and selections move between views.
+The screenshots show the 0.2.x macOS app. In the schematics, letters let you follow the same photograph from one view to the next.
 
 ## 1. Give the search a starting point
 
 Search choices: words and a reference image are alternative query inputs. Both lead to candidate photographs in the image grid.
 
-_Schematic: two ways to start a search._
+_Schematic showing two ways to start a search._
 
-The search uses an index of the folders you choose, so the original photographs stay in place. You can search the index with words or a reference image without tagging the photographs first.
+The search uses an index that the app builds from the folders you choose. Your photographs stay in those folders, and you can find them without tagging each one.
 
-Describe the subject in words or use an image to show a quality that is hard to name. Both routes return candidates in the grid.
+Use words when you can describe what you remember. Drop in a reference image when it’s easier to show the quality you’re after, such as the light falling across a face.
 
 ## 2. Make a result the next query
 
-Open a photograph and choose **Find similar** to use it as the next query.
+Open a result with a quality you want to follow and choose **Find similar**. That photograph becomes the query.
 
-The results name the reference. Use **Back to text results** to return to the earlier query.
+The new results name the reference. **Back to text results** picks up the search you left.
 
 Screen storyboard: open photograph B from text results. Find similar makes B the reference for new results E, F, and G. Back to text results returns to the original results.
 
-_Schematic: B is the new query._
+_Schematic following B from a search result to the next query._
 
 ![Find similar results with a flower photograph identified as the reference image.](https://darce.xyz/images/work/sis-similarity-search.png)
 
 ## 3. Explore a region on the Similarity map
 
-![The Similarity view and the photographs associated with a selected region.](https://darce.xyz/images/work/sis-layers-umap.png)
+![The Similarity map with outlined photographs and a grid of matches below.](https://darce.xyz/images/work/sis-layers-umap.png)
 
-The **Similarity** view uses UMAP to lay out neighbourhoods of related images on a two-dimensional map.
+The **Similarity** view shows the collection as a cloud of dots, one per photograph. Nearby dots give you a place to look for pictures that resemble one another.
 
-The projection can change the apparent distance between groups. The [design article](https://darce.xyz/research/visual-search-workbench-process/) explains how to read the map alongside a search ranking.
+UMAP is the technique that lays out the dots. It tries to keep neighbours together, though large gaps can stretch or shrink as it makes the map. For how to read that layout alongside a search ranking, see [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/).
 
 Linked views: selecting a map region containing A, B, and C shows the same photographs in the image grid. The outlined region and outlined grid items identify the same selection; other map points remain outside it.
 
-_Schematic: A, B and C stay selected in both views._
+_Schematic showing the same selection on the map and in the grid._
 
-Select a region to see its photographs in the linked grid, where you can judge the resemblance and choose which image to follow.
+Select a region to bring its photographs into the grid. There you can see whether it’s the light or something else the pictures have in common, and decide which one is worth following.
 
 ## 4. Examine the selection by place or time
 
-The same selection can be explored through **Similarity**, **Places**, and **Timeline**.
+Suppose you’ve picked a group of photos in **Similarity** because they share the same late-afternoon light. Switch to **Places** to see where you found that light, using the locations recorded in the files. Switch to **Timeline** to see whether the images came from one afternoon or from several visits. You can widen or narrow the period you’re looking at.
 
-| View | Basis of the view |
-| --- | --- |
-| Similarity | Relationships between numerical image representations. |
-| Places | Recorded coordinates, explored geographically. |
-| Timeline | Dates, explored across broader or narrower periods. |
+Your selection carries between the views, so you can ask each question of the same photographs. Each tab remembers where you were looking and how far you had zoomed in.
 
-Selection carries between the views, and each tab keeps its own zoom and pan.
-
-A selection in **Places** can include photographs outside the current text results. Those photographs appear in the grid without a search rank.
+A new selection in **Places** can pick up photographs outside the current text results. The grid includes those extra photographs without a search rank.
 
 ## 5. Inspect a photograph or use a cutout
 
 ![A cat image with experimental cutout layers available for inspection.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
 
-Open a photograph to see its available file metadata. The experimental cutout tool can propose subject layers with transparent backgrounds.
+Open a photograph to see what the file records about the shot. If you want the subject for a composition, the experimental cutout tool can suggest a layer with a transparent background.
 
-Inspect the separation and check the edges before saving a layer for use elsewhere.
+Look closely at an edge, like the fur around the cat’s face, before you save a layer to use elsewhere.
 
-## Use the reference to review the interaction
+## Follow the sequence in the app
 
-I use this sequence to check what you can do with a selection and how you get back to the earlier search. I check behaviour and layout in the running app, with text wireframes when placement needs a closer look.
+I use this sequence to review the running app. I follow one photograph through the views, then check whether I can find my way back to the earlier search. When a control’s placement needs a closer look, I sketch the screen in text.
 
-[Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) follows the design from query to map to grid. For installation and release details, see the [product page](https://darce.xyz/projects/visual-search-workbench/).
+For installation and release details, see the [product page](https://darce.xyz/projects/visual-search-workbench/).
 
 ### The Record Outlives the Chat
-*Storing architectural decisions and review logs where a fresh session can read them*
+*How an old decision finds its way into a new coding session*
 Tags: Agent Workflows, SQLite, Semantic Retrieval, Research
-Summary: In WorkBay, a fresh coding session can pick up earlier decisions and review findings from a local project record.
-SQLite holds the evidence. Direct lookups and search supply candidates for a compact context packet.
+Summary: WorkBay keeps the reasons behind a project’s decisions in a local record that a fresh coding session can read.
+A new question can lead back to an old note even when the two have no words in common.
 
-A fresh coding session can see which approach the repository uses. The reason I chose it may be buried in a chat the session never saw. I keep that rationale in a project record with [WorkBay](https://darce.xyz/projects/workbay/), where a later session can find it and check whether it still applies.
+Suppose a capable colleague takes over a project and spots an obvious fix. They can read every file, yet the reason you ruled out that fix three weeks ago is still buried in a conversation they never saw. A fresh coding chat starts in much the same position. I save those reasons in [WorkBay](https://darce.xyz/projects/workbay/).
 
-The **record** stores the decisions and their evidence. The **retrieval layer** finds entries that may matter to the task, and a **context packet** gives the next session a selection to read.
+The **record** is a notebook for each repository, kept in a SQLite file on my machine at `.task-state/handoff.db`. It holds task details along with decisions, review findings, blockers and test records. **Retrieval** finds entries that might matter to the next task. A **context packet** gives the new session a short selection to read alongside the code.
 
 ![Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet.](https://darce.xyz/images/research/memory-loop.svg?v=2)
 
-*The database connects sessions: the next conversation receives a selection of recorded work without needing the earlier transcript.*
+*The next session gets a selection from the project record. The earlier transcript can stay where it is.*
 
-In [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/), I use that record to check an earlier fix and trace a completion claim back to its tests.
+## The record keeps the reasons and the checks
 
-## The record preserves decisions and evidence
+A decision entry keeps the reason for a choice. A review finding shows whether the issue is still open and can record how it was resolved. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
 
-Each repository in my WorkBay setup keeps its project record in a local SQLite file at `.task-state/handoff.db`. It holds tasks, decisions, review findings, blockers, and test records. WorkBay documents [what persists between sessions](https://github.com/darce/workbay#what-persists-exactly).
+A test entry gives a claim like “the tests passed” something to stand on. It ties the command and its result to a task and a commit, a specific saved version of the code. I follow that trail in [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/).
 
-A decision carries its rationale. A finding has a status and can carry a resolution. Task and commit information connect a test command and its result to the work it checked. The next session can read the relevant entry directly when it needs to reopen a decision or verify a result.
+## A search can follow the meaning
 
-## Choose retrieval by what you know
+If I know the ID of a task or finding, I can go straight to its entry. When I remember a phrase, I can search the text of the notes. A new session might have a good question and no idea which words someone used to write down the answer.
 
-I look up a task or finding directly when I have its ID and use full-text search when I remember the wording. If the question uses different terms from the record, optional semantic search compares the query embedding with record embeddings to find candidates.
+With optional **semantic search**, the question and each indexed note go through the same small neural model. It turns each piece of text into a list of numbers called an **embedding**. Those numbers act as coordinates on a mathematical map, where texts with similar meanings tend to sit near each other. Reimers and Gurevych describe this way of comparing sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
-Reimers and Gurevych show how to compare sentence embeddings for similarity in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
+Suppose I ask “Why did keyboard focus vanish?” A search might turn up “Shadow DOM tab trapping,” an old note about pressing Tab and getting stuck in one part of a page. The phrases share no words. Their points can still land near each other because both are about trouble moving around a page with the keyboard. That closeness gives me a note to read. I’d check where Tab takes me in the current code before using the old explanation.
 
 ![A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note.](https://darce.xyz/images/research/memory-vector.svg?v=2)
 
-*The nearby rationale is a candidate to read. This simplified view shows similarity, which does not establish that the earlier constraint still applies.*
+*Here the question is about an earlier retry decision. A nearby rationale gives the session something to read and check.*
 
-When a search turns up the reason I ruled out an approach, I check the constraint it names against the current implementation.
+### Each match leads back to a note
 
-### Keep the index tied to the record
+Each point on the map links back to the note it came from. The index also keeps a fingerprint of the text it used. If I edit the note, the changed fingerprint shows which coordinates need to be recalculated. The notes are still there if I need to rebuild the index.
 
-The index design links each embedding to its source row and keeps a fingerprint of the indexed text to detect edits. The source rows remain available independently, so I can rebuild the index from the project record.
+An empty list can mean there were no embeddings to search, or that none of the matches came close enough. If the model is unavailable or the index was made with an incompatible model, the session can try full-text search. Those outcomes are reported separately by the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py).
 
-The [related-prior-work tool](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py) is meant to surface candidates for review. My rule is to check the underlying evidence before marking findings as duplicates, closing a finding, or authorising a merge.
+Before marking two findings as duplicates, I read both entries and check the evidence for the overlap. I also check the underlying evidence before closing a finding or approving a merge.
 
-The lookup should distinguish an empty store from a completed search with no hit meeting the similarity cutoff. If it fails, it should say whether the embedding service is unavailable or the index is incompatible. The session can then try full-text search before drawing conclusions about the record.
+## The packet leaves room for the code
 
-## Give the session only the records it needs
-
-A context packet shares a context window with the task and the code it touches. I keep the packet small to leave room for the work itself.
+Either search path can supply entries for the context packet. Every note I include takes some of the space the model also needs for the task and its code. A short packet leaves room for the files the session needs to read.
 
 ![The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows.](https://darce.xyz/images/research/memory-layers.svg?v=2)
 
-*Read from the top down: preserve the record, choose a retrieval path, then select what the session needs. Semantic search is optional.*
+*Either search path can supply a context packet with entries from the same record. The semantic index is optional.*
 
-In a snapshot across my repositories, review findings made up roughly four fifths of the embedded entries, with decision rationales accounting for most of the rest. What I include in a packet depends on the decision ahead. An unresolved finding that bears on the task can matter more than several notes that merely sound related.
+In one snapshot across my repositories, review findings made up roughly four fifths of the embedded entries. The reasons behind decisions accounted for most of the rest. When I make a packet, a single open finding that could change the patch earns space ahead of several notes that happen to sound similar.
 
-I compare recorded packet sizes with task totals in [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/).
+## The record can move between tools
 
-## Portability follows the record
+I can export the record as structured data and read it in another coding tool that supports WorkBay. Each tool has its own setup and sign-in and may offer different features.
 
-I can export the structured record and read it in another supported coding tool. The new tool starts with its own setup and authentication, and its capabilities may differ.
-
-WorkBay keeps the database out of version control by default because it can hold sensitive project material. An export carries the records I include, and a hosted model provider receives the records I put in its context packet.
+WorkBay keeps the database out of version control by default because the notes can contain sensitive project details. Sharing an export takes the records I include outside my machine. Sending a context packet to a hosted model gives its provider the records in that packet.
 
 ![A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model.](https://darce.xyz/images/research/memory-boundary.svg?v=2)
 
-*Local storage and model use have different boundaries. Sending a context packet to a hosted model sends those selected records to its provider.*
+*The database stays local by default. A shared export or a packet sent to a hosted model carries selected records out.*
 
-## Test what the record changes
+## Measure what the packet changes
 
-A session can use only the reasoning I recorded and the records retrieval turns up. In [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/), I propose running matched tasks with and without a packet to see whether supplying that history reduces effort at comparable quality.
+A packet can spare a session from investigating an old decision again if someone wrote down the reason and the search finds it. Measuring that benefit takes matched runs with and without a packet, with the results judged against the same quality standard. I compare recorded packet sizes with task totals and set out that trial in [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/).
 
 ### Five Questions for a Cold Log
-*Interrogating past fixes, dead ends, and rationale before writing new code*
+*Reading the project log before changing the code*
 Tags: Agent Workflows, Project Memory, Field Notes
 Summary: I use WorkBay’s project record to see what earlier sessions learned before deciding what to change.
-Five lookups trace repeat failures, find earlier fixes, recover decision rationale, check completion claims, and revisit abandoned approaches.
+An old fix is worth revisiting when you can see what made it work and check whether those conditions still hold.
 
-I open the [WorkBay](https://darce.xyz/projects/workbay/) record when the next change depends on work outside the current chat. If a failure looks familiar, I pull earlier findings. If a task is ready to close, I go straight to its test records.
+Before I change code, I sometimes need an answer from a conversation the current session never saw. A familiar failure sends me to the earlier findings. To see whether a task is ready to close, I go straight to its test records. What I need to decide tells me where to look in the [WorkBay project record](https://darce.xyz/projects/workbay/).
 
-I describe how those records reach a fresh session in [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/).
+Those entries live in a local project file, where another session can find them well after the chat ends. I describe how they reach that session in [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/).
 
 ## Where does trouble repeat?
 
-A review usually deals with one task. Putting reviews from several tasks side by side lets me see which failures keep coming back.
+A review usually tells me how one task went. With reviews from several tasks side by side, I can see whether the same part of the code keeps drawing findings.
 
 ![A column of records marks failed reviews in coral. One session sees only two rows, while a cluster of failures appears farther down the complete record.](https://darce.xyz/images/research/memory-window.svg?v=2)
 
-*A session sees a small slice; the record can reveal repetition across tasks. The rows are schematic, not the audit sample.*
+*These schematic rows show how a small slice of the log can miss a cluster of failures across tasks.*
 
-When I looked through the log for one small project, roughly three quarters of the recorded reviews had failed. That sent me back to the architecture. The mix of tasks and the way they were reviewed could also have contributed to the rate, so I read the findings to see whether the failures shared a constraint or had separate causes.
+On one small project, roughly three quarters of the recorded reviews had failed. I stepped back from the individual patches to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. To justify a design change on those findings, I’d need to see that cause in the current code.
 
 ## Does a useful fix already exist?
 
-Semantic retrieval can surface an earlier resolution even when a new finding uses different words.
+A new bug report can describe an old problem in different words. Searching by meaning can turn up an earlier finding with a resolution that says what the patch changed and why.
 
-The resolution can tell me what made a patch necessary or why a simpler change failed. Before reusing the fix, I check the finding’s recorded status and whether the same constraints hold in the current code.
+Suppose a report says, “After I close the dialog, Tab starts at the top of the page.” A search could bring up an older finding called “Restore focus to opener.” Its resolution might say the patch returned focus to the button that opened the dialog, so you could keep tabbing from there. I’d check the finding’s status, then follow the same keystrokes in the current code before reusing the fix.
 
 ## Why was this approach chosen?
 
-If a session asks why a site uses static output, I look up the decision. Its rationale can recover the requirements that made static output preferable to server rendering. I compare those requirements with the current ones before reopening the choice. A changed requirement gives the discussion a specific reason to start again.
+The code shows the choice someone made. The decision entry can show what would have to change for another approach to make sense.
+
+Suppose a site serves pages from files built ahead of time. The decision entry might say the web host could only serve files. If the host can now generate a page on request, I have a specific reason to reconsider the choice.
 
 ## What supports the completion claim?
 
-I check a completion claim against the task and commit. WorkBay keeps test commands, results, and review verdicts alongside those identifiers. I can see which revision each check covered after the code moves on.
+By the time I read “the tests passed,” the code may already have changed. I look up the task and commit to see exactly which version each check covered. WorkBay keeps the test command, its result and the review verdict alongside those identifiers.
 
-I can give a second model the changed code and exact check records without passing along the author’s chat. Semantic search can point the reviewer to the earlier discussion if there’s a decision to follow up on.
+I can give a second model the changed code and the exact check records so it can review the work independently of the author’s chat. A search by meaning can point it to an earlier decision if it needs the reasoning. If a pass belongs to an earlier version, I can rerun the recorded command on the one I’m about to ship.
 
 ## What has already failed?
 
-I read the blocker or abandoned attempt to find out why an approach was dropped. If a dependency was unavailable, I check whether I can use it now. If the approach produced the wrong result, I check whether the constraint it exposed still applies.
+An abandoned attempt is worth reading for the reason it stopped. Suppose a change needed a library the project couldn’t install at the time. The blocker tells me what to check with today’s setup. If the attempt had run and produced the wrong result, its notes would tell me which case to test before giving the approach another try.
 
-The recorded reason tells me what needs to change before another attempt is worth making.
+## Measure what the record saves
 
-## Measure what a lookup saves
-
-These lookups show how I use a record once I find it. I have yet to measure how often retrieval finds the right one.
-
-In [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/), I propose testing whether supplying those records reduces task effort at comparable quality.
+Once I find the right entry, it gives me something specific to check against the code. How often a search finds that entry is still open. To see whether supplying the right records saves work at comparable quality, I propose a paired trial in [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/).
 
 ### The Cost of Remembering
-*What an honest audit of agent memory would actually have to measure*
+*Does a note from an earlier coding session save an AI assistant work?*
 Tags: Agent Workflows, Evaluation, Token Use, Research
-Summary: Interactive sessions got WorkBay context packets. Worker lanes supplied task token totals. A paired trial would measure what the packets change.
-I looked at packet sizes and task totals across three WorkBay databases. I propose testing for at least 20% fewer task tokens at comparable quality.
+Summary: The sessions that got WorkBay’s notes lacked token totals for the whole task. A trial would count the work on the same task with and without the note.
+An audit of three WorkBay databases led to a proposed trial looking for at least 20% fewer tokens at comparable quality.
 
-The interactive sessions in my WorkBay audit got context packets but lacked audited task-level token totals. The orchestrated worker lanes had those totals and ran without the packets. To find out whether project history saves work, I need to meter the same task both ways.
+A note about an old fix could spare an AI coding assistant a second trip through the code. In the WorkBay records I checked, a compact note averaged about 300 tokens, the chunks of text a model reads and writes. In a separate set of records, the median task took close to 300,000 tokens. Put the two figures side by side and the note comes to roughly a tenth of a percent.
 
-A packet can spare an agent a repeat investigation by bringing back an old constraint. If the constraint has changed, that same note can send the agent down the wrong path. I’d count the tokens the task takes and check the quality of the result.
+A note that small can still cost you work if the old advice sends the assistant looking in the wrong place. When I went looking for savings, I found that the sessions that read the note were missing the count I needed.
 
-## A rough scale for packets and tasks
+## How small is the note?
 
-I looked across three project `handoff.db` databases. The aggregates below give me a rough sense of packet size, the range of task totals, and how often a resolved finding had a written resolution. A reproducible benchmark would need a dated extract with the rows and counts for each measure, as well as comparable tasks.
+I drew these figures from three project `handoff.db` databases. WorkBay calls the note a context packet. The packet is a selection from the project’s written history that the assistant gets at the start of a session.
 
 | Audit observation | What it describes |
 | --- | --- |
 | About 300 tokens in the average compact packet | The recorded size of an initial selection of project history. |
-| A median recorded task near three hundred thousand tokens | Task-level totals, rather than the cost of one model request. |
-| Recorded tasks ranging from a few thousand to hundreds of millions of tokens | A heterogeneous workload, including very large tasks split across worker lanes. |
-| About 99% of resolved findings carrying a written resolution; no audited codebase below 97% | Whether a resolution was recorded, not whether another task would benefit from it. |
+| A median recorded task near three hundred thousand tokens | The middle total when tasks are sorted by token use. Each total covers the full task. |
+| Recorded tasks ranging from a few thousand to hundreds of millions of tokens | The records cover small tasks as well as very large jobs split across background workers. |
+| About 99% of resolved findings carrying a written resolution; no audited codebase below 97% | How often a finding had a written record of how it was resolved. |
 
-The resolution rate tells me there is material to retrieve. Its usefulness depends on which resolutions a packet contains and whether the agent can apply them to the task.
+The ruler below puts the two figures about three steps apart. Each step multiplies the token count by ten, so the average packet contains about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
 
 ![On a logarithmic ruler, the average packet is around three hundred tokens and the median recorded task around three hundred thousand, about three tenfold steps apart.](https://darce.xyz/images/research/econ-scale.svg?v=3)
 
 *Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory.*
 
-The rough ratio is `300 / 300,000 = 0.001`, or 0.1%. That puts a mean packet size beside a median task total from a different set of runs. An overhead estimate would need the full cost of memory on the same task, including retrieval, repeated context, and work prompted by stale records. Measuring savings would also require a cold run for comparison.
+A written resolution gives the assistant something to look up. To save work, the packet has to bring back advice the assistant can still use. To check the audit figures independently, a reader would need a dated extract with the rows and counts behind each one.
 
-### Meter the sessions that get the packets
+### The missing task total
 
-The worker lanes also did different work from the interactive sessions. To estimate the effect of a packet on an interactive task, I need the same meter in an interactive session with the packet and a cold session doing the same task.
+Across the three databases, the interactive sessions got the packets and had no audited token count for the whole task. The background workers had the meter and ran without packets. They also did different work, so their totals couldn’t tell me what a packet changed on an interactive task.
 
 ![Interactive sessions have packet marks but no audited token meter. Orchestrated lanes have meter marks but no packets. A crossed-out connection shows the missing overlap.](https://darce.xyz/images/research/econ-gap.svg?v=2)
 
 *In this audit, one group received the intervention and the other supplied the measurement. Neither group supplies both sides needed to estimate the effect.*
 
-## Compare runs from the same base commit
+## Give two fresh sessions the same task
 
-I’d start both runs of a pair at the same base commit and give them the same task specification, model configuration, and resource limits. I’d randomise their order and hold shared memory fixed until the pair is complete.
+I’d put the same meter on two interactive runs, one with the packet and one without. Before that comparison, I’d check how far two fresh attempts can diverge on their own and whether it matters what the packet says.
 
 ![Four stages: calibrate variation with A/A pairs, compare relevant and unrelated packets, run matched memory-versus-cold pairs, then report token effects alongside blinded quality.](https://darce.xyz/images/research/econ-design.svg?v=4)
 
 *The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality.*
 
-Calibration starts with A/A pairs. Two cold runs under the same conditions estimate ordinary run-to-run variation. I’d use that variation to size the main comparison.
+One attempt might find the right file on its first try while the other searches a dozen. If that happens when both start cold, with no packet, a modest saving in the trial could be ordinary luck. I’d start with pairs of these cold runs, called A/A pairs, to see how much the totals vary under identical conditions.
 
-The content probe holds packet size fixed. I’d give one run a relevant packet and the other an unrelated packet of the same size to see whether the content matters. The main comparison needs a cold run to estimate the effect of supplying the packet at all.
+Next I’d give one run a note about the task and another an unrelated note with exactly the same number of tokens. That holds the amount of added text steady while I test the value of the history it contains.
 
-For the matched pairs, I’d give one run a frozen, task-relevant packet and run the other cold. I’d record total tokens per assigned task, including unsuccessful attempts. The accounting has to cover packet preparation, embedding and retrieval, repeated context input, output, retries, and review effort consistently in both runs. A dollar estimate would also need the rate for each billed category, since cached input and output can have different prices.
+In the main trial, one run would get a fixed, relevant packet and the other would start cold. Both would start from the same commit, or version of the code, with the same instructions, model settings and limits. I’d pick the order at random and keep the shared history fixed until both runs finish, so neither can inherit what the other learns.
 
-## Read token use alongside blinded quality scores
+I’d count the tokens for the whole task, including failed attempts. For memory, that includes preparing the notes, turning them into numbers for search, looking them up and sending the text back to the model on later turns. I’d count replies, retries and review under the same rules in both runs. A dollar estimate would apply the rates for each kind of token. A service can price input it reuses from a cache differently from the output the model writes.
 
-I’d ask a reviewer to score both results against the same rubric without knowing which run got the packet. The target is at least a **20% reduction in token use**. Any drop in blinded scores would have to stay within the preset **quality margin**. A quick failure can use fewer tokens than a completed task, so I’d report failure rates alongside the token and quality results.
+## A quick failure can look cheap
 
-I’d compare token totals within each task before aggregating and report absolute totals as well as ratios. A small-task percentage can hide a large-task cost. I’d report the paired effect with an uncertainty interval and call the result inconclusive if I couldn’t tell whether both conditions held.
+An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A reviewer who doesn’t know which run got the packet would score both results against the same guide. I’m looking for at least **20% fewer tokens**. Any drop in scores would have to fit inside a limit set in advance. I’d report how often each kind of run failed alongside the scores and token counts.
 
-The first comparison would cover one repository’s workload. I’d need more runs to learn whether the result carries over to other projects, models, or teams.
+I’d compare each task with itself and report token counts as well as percentages, with small fixes reported separately from much bigger jobs. A 40% saving on a small fix can disappear into a 10% detour on a job many times its size. From the differences within pairs, I’d estimate the savings and give a range of plausible values. If the results left it unclear whether the trial met both the savings target and the quality limit, I’d call it inconclusive.
 
-## Specify the measurement before running it
+The first trial would cover the work in one repository. I’d need more runs to see whether the result carries over to other projects, models or teams.
 
-Before running the trial, I need to freeze what the interactive meter counts, how I select the packet, and how I score the results. I’d record the rubric and quality margin along with the procedure for using A/A variation to choose enough pairs for the target precision.
+## Set the rules before seeing the runs
 
-Changing any of those choices after looking at the runs could change whether the trial appears to meet the target. Fixing them up front gives another reviewer a record of what counted and how I reached the decision.
+If the runs with memory happened to need more retries, leaving those retries out after seeing the results could make a costly run look cheap. A reader should be able to see what I agreed to count before I knew how the runs would turn out.
 
-## What I use the record for today
+I’d write down what the meter counts, how I choose the packet and how the reviewer scores the work, including the largest drop in scores I’d accept. I’d also set how precise the savings estimate needs to be and spell out how I’ll use the variation between cold runs to choose enough pairs.
 
-I use WorkBay to resume work across coding sessions and inspect what retrieval brings back for a task. I have yet to run the trial or register it externally.
+## What I use the notes for now
 
-[The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) describes the setup. In [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/), I use it to check what earlier sessions learned before I change the code.
+I have yet to run the trial or register it externally. For now, I use WorkBay when I come back to a coding task and want to see what the earlier sessions found before I change the code.
+
+I describe how WorkBay keeps that history and show what I ask it when I return to a task in [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) and [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/).
 
 ### Against Vague Critique
-*Anchoring interface and code reviews to inspectable rules and precedents*
+*How to turn a vague review comment into a claim someone can check*
 Tags: Design Review, Engineering, Writing, Research
-Summary: Heuristics Canon gives design, code, and writing reviews rules another reviewer can check against the work.
-I use the Canon with people and AI tools to tie a finding to the artifact, the rule version, and the evidence for a change.
+Summary: Heuristics Canon gives people and AI reviewers a shared set of rules for design, code and writing critique.
+A photo map shows how I use two rules in a design review. Checking an AI review by hand narrowed a list of fixes.
 
-“Improve the navigation” leaves the designer guessing which part of the flow to inspect. A finding that names two conflicting destinations gives them somewhere to start.
+“Improve the navigation” can sound decisive coming from a colleague or an AI reviewer. The designer still has to guess which screen to open. If the reviewer names a screen with two buttons labelled “Continue” that lead to different places, the designer can follow both routes and decide whether someone would get lost.
 
-I maintain Heuristics Canon for that kind of review. The reviewer can cite a rule alongside what they observed. Anyone taking up the finding can check both the issue and the reason to change it.
+I maintain Heuristics Canon so reviewers can show what they saw and why they think it needs changing. The person doing the work can inspect the same thing and challenge the suggestion.
 
-## Make the rule inspectable
+## What a rule gives the reviewer
 
-Each rule starts with a **trigger** a reviewer can observe. It proposes an **action** and asks a **question** to check whether the case warrants that action.
+A rule starts with something you can point to in the work. The Canon calls it a **trigger**. The rule suggests a remedy and gives you a question for deciding whether there’s a problem to fix. A short ID lets you find the rule again. Where a rule draws on a published source, the reference lets you read the original argument. The Canon marks provisional rules and rules based on practice alone.
 
-A stable ID and a source reference make the rule recoverable. The examples here use **v0.25.6**. In that release, **B** marks a blocking rule, **S** marks a strong default that requires a named exemption, and **J** calls for contextual judgment. I check the trigger and its exemptions before applying the rule. The Canon marks provisional rules and unsourced practice so I can see what each rule rests on.
+In **v0.25.6**, the release I use for these examples, a rule marked **B** stops the work until the issue is resolved. An **S** is a strong default you can set aside if you can name the exception that fits. A **J** asks the reviewer to decide what fits the situation. With all three I first check whether the trigger is there.
 
-The lexicons cover interaction design, accessibility, engineering, and writing. An interface review can draw on more than one lexicon when the problem in a flow depends on how it was implemented.
+The collection spans interaction design, accessibility, engineering and writing. A designer and a developer can use the same review to trace a problem from the screen back to the code that produced it.
 
-## Review a map and the images it represents
+## Follow the photographs from map to grid
 
-Visual Search Workbench connects a Similarity map with an image grid. I can review that connection by following a selection from one view to the other and checking what the map lets its caption claim.
+Visual Search Workbench can put thousands of photographs on a flat map, one dot per photo. The method it uses, UMAP, tries to keep similar photos near one another. Flattening those relationships can stretch or squeeze the gaps between groups, much as a paper atlas distorts the globe.
 
-I select a region on the map and check whether the same photographs are recognisable in the grid. That’s the coordination problem in [VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15) (*Visualization Analysis and Design (Munzner)*).
+I select a patch of dots on the map and look for those same photos in the grid. If I lose track of the selection, I can point to the two views and ask for a cue, such as a shared highlight, that lets me follow it. That check comes from Munzner’s *Visualization Analysis and Design*, cited in [VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15).
 
-Treating a gap between UMAP groups as an exact measure of visual difference overstates what the projection preserves. I check the caption against [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18) (*UMAP: Uniform Manifold Approximation and Projection*).
+A caption could call the widest gap the biggest visual difference in the collection. Since the layout can stretch that gap, I’d ask for a measurement in the data the map was built from. On the map I can look for neighbours and inspect them in the grid. The UMAP paper is the source for that distinction in [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18).
 
-The [VSW design article](https://darce.xyz/research/visual-search-workbench-process/) takes up the question of whether the map helps people explore a collection.
+I take up the question of whether that map helps people explore a collection in the [Visual Search Workbench design article](https://darce.xyz/research/visual-search-workbench-process/).
 
-## Carry the finding into the work
+## Give the next reviewer a place to look
 
-With [WorkBay](https://darce.xyz/projects/workbay/), I can inventory an interface in a UX map and render it as text screens or flow diagrams. A reviewer can use those views to locate a problem in the flow and check the running interface for visual or interactive details the map leaves out.
+When I’m trying to locate a problem in an interface, it helps to see how the screens connect. I can lay out those screens in text or draw the routes between them with [WorkBay](https://darce.xyz/projects/workbay/).
 
-I attach the finding to the task that carries the fix. The finding names the artifact, the defect I observed, the rule’s ID and name, its source and locator, and the release version.
+I open the live interface to check details the diagram leaves out, such as what lights up when I make a selection. If I found a caption treating a gap as a measured distance, I’d quote it in the task for the fix and point to the distance claim. I’d include VIZ-18 by ID and name, the release and where to find its source. The next reviewer could check what the revised caption says about distance and record whether the issue is resolved.
 
-If a caption treats a UMAP gap as a measured distance, I cite VIZ-18 and ask for wording that fits the method’s limits. The next reviewer can check the revised caption and record whether the issue is resolved.
+## Check the claim in the running code
 
-## Question the finding before changing the product
+In one review, an AI flagged roughly forty places in the code as broken. I checked them against the running code by hand. About a third were false positives I could take off the fix list.
 
-A citation gives me a place to start checking. In one review, an agent flagged roughly forty places in the codebase as defective. I checked them by hand and found that about a third were false positives, which narrowed the refactor.
-
-On another pass, a reported production bug turned out to exist only in a synthetic test fixture. I check the running code before deciding what to change.
+On another pass, what the AI reported as a bug in the live product turned up only in a setup built for a test. I paired this essay with Jasper Johns’s *Ventriloquist* for that reason. A reviewer can borrow the voice of a published source and sound certain. I still have to see whether the problem is there.
 
 ## Keep the source and version with the reasoning
 
-An ID can stay the same when a rule’s wording or source changes. I keep the release version with the finding so the next reviewer can recover the rule I used.
+An ID can survive a change in wording or source. When I come back to a finding, the release number lets me read the rule as it stood when the reviewer used it.
 
-Some rules are provisional even when the trigger fits. A rule about repeated topics gives me a way to check whether the repetition helps the reader follow a passage. A claim about authorship would need evidence of how the text was produced.
+I treat a provisional rule as a reason to look closer. With a rule about repeated topics, I can ask whether returning to the topic helps a reader follow the passage. To make a claim about authorship I’d need evidence of how the text was written.
 
-I pull the rules whose triggers fit the artifact and read each full row, the related principles, and every reasoning card that cites one of those rules. The [public repository](https://github.com/darce/heuristics-canon) holds those materials. To recover the basis of an earlier critique, I get the release files and check their digests using the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
+When a trigger fits what I see, I read the rule in full. The related principles and the reasoning notes that cite the rule help me understand when to apply it. Those are in the [public repository](https://github.com/darce/heuristics-canon).
+
+For an older finding I can check that the files I have match the release the reviewer cited. The steps for comparing file checksums are in the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
 
 ## Measure which defects the review catches
 
-I have yet to measure whether the Canon improves reviews over a smaller checklist or another reviewer. I’d compare reviews of similar artifacts and check which consequential defects each review caught or missed, how often it flagged a false positive, and how much effort it took.
+I have yet to measure whether the Canon helps a reviewer catch problems a short checklist or another reviewer would miss. I’d compare reviews of similar work and check which consequential defects each review caught, which it missed, how often it raised a false alarm and how much effort it took.
 
-Citation counts show how often reviewers cited the Canon. Checking the findings against the work is how I’d tell whether the reviews got better.
+A citation count would tell me how often reviewers reached for the Canon. I’d judge the reviews by what I could confirm in the work.
 
 ### 3D Without Canvas or WebGL
 *Rotation matrices and perspective projection in TypeScript and CSS*
 Tags: Linear Algebra, 3D Graphics, TypeScript, DOM Manipulation, CSS Transforms
-Summary: A browser experiment that makes rotation matrices and perspective projection, normally abstracted by WebGL, visible using only TypeScript, DOM elements, and CSS transforms
-Move your mouse to rotate the cube. A hands-on study of rotation matrices and perspective projection, implemented in TypeScript and rendered with CSS transforms.
+Summary: Eight HTML squares look like a spinning cube when each one moves to the screen position of a corner.
+Move your mouse or scroll on a small screen to see how TypeScript and CSS put the cube’s corners in motion.
 
-Move your mouse over the cube to rotate it. Each vertex is a `div`. TypeScript computes its rotated coordinates and a CSS transform positions the dot.
+Move your mouse to turn the cube. On a small screen, scroll. You’re looking at eight little HTML squares, one `div` for each corner. To make them look like a solid object turning, TypeScript works out where each corner goes in space and how it would look from your seat. CSS moves the square to that spot on the screen.
 
 ## Rotate eight points
 
-A cube has eight vertices, each with coordinates $(x, y, z)$.
+A corner, or **vertex**, has three coordinates $(x, y, z)$. Together they tell you how far it sits from the centre along each axis.
 
-A rotation matrix gives each vertex its new coordinates.
+Give the cube a turn and each corner needs three new numbers. A **rotation matrix** is a table of numbers that works out those new coordinates from the old ones.
 
 ## One Axis at a Time
 
-Rotation around an axis leaves that axis unchanged. Rotating around $z$ moves points in the $xy$-plane. Rotating around $x$ moves points in the $yz$-plane.
+Picture turning a sheet of paper around a pin. The pin is the axis, and the rest of the sheet moves around it. Turn the cube around $z$ and the $z$ coordinate stays the same while $x$ and $y$ change. For a turn around $x$, the $y$ and $z$ coordinates do the moving.
 
-Angles below are in **radians**: a quarter turn is $\pi/2$. Coordinates are multiplied as column vectors, and these are active rotations: points move while the axes stay fixed. The right-hand convention determines each sign, as in Lynch and Park’s [Modern Robotics rotation-matrix explanation](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
+The axes stay put while the points move. Angles are in **radians**, so a quarter turn is $\pi/2$. Point your right thumb along the positive axis and curl your fingers to see the direction of a positive turn. That’s the right-hand rule used by Lynch and Park in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
 
-Each axis has its own matrix. In the plane perpendicular to that axis the picture is a 2D rotation: counterclockwise when $y$ points up (the math convention), clockwise when $y$ points down (the screen).
+The two diagrams show a turn around $z$ that takes positive $x$ toward positive $y$. With $y$ pointing up in the first drawing, that looks counterclockwise. A browser counts $y$ down from the top, so the same change in numbers looks clockwise on screen.
 
 ![A coral arrow starting on the x-axis and turning left by an angle theta, with y pointing up.](https://darce.xyz/images/research/rotation-ccw.svg?v=7)
 
@@ -884,7 +874,7 @@ Each axis has its own matrix. In the plane perpendicular to that axis the pictur
 
 ### Around X
 
-The first row is $[1, 0, 0]$. This preserves $x$:
+The first row, $[1, 0, 0]$, copies $x$. The other two rows work out how the turn changes $y$ and $z$.
 
 $$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
 
@@ -901,7 +891,7 @@ const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 ### Around Y
 
-The middle row is $[0, 1, 0]$. A rotation around the $y$-axis leaves $y$ unchanged while rotating points in the $xz$-plane:
+Turn around the $y$-axis and it’s the middle row, $[0, 1, 0]$, that copies a coordinate. Here $y$ stays put while $x$ and $z$ change.
 
 $$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
 ```typescript
@@ -917,7 +907,7 @@ const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 ### Around Z
 
-The last row is $[0, 0, 1]$. This preserves $z$:
+For a turn around $z$, the last row is $[0, 0, 1]$. It copies $z$ and lets the other rows turn the point in the $xy$-plane.
 
 $$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
 
@@ -934,13 +924,13 @@ const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 ## Applying a Rotation
 
-To rotate a vertex, multiply the matrix by its coordinates:
+Write the three starting coordinates as a column. Each row of the rotation matrix multiplies and adds those numbers to give one coordinate of the new position.
 
 $$\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}$$
 
-For example, $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$: positive $x$ turns to positive $y$. Rotation preserves length; only the later scaling and projection change the on-screen size.
+A quarter turn around $z$ gives $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point moves from one step along positive $x$ to one step along positive $y$. The superscript $T$ means the coordinates are written as a column in the multiplication above.
 
-The result $(x', y', z')$ is the rotated position. Do that for every vertex and the whole shape turns. The origin stays put.
+The result $(x', y', z')$ is the corner’s new position. Do that for every corner and the whole shape turns around its centre without changing the distance between any two corners.
 
 ![A flat x-y plane. A dashed L sits on the x-axis; a coral L is the same figure turned by theta. The turn arc has an arrow.](https://darce.xyz/images/research/rotation-apply.svg?v=7)
 
@@ -963,11 +953,11 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
 
 ## Combining Rotations
 
-The cube above uses all three matrices in sequence: $R_x$, then $R_y$, then $R_z$.
+The cube’s code applies $R_x$, then $R_y$, then $R_z$. Moving the mouse or scrolling changes the first two angles. The $z$ angle stays at zero in this demo.
 
-This demo uses **column vectors** and $v' = Mv$ (matrix on the left). Composition is right-to-left: apply $R_x$, then $R_y$, then $R_z$. Rotations are **active** (they move the cube; the axes stay put) and **right-handed**: a positive angle is counterclockwise when you look along the axis toward the origin. Screens flip $y$, so the same $R_z$ looks clockwise on the page. The view step later is not a rotation — it is a projective scale.
+Each turn takes the coordinates from the last one. In the notation $v' = Mv$, the matrix goes on the left of the coordinates it acts on. Write the three turns as one product and you read it from right to left, starting with the matrix next to the coordinates.
 
-Order matters. Rotating first around $z$ then around $x$ is not the same as $x$ then $z$. Matrix multiplication is not commutative. Walk it one turn at a time:
+Try turning an L on the floor and then tipping it up. If you tip it up first and then turn it, it ends in a different pose. The drawings follow the two orders.
 
 ![Step 1. An L lies on the xy plane. Axes x, y, and z meet at the origin.](https://darce.xyz/images/research/rotation-combine-1.svg?v=7)
 
@@ -987,7 +977,7 @@ Order matters. Rotating first around $z$ then around $x$ is not the same as $x$ 
 
 *5 · The two finals. Same turns, opposite order — not the same pose.*
 
-A single rotation about an arbitrary axis $\hat{u}$ is the same idea in one step: the part of $\vec{v}$ along $\hat{u}$ is fixed; the rest spins in the plane of $\theta$.
+A turn can also happen around a diagonal axis $\hat{u}$. The part of $\vec{v}$ along that axis stays fixed. The rest turns by $\theta$ in the plane perpendicular to the axis.
 
 ```typescript
 export const transformPoints = (
@@ -1008,27 +998,25 @@ export const transformPoints = (
 
 ## From 3D to Screen
 
-After rotation, project each vertex from 3D space onto the screen.
+Imagine a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where it crosses the glass. That spot is where the corner goes on screen. This is **perspective projection**.
 
-A ray from the eye through the screen hits the point. Where it crosses the screen is what you draw.
+Put the screen at $z = 0$ and count positive $z$ toward the eye, which sits at $z = d$. That puts the screen $d$ units from the eye. A point at $z$ is $d - z$ units from the eye in the viewing direction. That distance is its **depth**.
 
-The gap from the eye to the screen is **eye distance** $d$ (the camera's $z$ when the plane sits at $z = 0$). The two triangles — eye to the screen hit, and eye to the point — are the same shape, so **height on screen** is a shrink of **height in space**:
+The line makes two triangles of the same shape, one reaching the screen and one reaching the point. In the drawing, the tree is behind the screen. Its image shrinks by the ratio of the shorter triangle’s depth to the longer one’s.
 
 $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
-
-Depth here is $d - z$. Farther away means a larger depth, so a smaller mark. In coordinates measured from the eye, the same horizontal construction is $B_x = A_x \cdot d / A_z$: $A_z$ then denotes eye-relative depth, rather than the demo's world-space $z$.
 
 ![An eye in front of a screen. A coral tree in space spans height in space; its projection on the screen spans height on screen. A ray through both tops. Braces mark d and depth. The equation height on screen = height in space times d over depth sits at the top left.](https://darce.xyz/images/research/rotation-perspective.svg?v=17)
 
 *Height on screen is a shrink of height in space. Same colors as the braces.*
 
-The demo stores $d$ as `eyeDistance` and uses a normalized **perspective scale** $s = 1/(d - z)$. This omits the fixed numerator $d$ from the screen-plane formula above, giving a different overall scale while retaining the inverse-depth relationship. At the same eye distance, farther points land closer to the centre.
-
-The next plate keeps the physical screen-plane construction: its scale is $d/(d - z)$. The long brace runs from the eye to the near object's depth, not from the screen to the object. Dividing the drawn screen coordinates by $d$ gives the demo's normalized coordinates.
+The same fraction shrinks the horizontal coordinate. Call the point in space $A$ and its spot on the screen $B$. If you start counting depth at the eye, $A_z$ is the full depth $d - z$, the long brace below. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the projected point lands to the centre.
 
 ![An eye at world z = d, a screen at world z = 0, and two same-size coral trees behind it at negative world z. The depth axis points away from the eye. Green rays intersect the physical screen: solid rays show the larger near image, dashed rays the smaller far image. A short brace marks eye-to-screen distance d; a long brace marks the whole eye-to-near-object depth d minus z. The equation is screen-plane scale = d/(d − z). Divide screen coordinates by d for the demo’s normalized scale.](https://darce.xyz/images/research/rotation-f-projection.svg?v=17)
 
 *Physical screen-plane scale = d/(d − z). Solid rays = near, dashed = far. Farther away → smaller on the screen, closer to the middle. Divide screen coordinates by d to get the demo’s normalized projection.*
+
+The diagram shows the physical screen-plane scale, $d/(d - z)$. The demo divides those screen coordinates by $d$, giving a **perspective scale** $s = 1/(d - z)$ that keeps the same near-to-far proportions. In the code, the eye distance $d$ is `eyeDistance`.
 
 ```typescript
 const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
@@ -1045,13 +1033,11 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
     return result
 }
 ```
-For $d=4$, a point with $x=2$ and $z=0$ projects to $x=0.5$; at $z=2$ it projects to $x=1$. The denominator is zero at the eye plane $z=d$, not at the screen plane $z=0$. A robust renderer must clip points before they reach or cross the eye plane; this demo does not implement that clipping.
-
-Each frame, eight vertices become eight screen positions. Those positions render as the dots you see above.
+Try $d=4$ in the projection formula. A point with $x=2$ and $z=0$ lands at $x=0.5$. Move the point closer to the eye, to $z=2$, and it lands farther from the centre at $x=1$. At the eye plane $z=d$, the formula would divide by zero. This cube stays clear of that plane. A renderer for objects that can cross it clips them before projection.
 
 ### The Render Loop
 
-React manages the vertices as state. When mouse movement triggers a recalculation, the component re-renders with new coordinates:
+React stores the projected vertices. When your mouse or a scroll changes the angles, React gives each square a new CSS position relative to the centre of the demo.
 
 ```typescript
 {vertices.map((vertex, index) => (
@@ -1071,7 +1057,7 @@ React manages the vertices as state. When mouse movement triggers a recalculatio
 ))}
 ```
 
-The browser handles compositing. Rendering each vertex as a DOM node keeps the coordinate math inspectable from TypeScript to screen.
+The browser moves the squares with `translate3d`. You can inspect any one of them and see the coordinates that came out of the calculation.
 
 ## The complete code
 
@@ -1182,52 +1168,62 @@ export const transformPoints = (
 ---
 
 ### Live Order Book: Real-Time Market Visualization
-*Streaming top-of-book depth with WebSockets and React*
+*Watch the prices and quantities buyers and sellers are offering right now*
 Tags: React, TypeScript, WebSocket, Binance API, Data Visualization, Market Microstructure, Cryptocurrency
 Summary: An interactive guide to bids, asks, spread, and visible market depth using live Binance WebSocket data
 An interactive explainer of bids, asks, spread, and order-book depth using Binance’s public depth stream. A 20-level stream supplies the metrics; the table shows 10 levels per side and the depth chart shows 15.
 
 ## Read the live book
 
-An order book groups resting bids and asks by price.
+At any moment, buyers are lined up at the prices they’re willing to pay. Sellers line up at the prices they’re willing to accept. The **order book** groups their waiting orders by price so you can see how close they are to a deal and how much is waiting on either side.
 
-The demo requests 20 price levels per side at 100 ms intervals over Binance’s [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). The table shows up to 10 levels per side, the chart shows up to 15, and the metrics use all levels received. Current readings depend on a live connection.
+The feed sends up to 20 prices on each side, starting with the buyers and sellers closest to a deal. While it’s connected, watch a row grow, shrink, or disappear as orders arrive, fill, or get cancelled. The demo requests updates every 100 ms from Binance’s [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams).
 
-BTC/USDT quotes bitcoin in Tether (USDT). The widget uses `$` as shorthand for USDT.
+The table shows up to 10 levels per side and the chart shows up to 15. The cards use all the levels that arrive. In BTC/USDT, prices tell you how many Tether (USDT) units one bitcoin costs. The widget uses `$` as shorthand for USDT.
 
 ## Bids and asks
 
-### Bids (Buy Side)
+### Bids from buyers
 
-**Bids** are prices at which traders are willing to buy.
+Each **bid** says how much someone wants to buy and what they’re willing to pay.
 
 > "Buy 0.5 BTC at 93,000 USDT"
 
-The **best bid** is the highest buy price currently in the book.
+The highest price any buyer is offering is the **best bid**. It’s the first price a seller can trade at immediately, up to the quantity available there.
 
-### Asks (Sell Side)
+### Asks from sellers
 
-**Asks** are prices at which traders are willing to sell.
+Each **ask** says how much someone wants to sell and the price they’ll accept.
 
 > "Sell 0.3 BTC at 93,050 USDT"
 
-The **best ask** is the lowest sell price currently in the book.
-
-Together, best bid and best ask define the **top of book**.
+The lowest price a seller will accept is the **best ask**. These two prices are the **top of the book**.
 
 ---
 
-## Read the displayed volume and spread
+## Read the spread and depth
 
-### Order Imbalance
+### Spread
 
-**Order imbalance** compares visible buy and sell volume. Here it covers only the top 20 levels per side on Binance.
+The **spread** is the gap between the best ask and the best bid.
 
-Several orders can contribute to the same level, and displayed orders can change or disappear between updates. Imbalance describes relative size at that instant. A price forecast would need evidence beyond that ratio.
+> Spread = Best Ask − Best Bid
 
-#### Where Does Volume Come From?
+Between a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. A narrow spread leaves less of a price gap for an immediate trade to cross. How much can trade at either price depends on the amount waiting there.
 
-Here is a synthetic two-level JSON snapshot for a hypothetical BASE/USDT pair. Each level lists its price in USDT followed by its quantity in BASE.
+### Market depth
+
+Each bar shows the exchange’s total for the orders at one price. A long bar just below the best bid shows plenty of buying interest there at this moment. That tells you where a sell order could find buyers after it uses up the best bid.
+
+## Compare the size of the two sides
+
+### Order imbalance
+
+Add up the amounts at the prices in the feed and you can see which side of the book has more waiting. **Order imbalance** expresses that difference as a share of the total. It describes the orders visible in this snapshot. A large order can disappear with a cancellation before the next trade takes place.
+
+#### Where the quantities come from
+
+Here’s a small example for a made-up asset called BASE. Each pair of numbers gives a price in USDT followed by the amount of BASE waiting at that price.
 
 ```json
 {
@@ -1236,9 +1232,9 @@ Here is a synthetic two-level JSON snapshot for a hypothetical BASE/USDT pair. E
 }
 ```
 
-The first bid level contains 1,500 BASE units at 2.35 USDT per BASE. The first ask level contains 1,200 BASE units at 2.36 USDT per BASE. Binance’s [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade) distinguishes quantity in the base asset from spending in the quote asset.
+The first bid level has buyers waiting for 1,500 units of BASE at 2.35 USDT each. At the first ask level, sellers are offering 1,200 units at 2.36 USDT each. The asset being traded is the **base asset**. Its price is given in the **quote asset**, USDT here. See Binance’s [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade).
 
-Add the sizes on each side to get its total volume.
+Add the quantities on each side to see how much BASE is waiting to trade.
 
 - **2,300 BASE** on the bid side (1,500 + 800)
 - **1,800 BASE** on the ask side (1,200 + 600)
@@ -1248,7 +1244,7 @@ const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
 const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 ```
 
-#### How Imbalance Is Calculated
+#### Turn the quantities into a ratio
 
 > **Order Imbalance** = (Bid Volume − Ask Volume) ÷ (Bid Volume + Ask Volume)
 
@@ -1256,7 +1252,7 @@ const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
 ```
 
-The ratio ranges from -1 to +1 when either side has volume. When both sides are empty, the ratio is undefined and the inline card shows zero as a placeholder.
+The ratio runs from -1 when all the volume is on the sell side to +1 when it’s all on the buy side. If both sides are empty, the calculation would divide by zero. In that case the card in this section shows zero as a placeholder.
 
 | Result | What It Means |
 |--------|---------------|
@@ -1266,55 +1262,21 @@ The ratio ranges from -1 to +1 when either side has volume. When both sides are 
 | **-0.5** | Ask volume is three times bid volume |
 | **-1** | Ask volume only |
 
-#### A Simple Example
+#### What the ratio tells you
 
-Using the numbers above (bids = 2,300, asks = 1,800):
+In the example, buyers are waiting for 2,300 BASE and sellers are offering 1,800. The last number below is rounded to two decimal places.
 
 $$\frac{2300 - 1800}{2300 + 1800} = \frac{500}{4100} = 0.12$$
 
-Rounded to two decimal places, the imbalance is **+0.12**. In the live card’s percentage format, the unrounded ratio would display as **12.20%**. Bid volume exceeds ask volume in these displayed levels.
+The card would show **12.20%** using the unrounded ratio. The positive number means there’s more BASE waiting to be bought than sold across the prices in the snapshot.
 
----
+## How waiting orders turn into trades
 
-### Spread
+Say the lowest ask is still 93,050 USDT. A **market buy** starts with the sellers at that price. If their orders cover only part of the requested amount, the trade can continue at the next price up. A market sell starts with the highest bid and can work its way down.
 
-The **spread** is the gap between the best ask and the best bid:
+A **limit buy** sets a ceiling on what the buyer will pay. An order to buy at 93,000 USDT or less can trade if a seller is asking that price or below. With the lowest ask still at 93,050, it can wait in the book if the buyer’s instructions allow it.
 
-> Spread = Best Ask − Best Bid
-
-The live value above shows the current spread for the selected trading pair.
-
-A narrow spread puts the best available buying and selling prices close together. A wider spread increases the gap an immediate trade must cross. Liquidity also depends on how much size is available at those prices and farther into the book.
-
----
-
-### Market Depth
-
-The colored bars aggregate **volume at each price level**. Longer bars mean more resting size at that price.
-
-Depth shows where displayed size is concentrated and which price levels an immediate order may consume. This partial view cannot account for orders beyond the displayed levels or changes before execution.
-
----
-
-## How Trades Execute
-
-A buy can execute when its price condition allows it to match an available sell. A sell follows the same rule against available buys.
-
-Two basic order types:
-
-1. **Market order**  
-   - “Buy now, whatever the best available price is.”  
-   - Attempts to match against available prices on the opposite side; the price is not guaranteed.
-   - Consumes liquidity.
-
-2. **Limit order**  
-   - “Buy at 93,000 or better (lower).”  
-   - Can execute immediately if it crosses an available price.
-   - An unfilled portion supplies resting liquidity only if the order’s conditions allow it.
-
-When a market buy arrives, it lifts the lowest ask.  
-When a market sell arrives, it hits the highest bid.  
-A large order may consume several price levels and receive several execution prices. A **partial fill** means only part of the requested quantity executed. Binance’s [time-in-force and order-status definitions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce) distinguish orders that may rest until cancelled (GTC), those that cancel an unfilled remainder immediately (IOC), and those requiring a complete immediate fill (FOK). Orders can expire after a partial fill; visible liquidity can also change before execution.
+When only part of an order trades, that’s a **partial fill**. The order’s instructions say what to do with the rest. A good-till-cancelled order can leave it waiting in the book. An immediate-or-cancel order takes what’s available now and drops the rest. A fill-or-kill order expires if the full amount can’t trade straight away. See Binance’s [order instructions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce).
 
 ---
 
