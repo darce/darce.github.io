@@ -77,8 +77,6 @@
     }
 }
 
-// Intervals climb with distance: heading to description, description to cards,
-// then group to group. The largest gap is the one between groups.
 .group {
     margin-block: 0 $s-x-large;
     min-width: 0;
@@ -91,6 +89,53 @@
             outline: $s solid currentColor;
             outline-offset: $s-small;
         }
+    }
+}
+
+.studyList {
+    max-width: 65ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.studyLink {
+    display: block;
+    min-block-size: $s-large;
+    padding-block: $s-medium;
+    border-block-end: $s-line solid;
+    overflow-wrap: anywhere;
+
+    &:focus-visible {
+        outline: $s solid currentColor;
+        outline-offset: $s-small;
+    }
+
+    @include themeComponent($themes) {
+        color: t('link');
+        border-block-end-color: t('text');
+
+        &:hover {
+            border-block-end-color: t('border');
+        }
+    }
+}
+
+.studyTitle {
+    margin: 0;
+    line-height: $type-lh-h3;
+    text-decoration: underline;
+    text-decoration-thickness: $s-line;
+    text-underline-offset: $s;
+}
+
+.studySubtitle {
+    margin: $s-small 0 0;
+    font-size: $type-caption;
+    line-height: $type-lh-caption;
+
+    @include themeComponent($themes) {
+        color: t('text');
     }
 }
 

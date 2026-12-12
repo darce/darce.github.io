@@ -6,13 +6,16 @@ import { getMdxContent, getMdxIndexContent } from '../lib/getMdxContent'
 import { SITE_URL, SITE_NAME } from '../lib/seo'
 
 const PrivacyPage: NextPageWithLayout = () => {
+    const description = 'Privacy policy for darce.xyz'
+
     return (
         <div className="singleColumn">
             <Head>
                 <title>Privacy — {SITE_NAME}</title>
-                <meta name="description" content="Privacy policy for darce.xyz" />
-                <meta property="og:title" content={`Privacy — ${SITE_NAME}`} />
-                <meta property="og:url" content={`${SITE_URL}/privacy/`} />
+                <meta key="description" name="description" content={description} />
+                <meta key="og:title" property="og:title" content={`Privacy — ${SITE_NAME}`} />
+                <meta key="og:description" property="og:description" content={description} />
+                <meta key="og:url" property="og:url" content={`${SITE_URL}/privacy/`} />
             </Head>
 
             <h2>Privacy</h2>

@@ -3,7 +3,6 @@ import Link from 'next/link'
 import ResponsiveImage from '../../common/ResponsiveImage/ResponsiveImage'
 import { ContentIndexData } from '../../../types'
 import { ContentSection, buildItemPath } from '../../../lib/routes'
-import { formatResearchBadge } from '../../../lib/researchEvidenceLabels'
 import styles from './SectionCards.module.scss'
 
 interface SectionCardsProps {
@@ -62,24 +61,19 @@ const SectionCards: React.FC<SectionCardsProps> = ({ section, items, className, 
                                     )}
                                 </div>
                                 <div className={styles.cardBody}>
-                                    {item.metaData.type && (
+                                    {section !== 'research' && item.metaData.type && (
                                         <p className={styles.cardBadges}>
-                                            <span className={styles.badge}>
-                                                {section === 'research'
-                                                    ? formatResearchBadge('type', item.metaData.type)
-                                                    : item.metaData.type}
-                                            </span>
+                                            <span className={styles.badge}>{item.metaData.type}</span>
                                             {item.metaData.status && (
                                                 <span className={`${styles.badge} ${styles.badgeStatus}`}>
-                                                    {section === 'research'
-                                                        ? formatResearchBadge('status', item.metaData.status)
-                                                        : item.metaData.status}
+                                                    {item.metaData.status}
                                                 </span>
                                             )}
                                         </p>
                                     )}
                                     <CardHeading className={styles.cardTitle}>{item.metaData.title}</CardHeading>
                                     <p className={styles.cardSubtitle}>{item.metaData.subtitle}</p>
+                                    {thumb?.credit && <p className={styles.cardCredit}>{thumb.credit}</p>}
                                 </div>
                             </article>
                         </Link>

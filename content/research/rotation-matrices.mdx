@@ -26,9 +26,7 @@ tags:
 
 <Cube />
 
-Move your mouse over the cube to rotate it. Each of its eight vertices is a `div`; TypeScript computes the rotated coordinates and CSS transforms position the dots.
-
-The DOM rendering is a deliberate constraint that keeps the calculation visible, from matrix multiplication to motion on screen.
+Move your mouse over the cube to rotate it. Each vertex is a `div`. TypeScript computes its rotated coordinates and a CSS transform positions the dot.
 
 </section>
 
@@ -36,11 +34,9 @@ The DOM rendering is a deliberate constraint that keeps the calculation visible,
 
 ## Rotate eight points
 
-A cube has eight vertices. Each vertex is a point in space: $(x, y, z)$.
+A cube has eight vertices, each with coordinates $(x, y, z)$.
 
-To rotate the cube, we need new coordinates for every vertex—coordinates that place each point in its rotated position.
-
-Rotation matrices perform that transformation. In this demo, the math is done directly in TypeScript and the result is pushed into CSS transforms.
+A rotation matrix gives each vertex its new coordinates.
 
 </section>
 
@@ -147,7 +143,7 @@ The result $(x', y', z')$ is the rotated position. Do that for every vertex and 
     caption="Apply R to every corner. Same L, turned by θ. Ghost is before, coral is after."
 />
 
-In this demo, that math is done in plain TypeScript:
+In TypeScript, each row of the matrix gives one output coordinate.
 ```typescript
 const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
     const result: number[][] = []
@@ -245,7 +241,7 @@ export const transformPoints = (
 
 ## From 3D to Screen
 
-After rotation the cube is still in 3D. The screen is 2D.
+After rotation, project each vertex from 3D space onto the screen.
 
 A ray from the eye through the screen hits the point. Where it crosses the screen is what you draw.
 
@@ -318,9 +314,7 @@ React manages the vertices as state. When mouse movement triggers a recalculatio
 ))}
 ```
 
-The browser handles the actual positioning. We compute the math; CSS does the rendering.
-
-The browser decides how to composite the transformed elements. This experiment makes the coordinate calculation inspectable; it supplies no GPU-performance measurement or production-rendering comparison.
+The browser handles compositing. Rendering each vertex as a DOM node keeps the coordinate math inspectable from TypeScript to screen.
 
 </section>
 
@@ -328,7 +322,7 @@ The browser decides how to composite the transformed elements. This experiment m
 
 ## The complete code
 
-This reference puts the transformation steps together so they can be read without moving between sections. It is a simplified equivalent of `lib/matrixTransformations.ts`, whose multiplication routine handles matrix dimensions explicitly. Despite its name, `scaleXYZ` scales only $x$ and $y$; $z$ is left unchanged. The final JSX fragment belongs inside the React component, where `vertices`, `styles`, and `center` are supplied. The fragment and functions are not a standalone application.
+This listing mirrors `lib/matrixTransformations.ts` with a multiplication routine specific to three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged. The final JSX fragment uses `vertices`, `styles`, and `center` from the React component.
 
 ```typescript
 interface Vertex {

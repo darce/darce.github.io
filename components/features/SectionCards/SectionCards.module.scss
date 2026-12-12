@@ -90,6 +90,17 @@
     }
 }
 
+.cardCredit {
+    margin: $s-small 0 0 0;
+    font-size: 0.75rem;
+    line-height: $type-lh-caption;
+    font-variation-settings: 'wght' 300;
+
+    @include themeComponent($themes) {
+        color: t('text');
+    }
+}
+
 .cardBadges {
     margin: 0 0 $s-small 0;
     display: flex;

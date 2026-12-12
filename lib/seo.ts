@@ -2,7 +2,7 @@ import siteMeta from './siteMeta.json'
 
 export const SITE_URL = 'https://darce.xyz'
 export const SITE_NAME = 'Daniel Arcé'
-export const SITE_TITLE = 'Daniel Arcé — Senior Front-End Developer & Design Technologist'
+export const SITE_TITLE = 'Daniel Arcé — Software & Interfaces for Media and Archives'
 export const SITE_DESCRIPTION = siteMeta.description
 
 export const personJsonLd = {
@@ -10,11 +10,13 @@ export const personJsonLd = {
     '@type': 'Person',
     name: 'Daniel Arcé',
     url: SITE_URL,
-    jobTitle: 'Senior Front-End Developer & Design Technologist',
+    jobTitle: 'Software & Interface Engineer',
     description: SITE_DESCRIPTION,
     email: 'mailto:daniel.arce@gmail.com',
     sameAs: [
         'https://github.com/darce',
+        'https://meanbias.com',
+        'https://www.linkedin.com/in/danarce/',
     ],
     knowsAbout: [
         'Interaction design',

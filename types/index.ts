@@ -9,6 +9,7 @@ export interface MetaImage {
     src: string
     alt: string
     caption?: string
+    credit?: string
     position?: string
     scale?: number
 }

@@ -71,6 +71,8 @@ const asMetaImage = (value: unknown): MetaData['thumbnail'] => {
     const result: NonNullable<MetaData['thumbnail']> = { src, alt: asOptionalString(value.alt) ?? '' }
     const caption = asOptionalString(value.caption)
     if (caption) result.caption = caption
+    const credit = asOptionalString(value.credit)
+    if (credit) result.credit = credit
     const position = asOptionalString(value.position)
     if (position) result.position = position
     const scale = asOptionalNumber(value.scale)

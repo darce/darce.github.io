@@ -36,7 +36,7 @@ const AboutPage: NextPageWithLayout<AboutPageProps> = ({ aboutData }) => {
     const aboutContent = aboutData[0]
     const headShotObj = aboutContent.metaData.images ? aboutContent.metaData.images[0] : null
 
-    const aboutPageDescription = 'About Daniel Arcé — Senior Front-End Developer & Design Technologist in Toronto, building production interfaces and working prototypes.'
+    const aboutPageDescription = 'About Daniel Arcé — Software and interfaces for media, photography, and archives. Based in Toronto, working with teams in New York.'
 
     const mdxComponents = useMemo(() => ({
         Intro: ({ children }: { children?: ReactNode }) => (
@@ -51,10 +51,10 @@ const AboutPage: NextPageWithLayout<AboutPageProps> = ({ aboutData }) => {
         <div className={`aboutPage ${styles.about}`}>
             <Head>
                 <title>About — {SITE_NAME}</title>
-                <meta name="description" content={aboutPageDescription} />
-                <meta property="og:title" content={`About — ${SITE_NAME}`} />
-                <meta property="og:description" content={aboutPageDescription} />
-                <meta property="og:url" content={`${SITE_URL}/about/`} />
+                <meta key="description" name="description" content={aboutPageDescription} />
+                <meta key="og:title" property="og:title" content={`About — ${SITE_NAME}`} />
+                <meta key="og:description" property="og:description" content={aboutPageDescription} />
+                <meta key="og:url" property="og:url" content={`${SITE_URL}/about/`} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

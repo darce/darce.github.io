@@ -65,10 +65,10 @@ const SectionPage: NextPageWithLayout<SectionPageProps> = ({ section, selectedIt
         <>
             <Head>
                 <title>{pageTitle}</title>
-                <meta name="description" content={pageDescription} />
-                <meta property="og:title" content={pageTitle} />
-                <meta property="og:description" content={pageDescription} />
-                <meta property="og:url" content={pageUrl} />
+                <meta key="description" name="description" content={pageDescription} />
+                <meta key="og:title" property="og:title" content={pageTitle} />
+                <meta key="og:description" property="og:description" content={pageDescription} />
+                <meta key="og:url" property="og:url" content={pageUrl} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkJsonLd) }}

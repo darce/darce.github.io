@@ -12,14 +12,24 @@ import styles from '../styles/landingPage.module.scss'
 export const FEATURED_SLUGS = ['photoshelter', 'msnbc', 'visual-search-workbench', 'altcontext']
 
 export const FEATURED_METRICS: Record<string, string> = {
-    photoshelter: 'Production accessibility work: custom keyboard navigation across Web Components and Shadow DOM, audit remediation, and mentoring four developers. A workflow prototype informed Smart Galleries.',
-    msnbc: 'I proposed and prototyped collapsible panels around continuous video playback, then helped deliver the AngularJS interface with the internal team and vendors.',
-    'visual-search-workbench': 'Start with words or a picture, choose a promising image, and follow it through a similarity map and linked grid. Released for macOS, with on-device processing.',
-    altcontext: 'Draft image descriptions from the photograph, face suggestions, and page context. The editor reviews the identity and wording before applying stored text in WordPress. In development.',
+    photoshelter: 'The browser’s default focus handling broke down across nested Polymer Web Components. I rebuilt keyboard navigation across Shadow DOM and mentored four developers while leading the WCAG 2.1 remediation. An earlier React workflow prototype I built helped shape Smart Galleries.',
+    msnbc: 'The live broadcast needed to keep playing when readers opened coverage or comments. I proposed and prototyped collapsible panels for that layout, then helped ship the AngularJS interface with MSNBC’s team and outside vendors.',
+    'visual-search-workbench': 'Search a photo folder by resemblance, starting with a phrase or a photograph. Follow related images through a similarity map and linked grid. The SwiftUI app processes the photos on your Mac.',
+    altcontext: 'When a publisher needs to name someone in alt text, the editor checks suggested matches from the site’s own roster. AltContext drafts from the photograph and page copy, using the names the editor confirms. The editor reviews the wording before saving it in WordPress.',
 }
 
 const FEATURED_TITLES: Record<string, string> = {
-    msnbc: 'MSNBC: Continuous Video Playback',
+    photoshelter: 'PhotoShelter',
+    msnbc: 'MSNBC',
+    'visual-search-workbench': 'Visual Search Workbench',
+    altcontext: 'AltContext',
+}
+
+const FEATURED_LABELS: Record<string, string> = {
+    photoshelter: 'Accessibility & Prototyping',
+    msnbc: 'Live Video & Front-End',
+    'visual-search-workbench': 'macOS · On-Device',
+    altcontext: 'WordPress · In Development',
 }
 
 const isStillImage = (src: string): boolean => !/\.gif$/i.test(src)
@@ -43,10 +53,10 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
         <>
             <Head>
                 <title>{SITE_TITLE}</title>
-                <meta name="description" content={SITE_DESCRIPTION} />
-                <meta property="og:title" content={SITE_TITLE} />
-                <meta property="og:description" content={SITE_DESCRIPTION} />
-                <meta property="og:url" content={SITE_URL} />
+                <meta key="description" name="description" content={SITE_DESCRIPTION} />
+                <meta key="og:title" property="og:title" content={SITE_TITLE} />
+                <meta key="og:description" property="og:description" content={SITE_DESCRIPTION} />
+                <meta key="og:url" property="og:url" content={SITE_URL} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -75,7 +85,14 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
                         </figure>
                         <div className={styles.heroText}>
                             <p className={styles.positioning}>
-                                I build accessible interfaces and working prototypes. My work spans media products, photo archives, and tools for finding and describing images. At PhotoShelter and MSNBC, I carried interaction decisions into production code.
+                                I build web interfaces and desktop software for newsrooms and archives, often around
+                                photographs. I use working prototypes to see where an interface gets in the way.
+                                Before working independently, I spent years shipping front ends at PhotoShelter and
+                                MSNBC. I rebuilt keyboard navigation across nested Shadow DOM and helped build a
+                                layout that kept live video playing while readers browsed.
+                            </p>
+                            <p className={styles.studioNote}>
+                                Independent software and art projects live under <a href="https://meanbias.com">Mean Bias</a>.
                             </p>
                             <a className={styles.cta} href="mailto:daniel.arce@gmail.com">
                                 <span className={styles.ctaInner}>Get in touch</span>
@@ -117,7 +134,9 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
                                                     <h3 className={styles.projectTitle}>
                                                         {FEATURED_TITLES[project.slug] ?? project.metaData.title}
                                                     </h3>
-                                                    <p className={styles.projectMeta}>{project.metaData.subtitle}</p>
+                                                    <p className={styles.projectMeta}>
+                                                        {FEATURED_LABELS[project.slug] ?? project.metaData.subtitle}
+                                                    </p>
                                                     <p className={styles.projectDesc}>{FEATURED_METRICS[project.slug]}</p>
                                                 </div>
                                             </div>

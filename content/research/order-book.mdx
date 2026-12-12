@@ -29,13 +29,13 @@ tags:
 
 <section>
 
-## What is an Order Book?
+## Read the live book
 
-In a marketplace, some market participants want to **buy**, and others want to **sell**. An order book records resting buy and sell orders, grouped by price.
+An order book groups resting bids and asks by price.
 
-Below, the demo attempts to connect to Binance’s partial depth stream through a **WebSocket**, a persistent connection that lets the exchange push updates. It requests 20 price levels on each side at 100 ms intervals, as specified in the [partial-depth stream documentation](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). The table displays 10 levels per side, the depth chart displays 15, and metrics use the received 20. Connection failure or unavailable data prevents a current reading.
+The demo requests 20 price levels per side at 100 ms intervals over Binance’s [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). The table shows up to 10 levels per side, the chart shows up to 15, and the metrics use all levels received. Current readings depend on a live connection.
 
-For BTC/USDT, **BTC** (bitcoin) is the base asset being bought or sold; **USDT** (Tether) is the quote asset in which its price is stated. Prices are USDT per BTC, not US dollars. The demo’s dollar-sign price labels are a display shorthand, not a currency conversion.
+BTC/USDT quotes bitcoin in Tether (USDT). The widget uses `$` as shorthand for USDT.
 
 <OrderBook />
 
@@ -51,7 +51,7 @@ For BTC/USDT, **BTC** (bitcoin) is the base asset being bought or sold; **USDT**
 
 > "Buy 0.5 BTC at 93,000 USDT"
 
-The **best bid** is the highest buy price currently in the book. It defines the top of the bid side.
+The **best bid** is the highest buy price currently in the book.
 
 ### Asks (Sell Side)
 <BestAsk />
@@ -59,7 +59,7 @@ The **best bid** is the highest buy price currently in the book. It defines the 
 
 > "Sell 0.3 BTC at 93,050 USDT"
 
-The **best ask** is the lowest sell price currently in the book. It defines the top of the ask side.
+The **best ask** is the lowest sell price currently in the book.
 
 Together, best bid and best ask define the **top of book**.
 
@@ -73,15 +73,13 @@ Together, best bid and best ask define the **top of book**.
 
 ### Order Imbalance
 <OrderImbalance />
-**Order imbalance** compares visible buy and sell volume. In this demo, it reflects the top 20 levels of the book, not the full market.
+**Order imbalance** compares visible buy and sell volume. Here it covers only the top 20 levels per side on Binance.
 
-Displayed volume does not tell us how many traders placed the orders or whether those orders will remain. Imbalance alone does not predict the next price.
+Several orders can contribute to the same level, and displayed orders can change or disappear between updates. Imbalance describes relative size at that instant. A price forecast would need evidence beyond that ratio.
 
 #### Where Does Volume Come From?
 
-Every order in the book has a **size**, how many units someone wants to buy or sell at that price.
-
-Here is an invented two-level example in **JSON**, a text format for structured data. For a hypothetical BASE/USDT pair, each inner pair contains price (USDT per BASE), then quantity (BASE units). These numbers are not a BTC snapshot:
+Here is a synthetic two-level JSON snapshot for a hypothetical BASE/USDT pair. Each level lists its price in USDT followed by its quantity in BASE.
 
 ```json
 {
@@ -90,12 +88,12 @@ Here is an invented two-level example in **JSON**, a text format for structured 
 }
 ```
 
-The first bid level contains 1,500 BASE units at 2.35 USDT per BASE; the first ask level contains 1,200 BASE units at 2.36 USDT per BASE. Quantity is measured in the base asset, as distinguished from quote-asset spending in Binance’s [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade). Each level can aggregate several orders.
+The first bid level contains 1,500 BASE units at 2.35 USDT per BASE. The first ask level contains 1,200 BASE units at 2.36 USDT per BASE. Binance’s [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade) distinguishes quantity in the base asset from spending in the quote asset.
 
-**Total volume** is just adding up all the sizes on each side:
+Add the sizes on each side to get its total volume.
 
-- Bids: 1,500 + 800 = **2,300 total**
-- Asks: 1,200 + 600 = **1,800 total**
+- **2,300 BASE** on the bid side (1,500 + 800)
+- **1,800 BASE** on the ask side (1,200 + 600)
 
 ```typescript
 const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
@@ -104,23 +102,19 @@ const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 
 #### How Imbalance Is Calculated
 
-The formula compares how much is on each side:
-
 > **Order Imbalance** = (Bid Volume − Ask Volume) ÷ (Bid Volume + Ask Volume)
-
-Subtract ask volume from bid volume, then divide by their combined volume.
 
 ```typescript
 const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
 ```
 
-For nonzero combined volume, the result lies between -1 and +1. If both sides are empty, the ratio is undefined. The inline card currently substitutes zero for an undefined ratio; that empty-data placeholder must not be interpreted as evidence of a balanced market.
+The ratio ranges from -1 to +1 when either side has volume. When both sides are empty, the ratio is undefined and the inline card shows zero as a placeholder.
 
 | Result | What It Means |
 |--------|---------------|
 | **+1** | Bid volume only |
 | **+0.5** | Bid volume is three times ask volume |
-| **0** | Equal bid and ask volume |
+| **0** | Equal, nonzero volume on both sides |
 | **-0.5** | Ask volume is three times bid volume |
 | **-1** | Ask volume only |
 
@@ -162,7 +156,7 @@ Depth shows where displayed size is concentrated and which price levels an immed
 
 ## How Trades Execute
 
-A buy can execute when its price condition permits matching an available sell, and conversely for a sell. The following is a simplified execution model; the displayed depth is neither a trade instruction nor a guarantee of execution.
+A buy can execute when its price condition allows it to match an available sell. A sell follows the same rule against available buys.
 
 Two basic order types:
 
@@ -182,7 +176,7 @@ A large order may consume several price levels and receive several execution pri
 
 ---
 
-*Data streamed from [Binance's public WebSocket API](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams). This page is not affiliated with or endorsed by Binance.*
+*Data streamed from [Binance's public WebSocket API](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams).*
 
 </section>
 

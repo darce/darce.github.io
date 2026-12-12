@@ -10,6 +10,7 @@ const metaImageSchema = z.object({
     src: z.string().min(1),
     alt: z.string().default(''),
     caption: z.string().optional(),
+    credit: z.string().trim().min(1).optional(),
     position: z.string().optional(),
     scale: z.number().positive().optional(),
 })

@@ -9,10 +9,37 @@ import { allContentFiles, articles } from '../support/content'
 import { buildItemPath } from '../../lib/routes'
 
 const { stripMdxComponents } = createRequire(import.meta.url)('../../scripts/lib/strip-mdx-components.js') as { stripMdxComponents: (content: string) => string }
+const { absolutizeLocalLinks } = createRequire(import.meta.url)('../../scripts/generate-llm-content.js') as { absolutizeLocalLinks: (content: string, siteUrl?: string) => string }
 const full = fs.readFileSync(path.join(process.cwd(), 'public/llms-full.txt'), 'utf8')
 const index = fs.readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8')
 
 describe('generated text exports reflect the current source inventory', () => {
+    it('absolutizes local links and images while preserving code and other URLs', () => {
+        const source = [
+            '[PhotoShelter](/projects/photoshelter/ "Portfolio")',
+            '![Diagram](/images/research/memory-loop.svg?v=2)',
+            '[Places](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time)',
+            '[External](https://example.com/path)',
+            '[Protocol relative](//example.com/path)',
+            '`[Inline](/inline/)`',
+            '```md\n[Fenced](/fenced/)\n```',
+            '~~~md\n![Fenced image](/image.svg)\n~~~',
+        ].join('\n')
+        expect(absolutizeLocalLinks(source, 'https://darce.xyz/')).toBe([
+            '[PhotoShelter](https://darce.xyz/projects/photoshelter/ "Portfolio")',
+            '![Diagram](https://darce.xyz/images/research/memory-loop.svg?v=2)',
+            '[Places](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time)',
+            '[External](https://example.com/path)',
+            '[Protocol relative](//example.com/path)',
+            '`[Inline](/inline/)`',
+            '```md\n[Fenced](/fenced/)\n```',
+            '~~~md\n![Fenced image](/image.svg)\n~~~',
+        ].join('\n'))
+    })
+    it('contains no local destinations outside code', () => {
+        const fullWithoutCode = full.replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*$/gm, '').replace(/`[^`\n]+`/g, '')
+        expect(fullWithoutCode).not.toMatch(/\]\(\/(?!\/)/)
+    })
     it('unwraps nested layout containers and preserves literal HTML examples', () => {
         const example = '```html\n<div>Example markup</div>\n```'
         const source = '<section>\n<div data-flow-row="query">\n<div>Inspect the photograph.</div>\nFollow the diagram.\n</div>\n</section>\n\n' + example
@@ -39,19 +66,23 @@ describe('generated text exports reflect the current source inventory', () => {
     })
     it.each(articles)('$section/$slug retains its metadata, body, technical examples, and diagram alternatives', ({ file, section, slug }) => {
         const { data, content } = matter(fs.readFileSync(file, 'utf8'))
-        expect(index).toContain(buildItemPath(section, slug) + '/')
+        expect(index).toContain(`https://darce.xyz${buildItemPath(section, slug)}/`)
         expect(index).toContain(data.description ?? data.title)
         expect(full).toContain(`### ${data.title}`)
         expect(full).toContain(data.subtitle)
         if (data.details) expect(full).toContain(data.details)
-        expect(full).toContain(stripMdxComponents(content).trim())
+        expect(full).toContain(absolutizeLocalLinks(stripMdxComponents(content), 'https://darce.xyz').trim())
         const evidence = [...(content.match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
         for (const block of evidence) expect(full).toContain(block)
+    })
+    it('links to the full export and studio', () => {
+        expect(index).toContain('https://darce.xyz/llms-full.txt')
+        expect(index).toContain('https://meanbias.com')
     })
     it('retains the About body rather than only its wrapper or an arbitrary character count', () => {
         const about = allContentFiles.find(file => path.basename(path.dirname(file)) === 'about')!
         const { content } = matter(fs.readFileSync(about, 'utf8'))
-        expect(full).toContain(stripMdxComponents(content).trim())
+        expect(full).toContain(absolutizeLocalLinks(stripMdxComponents(content), 'https://darce.xyz').trim())
         expect(full).not.toMatch(/<\/?(?:AsciiScreen|Intro|AboutCard|PullQuote)\b/)
     })
 })

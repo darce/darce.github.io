@@ -2,16 +2,16 @@
 index: 3
 articleLayout: flow
 year: 2026
-title: Project Memory Outside the Conversation
-subtitle: The record, retrieval layer, and context packet behind WorkBay
+title: The Record Outlives the Chat
+subtitle: Storing architectural decisions and review logs where a fresh session can read them
 type: method
 status: running
-description: WorkBay separates the stored project record from the retrieval layer that finds it and the context
-  packet a coding session reads.
-details: SQLite preserves decisions and evidence; exact lookup, text search, and optional semantic retrieval supply selected records to the next coding session.
+description: In WorkBay, a fresh coding session can pick up earlier decisions and review findings from a local project record.
+details: SQLite holds the evidence. Direct lookups and search supply candidates for a compact context packet.
 thumbnail:
   src: research/dec-29-1977-on-kawara.jpg
   alt: A red canvas reads “DEC. 29, 1977” in white, above a box holding a newspaper front page.
+  credit: On Kawara, DEC. 29, 1977
   caption: On Kawara, DEC. 29, 1977, “Thursday,” from the Today series, 1966–2013. Acrylic on canvas, 20.3 × 25.4 cm.
     Solomon R. Guggenheim Museum, New York. © One Million Years Foundation.
   position: center
@@ -30,9 +30,9 @@ tags:
 
 <section>
 
-A later coding session needs more than an account of what happened. It may need the reason an approach was rejected, the finding that remains unresolved, or the test result behind a completion claim. [WorkBay](/projects/workbay/) keeps that material in a project record outside the conversation.
+A fresh coding session can see which approach the repository uses. The reason I chose it may be buried in a chat the session never saw. I keep that rationale in a project record with [WorkBay](/projects/workbay/), where a later session can find it and check whether it still applies.
 
-The design has three parts: a **record**, a **retrieval layer**, and a **context packet**. The record preserves decisions and evidence. The retrieval layer finds material that may matter to the current task. The context packet gives the next session a selected portion to read.
+The **record** stores the decisions and their evidence. The **retrieval layer** finds entries that may matter to the task, and a **context packet** gives the next session a selection to read.
 
 <Diagram
     src="/images/research/memory-loop.svg?v=2"
@@ -43,7 +43,7 @@ The design has three parts: a **record**, a **retrieval layer**, and a **context
     caption="The database connects sessions: the next conversation receives a selection of recorded work without needing the earlier transcript."
 />
 
-I use this record to [examine earlier decisions](/research/interrogating-agent-memory/). Whether supplying it reduces work at comparable quality remains a [question for evaluation](/research/economics-of-agent-memory/).
+In [Five Questions for a Cold Log](/research/interrogating-agent-memory/), I use that record to check an earlier fix and trace a completion claim back to its tests.
 
 </section>
 
@@ -51,21 +51,19 @@ I use this record to [examine earlier decisions](/research/interrogating-agent-m
 
 ## The record preserves decisions and evidence
 
-In my WorkBay setup, each repository has a SQLite file at `.task-state/handoff.db`. SQLite stores the database locally without requiring a separate database server. The database contains tasks, decisions, review findings, blockers, and test records. The [project’s persistence description](https://github.com/darce/workbay#what-persists-exactly) supports this broad architecture; this article describes my setup, rather than a guarantee about every installation.
+Each repository in my WorkBay setup keeps its project record in a local SQLite file at `.task-state/handoff.db`. It holds tasks, decisions, review findings, blockers, and test records. WorkBay documents [what persists between sessions](https://github.com/darce/workbay#what-persists-exactly).
 
-Those records keep different aspects of the work distinct. A decision has a rationale. A finding has a status and a recorded resolution. A test has a command and result, with task and commit information helping connect the evidence to the work it concerns.
-
-A later session can therefore retrieve a decision as a decision. It need not reconstruct the rationale from a recap saying that planning was completed. The rationale still needs to be checked against present requirements, but the earlier reasoning is available for that check.
+A decision carries its rationale. A finding has a status and can carry a resolution. Task and commit information connect a test command and its result to the work it checked. The next session can read the relevant entry directly when it needs to reopen a decision or verify a result.
 
 </section>
 
 <section>
 
-## The retrieval layer finds material in the record
+## Choose retrieval by what you know
 
-Retrieval depends on what the session already knows. A known task or finding can be looked up directly. Known wording can be found through full-text search. A question phrased differently from the earlier record can use optional semantic retrieval.
+I look up a task or finding directly when I have its ID and use full-text search when I remember the wording. If the question uses different terms from the record, optional semantic search compares the query embedding with record embeddings to find candidates.
 
-Semantic retrieval compares numerical representations called **embeddings**. An embedding represents a piece of text as a list of numbers. Comparing these representations can bring related records into view even when their wording differs. Reimers and Gurevych’s [Sentence-BERT paper](https://arxiv.org/abs/1908.10084) demonstrates this approach for sentence similarity; it does not identify the model or establish retrieval quality in my WorkBay setup.
+Reimers and Gurevych show how to compare sentence embeddings for similarity in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
 <Diagram
     src="/images/research/memory-vector.svg?v=2"
@@ -76,23 +74,23 @@ Semantic retrieval compares numerical representations called **embeddings**. An 
     caption="The nearby rationale is a candidate to read. This simplified view shows similarity, which does not establish that the earlier constraint still applies."
 />
 
-Suppose retrieval finds the rationale for an approach rejected earlier. The session can compare the recorded constraint with the current implementation before deciding whether that rejection still holds.
+When a search turns up the reason I ruled out an approach, I check the constraint it names against the current implementation.
 
 ### Keep the index tied to the record
 
-The embeddings form an index over selected fields in the database. The design links each index entry to its source record and a text fingerprint: a value computed from the text to detect when it changes. Those records remain available independently of the index, so the index can be rebuilt without becoming the authoritative version of a decision.
+The index design links each embedding to its source row and keeps a fingerprint of the indexed text to detect edits. The source rows remain available independently, so I can rebuild the index from the project record.
 
-The related-prior-work tool is intended to return candidates for a human or agent to read. My design rule is that a candidate must never, by itself, close a finding or authorise a merge. Similarity can change which record looks worth inspecting; it cannot establish that two findings are duplicates or that either has been fixed.
+The [related-prior-work tool](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py) is meant to surface candidates for review. My rule is to check the underlying evidence before marking findings as duplicates, closing a finding, or authorising a merge.
 
-A lookup needs to distinguish an empty store from an unavailable embedding service, an incompatible index, or no candidate meeting the similarity cutoff. An empty result alone cannot prove the relevant history is absent. These are safeguards to check in the installed version. The exact [retrieval module](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py) was unavailable during this article’s source review, so its current status categories and enforcement are not verified here.
+The lookup should distinguish an empty store from a completed search with no hit meeting the similarity cutoff. If it fails, it should say whether the embedding service is unavailable or the index is incompatible. The session can then try full-text search before drawing conclusions about the record.
 
 </section>
 
 <section>
 
-## The context packet gives the session a selection
+## Give the session only the records it needs
 
-A context packet brings selected records into the current conversation. The packet must be bounded because the conversation still has finite space. Loading every past record would compete with the task the session is meant to complete.
+A context packet shares a context window with the task and the code it touches. I keep the packet small to leave room for the work itself.
 
 <Diagram
     src="/images/research/memory-layers.svg?v=2"
@@ -103,9 +101,9 @@ A context packet brings selected records into the current conversation. The pack
     caption="Read from the top down: preserve the record, choose a retrieval path, then select what the session needs. Semantic search is optional."
 />
 
-The choice of records therefore matters. In an earlier audit of my repositories, review findings accounted for roughly four fifths of embedded entries, with decision rationales making up most of the remainder. This is my unverified audit summary: no dated extract, row counts, or per-project denominator accompanies it. It describes the material I reported having available, rather than a current distribution or a target for other projects.
+In a snapshot across my repositories, review findings made up roughly four fifths of the embedded entries, with decision rationales accounting for most of the rest. What I include in a packet depends on the decision ahead. An unresolved finding that bears on the task can matter more than several notes that merely sound related.
 
-A selected record earns its place in the packet if it supplies a constraint, unresolved finding, or other evidence the next decision needs. A paragraph that merely sounds relevant can consume the same space without helping the task.
+I compare recorded packet sizes with task totals in [The Cost of Remembering](/research/economics-of-agent-memory/).
 
 </section>
 
@@ -113,9 +111,9 @@ A selected record earns its place in the packet if it supplies a constraint, unr
 
 ## Portability follows the record
 
-The structured record can be exported and read by different supported coding tools. A session in a new tool can retrieve history written by another tool without having its entire conversation. The new tool still needs its own authentication and setup, and its capabilities may differ.
+I can export the structured record and read it in another supported coding tool. The new tool starts with its own setup and authentication, and its capabilities may differ.
 
-The database stays out of version control by default because it can contain sensitive project material. Keeping the file local does not make every use of its contents private: a context packet sent to a hosted model sends that selected material to the provider. Export and model use both require attention to what the record contains.
+WorkBay keeps the database out of version control by default because it can hold sensitive project material. An export carries the records I include, and a hosted model provider receives the records I put in its context packet.
 
 <Diagram
     src="/images/research/memory-boundary.svg?v=2"
@@ -132,6 +130,6 @@ The database stays out of version control by default because it can contain sens
 
 ## Test what the record changes
 
-Reasoning that was never recorded cannot be retrieved, and useful records can still be missed. The [proposed evaluation](/research/economics-of-agent-memory/) tests the resulting question: does a session receiving selected history complete comparable work with less effort?
+A session can use only the reasoning I recorded and the records retrieval turns up. In [The Cost of Remembering](/research/economics-of-agent-memory/), I propose running matched tasks with and without a packet to see whether supplying that history reduces effort at comparable quality.
 
 </section>

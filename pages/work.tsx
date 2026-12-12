@@ -11,26 +11,17 @@ const GROUPS: GroupDefinition[] = [
     {
         id: 'work-with-teams',
         title: 'Production work with teams',
-        description: 'Front-end implementation, keyboard interaction, and prototypes carried into production with internal teams and external partners.',
         slugs: ['photoshelter', 'msnbc', 'apple'],
     },
     {
-        id: 'independent-products',
-        title: 'Independent applications',
-        description: 'Visual Search Workbench is released for macOS. AltContext is in development. I design and build their interfaces and supporting software.',
-        slugs: ['visual-search-workbench', 'altcontext'],
+        id: 'independent-tools',
+        title: 'Independent tools & applications',
+        slugs: ['visual-search-workbench', 'altcontext', 'workbay'],
     },
     {
         id: 'archives-and-exhibitions',
-        title: 'Archives and exhibitions',
-        description: 'Web and exhibition experiences built around material supplied by photographers and filmmakers.',
+        title: 'Archives & exhibitions',
         slugs: ['texting-syria', 'barbarabeirne', 'bauhausdances'],
-    },
-    {
-        id: 'development-tools',
-        title: 'Development tools',
-        description: 'WorkBay keeps coding tasks, decisions, and review evidence retrievable across sessions in my own practice.',
-        slugs: ['workbay'],
     },
 ]
 
@@ -39,8 +30,8 @@ interface WorkProps {
 }
 
 const Work: NextPageWithLayout<WorkProps> = ({ projectsData }) => {
-    const description = "Front-end development by Daniel Arcé: production interfaces, accessibility, independent image applications, archives, and exhibition experiences."
-    const groups = groupPortfolioItems(projectsData, GROUPS, {"id": "more-work", "title": "Further work", "description": "Other projects from my practice."})
+    const description = 'Production interfaces, independent macOS and WordPress tools, and archival exhibitions built around photographs, video, and editorial workflows.'
+    const groups = groupPortfolioItems(projectsData, GROUPS, { id: 'more-work', title: 'Further work' })
     const orderedItems = groups.flatMap(group => group.items)
     const itemListJsonLd = {
         '@context': 'https://schema.org',
@@ -57,16 +48,16 @@ const Work: NextPageWithLayout<WorkProps> = ({ projectsData }) => {
         <>
             <Head>
                 <title>Work — {SITE_NAME}</title>
-                <meta name="description" content={description} />
-                <meta property="og:title" content={`Work — ${SITE_NAME}`} />
-                <meta property="og:description" content={description} />
-                <meta property="og:url" content={`${SITE_URL}/work/`} />
+                <meta key="description" name="description" content={description} />
+                <meta key="og:title" property="og:title" content={`Work — ${SITE_NAME}`} />
+                <meta key="og:description" property="og:description" content={description} />
+                <meta key="og:url" property="og:url" content={`${SITE_URL}/work/`} />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
             </Head>
             <PortfolioGroups
                 section="projects"
                 title="Work"
-                description="I develop production interfaces and use working prototypes to make interaction decisions. These projects cover work with teams, independent applications, archives, and exhibition experiences."
+                description={description}
                 groups={groups}
             />
         </>

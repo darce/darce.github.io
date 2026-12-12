@@ -59,9 +59,7 @@ $project-icon: $s-x-large * 2 + $s-large;
     font-size: 1.4rem;
     line-height: 2.2rem;
     font-weight: 400;
-    // Last block before the CTA now that the support paragraph is gone, so it
-    // owns the $s-large gap that paragraph used to carry.
-    margin: 0 0 $s-large 0;
+    margin: 0 0 $s-medium;
 
     @include themeComponent($themes) {
         color: t('text');
@@ -70,6 +68,23 @@ $project-icon: $s-x-large * 2 + $s-large;
     @media (max-width: $tabletMax) {
         font-size: 1.1rem;
         line-height: 1.8rem;
+    }
+}
+
+.studioNote {
+    margin: 0 0 $s-large;
+    line-height: 1.5;
+
+    @include themeComponent($themes) {
+        color: t('text');
+    }
+
+    a {
+        text-decoration: underline;
+
+        @include themeComponent($themes) {
+            color: t('link');
+        }
     }
 }
 
