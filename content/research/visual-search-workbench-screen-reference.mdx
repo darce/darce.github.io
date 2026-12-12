@@ -1,15 +1,13 @@
 ---
 index: 2
 year: 2026
-title: 'Visual Search Workbench: Search and Exploration'
-subtitle: Follow a query into similar images, a map selection, and further exploration
+title: 'Visual Search Workbench: Interaction Reference'
+subtitle: Follow a query through similar images, the map, and the linked grid
 type: method
 status: running
 articleLayout: flow
-description: 'An interaction reference for Visual Search Workbench: begin with words or a picture, follow similar
-  images, and inspect a UMAP map selection in the image grid.'
-details: This selective interaction reference combines existing application captures with clearly labelled explanatory
-  schematics.
+description: Start with words or an image, then explore selected photographs by similarity, place, or time.
+details: Application captures and diagrams show how queries and selections move between views.
 thumbnail:
   src: work/sis-similarity-search.png
   alt: Visual Search Workbench showing Find similar results with a flower photograph as the reference image.
@@ -21,9 +19,9 @@ tags:
 - Interface Reference
 ---
 
-This reference follows a path through [Visual Search Workbench](/projects/visual-search-workbench/): give the search a starting point, make a promising picture the next query, then explore related material on the Similarity map. The selected images remain available in the grid for inspection and further use.
+In [Visual Search Workbench](/projects/visual-search-workbench/), a photograph you find in one search can become the starting point for the next. The Similarity map gives you another route to photographs you can inspect in the grid.
 
-The current downloadable release is 0.2.6. The application captures remain the existing 0.2.0 screenshots; the descriptions draw on the 0.2.3 product record. **The workflow graphics are explanatory schematics, not screenshots, exact layouts, or newly verified interface strings.** Letters stand for photographs rather than measured search results.
+These captures come from the 0.2.x series, and 0.2.10 is the current public macOS download while a broader interface rework is underway. The schematics use letters for photographs to focus on how queries and selections move between views.
 
 <section>
 
@@ -31,9 +29,9 @@ The current downloadable release is 0.2.6. The application captures remain the e
 
 <SearchWorkflow kind="entry" label="Search choices: words and a reference image are alternative query inputs. Both lead to candidate photographs in the image grid.">Schematic: two ways to start a search.</SearchWorkflow>
 
-The search uses an index of the folders you choose. The index lets the app compare their photographs while the originals remain in place. It accepts a text query or a reference image, with neither route requiring advance tagging.
+The search uses an index of the folders you choose, so the original photographs stay in place. You can search the index with words or a reference image without tagging the photographs first.
 
-A text query is useful when you can describe what you want. A reference image is useful when showing an example is easier. Both routes lead to candidates that you can inspect in the image grid.
+Describe the subject in words or use an image to show a quality that is hard to name. Both routes return candidates in the grid.
 
 </section>
 
@@ -45,9 +43,9 @@ A text query is useful when you can describe what you want. A reference image is
 
 <div data-flow-copy="short">
 
-A selected photograph opens for inspection. **Find similar** makes that photograph the reference for another search.
+Open a photograph and choose **Find similar** to use it as the next query.
 
-The new view names the reference and offers **Back to text results**, keeping the change of query visible.
+The results name the reference. Use **Back to text results** to return to the earlier query.
 
 </div>
 
@@ -73,15 +71,13 @@ The new view names the reference and offers **Back to text results**, keeping th
   side="left"
 />
 
-The **Similarity** view offers a spatial arrangement of related images. That arrangement is built with UMAP, which takes numerical image representations, identifies their neighbourhood relationships, and looks for a layout that preserves those relationships in fewer dimensions.
+The **Similarity** view uses UMAP to lay out neighbourhoods of related images on a two-dimensional map.
 
-In practical terms, UMAP turns many-number comparisons into places to browse on a screen. Those places are suggestions for exploration, not automatically named categories. The [design article](/research/visual-search-workbench-process/) explains the method and how it differs from search ranking.
+The projection can change the apparent distance between groups. The [design article](/research/visual-search-workbench-process/) explains how to read the map alongside a search ranking.
 
 <SearchWorkflow kind="selection" label="Linked views: selecting a map region containing A, B, and C shows the same photographs in the image grid. The outlined region and outlined grid items identify the same selection; other map points remain outside it.">Schematic: A, B and C stay selected in both views.</SearchWorkflow>
 
-A selected region becomes a set of photographs in the linked grid. The grid lets you inspect the images behind the marks and choose whether any is worth following.
-
-Spacing between map marks is not an exact measure of how different the photographs are. Inspect the selection in the grid to judge the images themselves.
+Select a region to see its photographs in the linked grid, where you can judge the resemblance and choose which image to follow.
 
 </section>
 
@@ -89,7 +85,7 @@ Spacing between map marks is not an exact measure of how different the photograp
 
 ## 4. Examine the selection by place or time
 
-The selected material can be examined through **Similarity**, **Places**, and **Timeline**. Each view organises the collection using different information.
+The same selection can be explored through **Similarity**, **Places**, and **Timeline**.
 
 | View | Basis of the view |
 | --- | --- |
@@ -97,9 +93,9 @@ The selected material can be examined through **Similarity**, **Places**, and **
 | Places | Recorded coordinates, explored geographically. |
 | Timeline | Dates, explored across broader or narrower periods. |
 
-Selection carries between the views, and each view retains its zoom and pan when you change tabs. The views therefore offer different routes through related material without requiring you to rebuild the view each time.
+Selection carries between the views, and each tab keeps its own zoom and pan.
 
-A place-based selection can also include photographs outside the current text results. Those photographs are listed without a search rank, keeping the geographic selection distinct from the query’s ranking.
+A selection in **Places** can include photographs outside the current text results. Those photographs appear in the grid without a search rank.
 
 </section>
 
@@ -112,9 +108,9 @@ A place-based selection can also include photographs outside the current text re
   alt="A cat image with experimental cutout layers available for inspection."
 />
 
-An individual photograph can be inspected with its available file metadata. It can also supply a subject for the experimental cutout workflow, which proposes layers with transparent backgrounds.
+Open a photograph to see its available file metadata. The experimental cutout tool can propose subject layers with transparent backgrounds.
 
-The proposed layers can be inspected and saved for use elsewhere. A recognisable subject does not guarantee a usable separation or edge, so the cutout still needs checking. This remains a secondary workflow alongside search and exploration.
+Inspect the separation and check the edges before saving a layer for use elsewhere.
 
 </section>
 
@@ -122,10 +118,8 @@ The proposed layers can be inspected and saved for use elsewhere. A recognisable
 
 ## Use the reference to review the interaction
 
-I use this reference to check whether each selection has a clear next action and a way to return to the earlier search.
+I use this sequence to check what you can do with a selection and how you get back to the earlier search. I check behaviour and layout in the running app, with text wireframes when placement needs a closer look.
 
-The diagrams separate query choices, screen changes, and selection links. They are selective explanations; the running interface still needs to be checked for behaviour and visual quality. Text wireframes remain useful for describing the arrangement of interface elements.
-
-Read [Finding a Visual Direction with UMAP](/research/visual-search-workbench-process/) for the design idea, or return to the [product page](/projects/visual-search-workbench/) for installation and release status.
+[Browsing Without Keywords](/research/visual-search-workbench-process/) follows the design from query to map to grid. For installation and release details, see the [product page](/projects/visual-search-workbench/).
 
 </section>
