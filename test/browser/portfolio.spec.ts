@@ -9,6 +9,7 @@ import { auditBrowser, changeTheme, contrastRatio, cssColor, expectMinimumHitTar
 const projects = articles.filter(article => article.section === 'projects')
 const workRoute = resolveNavPath(buildItemPath(projects[0].section, projects[0].slug))
 const drawings = articles.filter(article => /<AsciiScreen\b/.test(fs.readFileSync(article.file, 'utf8')))
+const orderedThemes = [themes.dark, themes.default]
 
 test('index spacing, navigation targets, themes, and keyboard return paths use the rendered system', async ({ page }) => {
     await page.goto(workRoute)
@@ -18,7 +19,7 @@ test('index spacing, navigation targets, themes, and keyboard return paths use t
     const token = page.viewportSize()!.width <= tokenPixels(breakpoints.tabletMax) ? spacing['s-large'] : spacing['s-x-large']
     expect(introBox!.x - mainBox!.x).toBe(tokenPixels(token))
 
-    for (const palette of Object.values(themes)) {
+    for (const palette of orderedThemes) {
         await expect.poll(() => page.getByRole('banner').getByRole('heading', { level: 1 }).evaluate(element => getComputedStyle(element).color)).toBe(await cssColor(page, palette.header))
         await expect.poll(async () => contrastRatio(
             await main.evaluate(element => getComputedStyle(element).color), await paintedBackground(main),
@@ -54,13 +55,42 @@ test('index spacing, navigation targets, themes, and keyboard return paths use t
 
 test('a chosen theme paints the page and survives a reload', async ({ page }) => {
     await page.goto('/')
+    const body = page.locator('body')
+    const scheme = page.locator('meta[name="color-scheme"]')
     const main = page.getByRole('main')
-    const initial = await paintedBackground(main)
+    const heading = page.getByRole('banner').getByRole('heading', { level: 1 })
+    const radix = page.locator('.radix-themes[data-is-root-theme="true"]')
+    await expect(body).toHaveAttribute('data-theme', 'dark')
+    await expect(themeButton(page)).toHaveAttribute('aria-label', 'Switch to light mode')
+    await expect(scheme).toHaveAttribute('content', 'dark')
+    await expect.poll(() => paintedBackground(main)).toBe(await cssColor(page, themes.dark.backgroundColor))
+
     await changeTheme(page)
-    await expect.poll(() => paintedBackground(main)).not.toBe(initial)
-    const chosen = await paintedBackground(main)
-    await page.reload()
-    await expect.poll(() => paintedBackground(main)).toBe(chosen)
+    const lightBackground = await cssColor(page, themes.default.backgroundColor)
+    const lightHeading = await cssColor(page, themes.default.header)
+    const lightRadixText = await radix.evaluate(element => getComputedStyle(element).color)
+    await expect(scheme).toHaveAttribute('content', 'light')
+    await expect.poll(() => paintedBackground(main)).toBe(lightBackground)
+
+    // Keep the app scripts pending to inspect the saved palette before hydration.
+    let releaseScripts!: () => void
+    const scriptsReady = new Promise<void>(resolve => { releaseScripts = resolve })
+    await page.route('**/_next/**/*.js', async route => {
+        await scriptsReady
+        await route.continue()
+    })
+    try {
+        await page.reload({ waitUntil: 'commit' })
+        await expect(body).toHaveAttribute('data-theme', 'light')
+        await expect(scheme).toHaveAttribute('content', 'light')
+        await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
+        await expect.poll(() => paintedBackground(main)).toBe(lightBackground)
+        await expect(heading).toHaveCSS('color', lightHeading)
+        await expect(radix).toHaveCSS('color', lightRadixText)
+    } finally {
+        releaseScripts()
+    }
+    await expect(themeButton(page)).toHaveAttribute('aria-label', 'Switch to dark mode')
 })
 
 for (const { file, slug, section } of projects) {
@@ -84,7 +114,7 @@ for (const { file, slug, section } of projects) {
             await image.scrollIntoViewIfNeeded()
             await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
         }
-        for (const palette of Object.values(themes)) {
+        for (const palette of orderedThemes) {
             const menu = page.getByRole('navigation', { name: section, exact: true, includeHidden: true })
             if (page.viewportSize()!.width > tokenPixels(breakpoints.tabletMax)) {
                 await expect(menu).toBeVisible()
@@ -122,7 +152,7 @@ for (const { section, slug, file } of drawings) {
         expect(authoredDrawings.length).toBeGreaterThan(0)
         await expect(drawings).toHaveCount(authoredDrawings.length)
         expect(await drawings.count()).toBeGreaterThan(0)
-        for (const palette of Object.values(themes)) {
+        for (const palette of orderedThemes) {
             await expect.poll(() => paintedBackground(article)).toBe(await cssColor(page, palette.backgroundColor))
             for (const [index, figure] of (await drawings.all()).entries()) {
                 expect(alternatives[index]).toMatch(/\S/)

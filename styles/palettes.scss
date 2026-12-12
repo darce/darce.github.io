@@ -1,18 +1,22 @@
 // Field + ink hierarchy from agenticlifecycle.ai (cool paper / terminal).
-// Identity accents stay darce.xyz: coral hover, royal-blue links.
+// Coral marks structure and actions. Blue is the link color.
 $paper: #e7eaef;
 $paper-raised: #f2f4f7;
 $paper-sunk: #dde1e8;
-$ink: #171920;
-$terminal: #1c1d21;
-$terminal-raised: #2c2e34;
-$terminal-sunk: #2f3137;
-$terminal-ink: #cbcdd2;
-// The coral accent now measures 3.90:1 on $paper-raised and 3.03:1 on
-// $terminal-sunk, the limiting real grounds for the site's UI strokes.
-$coral-red: #e03a50;
-$sky-blue: #6ab5db;
-$electric-ultramarine: #3c00f7;
+
+// WCAG contrast on $paper, $paper-raised, and $paper-sunk, respectively.
+$ink: #171920; // 14.56:1, 15.93:1, 13.38:1
+$electric-ultramarine: #3c00f7; // 6.87:1, 7.52:1, 6.31:1
+$coral-red: #d9253f; // 4.06:1, 4.45:1, 3.73:1 (UI strokes)
+
+$terminal: #13151a;
+$terminal-raised: #1d2028;
+$terminal-sunk: #272b36;
+
+// WCAG contrast on $terminal, $terminal-raised, and $terminal-sunk, respectively.
+$terminal-ink: #e4e7ef; // 14.76:1, 13.16:1, 11.43:1 (AAA text)
+$sky-blue: #62ccff; // 10.09:1, 9.00:1, 7.81:1 (AAA text)
+$coral-bright: #ff5270; // 5.82:1, 5.19:1, 4.5067:1 (UI strokes and AA text)
 
 $themes: (
     default: (
@@ -30,14 +34,12 @@ $themes: (
         backgroundColor: $terminal,
         surface: $terminal-raised,
         masthead: $terminal,
-        // Focus ink measures 8.53:1 on $terminal-raised and 8.17:1 on
-        // $terminal-sunk, so keyboard rings remain visible in dark mode.
         castShadow: $terminal-ink,
         inactiveBg: $terminal-sunk,
         header: $terminal-ink,
         text: $terminal-ink,
         link: $sky-blue,
-        border: $coral-red,
+        border: $coral-bright,
     ),
 );
 

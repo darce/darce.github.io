@@ -15,8 +15,9 @@ test('workflow graphics communicate choices, state changes and linked selections
         await expect(graphic.locator('svg')).toHaveAttribute('aria-hidden', 'true')
         await expect(graphic.locator('figcaption')).toContainText('Schematic')
     }
-    for (const theme of ['light', 'dark']) {
-        if (theme === 'dark') await changeTheme(page)
+    for (const theme of ['dark', 'light'] as const) {
+        if (theme === 'light') await changeTheme(page)
+        await expect(page.locator('body')).toHaveAttribute('data-theme', theme)
         await auditBrowser(page)
         for (const graphic of await graphics.all()) {
             const box = (await graphic.boundingBox())!

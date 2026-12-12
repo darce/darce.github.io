@@ -3,23 +3,50 @@
 @import 'layout.scss';
 @import 'mixins.scss';
 
+:root {
+    color-scheme: dark light;
+    accent-color: $sky-blue;
+
+    &:has(> head > meta[name='color-scheme'][content='dark'], > body[data-theme='dark']) {
+        color-scheme: dark;
+    }
+
+    &:has(> head > meta[name='color-scheme'][content='light']) {
+        color-scheme: light;
+        accent-color: $electric-ultramarine;
+    }
+}
+
 body {
-    background-color: $paper;
+    background-color: $terminal;
     text-wrap: pretty;
 }
 
 // Override Radix Theme wrapper background to match page canvas
 .radix-themes[data-is-root-theme] {
-    --color-background: #{$paper};
-}
-
-body[data-theme='dark'] .radix-themes[data-is-root-theme] {
     --color-background: #{$terminal};
 }
 
+body[data-theme='light'] {
+    background-color: $paper;
+
+    .radix-themes[data-is-root-theme] {
+        --color-background: #{$paper};
+    }
+}
 
 body[data-theme='dark'] {
     background-color: $terminal;
+}
+
+.theme--dark ::selection {
+    background-color: $coral-bright;
+    color: $terminal;
+}
+
+.theme--default ::selection {
+    background-color: $electric-ultramarine;
+    color: $paper-raised;
 }
 
 .base__palette {
