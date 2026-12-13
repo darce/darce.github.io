@@ -6,8 +6,8 @@ title: 3D Without Canvas or WebGL
 subtitle: Rotation matrices and perspective projection in TypeScript and CSS
 type: note
 status: closed
-description: A browser experiment that makes rotation matrices and perspective projection, normally abstracted by WebGL, visible using only TypeScript, DOM elements, and CSS transforms
-details: Move your mouse to rotate the cube. A hands-on study of rotation matrices and perspective projection, implemented in TypeScript and rendered with CSS transforms.
+description: Eight HTML squares look like a spinning cube when each one moves to the screen position of a corner.
+details: Move your mouse or scroll on a small screen to see how TypeScript and CSS put the cube’s corners in motion.
 links:
 - url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/
   label: Modern Robotics — rotation matrices
@@ -26,7 +26,7 @@ tags:
 
 <Cube />
 
-Move your mouse over the cube to rotate it. Each vertex is a `div`. TypeScript computes its rotated coordinates and a CSS transform positions the dot.
+Move your mouse to turn the cube. On a small screen, scroll. You’re looking at eight little HTML squares, one `div` for each corner. To make them look like a solid object turning, TypeScript works out where each corner goes in space and how it would look from your seat. CSS moves the square to that spot on the screen.
 
 </section>
 
@@ -34,9 +34,9 @@ Move your mouse over the cube to rotate it. Each vertex is a `div`. TypeScript c
 
 ## Rotate eight points
 
-A cube has eight vertices, each with coordinates $(x, y, z)$.
+A corner, or **vertex**, has three coordinates $(x, y, z)$. Together they tell you how far it sits from the centre along each axis.
 
-A rotation matrix gives each vertex its new coordinates.
+Give the cube a turn and each corner needs three new numbers. A **rotation matrix** is a table of numbers that works out those new coordinates from the old ones.
 
 </section>
 
@@ -44,11 +44,11 @@ A rotation matrix gives each vertex its new coordinates.
 
 ## One Axis at a Time
 
-Rotation around an axis leaves that axis unchanged. Rotating around $z$ moves points in the $xy$-plane. Rotating around $x$ moves points in the $yz$-plane.
+Picture turning a sheet of paper around a pin. The pin is the axis, and the rest of the sheet moves around it. Turn the cube around $z$ and the $z$ coordinate stays the same while $x$ and $y$ change. For a turn around $x$, the $y$ and $z$ coordinates do the moving.
 
-Angles below are in **radians**: a quarter turn is $\pi/2$. Coordinates are multiplied as column vectors, and these are active rotations: points move while the axes stay fixed. The right-hand convention determines each sign, as in Lynch and Park’s [Modern Robotics rotation-matrix explanation](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
+The axes stay put while the points move. Angles are in **radians**, so a quarter turn is $\pi/2$. Point your right thumb along the positive axis and curl your fingers to see the direction of a positive turn. That’s the right-hand rule used by Lynch and Park in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
 
-Each axis has its own matrix. In the plane perpendicular to that axis the picture is a 2D rotation: counterclockwise when $y$ points up (the math convention), clockwise when $y$ points down (the screen).
+The two diagrams show a turn around $z$ that takes positive $x$ toward positive $y$. With $y$ pointing up in the first drawing, that looks counterclockwise. A browser counts $y$ down from the top, so the same change in numbers looks clockwise on screen.
 
 <DiagramPair>
 <Diagram
@@ -72,7 +72,7 @@ Each axis has its own matrix. In the plane perpendicular to that axis the pictur
 
 ### Around X
 
-The first row is $[1, 0, 0]$. This preserves $x$:
+The first row, $[1, 0, 0]$, copies $x$. The other two rows work out how the turn changes $y$ and $z$.
 
 $$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
 
@@ -89,7 +89,7 @@ const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 ### Around Y
 
-The middle row is $[0, 1, 0]$. A rotation around the $y$-axis leaves $y$ unchanged while rotating points in the $xz$-plane:
+Turn around the $y$-axis and it’s the middle row, $[0, 1, 0]$, that copies a coordinate. Here $y$ stays put while $x$ and $z$ change.
 
 $$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
 ```typescript
@@ -105,7 +105,7 @@ const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 ### Around Z
 
-The last row is $[0, 0, 1]$. This preserves $z$:
+For a turn around $z$, the last row is $[0, 0, 1]$. It copies $z$ and lets the other rows turn the point in the $xy$-plane.
 
 $$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
 
@@ -126,17 +126,17 @@ const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 ## Applying a Rotation
 
-To rotate a vertex, multiply the matrix by its coordinates:
+Write the three starting coordinates as a column. Each row of the rotation matrix multiplies and adds those numbers to give one coordinate of the new position.
 
 $$\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}$$
 
-For example, $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$: positive $x$ turns to positive $y$. Rotation preserves length; only the later scaling and projection change the on-screen size.
+A quarter turn around $z$ gives $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point moves from one step along positive $x$ to one step along positive $y$. The superscript $T$ means the coordinates are written as a column in the multiplication above.
 
-The result $(x', y', z')$ is the rotated position. Do that for every vertex and the whole shape turns. The origin stays put.
+The result $(x', y', z')$ is the corner’s new position. Do that for every corner and the whole shape turns around its centre without changing the distance between any two corners.
 
 <Diagram
     src="/images/research/rotation-apply.svg?v=7"
-    layout="inset"
+    layout="wide"
     width={460}
     height={360}
     alt="A flat x-y plane. A dashed L sits on the x-axis; a coral L is the same figure turned by theta. The turn arc has an arrow."
@@ -164,11 +164,11 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
 
 ## Combining Rotations
 
-The cube above uses all three matrices in sequence: $R_x$, then $R_y$, then $R_z$.
+The cube’s code applies $R_x$, then $R_y$, then $R_z$. Moving the mouse or scrolling changes the first two angles. The $z$ angle stays at zero in this demo.
 
-This demo uses **column vectors** and $v' = Mv$ (matrix on the left). Composition is right-to-left: apply $R_x$, then $R_y$, then $R_z$. Rotations are **active** (they move the cube; the axes stay put) and **right-handed**: a positive angle is counterclockwise when you look along the axis toward the origin. Screens flip $y$, so the same $R_z$ looks clockwise on the page. The view step later is not a rotation — it is a projective scale.
+Each turn takes the coordinates from the last one. In the notation $v' = Mv$, the matrix goes on the left of the coordinates it acts on. Write the three turns as one product and you read it from right to left, starting with the matrix next to the coordinates.
 
-Order matters. Rotating first around $z$ then around $x$ is not the same as $x$ then $z$. Matrix multiplication is not commutative. Walk it one turn at a time:
+Try turning an L on the floor and then tipping it up. If you tip it up first and then turn it, it ends in a different pose. The drawings follow the two orders.
 
 <DiagramPair>
 <Diagram
@@ -216,7 +216,7 @@ Order matters. Rotating first around $z$ then around $x$ is not the same as $x$ 
     caption="5 · The two finals. Same turns, opposite order — not the same pose."
 />
 
-A single rotation about an arbitrary axis $\hat{u}$ is the same idea in one step: the part of $\vec{v}$ along $\hat{u}$ is fixed; the rest spins in the plane of $\theta$.
+A turn can also happen around a diagonal axis $\hat{u}$. The part of $\vec{v}$ along that axis stays fixed. The rest turns by $\theta$ in the plane perpendicular to the axis.
 
 ```typescript
 export const transformPoints = (
@@ -241,15 +241,13 @@ export const transformPoints = (
 
 ## From 3D to Screen
 
-After rotation, project each vertex from 3D space onto the screen.
+Imagine a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where it crosses the glass. That spot is where the corner goes on screen. This is **perspective projection**.
 
-A ray from the eye through the screen hits the point. Where it crosses the screen is what you draw.
+Put the screen at $z = 0$ and count positive $z$ toward the eye, which sits at $z = d$. That puts the screen $d$ units from the eye. A point at $z$ is $d - z$ units from the eye in the viewing direction. That distance is its **depth**.
 
-The gap from the eye to the screen is **eye distance** $d$ (the camera's $z$ when the plane sits at $z = 0$). The two triangles — eye to the screen hit, and eye to the point — are the same shape, so **height on screen** is a shrink of **height in space**:
+The line makes two triangles of the same shape, one reaching the screen and one reaching the point. In the drawing, the tree is behind the screen. Its image shrinks by the ratio of the shorter triangle’s depth to the longer one’s.
 
 $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
-
-Depth here is $d - z$. Farther away means a larger depth, so a smaller mark. In coordinates measured from the eye, the same horizontal construction is $B_x = A_x \cdot d / A_z$: $A_z$ then denotes eye-relative depth, rather than the demo's world-space $z$.
 
 <Diagram
     src="/images/research/rotation-perspective.svg?v=17"
@@ -260,18 +258,18 @@ Depth here is $d - z$. Farther away means a larger depth, so a smaller mark. In 
     caption="Height on screen is a shrink of height in space. Same colors as the braces."
 />
 
-The demo stores $d$ as `eyeDistance` and uses a normalized **perspective scale** $s = 1/(d - z)$. This omits the fixed numerator $d$ from the screen-plane formula above, giving a different overall scale while retaining the inverse-depth relationship. At the same eye distance, farther points land closer to the centre.
-
-The next plate keeps the physical screen-plane construction: its scale is $d/(d - z)$. The long brace runs from the eye to the near object's depth, not from the screen to the object. Dividing the drawn screen coordinates by $d$ gives the demo's normalized coordinates.
+The same fraction shrinks the horizontal coordinate. Call the point in space $A$ and its spot on the screen $B$. If you start counting depth at the eye, $A_z$ is the full depth $d - z$, the long brace below. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the projected point lands to the centre.
 
 <Diagram
     src="/images/research/rotation-f-projection.svg?v=17"
-    layout="inset"
+    layout="wide"
     width={577}
     height={452}
     alt="An eye at world z = d, a screen at world z = 0, and two same-size coral trees behind it at negative world z. The depth axis points away from the eye. Green rays intersect the physical screen: solid rays show the larger near image, dashed rays the smaller far image. A short brace marks eye-to-screen distance d; a long brace marks the whole eye-to-near-object depth d minus z. The equation is screen-plane scale = d/(d − z). Divide screen coordinates by d for the demo’s normalized scale."
     caption="Physical screen-plane scale = d/(d − z). Solid rays = near, dashed = far. Farther away → smaller on the screen, closer to the middle. Divide screen coordinates by d to get the demo’s normalized projection."
 />
+
+The diagram shows the physical screen-plane scale, $d/(d - z)$. The demo divides those screen coordinates by $d$, giving a **perspective scale** $s = 1/(d - z)$ that keeps the same near-to-far proportions. In the code, the eye distance $d$ is `eyeDistance`.
 
 ```typescript
 const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
@@ -288,13 +286,11 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
     return result
 }
 ```
-For $d=4$, a point with $x=2$ and $z=0$ projects to $x=0.5$; at $z=2$ it projects to $x=1$. The denominator is zero at the eye plane $z=d$, not at the screen plane $z=0$. A robust renderer must clip points before they reach or cross the eye plane; this demo does not implement that clipping.
-
-Each frame, eight vertices become eight screen positions. Those positions render as the dots you see above.
+Try $d=4$ in the projection formula. A point with $x=2$ and $z=0$ lands at $x=0.5$. Move the point closer to the eye, to $z=2$, and it lands farther from the centre at $x=1$. At the eye plane $z=d$, the formula would divide by zero. This cube stays clear of that plane. A renderer for objects that can cross it clips them before projection.
 
 ### The Render Loop
 
-React manages the vertices as state. When mouse movement triggers a recalculation, the component re-renders with new coordinates:
+React stores the projected vertices. When your mouse or a scroll changes the angles, React gives each square a new CSS position relative to the centre of the demo.
 
 ```typescript
 {vertices.map((vertex, index) => (
@@ -314,7 +310,7 @@ React manages the vertices as state. When mouse movement triggers a recalculatio
 ))}
 ```
 
-The browser handles compositing. Rendering each vertex as a DOM node keeps the coordinate math inspectable from TypeScript to screen.
+The browser moves the squares with `translate3d`. You can inspect any one of them and see the coordinates that came out of the calculation.
 
 </section>
 

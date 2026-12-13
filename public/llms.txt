@@ -24,15 +24,14 @@
 ## Research
 - https://darce.xyz/research/visual-search-workbench-process/ — Follow a visual lead through a photo archive by turning a promising image into the next query.
 - https://darce.xyz/research/visual-search-workbench-screen-reference/ — Start with words or an image, then explore selected photographs by similarity, place, or time.
-- https://darce.xyz/research/agent-memory/ — In WorkBay, a fresh coding session can pick up earlier decisions and review findings from a local project record.
+- https://darce.xyz/research/agent-memory/ — WorkBay keeps the reasons behind a project’s decisions in a local record that a fresh coding session can read.
 - https://darce.xyz/research/interrogating-agent-memory/ — I use WorkBay’s project record to see what earlier sessions learned before deciding what to change.
-- https://darce.xyz/research/economics-of-agent-memory/ — Interactive sessions got WorkBay context packets. Worker lanes supplied task token totals. A paired trial would measure what the packets change.
-- https://darce.xyz/research/heuristics-canon/ — Heuristics Canon gives design, code, and writing reviews rules another reviewer can check against the work.
-- https://darce.xyz/research/rotation-matrices/ — A browser experiment that makes rotation matrices and perspective projection, normally abstracted by WebGL, visible using only TypeScript, DOM elements, and CSS transforms
+- https://darce.xyz/research/economics-of-agent-memory/ — The sessions that got WorkBay’s notes lacked token totals for the whole task. A trial would count the work on the same task with and without the note.
+- https://darce.xyz/research/heuristics-canon/ — Heuristics Canon gives people and AI reviewers a shared set of rules for design, code and writing critique.
+- https://darce.xyz/research/rotation-matrices/ — Eight HTML squares look like a spinning cube when each one moves to the screen position of a corner.
 - https://darce.xyz/research/order-book/ — An interactive guide to bids, asks, spread, and visible market depth using live Binance WebSocket data
 
 ## Contact
 - Email: daniel.arce@gmail.com
 - GitHub: https://github.com/darce
 - LinkedIn: https://www.linkedin.com/in/danarce/
-- Studio: https://meanbias.com

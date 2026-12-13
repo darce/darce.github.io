@@ -2,31 +2,30 @@
 
 .about {
     .source {
-        min-width: 0;
-        max-width: 880px;
+        min-inline-size: 0;
+        max-inline-size: min(46rem, 68ch);
         font-size: 1rem;
-        line-height: 1.75;
-
-        > h3,
-        > p,
-        > small {
-            max-width: 68ch;
-        }
+        line-height: 1.68;
 
         > h3 {
-            margin: $s-x-large 0 $s-medium;
+            margin-block: $s-x-large $s-medium;
             font-size: 1.25rem;
             line-height: 1.4;
         }
 
         > p {
-            margin: 0 0 $s-large;
+            margin-block: 0 $s-large;
+
+            &:has(+ h3, + small) {
+                margin-block-end: 0;
+            }
         }
 
         > small {
             display: block;
-            margin-top: $s-x-large;
-            font-size: 0.85rem;
+            margin-block-start: $s-large;
+            font-size: $type-caption;
+            line-height: $type-lh-caption;
         }
     }
 }
@@ -34,13 +33,18 @@
 .intro {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: $s-x-large;
-    align-items: center;
-    margin-bottom: $s-x-large;
+    gap: $s-large;
+    align-items: start;
+    padding-block-end: $s-x-large;
+    margin-block-end: $s-x-large;
+    border-block-end: $s-line solid;
+
+    @include themeComponent($themes) {
+        border-block-end-color: t('text');
+    }
 
     @media (max-width: $mobileMax) {
         grid-template-columns: minmax(0, 1fr);
-        gap: $s-large;
     }
 }
 
@@ -54,22 +58,23 @@
     img {
         display: block;
         border-radius: 50%;
-        width: 200px;
-        height: 200px;
+        inline-size: 168px;
+        max-inline-size: 100%;
+        block-size: auto;
         image-rendering: pixelated;
 
         @media (max-width: $mobileMax) {
-            width: 120px;
-            height: 120px;
+            inline-size: 120px;
         }
     }
 }
 
 .introText {
-    min-width: 0;
+    min-inline-size: 0;
 
     h2 {
-        margin: 0 0 $s-medium;
+        margin-block: 0 $s-medium;
+        line-height: $type-lh-h2;
     }
 
     p {

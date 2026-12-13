@@ -5,7 +5,7 @@ import type { AppProps, NextWebVitalsMetric } from 'next/app'
 import Head from "next/head";
 import Script from 'next/script'
 import { useRouter } from 'next/router'
-import { Theme, useThemeContext } from '@radix-ui/themes'
+import { Theme } from '@radix-ui/themes'
 import '@radix-ui/themes/styles.css'
 import { HeaderDataProvider } from '../contexts/HeaderContext'
 import { FooterDataProvider } from '../contexts/FooterContext'
@@ -32,20 +32,36 @@ type AppPropsWithLayout = AppProps & {
 
 const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-// Radix's root applies its appearance prop through an effect. Derive custom
-// styles from that effective appearance so neither palette paints ahead of
-// the other, while preserving the mounted article and its interactive state.
 const ThemeSurface = ({ children }: { children: ReactNode }) => {
-    const { appearance } = useThemeContext()
+    const { appearance, isReady } = useTheme()
     useBeforePaint(() => {
+        if (!isReady) return
+        const isDark = appearance === 'dark'
         document.body.setAttribute('data-theme', appearance)
-    }, [appearance])
-    return <div className={appearance === 'dark' ? 'theme--dark' : 'theme--default'} data-theme={appearance}>{children}</div>
+        document.body.classList.toggle('dark', isDark)
+        document.body.classList.toggle('light', !isDark)
+        document.body.classList.toggle('theme--dark', isDark)
+        document.body.classList.toggle('theme--default', !isDark)
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', appearance)
+    }, [appearance, isReady])
+
+    // Radix inherits the document palette before hydration. After reading the
+    // preference, its class and the document palette change in the same commit.
+    return (
+        <Theme
+            appearance="inherit"
+            className={isReady ? appearance : undefined}
+            accentColor="cyan"
+            grayColor="gray"
+            radius="medium"
+        >
+            {children}
+        </Theme>
+    )
 }
 
 const AppShell = ({ Component, pageProps }: AppPropsWithLayout) => {
     const router = useRouter()
-    const { appearance } = useTheme()
 
     useEffect(() => {
         trackPageView(router.asPath)
@@ -68,7 +84,7 @@ const AppShell = ({ Component, pageProps }: AppPropsWithLayout) => {
     const getLayout = Component.getLayout ?? ((page) => page)
 
     return (
-        <Theme appearance={appearance} accentColor="cyan" grayColor="gray" radius="medium">
+        <ThemeSurface>
             <HeaderDataProvider initialData={pageProps.headerData}>
             <FooterDataProvider initialData={pageProps.footerData}>
             <BreadcrumbProvider
@@ -123,14 +139,14 @@ const AppShell = ({ Component, pageProps }: AppPropsWithLayout) => {
                     </>
                 )}
                 <ErrorBoundary>
-                    <ThemeSurface>
+                    <div>
                         {getLayout(<Component {...pageProps} />)}
-                    </ThemeSurface>
+                    </div>
                 </ErrorBoundary>
             </BreadcrumbProvider>
             </FooterDataProvider>
             </HeaderDataProvider>
-        </Theme>
+        </ThemeSurface>
     )
 }
 

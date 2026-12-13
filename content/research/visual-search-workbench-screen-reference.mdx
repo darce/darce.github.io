@@ -19,19 +19,19 @@ tags:
 - Interface Reference
 ---
 
-In [Visual Search Workbench](/projects/visual-search-workbench/), a photograph you find in one search can become the starting point for the next. The Similarity map gives you another route to photographs you can inspect in the grid.
+Say a search for flowers turns up a photograph with a colour you want to follow. You can use that picture as a query, or browse the Similarity map and bring a group of photographs into the grid. Both are ways to follow a lead in [Visual Search Workbench](/projects/visual-search-workbench/).
 
-These captures come from the 0.2.x series, and 0.2.10 is the current public macOS download while a broader interface rework is underway. The schematics use letters for photographs to focus on how queries and selections move between views.
+The screenshots show the 0.2.x macOS app. In the schematics, letters let you follow the same photograph from one view to the next.
 
 <section>
 
 ## 1. Give the search a starting point
 
-<SearchWorkflow kind="entry" label="Search choices: words and a reference image are alternative query inputs. Both lead to candidate photographs in the image grid.">Schematic: two ways to start a search.</SearchWorkflow>
+<SearchWorkflow kind="entry" label="Search choices: words and a reference image are alternative query inputs. Both lead to candidate photographs in the image grid.">Schematic showing two ways to start a search.</SearchWorkflow>
 
-The search uses an index of the folders you choose, so the original photographs stay in place. You can search the index with words or a reference image without tagging the photographs first.
+The search uses an index that the app builds from the folders you choose. Your photographs stay in those folders, and you can find them without tagging each one.
 
-Describe the subject in words or use an image to show a quality that is hard to name. Both routes return candidates in the grid.
+Use words when you can describe what you remember. Drop in a reference image when it’s easier to show the quality you’re after, such as the light falling across a face.
 
 </section>
 
@@ -43,13 +43,13 @@ Describe the subject in words or use an image to show a quality that is hard to 
 
 <div data-flow-copy="short">
 
-Open a photograph and choose **Find similar** to use it as the next query.
+Open a result with a quality you want to follow and choose **Find similar**. That photograph becomes the query.
 
-The results name the reference. Use **Back to text results** to return to the earlier query.
+The new results name the reference. **Back to text results** picks up the search you left.
 
 </div>
 
-<SearchWorkflow kind="similar" label="Screen storyboard: open photograph B from text results. Find similar makes B the reference for new results E, F, and G. Back to text results returns to the original results.">Schematic: B is the new query.</SearchWorkflow>
+<SearchWorkflow kind="similar" label="Screen storyboard: open photograph B from text results. Find similar makes B the reference for new results E, F, and G. Back to text results returns to the original results.">Schematic following B from a search result to the next query.</SearchWorkflow>
 
 </div>
 
@@ -67,17 +67,17 @@ The results name the reference. Use **Back to text results** to return to the ea
 
 <Figure
   src="work/sis-layers-umap.png"
-  alt="The Similarity view and the photographs associated with a selected region."
+  alt="The Similarity map with outlined photographs and a grid of matches below."
   side="left"
 />
 
-The **Similarity** view uses UMAP to lay out neighbourhoods of related images on a two-dimensional map.
+The **Similarity** view shows the collection as a cloud of dots, one per photograph. Nearby dots give you a place to look for pictures that resemble one another.
 
-The projection can change the apparent distance between groups. The [design article](/research/visual-search-workbench-process/) explains how to read the map alongside a search ranking.
+UMAP is the technique that lays out the dots. It tries to keep neighbours together, though large gaps can stretch or shrink as it makes the map. For how to read that layout alongside a search ranking, see [Browsing Without Keywords](/research/visual-search-workbench-process/).
 
-<SearchWorkflow kind="selection" label="Linked views: selecting a map region containing A, B, and C shows the same photographs in the image grid. The outlined region and outlined grid items identify the same selection; other map points remain outside it.">Schematic: A, B and C stay selected in both views.</SearchWorkflow>
+<SearchWorkflow kind="selection" label="Linked views: selecting a map region containing A, B, and C shows the same photographs in the image grid. The outlined region and outlined grid items identify the same selection; other map points remain outside it.">Schematic showing the same selection on the map and in the grid.</SearchWorkflow>
 
-Select a region to see its photographs in the linked grid, where you can judge the resemblance and choose which image to follow.
+Select a region to bring its photographs into the grid. There you can see whether it’s the light or something else the pictures have in common, and decide which one is worth following.
 
 </section>
 
@@ -85,17 +85,11 @@ Select a region to see its photographs in the linked grid, where you can judge t
 
 ## 4. Examine the selection by place or time
 
-The same selection can be explored through **Similarity**, **Places**, and **Timeline**.
+Suppose you’ve picked a group of photos in **Similarity** because they share the same late-afternoon light. Switch to **Places** to see where you found that light, using the locations recorded in the files. Switch to **Timeline** to see whether the images came from one afternoon or from several visits. You can widen or narrow the period you’re looking at.
 
-| View | Basis of the view |
-| --- | --- |
-| Similarity | Relationships between numerical image representations. |
-| Places | Recorded coordinates, explored geographically. |
-| Timeline | Dates, explored across broader or narrower periods. |
+Your selection carries between the views, so you can ask each question of the same photographs. Each tab remembers where you were looking and how far you had zoomed in.
 
-Selection carries between the views, and each tab keeps its own zoom and pan.
-
-A selection in **Places** can include photographs outside the current text results. Those photographs appear in the grid without a search rank.
+A new selection in **Places** can pick up photographs outside the current text results. The grid includes those extra photographs without a search rank.
 
 </section>
 
@@ -108,18 +102,18 @@ A selection in **Places** can include photographs outside the current text resul
   alt="A cat image with experimental cutout layers available for inspection."
 />
 
-Open a photograph to see its available file metadata. The experimental cutout tool can propose subject layers with transparent backgrounds.
+Open a photograph to see what the file records about the shot. If you want the subject for a composition, the experimental cutout tool can suggest a layer with a transparent background.
 
-Inspect the separation and check the edges before saving a layer for use elsewhere.
+Look closely at an edge, like the fur around the cat’s face, before you save a layer to use elsewhere.
 
 </section>
 
 <section>
 
-## Use the reference to review the interaction
+## Follow the sequence in the app
 
-I use this sequence to check what you can do with a selection and how you get back to the earlier search. I check behaviour and layout in the running app, with text wireframes when placement needs a closer look.
+I use this sequence to review the running app. I follow one photograph through the views, then check whether I can find my way back to the earlier search. When a control’s placement needs a closer look, I sketch the screen in text.
 
-[Browsing Without Keywords](/research/visual-search-workbench-process/) follows the design from query to map to grid. For installation and release details, see the [product page](/projects/visual-search-workbench/).
+For installation and release details, see the [product page](/projects/visual-search-workbench/).
 
 </section>

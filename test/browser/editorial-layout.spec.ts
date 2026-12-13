@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import tokens from '../../design-tokens/portfolio.tokens.json'
 import { articles } from '../support/content'
 import { buildItemPath } from '../../lib/routes'
-import { expectImagesReady } from '../support/browser'
+import { expectImagesReady, themeButton } from '../support/browser'
 
 test('article captions share the masthead treatment without controls', async ({ page }) => {
     await page.goto('/projects/workbay/')
@@ -191,8 +191,13 @@ test('full-size evidence opens a fitted modal with an icon close control and key
     const originalPages = page.context().pages().length
     const originalOverflow = await page.evaluate(() => document.body.style.overflow)
     const opener = page.getByRole('button', { name: 'Expand image: Keyboard navigation for the main menu', exact: true })
-    for (const theme of ['light', 'dark']) {
-        if (theme === 'dark') await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+    const body = page.locator('body')
+    await expect(body).toHaveAttribute('data-theme', /^(light|dark)$/)
+    const start = (await body.getAttribute('data-theme')) === 'dark' ? 'dark' : 'light'
+    const other = start === 'dark' ? 'light' : 'dark'
+    for (const theme of [start, other]) {
+        if (theme === other) await themeButton(page).click()
+        await expect(body).toHaveAttribute('data-theme', theme)
         await opener.scrollIntoViewIfNeeded()
         const inlineImage = page.getByRole('article').locator('img[alt="Keyboard navigation for the main menu"]')
         await expect.poll(() => inlineImage.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)

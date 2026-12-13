@@ -91,9 +91,6 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
                                 MSNBC. I rebuilt keyboard navigation across nested Shadow DOM and helped build a
                                 layout that kept live video playing while readers browsed.
                             </p>
-                            <p className={styles.studioNote}>
-                                Independent software and art projects live under <a href="https://meanbias.com">Mean Bias</a>.
-                            </p>
                             <a className={styles.cta} href="mailto:daniel.arce@gmail.com">
                                 <span className={styles.ctaInner}>Get in touch</span>
                             </a>

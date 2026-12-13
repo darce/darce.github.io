@@ -75,7 +75,6 @@ function generateLlmsTxt(projects, research) {
         `- Email: ${CONTACT.email}`,
         `- GitHub: ${CONTACT.github}`,
         `- LinkedIn: ${CONTACT.linkedin}`,
-        `- Studio: https://meanbias.com`,
         '',
     ]
     return lines.join('\n')
