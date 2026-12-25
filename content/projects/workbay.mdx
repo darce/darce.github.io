@@ -2,16 +2,16 @@
 index: 15
 year: 2026
 title: WorkBay
-subtitle: Keep coding tasks and review history available across AI sessions
+subtitle: A project record that AI coding assistants can share
 description: >-
-  Built WorkBay to preserve task decisions, review findings, and test evidence
-  across AI coding sessions, with SQLite records, MCP retrieval, and checks on
-  the normal Git development path.
+  WorkBay stores the decisions, review findings and test results of a software
+  project. The next conversation with an AI coding assistant can then start from
+  them.
 details: >-
-  I built WorkBay to keep task decisions, review findings, and test evidence
-  available across AI coding sessions. I use it in my own development practice;
-  its public source documents the task database and checks on the normal Git
-  development path.
+  WorkBay is software for projects that are built with AI coding assistants, the
+  programs that write and change code from instructions in plain language. It
+  keeps a record of the project, and the assistant can read that record in every
+  new conversation. I built WorkBay, and its source code is public.
 links:
   - url: 'https://github.com/darce/workbay'
     label: WorkBay on GitHub
@@ -39,9 +39,11 @@ tags:
   - SQLite
   - Review Workflows
 ---
-I move coding work between AI tools and sessions. While developing projects such as [AltContext](/projects/altcontext/), I found that a recap could describe a task as nearly finished while leaving out the review finding that still blocked it. The next session needed the finding and its evidence, not just an account of progress.
+A conversation with an AI coding assistant is called a session. Each new session starts without the last one and does not know what was said there. I move my work between sessions and between different assistants. I noticed a gap in projects such as [AltContext](/projects/altcontext/), my tool for image descriptions. A recap could describe a task as nearly finished and leave out a problem that a reviewer had reported, although it still blocked the task. The next session needed that report and its evidence.
 
-I built WorkBay to keep that record outside the conversation. It stores the active task and the decisions made against it, along with review findings and test evidence. A later session can retrieve what remains unresolved, including when I change coding tools.
+WorkBay keeps such information in a database, outside any conversation. Everything that it has stored about one project is the record of that project. A later session can read there what is still unresolved, even when it runs in a different assistant.
+
+The diagram follows one task from the plan to the merge, the step that joins new code to the main code. A session can end between two steps. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
 <Diagram
     src="/images/projects/workbay-journey.svg"
@@ -49,37 +51,44 @@ I built WorkBay to keep that record outside the conversation. It stores the acti
     caption="The task record carries decisions, findings, and evidence through the development workflow."
 />
 
-### Keep a record the next session can use
+### What the record contains
 
-Each repository has a SQLite database at `.task-state/handoff.db`. A task identifies the work, its branch, and its working copy. Decisions preserve their rationale. Review findings retain their severity and resolution status, while test records keep commands and results.
+Each repository, the folder in which the program Git tracks the versions of a project, has its own record. The record is a SQLite database, which consists of a single file, `.task-state/handoff.db`. Its main entries are:
 
-A session loads a selected context packet from that database. The packet gives it relevant recorded history without requiring the entire earlier conversation. Optional semantic retrieval can find an older decision when the new question uses different wording.
+- tasks, each with the work to do, its branch and its working copy
+- decisions, each with its reason
+- findings, each with its severity and its status
+- test records, each with a command and its result
 
-I keep retrieval separate from approval. Finding a similar earlier fix can help a session decide what to inspect, but it cannot close a review finding or authorise a merge. The retrieved record has to be considered against the code being changed now.
+A branch is a line of work apart from the main code, and a working copy is a folder with the files of that branch. An example of a finding is a button that does nothing. Its severity tells how serious the problem is, and its status tells whether it is resolved.
 
-### Resume in another coding tool
+### How a new session reads the record
 
-WorkBay exposes the database through Model Context Protocol (MCP) tools. Supported clients include Claude Code, Codex, Cursor, and VS Code Copilot. They can read the same project record even though they do not share a conversation.
+A new session first reads a context packet, a short selection from the record. The packet holds the entries that matter for the task, so the session does not need the whole earlier conversation. An optional search by meaning can find an older decision even if the new question uses other words. An earlier fix for a similar problem can show the session where to look. The session still has to check it against the present code, so a search result cannot close a finding or approve a merge.
 
-This makes a change of tool less dependent on access to the previous tool’s transcript. It also helps after a long session has compressed its context: WorkBay can reload the recorded state from the database.
+### One record for different assistants
 
-The continuity is limited to what was recorded. Authentication, available tools, and model capabilities still differ between clients, and unrecorded reasoning does not reappear. The useful property is that changing a coding tool does not mean abandoning the project’s accumulated task and review history.
+Assistants read the record through the Model Context Protocol (MCP), a standard way for AI programs to use other programs. The supported assistants include Claude Code, Codex, Cursor and VS Code Copilot. They do not share a conversation, but they can all read the same record. When I change from one to another, I depend less on the transcript of the earlier conversation. Each assistant still has its own sign-in, its own functions and its own model, the AI program that it runs on.
 
-### Carry a review finding through to a change
+The record also helps in a long session. When a conversation becomes too long, the assistant shortens it, and details can get lost. WorkBay can then load the recorded state from the database again. It brings back only what someone recorded, and a reason that nobody wrote down stays lost.
 
-An authoring agent can submit work to a reviewing agent without passing over its conversation. The reviewer writes findings against the task. When the author resumes, those findings are available to address rather than buried in a separate review transcript.
+### The path of one finding
 
-A finding carries commit references for the fix on the branch and its later merge. That lets another reviewer inspect the code history behind a reported resolution. The review gate checks for unresolved high- and medium-severity findings, including whether a finding has been explicitly deferred or otherwise given an allowed disposition.
+When one session has written a change, another session can review it, and nobody has to hand over the first conversation. The reviewing session writes its findings into the record. When the session that wrote the code continues, it reads them there and can address them.
 
-I also moved routine task operations into commands that can run without a model turn. Creating a working copy, checking merge readiness, and closing a task do not need an agent to improvise the bookkeeping. Git hooks check the normal development path while they are installed and configured. An unrestricted shell can disable or bypass them; they are not a security boundary.
+A commit is one saved version of the code. When a problem is fixed, its finding names the commit with the fix. Later it also names the merge that brought the fix into the main code. Another reviewer can therefore look at the exact change behind a finding that is marked as resolved. Before a merge, the gate looks for open findings of high or medium severity. It accepts a finding that was fixed, explicitly deferred, or closed in another permitted way.
 
-For self-contained work, WorkBay can hand a bounded task to another backend under a token cap. That worker does not merge its own changes. Review and merge authority remain outside the worker, so producing a change and accepting it are separate steps.
+### Routine steps and small tasks
 
-<h3 id="review-the-interface-as-well-as-the-code">Review the interface as well as the code</h3>
+I moved routine steps into ordinary commands, which need no model. These commands create a working copy, check whether a branch is ready to merge, and close a task. Git can also run small programs at fixed moments, for example before a commit. While they are installed and configured, such programs, called Git hooks, check the normal path of work. Any person or program with full access to the command line can disable or bypass them, so nobody should rely on them for security.
 
-A code review may miss a problem that only becomes apparent when the interface is considered as a sequence of screens and states. I use WorkBay’s UX-map workflow to inventory an existing interface or examine a proposed change. The inventory describes screen regions, the states they can show, and the actions and flows between them.
+WorkBay can also give a small, separate task to a second assistant and limit how much text it may use. The limit counts tokens, the short pieces of text in which the use of a model is measured. The second assistant does not review or merge its own change, so a change and its approval stay separate steps.
 
-It can be rendered as ASCII screens, Mermaid flow diagrams, and Markdown. People and AI tools can inspect these representations against [Heuristics Canon](/research/heuristics-canon/). Findings can then be attached to the task, addressed in implementation, and checked again after the change.
+<h3 id="review-the-interface-as-well-as-the-code">A map of the screens for design reviews</h3>
+
+Findings can also come from a review of the interface. A review of the code can miss a problem that shows only when you go through the screens of an app in order. For such reviews I make a UX map, which is an inventory of an interface (UX is short for user experience). It lists the screens, the parts of each screen, the states that they can show, such as empty or full, and the steps between them. The interface can be an existing one or a change that I plan.
+
+A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
 
 <Diagram
     src="/images/projects/workbay-uxmap.svg"
@@ -87,12 +96,12 @@ It can be rendered as ASCII screens, Mermaid flow diagrams, and Markdown. People
     caption="The UX-map workflow makes the inventory and review material inspectable before implementation."
 />
 
-Validation checks whether the map has an acceptable structure. Rendering makes it readable, while critique considers the decisions represented in it. A limited automated check pack can catch an action pointing to a nonexistent screen. None of those operations implements the proposed repair or establishes that the interface will work for its users.
+One automatic check tests the structure of the map. Another can catch an action that leads to a screen that does not exist. Neither shows that the interface works for the people who use it.
 
-The public WorkBay repository contains the workflow instructions. The renderer and critique implementation belong to a companion Design Canvas package outside the public mirror. The [VSW interaction reference](/research/visual-search-workbench-screen-reference/) shows how text drawings can accompany a product explanation.
+The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public. For an example of drawn screens that explain an app, see the [interaction reference](/research/visual-search-workbench-screen-reference/) for Visual Search Workbench.
 
-### Use and evaluation
+### Use and open questions
 
-I use WorkBay in my own development practice. Wider adoption and quantified effort savings have not been established. The useful evidence available so far concerns persistence, retrieval, and checks against the recorded state.
+I use WorkBay in my own work. So far, I have confirmed that entries stay in the record, that a search finds them, and that the checks read what the record says. Whether other people will adopt WorkBay is not known yet. Installation instructions and details about the current software packages are in the [WorkBay repository](https://github.com/darce/workbay).
 
-[The Record Outlives the Chat](/research/agent-memory/) explains the mechanism. [Five Questions for a Cold Log](/research/interrogating-agent-memory/) follows its use, and [The Cost of Remembering](/research/economics-of-agent-memory/) sets out the proposed evaluation. Installation instructions and current package details are in the [WorkBay repository](https://github.com/darce/workbay).
+Three essays go into more detail. [The Record Outlives the Chat](/research/agent-memory/) explains how an old decision reaches a new session. [Five Questions for a Cold Log](/research/interrogating-agent-memory/) shows what I ask the record before I change the code. Does the record also save effort? That is not known yet, and [The Cost of Remembering](/research/economics-of-agent-memory/) proposes a way to measure it.
