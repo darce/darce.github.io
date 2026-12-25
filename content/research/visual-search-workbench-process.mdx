@@ -26,15 +26,15 @@ You have thousands of photographs without tags, and you want one with a certain 
 
 In [Visual Search Workbench](/projects/visual-search-workbench/), you can search with a photograph that has the right color, and the app looks for others like it. You can also look around on a map that puts similar photographs near each other. When you select a group of them there, you see those photographs together in a grid.
 
-<SearchWorkflow kind="entry" label="Chosen photo folders supply an index. Words or a reference image query that index to produce candidate photographs.">Both ways of searching draw from the same folders.</SearchWorkflow>
+<SearchWorkflow kind="entry" label="Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.">A search can start with words or with a photograph. Either way, the app looks in the same folders.</SearchWorkflow>
 
 The query, which is what you search with, can be words or a photograph. A photograph in this role is called a reference image. The app compares either kind of query with its index, a file of what it learned about each photograph in your folders. The photographs themselves do not change.
 
 <Figure
   src="work/sis-layers-umap.png"
   layout="wide"
-  alt="An open portrait above the Similarity map, with highlighted photographs on the map and a grid of matches below."
-  caption="The Similarity map shows where matches for the open portrait sit in the collection. The grid below gives you a closer look at those photographs."
+  alt="The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG."
+  caption="The map after Find similar. Blue outlines show where photographs that resemble the open portrait lie in the collection. The grid below shows them side by side."
 />
 
 </section>
@@ -45,7 +45,7 @@ The query, which is what you search with, can be words or a photograph. A photog
 
 Words are a good start when you remember what a photograph shows. If you remember a red canoe, type those words. The search can find the photograph even if its file name is only a string of digits, because it uses what the photograph shows.
 
-<SearchWorkflow kind="similar" label="Text results contain photograph B. Open B, choose Find similar to use it as a reference, then return with Back to text results.">Follow the photograph that catches your eye, then pick up the search where you left it.</SearchWorkflow>
+<SearchWorkflow kind="similar" label="Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.">Photograph B is first a result. It then becomes the reference image for a new search, and a button leads back to the first results.</SearchWorkflow>
 
 When you collect references, photographs that give you ideas for your own work, a good result can change what you look for. A search for flowers may find a photograph with the colors that you want. If you use that photograph as the next query, the app can find similar colors in other subjects.
 
@@ -54,7 +54,8 @@ To do this, select the photograph and choose **Find similar**. The app then rank
 <Figure
   src="work/sis-similarity-search.png"
   layout="wide"
-  alt="A photograph used as a Find similar reference, with the reference named and a return to text results available."
+  alt="The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs."
+  caption="The results after Find similar. The banner above them names the reference image, which has the number 1 and an orange outline in the grid."
 />
 
 </section>
@@ -85,7 +86,7 @@ The same photographs can also give different maps. Two settings of UMAP help to 
 
 Select a region, which is a part of the map, and its photographs appear together in the grid.
 
-<AsciiScreen label="Conceptual map-to-grid relationship, not a reconstruction of the application: selecting a region containing photographs A, B, and C shows those same photographs in the linked grid. Other regions remain outside the selection.">
+<AsciiScreen label="A sketch of the map and the grid, not a picture of the app. A region on the map holds photographs A, B and C, and the grid shows the same three photographs. The other dots lie outside the region.">
 
 ```text
 Similarity overview

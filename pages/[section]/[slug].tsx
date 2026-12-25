@@ -145,7 +145,7 @@ export const getStaticProps: GetStaticProps<SectionPageProps> = async ({ params 
                 metaData,
                 mdxSource,
             },
-            // Menu and the links to the neighbours show no other field.
+            // Menu and the links to the neighbors show no other field.
             items: allItems.map(item => ({
                 slug: item.slug,
                 metaData: {

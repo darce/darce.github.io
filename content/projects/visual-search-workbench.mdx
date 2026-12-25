@@ -17,9 +17,7 @@ links:
     label: Download for macOS
 thumbnail:
   src: work/sis-search-layer.png
-  alt: >-
-    Visual Search Workbench showing flower photographs in a search-results grid,
-    with a selected image open beside it.
+  alt: Visual Search Workbench after a search for flowers, with one photograph open above the map and the results.
   position: center
 tags:
   - Interaction Design
@@ -35,8 +33,8 @@ The first screenshot shows a search for flowers in a collection of scanned film.
 
 <Figure
   src="work/sis-search-layer.png"
-  alt="A search for flowers returns photographs from a film-scan collection, with a selected image open for inspection."
-  caption="These application captures show version 0.2.0, under the earlier name Semantic Image Search. The downloadable release documented here is 0.2.10."
+  alt="The app after a search for flowers. The photograph 56740009.JPG stands at the top, with its details and buttons beside it. Below are one experimental cutout, the Similarity map and a grid with the first results."
+  caption="A search for flowers. The screenshots on this page show version 0.2.0 of the app, which then had the name Semantic Image Search. The version that you can download is 0.2.10."
 />
 
 ### Two ways to search
@@ -47,21 +45,22 @@ A search for flowers, for example, might find a photograph whose color makes you
 
 <Figure
   src="work/sis-similarity-search.png"
-  alt="A flower photograph is named as the reference for Find similar, above the resulting images."
+  alt="The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs."
+  caption="The banner names the photograph that is now the query. In the grid, the same photograph has the number 1 and an orange outline."
 />
 
 ### A map of similar photographs
 
 A search ranks its results, with the closest matches first. To look at the whole collection, you can open the part of the window called Explore. Its **Similarity** map draws each photograph as a dot, with similar photographs near each other.
 
-To compare photographs, the app uses a model, which is a program that learned from many images. The model describes each photograph with a list of numbers, called an embedding, and the app keeps these lists in the index. Photographs that look alike get similar lists. A method called UMAP then turns the lists into a map. It gives each one a place on a flat surface and tries to keep similar lists close together.
+To compare photographs, the app uses a model, which is a program that learned from many images. The model describes each photograph with a list of numbers, called an embedding, and the app keeps these lists in the index. Photographs that look alike get similar lists. The app then turns these lists into a map, with a layout in the style of UMAP. This published method gives each list a place on a flat surface and tries to keep similar lists close together.
 
 When you select a region, which is any part of the map, the grid below shows the photographs in it. There you can look at the photographs themselves and choose one as the next reference image.
 
 <Figure
   src="work/sis-layers-umap.png"
-  alt="A Similarity map of a 2,314-photo collection, with photographs from a selected region shown in the grid."
-  caption="Selecting a region connects the overview to the photographs it contains."
+  alt="The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG."
+  caption="The map after Find similar. Blue outlines mark photographs that resemble the chosen one, which has an orange outline. The grid below the map shows the same photographs."
 />
 
 A region is not a named category, and the distance between two dots is not an exact measure of how different the photographs are. My essay [Browsing Without Keywords](/research/visual-search-workbench-process/) looks at what the map adds to a search. The [interaction reference](/research/visual-search-workbench-screen-reference/) is an illustrated guide to the views and controls.
@@ -80,7 +79,8 @@ A search can lead to a photograph whose subject you want to use in a composition
 
 <Figure
   src="work/sis-cat-layers-detail.png"
-  alt="A cat photograph with proposed cutout layers, each marked experimental."
+  alt="A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental."
+  caption="Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent."
 />
 
 In this example, the app proposed three layers and gave each one a label, such as “cat” or “plant”. The result still needs your judgment, because an edge can be rough or a label can be wrong.

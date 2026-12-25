@@ -27,7 +27,7 @@ The screenshots show version 0.2.x of the app. In the diagrams, a letter always 
 
 ## 1. Give the search a starting point
 
-<SearchWorkflow kind="entry" label="Search choices: words and a reference image are alternative query inputs. Both lead to candidate photographs in the image grid.">Schematic showing two ways to start a search.</SearchWorkflow>
+<SearchWorkflow kind="entry" label="Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.">Schematic. A search can start with words or with a reference image, and both lead to a grid of photographs.</SearchWorkflow>
 
 The search uses an index, a file of what the app learned about each photograph in the folders that you choose. The photographs stay in those folders, and you do not have to tag them first.
 
@@ -49,13 +49,14 @@ Its name stands above the new results. **Back to text results** returns you to t
 
 </div>
 
-<SearchWorkflow kind="similar" label="Screen storyboard: open photograph B from text results. Find similar makes B the reference for new results E, F, and G. Back to text results returns to the original results.">Schematic following B from a search result to the next query.</SearchWorkflow>
+<SearchWorkflow kind="similar" label="Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.">Schematic. Photograph B is first a search result and then the query for the next search.</SearchWorkflow>
 
 </div>
 
 <Figure
   src="work/sis-similarity-search.png"
-  alt="Find similar results with a flower photograph identified as the reference image."
+  alt="The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs."
+  caption="The same step in the app. The banner names the reference image and holds the button Back to text results."
   layout="wide"
 />
 
@@ -67,7 +68,8 @@ Its name stands above the new results. **Back to text results** returns you to t
 
 <Figure
   src="work/sis-layers-umap.png"
-  alt="The Similarity map with outlined photographs and a grid of matches below."
+  alt="The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG."
+  caption="The Similarity view after Find similar. Blue outlines mark photographs that resemble the one with the orange outline."
   side="left"
 />
 
@@ -75,7 +77,7 @@ The **Similarity** view shows the collection as a cloud of dots, one for each ph
 
 The app places the dots with a layout in the style of UMAP, a published method that puts similar items close together on a map. It tries to keep neighbors together, but the large gaps between groups can stretch or shrink. [Browsing Without Keywords](/research/visual-search-workbench-process/) explains how to read the map and how it differs from a list of search results.
 
-<SearchWorkflow kind="selection" label="Linked views: selecting a map region containing A, B, and C shows the same photographs in the image grid. The outlined region and outlined grid items identify the same selection; other map points remain outside it.">Schematic showing the same selection on the map and in the grid.</SearchWorkflow>
+<SearchWorkflow kind="selection" label="A region on the map holds photographs A, B, and C. An arrow leads to the image grid, which shows the same photographs. The other dots on the map lie outside the region.">Schematic. The photographs in the selected region of the map are the ones in the grid.</SearchWorkflow>
 
 Select a region, a part of the map, and its photographs fill the grid. There you can see what they have in common, the light or something else, and decide which one to follow.
 
@@ -97,7 +99,8 @@ The selection stays the same in every view, so you can ask both questions about 
 
 <Figure
   src="work/sis-cat-layers-detail.png"
-  alt="A cat image with experimental cutout layers available for inspection."
+  alt="A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental."
+  caption="Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent."
 />
 
 When you open a photograph, you see what its file records about it, such as the camera. If you want its subject, such as this cat, for a composition of your own, try the experimental cutout tool. It suggests a layer, which is the subject alone on a transparent background. Before you save a layer for use elsewhere, check its edges, such as the fur around the cat’s face.
