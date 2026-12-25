@@ -53,6 +53,16 @@ test('index spacing, navigation targets, themes, and keyboard return paths use t
     await expect(backTarget).toBeFocused()
 })
 
+test('an unknown address shows the own 404 page of the site, with a way home', async ({ page }) => {
+    const response = await page.goto('/no-such-page/')
+    expect(response!.status()).toBe(404)
+    const main = page.getByRole('main')
+    await expect(main.getByRole('heading', { name: 'Page not found', exact: true })).toBeVisible()
+    await main.getByRole('link', { name: 'Home', exact: true }).click()
+    await expect(page).toHaveURL('/')
+    await expect(main.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible()
+})
+
 test('a chosen theme paints the page and survives a reload', async ({ page }) => {
     await page.goto('/')
     const body = page.locator('body')
