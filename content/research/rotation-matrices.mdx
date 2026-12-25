@@ -3,11 +3,11 @@ index: 10
 articleLayout: flow
 year: 2024
 title: 3D Without Canvas or WebGL
-subtitle: Rotation matrices and perspective projection in TypeScript and CSS
+subtitle: The geometry behind a turning cube on a web page
 type: note
 status: closed
-description: Eight HTML squares look like a spinning cube when each one moves to the screen position of a corner.
-details: Move your mouse or scroll on a small screen to see how TypeScript and CSS put the cube’s corners in motion.
+description: Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
+details: How can eight flat squares look like a turning cube? I built the demo on this page with TypeScript, a programming language for the web, and CSS, which sets the position of each square. The text and the drawings explain the idea, so you can skip every formula.
 links:
 - url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/
   label: Modern Robotics — rotation matrices
@@ -26,29 +26,31 @@ tags:
 
 <Cube />
 
-Move your mouse to turn the cube. On a small screen, scroll. You’re looking at eight little HTML squares, one `div` for each corner. To make them look like a solid object turning, TypeScript works out where each corner goes in space and how it would look from your seat. CSS moves the square to that spot on the screen.
+Move your mouse to turn the cube. On a small screen, scroll. You see eight small HTML squares, one for each corner of the cube. Each square is a `div`, a plain box on a web page.
+
+Browsers have two usual ways to draw a 3D scene. Canvas is an area that code fills with pixels, and WebGL lets code use the graphics chip. This cube uses neither. The TypeScript code calculates where each corner is in space and where you would see it from your seat. CSS then moves the square to that spot on the screen. When all eight squares are in the right places, they look like a solid object that turns.
 
 </section>
 
 <section>
 
-## Rotate eight points
+## The corners as numbers
 
-A corner, or **vertex**, has three coordinates $(x, y, z)$. Together they tell you how far it sits from the centre along each axis.
+Each corner of the cube, which the code calls a vertex, has three coordinates $(x, y, z)$. They say how far it is from the center of the cube: to the side, up or down, and toward you or away from you. Each of these three directions is called an axis.
 
-Give the cube a turn and each corner needs three new numbers. A **rotation matrix** is a table of numbers that works out those new coordinates from the old ones.
+When the cube turns, each corner needs three new numbers. A matrix, which is a table of numbers, calculates them from the old ones. A matrix that turns points is called a rotation matrix.
 
 </section>
 
 <section>
 
-## One Axis at a Time
+## One axis at a time
 
-Picture turning a sheet of paper around a pin. The pin is the axis, and the rest of the sheet moves around it. Turn the cube around $z$ and the $z$ coordinate stays the same while $x$ and $y$ change. For a turn around $x$, the $y$ and $z$ coordinates do the moving.
+A sheet of paper that turns around a pin shows what an axis does. The pin is the axis, and the rest of the sheet moves around it. When the cube turns around the $z$-axis, the $z$ coordinate of each corner stays the same, while $x$ and $y$ change. In a turn around $x$, the coordinates $y$ and $z$ change. A turn around a diagonal axis follows the same idea, but the code for this demo does not use one.
 
-The axes stay put while the points move. Angles are in **radians**, so a quarter turn is $\pi/2$. Point your right thumb along the positive axis and curl your fingers to see the direction of a positive turn. That’s the right-hand rule used by Lynch and Park in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
+The axes stay in place while the points move. The code measures angles in radians, a unit in which a quarter turn is $\pi/2$. If you point your right thumb along the positive axis, your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in their textbook [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
 
-The two diagrams show a turn around $z$ that takes positive $x$ toward positive $y$. With $y$ pointing up in the first drawing, that looks counterclockwise. A browser counts $y$ down from the top, so the same change in numbers looks clockwise on screen.
+The two drawings show the same turn around $z$, from positive $x$ toward positive $y$. In the first drawing $y$ points up, so the turn looks counterclockwise. A browser counts $y$ from the top down, as in the second drawing. The numbers change in the same way, but on the screen the turn looks clockwise.
 
 <DiagramPair>
 <Diagram
@@ -70,9 +72,11 @@ The two diagrams show a turn around $z$ that takes positive $x$ toward positive 
 />
 </DiagramPair>
 
-### Around X
+Each axis has its own matrix, and all three matrices follow one pattern. One row copies the coordinate that belongs to the axis, because the turn does not change it. The other two rows calculate the turn. They use the sine and the cosine of the angle $\theta$ (theta), two numbers that together give a position on a circle. The function below each formula applies the same table to every corner.
 
-The first row, $[1, 0, 0]$, copies $x$. The other two rows work out how the turn changes $y$ and $z$.
+### Around the x-axis
+
+The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$ and the new $z$.
 
 $$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
 
@@ -87,9 +91,9 @@ const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
 }
 ```
 
-### Around Y
+### Around the y-axis
 
-Turn around the $y$-axis and it’s the middle row, $[0, 1, 0]$, that copies a coordinate. Here $y$ stays put while $x$ and $z$ change.
+Here the middle row, $[0, 1, 0]$, copies $y$, while $x$ and $z$ change.
 
 $$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
 ```typescript
@@ -103,9 +107,9 @@ const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
 }
 ```
 
-### Around Z
+### Around the z-axis
 
-For a turn around $z$, the last row is $[0, 0, 1]$. It copies $z$ and lets the other rows turn the point in the $xy$-plane.
+Here the last row, $[0, 0, 1]$, copies $z$. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
 
 $$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
 
@@ -124,15 +128,15 @@ const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 <section>
 
-## Applying a Rotation
+## The new position of a corner
 
-Write the three starting coordinates as a column. Each row of the rotation matrix multiplies and adds those numbers to give one coordinate of the new position.
+To use a matrix, write the three old coordinates under each other as a column. Each row of the matrix then gives one new coordinate. It multiplies the three old coordinates by its own three numbers and adds up the results. In the formula, $R$ is the matrix, and $x'$, $y'$ and $z'$ are the new coordinates.
 
 $$\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}$$
 
-A quarter turn around $z$ gives $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point moves from one step along positive $x$ to one step along positive $y$. The superscript $T$ means the coordinates are written as a column in the multiplication above.
+A quarter turn around $z$ is a simple example: $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point starts one step along positive $x$ and ends one step along positive $y$. The superscript $T$ means that the coordinates stand in a column, as in the formula above.
 
-The result $(x', y', z')$ is the corner’s new position. Do that for every corner and the whole shape turns around its centre without changing the distance between any two corners.
+The code does this for every corner, so the whole cube turns around its center. The distance between any two corners stays the same, and therefore the shape does too. The drawing shows this with the letter L, before and after a turn by the angle $\theta$.
 
 <Diagram
     src="/images/research/rotation-apply.svg?v=7"
@@ -143,7 +147,7 @@ The result $(x', y', z')$ is the corner’s new position. Do that for every corn
     caption="Apply R to every corner. Same L, turned by θ. Ghost is before, coral is after."
 />
 
-In TypeScript, each row of the matrix gives one output coordinate.
+In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
 ```typescript
 const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
     const result: number[][] = []
@@ -162,13 +166,9 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
 
 <section>
 
-## Combining Rotations
+## The order of the turns
 
-The cube’s code applies $R_x$, then $R_y$, then $R_z$. Moving the mouse or scrolling changes the first two angles. The $z$ angle stays at zero in this demo.
-
-Each turn takes the coordinates from the last one. In the notation $v' = Mv$, the matrix goes on the left of the coordinates it acts on. Write the three turns as one product and you read it from right to left, starting with the matrix next to the coordinates.
-
-Try turning an L on the floor and then tipping it up. If you tip it up first and then turn it, it ends in a different pose. The drawings follow the two orders.
+Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it, and then tip it up. If you tip it up first and then turn it, it ends in a different position. The drawings follow both orders. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
 
 <DiagramPair>
 <Diagram
@@ -216,7 +216,11 @@ Try turning an L on the floor and then tipping it up. If you tip it up first and
     caption="5 · The two finals. Same turns, opposite order — not the same pose."
 />
 
-A turn can also happen around a diagonal axis $\hat{u}$. The part of $\vec{v}$ along that axis stays fixed. The rest turns by $\theta$ in the plane perpendicular to the axis.
+The code for the cube turns around $x$ first, then around $y$, and then around $z$. Each turn starts with the coordinates from the turn before it. When you move the mouse or scroll, you change the first two angles. The angle for $z$ stays at zero in this demo.
+
+A formula writes this order the other way around. In the notation $v' = Mv$, the matrix $M$ stands to the left of the coordinates $v$ that it acts on. The three turns in one product are $R_z R_y R_x v$, and you read them from right to left. The turn around $x$ comes first, because it stands next to the coordinates.
+
+The function `transformPoints` is the whole calculation in this order: three turns, then the scale, then the projection.
 
 ```typescript
 export const transformPoints = (
@@ -235,17 +239,19 @@ export const transformPoints = (
 }
 ```
 
+The scale sets the size of the cube on the page. The projection turns each position in space into a position on the flat screen, and the next section explains how.
+
 </section>
 
 <section>
 
-## From 3D to Screen
+## From space to the screen
 
-Imagine a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where it crosses the glass. That spot is where the corner goes on screen. This is **perspective projection**.
+Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube, and mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
 
-Put the screen at $z = 0$ and count positive $z$ toward the eye, which sits at $z = d$. That puts the screen $d$ units from the eye. A point at $z$ is $d - z$ units from the eye in the viewing direction. That distance is its **depth**.
+In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing below, the arrow marked $z$ starts at the eye and shows this depth.
 
-The line makes two triangles of the same shape, one reaching the screen and one reaching the point. In the drawing, the tree is behind the screen. Its image shrinks by the ratio of the shorter triangle’s depth to the longer one’s.
+The line makes two triangles of the same shape, a short one that reaches the screen and a long one that reaches the point. In the drawing, the tree stands behind the screen, so its image on the screen is smaller than the tree itself. The formula says how much smaller. It multiplies the height in space by the eye distance and divides the result by the depth.
 
 $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
 
@@ -258,7 +264,7 @@ $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
     caption="Height on screen is a shrink of height in space. Same colors as the braces."
 />
 
-The same fraction shrinks the horizontal coordinate. Call the point in space $A$ and its spot on the screen $B$. If you start counting depth at the eye, $A_z$ is the full depth $d - z$, the long brace below. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the projected point lands to the centre.
+The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the long brace in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the drawing looks smaller than the near tree, although both have the same size.
 
 <Diagram
     src="/images/research/rotation-f-projection.svg?v=17"
@@ -269,7 +275,7 @@ The same fraction shrinks the horizontal coordinate. Call the point in space $A$
     caption="Physical screen-plane scale = d/(d − z). Solid rays = near, dashed = far. Farther away → smaller on the screen, closer to the middle. Divide screen coordinates by d to get the demo’s normalized projection."
 />
 
-The diagram shows the physical screen-plane scale, $d/(d - z)$. The demo divides those screen coordinates by $d$, giving a **perspective scale** $s = 1/(d - z)$ that keeps the same near-to-far proportions. In the code, the eye distance $d$ is `eyeDistance`.
+The drawing shows the scale on the screen, $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
 
 ```typescript
 const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
@@ -286,11 +292,11 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
     return result
 }
 ```
-Try $d=4$ in the projection formula. A point with $x=2$ and $z=0$ lands at $x=0.5$. Move the point closer to the eye, to $z=2$, and it lands farther from the centre at $x=1$. At the eye plane $z=d$, the formula would divide by zero. This cube stays clear of that plane. A renderer for objects that can cross it clips them before projection.
+Here is an example with $d=4$. A point with $x=2$ and $z=0$ lands at $x=0.5$. If the point moves closer to the eye, to $z=2$, it lands farther from the center, at $x=1$. At $z=d$ the point is level with the eye, and the formula would divide by zero. This cube never comes that close. Programs for scenes in which objects can come that close cut them off before the projection.
 
-### The Render Loop
+### The squares on the page
 
-React stores the projected vertices. When your mouse or a scroll changes the angles, React gives each square a new CSS position relative to the centre of the demo.
+An animation loop writes each new position directly to the squares, so React, the code library behind this page, does not redraw them each time. The listing shows a simpler version, in which React stores the projected corners and sets the CSS position of each square. When the mouse or a scroll changes the angles, every square gets a new position, measured from the center of the demo.
 
 ```typescript
 {vertices.map((vertex, index) => (
@@ -310,7 +316,7 @@ React stores the projected vertices. When your mouse or a scroll changes the ang
 ))}
 ```
 
-The browser moves the squares with `translate3d`. You can inspect any one of them and see the coordinates that came out of the calculation.
+The CSS function `translate3d` moves each square. If you inspect a square with the developer tools of your browser, you see the coordinates that came out of the calculation.
 
 </section>
 
@@ -318,7 +324,7 @@ The browser moves the squares with `translate3d`. You can inspect any one of the
 
 ## The complete code
 
-This listing mirrors `lib/matrixTransformations.ts` with a multiplication routine specific to three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged. The final JSX fragment uses `vertices`, `styles`, and `center` from the React component.
+This listing brings all the functions together. It follows `lib/matrixTransformations.ts`, the file with the calculation for the cube, but its multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The last part is JSX, a way to write HTML inside TypeScript. It uses `vertices`, `styles` and `center` from the React component, the part of the page that shows the cube.
 
 ```typescript
 interface Vertex {
