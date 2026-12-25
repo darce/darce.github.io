@@ -11,8 +11,8 @@
     cursor: pointer;
     padding: 0;
     position: relative;
-    transition: border-color 200ms $ease-accel,
-                transform 200ms $ease-accel;
+
+    @include hoverLift(math.div($s-small, 2));
 
     @include themeComponent($themes) {
         border-color: t('text');
@@ -22,18 +22,6 @@
         $offset: math.div($s-small, 2),
         $offset-hover: $s-small
     );
-
-    @media (hover: hover) {
-        &:hover {
-            transform: translateY(math.div(-$s-small, 2));
-            transition: border-color 200ms $ease-decel,
-                        transform 200ms $ease-decel;
-
-            @include themeComponent($themes) {
-                border-color: t('border');
-            }
-        }
-    }
 
     &:focus-visible {
         @include themeComponent($themes) {

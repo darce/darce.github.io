@@ -75,14 +75,24 @@
             position: absolute;
             bottom: 0;
             left: 0;
-            width: 0;
+            width: 100%;
             height: $s;
-            transition: width 200ms $ease-decel,
-                        background-color 200ms $ease-decel;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 200ms $ease-decel;
 
             @include themeComponent($themes) {
                 background: t('link');
             }
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+
+        &:hover::before,
+        &.selected::before {
+            transform: scaleX(1);
         }
 
         @media (hover: hover) {
@@ -92,10 +102,5 @@
                 }
             }
         }
-    }
-
-    & :hover::before,
-    & .selected::before {
-        width: 100%;
     }
 }
