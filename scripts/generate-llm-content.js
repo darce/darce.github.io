@@ -17,10 +17,10 @@ const CONTENT_DIR = path.join(__dirname, '..', 'content')
 const PUBLIC_DIR = path.join(__dirname, '..', 'public')
 
 const STATIC_PAGES = [
-    { loc: '/', priority: '1.0', label: 'Home' },
-    { loc: '/work/', priority: '0.9', label: 'Index of project case studies' },
-    { loc: '/about/', priority: '0.8', label: 'Background, practice, and contact' },
-    { loc: '/research/', priority: '0.7', label: 'Index of technical writing and experiments' },
+    { loc: '/', priority: '1.0', label: 'What Daniel Arcé builds and for whom, with selected projects' },
+    { loc: '/work/', priority: '0.9', label: 'All projects: websites and products made with teams, his own tools, and software for archives and exhibitions' },
+    { loc: '/about/', priority: '0.8', label: 'What he has done, what he works on now, and how to reach him' },
+    { loc: '/research/', priority: '0.7', label: 'Essays and studies from his own daily work' },
     { loc: '/privacy/', priority: '0.3', label: 'Privacy policy' },
 ]
 
@@ -51,7 +51,7 @@ function readSection(subDir) {
 function generateLlmsTxt(projects, research) {
     const lines = [
         `# ${SITE_URL.replace('https://', '')}`,
-        `> Portfolio and case studies for ${SITE_NAME}.`,
+        `> The portfolio of ${SITE_NAME}: what he built, what he wrote about it, and how to reach him.`,
         `> ${SITE_DESCRIPTION}`,
         '',
         '## Pages',
@@ -59,7 +59,7 @@ function generateLlmsTxt(projects, research) {
             .filter(p => p.loc !== '/privacy/')
             .map(p => `- ${SITE_URL}${p.loc} — ${p.label}`),
         '',
-        `- ${SITE_URL}/llms-full.txt — Full plain-text copy of About, Projects, and Research`,
+        `- ${SITE_URL}/llms-full.txt — The full text of the About page, the projects and the research, in one plain-text file`,
         '',
         '## Projects',
         ...projects.map(p =>

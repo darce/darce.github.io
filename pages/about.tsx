@@ -43,7 +43,7 @@ const AboutPage: NextPageWithLayout<AboutPageProps> = ({ aboutData }) => {
     const aboutContent = aboutData[0]
     const headShotObj = aboutContent.metaData.images ? aboutContent.metaData.images[0] : null
 
-    const aboutPageDescription = 'Daniel Arcé builds interfaces for newsrooms, photographers, and archives. Based in Toronto, he regularly works with teams in New York.'
+    const aboutPageDescription = 'Daniel Arcé builds websites and desktop software for newsrooms, photographers and archives. He is based in Toronto and regularly works with teams in New York.'
 
     const mdxComponents = useMemo(() => ({
         Intro: ({ children }: { children?: ReactNode }) => (

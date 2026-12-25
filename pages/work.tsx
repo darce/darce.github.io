@@ -10,12 +10,12 @@ import { SITE_URL, SITE_NAME } from '../lib/seo'
 const GROUPS: GroupDefinition[] = [
     {
         id: 'work-with-teams',
-        title: 'Production work with teams',
+        title: 'Websites and products made with teams',
         slugs: ['photoshelter', 'msnbc', 'apple'],
     },
     {
         id: 'independent-tools',
-        title: 'Independent tools & applications',
+        title: 'My own tools',
         slugs: ['visual-search-workbench', 'altcontext', 'workbay'],
     },
     {
@@ -30,7 +30,7 @@ interface WorkProps {
 }
 
 const Work: NextPageWithLayout<WorkProps> = ({ projectsData }) => {
-    const description = 'Production interfaces, independent macOS and WordPress tools, and archival exhibitions built around photographs, video, and editorial workflows.'
+    const description = 'These projects are websites and products made with teams, my own tools for Mac, WordPress and coding, and software for archives and exhibitions. Most deal with photographs, video or publishing.'
     const groups = groupPortfolioItems(projectsData, GROUPS, { id: 'more-work', title: 'Further work' })
     const orderedItems = groups.flatMap(group => group.items)
     const itemListJsonLd = {
