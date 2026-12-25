@@ -93,6 +93,23 @@ test('a chosen theme paints the page and survives a reload', async ({ page }) =>
     await expect(themeButton(page)).toHaveAttribute('aria-label', 'Switch to dark mode')
 })
 
+test('with reduced motion, the pointer moves neither a card nor its shadow', async ({ page }) => {
+    await page.goto(workRoute)
+    const controls = [page.getByRole('main').getByRole('region').first().getByRole('link').first(), themeButton(page)]
+    const place = (element: Element) => [getComputedStyle(element).transform, getComputedStyle(element, '::after').translate]
+    // The first setting proves that the check sees a move.
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+        await page.emulateMedia({ reducedMotion })
+        for (const control of controls) {
+            await page.mouse.move(0, 0)
+            const atRest = await control.evaluate(place)
+            await control.hover()
+            if (reducedMotion === 'reduce') expect(await control.evaluate(place)).toEqual(atRest)
+            else await expect.poll(async () => (await control.evaluate(place)).filter((value, index) => value !== atRest[index])).toHaveLength(atRest.length)
+        }
+    }
+})
+
 for (const { file, slug, section } of projects) {
     const { data, content } = matter(fs.readFileSync(file, 'utf8'))
     test(`${slug}: exported article matches current source and remains usable in both themes`, async ({ page }) => {

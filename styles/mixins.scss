@@ -36,9 +36,10 @@
         }
 
         /// $hover: false keeps the shadow at one length, for blocks that
-        /// carry the card idiom without being a link (INT-01).
+        /// carry the card idiom without being a link (INT-01). Reduced
+        /// motion keeps it at that length for every block.
         @if $hover {
-            @media (hover: hover) {
+            @media (hover: hover) and (prefers-reduced-motion: no-preference) {
                 &:hover::after {
                     translate: $offset-hover $offset-hover;
                 }
