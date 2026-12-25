@@ -141,7 +141,7 @@ test('PhotoShelter keeps narrative continuity around alternating evidence', asyn
         expect(firstLine.x).toBeGreaterThan(firstGif.x + firstGif.width)
 
         const lastImage = (await figures.last().locator('img').boundingBox())!
-        const nextSection = (await article.getByRole('heading', { name: 'Carrying the patterns into later changes' }).boundingBox())!
+        const nextSection = (await article.getByRole('heading', { name: 'Conventions and tests for later changes' }).boundingBox())!
         expect(nextSection.y).toBeLessThan(lastImage.y + lastImage.height)
     }
 })

@@ -2,15 +2,16 @@
 index: 10
 year: 2022
 title: 'PhotoShelter: Production Accessibility & Workflow Prototypes'
-subtitle: 'Keyboard interaction, reusable patterns, and product prototyping'
+subtitle: 'Menus that work without a mouse, and product prototypes'
 description: >-
-  Led production accessibility work at PhotoShelter, built keyboard behaviour
-  across Web Components and Shadow DOM, maintained Mocha tests, and developed
-  React workflow prototypes with the Chief Architect and UX team.
+  PhotoShelter stores large photograph collections for organizations. I led its
+  accessibility audit, rebuilt keyboard navigation in its menus, and built
+  workflow prototypes in React.
 details: >-
-  I led PhotoShelter’s WCAG 2.1 audit and front-end remediation, including
-  keyboard interaction across Web Components. I also mentored four developers
-  and built exploratory prototypes with the Chief Architect and UX team.
+  Organizations use PhotoShelter, a digital asset management system, to store,
+  find and share large collections of photographs and other files. I led an audit
+  of its accessibility, and then the repairs to its front end, the part that
+  people see and use. I also built prototypes of new workflows.
 links:
   - url: 'http://www.photoshelter.com'
     label: PhotoShelter.com
@@ -30,13 +31,15 @@ tags:
   - Interaction Prototyping
   - OpenCV.js
 ---
-### Keyboard access across the production interface
+### Keyboard access to the main menus
 
-PhotoShelter’s digital asset management platform served more than 80,000 users and hosted over a billion files at the time of this work. Its core menus needed keyboard support. A person who could operate a control with a mouse could encounter a different interface when trying to reach the same control from the keyboard.
+Some people work with a keyboard in place of a mouse, for example because they cannot see the pointer or cannot hold a mouse steady. In PhotoShelter, they could not move cleanly through the main menus. At the time of this work, the product served more than 80,000 users and hosted over a billion files.
 
-I led the WCAG 2.1 audit and front-end remediation. Some repairs concerned the information a control exposed: missing labels and ARIA attributes. Others required changes to how focus moved through the interface. Giving a control a name did not make it reachable, and making it reachable did not settle what its keyboard behaviour should be.
+The audit checked the product against WCAG 2.1, the international standard for accessible websites, and found two kinds of problem. One was about screen readers, software that reads a page aloud to a person who cannot see it. Some controls lacked labels, and some lacked ARIA attributes, which tell a screen reader what a custom control is and what state it is in. The other was about keyboard focus, the marker that shows which control the keyboard acts on, and how it moved through the interface.
 
-That work also addressed a commercial risk. Institutional contracts associated with $9.2M in annual recurring revenue depended on the product demonstrating the required accessibility compliance. The remediation helped reduce the risk to those existing contracts.
+Existing contracts with institutions depended on proof that the product met the required accessibility standard. Those contracts were worth $9.2M in annual recurring revenue, the income that continuing contracts bring in each year. The repairs helped reduce the risk to them.
+
+The focus problem came from the way that the menus were built. They were made of Web Components, which are custom page elements that a browser treats like its built-in ones. They used Polymer, a code library for such elements. Each component kept its inner parts in a Shadow DOM, where the rest of the page cannot reach them.
 
 <Figure
   src="photoshelter-keyboard-navigation.gif"
@@ -47,7 +50,7 @@ That work also addressed a commercial risk. Institutional contracts associated w
   inspectable
 />
 
-The interface used Polymer and Web Components, with interactive elements inside Shadow DOM boundaries. Those boundaries organised the implementation, but keyboard users still needed to move through a menu as a continuous interaction. Focus and keyboard events did not move cleanly between the components.
+The Shadow DOM kept the code in order, but it also split one menu into several separate places for the keyboard. Keyboard focus did not pass cleanly from one component to the next, and neither did key presses.
 
 <Figure
   src="photoshelter-empty-trash.gif"
@@ -58,22 +61,16 @@ The interface used Polymer and Web Components, with interactive elements inside 
   inspectable
 />
 
-I built a custom keyboard layer to bridge them. It kept menu items reachable as people moved between components and supported switching between mouse and keyboard without a separate mode. This was behaviour I had to implement across the interface; changing individual controls’ markup would not resolve the navigation problem on its own.
+I built a custom keyboard layer, code that passed focus and key presses between the components. Menu items stayed reachable as a person moved from one component to the next. People could also change from the mouse to the keyboard and back, because there was no separate keyboard mode to turn on. Changes to single controls would not have solved the problem on their own, so I wrote this behavior across the whole interface.
 
-### Carrying the patterns into later changes
+### Conventions and tests for later changes
 
-The audit identified repairs in the existing product. New development also needed to use the resulting patterns. I established component conventions and review checklists that the team could apply to later work, and mentored four developers on accessibility practices.
+The audit led to repairs in the existing product, but new code had to follow the same patterns. So I set conventions for components, wrote checklists for reviews, and mentored four developers on accessibility. I also wrote and maintained tests in Mocha, a JavaScript test tool. They ran on a Jenkins server in CI/CD pipelines, the automatic steps that build and test each change. Together, the conventions and the tests gave the team an established process for changes to existing code.
 
-I also wrote and maintained Mocha tests used in Jenkins CI/CD pipelines. Those tests supported iterative changes to the production application. Together with the component conventions, they gave the team an established process for changing existing code instead of treating each repair as an isolated implementation.
+### A prototype that helped shape Smart Galleries
 
-### A workflow prototype that informed Smart Galleries
+Alongside the repairs, I explored new workflows with the Chief Architect and the user experience (UX) team. I built a prototype that automated one of them. It was written in React, a JavaScript library for interfaces, and it let us try the proposed behavior before we committed to a production version. It also brought out integration problems, the places where new code does not fit the system around it. The prototype informed [Smart Galleries](https://support.photoshelterbrands.com/hc/en-us/articles/10657698741655-Smart-Galleries), a PhotoShelter feature. By an internal estimate, it reduced the later implementation work by roughly 30%.
 
-Alongside the production work, I collaborated with the Chief Architect and UX team on exploratory workflow prototypes. I built a React-based automation prototype so we could try the proposed behaviour and expose integration problems before committing to the production implementation.
+### A blur comparison in the browser
 
-That prototype informed [Smart Galleries](https://support.photoshelterbrands.com/hc/en-us/articles/10657698741655-Smart-Galleries). An internal estimate put the reduction in later implementation effort at roughly 30%. The estimate concerned the later implementation effort; my work was on the exploratory prototype that informed it.
-
-### Testing image analysis in the browser
-
-I also built an OpenCV.js prototype to compare image blur without sending the analysis to a backend. It let me test a lightweight image-analysis workflow in a static-file environment, where the browser had to do the processing.
-
-The blur experiment remained a prototype and did not ship as a standalone feature.
+I also built a prototype that compared how blurred images were. It used OpenCV.js, a version of the OpenCV image-analysis library that runs in a browser. With it I tested a lightweight workflow, in which the browser does all of the processing. The server only sends static files, the same ones for every user. The experiment stayed a prototype and did not ship as a standalone feature.

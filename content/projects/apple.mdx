@@ -2,15 +2,15 @@
 index: 20
 year: 2017
 title: 'Apple: iPhone X Launch & Marketing Tooling'
-subtitle: Responsive front-end implementation and campaign automation
+subtitle: 'Launch pages, an animated email, and campaign tools'
 description: >-
-  Implemented responsive iPhone X launch pages from supplied designs, developed
-  a CSS-animated email campaign, and automated campaign build, preview, and
-  deployment steps.
+  I turned Apple’s iPhone X launch designs into web pages that adapt to the
+  screen. I also developed an email campaign animated with CSS and automated
+  the steps that prepare a campaign.
 details: >-
-  I implemented responsive iPhone X launch pages with Apple’s marketing and
-  design teams, and built tools to automate email campaign preparation,
-  preview, and deployment.
+  For the launch of the iPhone X in 2017, I built web pages from the designs of
+  Apple’s marketing and design teams. I also developed an animated email
+  campaign, and I wrote commands that replaced manual steps in campaign work.
 links:
   - url: 'https://web.archive.org/web/20180101231024/https://www.apple.com/iphone-x/'
     label: iPhone X (Web Archive)
@@ -34,18 +34,12 @@ tags:
 ---
 ### iPhone X launch pages
 
-I worked with Apple’s marketing and design teams to turn static iPhone X launch specifications into responsive landing pages. The designs established the visual treatment; I implemented that treatment in the browser under the launch deadlines.
+The design files showed each launch page at fixed sizes, but people open a web page on screens of every width. My code had to hold the same composition at all the widths in between. Pages that adapt in this way are called responsive. I worked from the design team’s specifications, and the pages had to be ready by the launch deadlines.
 
-I had to preserve the intended composition as the available width changed. The supplied layouts established the visual target; responsive code had to account for the sizes between them as well. My part of the launch was that implementation, working from the design team’s specifications.
+### An email animated with CSS
 
-### CSS-animated email campaign
+I also developed a direct email campaign with motion in it. The motion came from CSS, the language that controls how a page looks, and it used no JavaScript. Email programs differ in the CSS that they accept, so an animation that works on a web page can fail in an email. For that reason, I worked out the motion in a prototype before I built the campaign version.
 
-I also prototyped and developed a CSS-animated direct email campaign. The email itself carried the motion, without JavaScript. That introduced a different implementation constraint from the web pages: email clients varied in the CSS they supported.
+### Commands for campaign work
 
-I used the prototype to work through the motion before developing the campaign implementation. Email-client compatibility was part of that work: an animation that worked on a web page still had to be considered within the more restricted environment of an email.
-
-### Campaign tooling
-
-Preparing campaigns involved repeated build, preview, and deployment steps. I wrote command-line tools in Node.js, Bash, and Gulp to automate that preparation and give the team a repeatable production process.
-
-The automation replaced repeated manual preparation with defined commands. It gave the team a way to prepare another campaign through the same build and preview process, with deployment steps included in the tooling.
+Each campaign went through the same three steps: build the files, preview them, and deploy them, which means to put them into use. The team had to repeat this work by hand, so I wrote commands that did it. I used Node.js, Bash and Gulp. Node.js runs JavaScript outside a browser, Bash is a language for command-line scripts, and Gulp runs build steps in order. With these commands, the team could prepare the next campaign in the same way as the last one.

@@ -2,16 +2,16 @@
 index: 12
 year: 2014
 title: 'MSNBC Video: Browsing Around Continuous Playback'
-subtitle: Interaction prototypes and production AngularJS development
+subtitle: Video that kept playing while viewers browsed
 description: >-
-  Proposed and prototyped browsing around continuous video playback, then helped
-  deliver the responsive AngularJS interface and CMS components with MSNBC’s
-  internal team and external vendors.
+  I proposed and prototyped panels that let MSNBC viewers browse while a video
+  kept playing. I then helped deliver the AngularJS interface with the internal
+  team and external vendors.
 details: >-
-  As Senior Design Technologist and Front-End Developer, I proposed and
-  prototyped the browsing behaviour for MSNBC’s dedicated video experience, then
-  helped deliver the AngularJS interface with the internal team and external
-  vendors.
+  The video pages of MSNBC, the American news channel, kept a program playing
+  while viewers looked for the next one. As Senior Design Technologist and
+  Front-End Developer, I proposed and prototyped how those pages should behave.
+  I then helped deliver them with the internal team and external vendors.
 links:
   - url: 'https://www.lullabot.com/articles/msnbc-video-and-drupalcon-case-study'
     label: Lullabot on the broader MSNBC.com rebuild
@@ -29,31 +29,17 @@ tags:
   - Drupal
   - Media Products
 ---
-### A dedicated video experience after the site rebuild
+### Browsing during a live broadcast
 
-MSNBC needed viewers to be able to look for another story while continuing to watch live or archived coverage. Leaving the viewing page to browse would interrupt that activity. During a live broadcast, the programme could move on while someone was deciding what to watch next.
+A viewer watches live coverage and wants to find another story. If they have to leave the page to look for it, the video stops, and the live program moves on while they decide. MSNBC needed its viewers to be able to look around and watch at the same time, with live broadcasts and with archived coverage.
 
-The dedicated video experience followed the broader MSNBC.com rebuild described in [Lullabot’s account](https://www.lullabot.com/articles/msnbc-video-and-drupalcon-case-study). I worked on the video interface and components for the in-house CMS. The full site redesign was a separate team effort.
+A separate team had already rebuilt the whole MSNBC.com site, a project that [Lullabot’s account](https://www.lullabot.com/articles/msnbc-video-and-drupalcon-case-study) describes. My part came after that. I worked on the video pages, and on components for the in-house CMS, the software that editors use to write and publish pages.
 
-<h3 id="my-role">Working prototypes before production</h3>
+<h3 id="the-video-platform">Panels and lists around the player</h3>
 
-I worked with MSNBC’s internal team, external vendors, and stakeholders, first proposing interactions in functional prototypes and then helping implement the agreed behaviour. We had a hard six-month launch deadline, so the prototypes needed to settle questions that would otherwise carry into production development.
+<span id="collapsible-panels-around-a-running-player"></span>
 
-I used the prototypes to make the behaviour visible. A static layout could show a player beside a discussion panel. A working version let the team see what happened to the player’s width when that panel opened, and whether browsing still worked while a video was running. We went through several iterations before carrying the agreed interactions into the production AngularJS interface.
-
-<h3 id="the-video-platform">Collapsible panels around a running player</h3>
-
-<span id="from-concept-to-working-prototypes"></span>
-
-My proposal gave the content around the player its own collapsible panels. A viewer could open the discussion, scan the latest coverage, or close the surrounding panels to watch at full width. The player continued running while those browsing choices changed.
-
-Comments sat beside the video and could be dismissed. An “Up next” row below the player placed the next viewing choice near the current clip, while the adjacent video list offered a broader route through the coverage. These controls supported different amounts of browsing without requiring the viewer to leave the page.
-
-<h3 id="collapsible-panels-around-a-running-player">Adapting the browsing layout to the screen</h3>
-
-The panels also had to work within responsive layouts. A desktop could accommodate horizontal video rows beside a large player. At narrower widths, recommendations moved into vertical lists while the video remained prominent.
-
-I worked through those arrangements in the prototypes and helped carry them into the production interface. The desktop arrangement could not simply shrink to fit. The surrounding recommendations needed a different layout while the player retained its place as the main activity.
+I proposed to put the content around the player into collapsible panels, which a viewer could open and close. With them a viewer could bring up the comments beside the video, look through the latest coverage, or close everything and watch at full width. The video kept playing through all of these changes.
 
 <Figure
   src="msnbc-interface.png"
@@ -61,14 +47,26 @@ I worked through those arrangements in the prototypes and helped carry them into
   caption="Surviving interface capture from December 2016, rather than launch day. The player, next-video choices, and broader browsing list share the same viewing surface."
 />
 
+Two lists led to other videos. An “Up next” row below the player held the next choices, close to the current clip. A second list, beside the player, showed the latest coverage and offered a wider choice. A viewer could browse a little or a lot and stay on the same page.
+
+<h3 id="my-role">What the prototypes settled</h3>
+
+<span id="from-concept-to-working-prototypes"></span>
+
+The prototypes had to settle the open questions before the production work, because the launch had a hard deadline of six months. A static drawing could show a player beside a comments panel. It could not show what happened to the player’s width when that panel opened, or whether viewers could still browse while a video ran. My working versions showed both.
+
+I went through several versions with MSNBC’s internal team, the external vendors and the stakeholders. What we agreed on went into the production interface, which was written in AngularJS, a JavaScript framework for interfaces.
+
+### The layout on narrow screens
+
+The video pages were responsive, which means that the layout adapted to the width of the screen. A desktop screen had room for a large player and for horizontal rows of other videos. On narrower screens, those rows of recommendations became vertical lists, and the video stayed prominent. I worked out these arrangements in the prototypes and helped carry them into the production interface.
+
 <Figure
   src="msnbc-watch-full-mockup.webp"
   alt="MSNBC video mockup showing phone, tablet and desktop layouts: the player remains prominent, recommendations stack at narrower widths, and a discussion panel sits beside the desktop player."
   caption="Responsive interface mockup showing the player and surrounding content at different screen widths."
 />
 
-<h3 id="through-production-to-launch">Through production to launch</h3>
+<h3 id="through-production-to-launch">The finished interface and the launch</h3>
 
-My implementation work included AngularJS components for the in-house CMS, integrated with its Drupal backend. I stayed involved as the interaction proposals became production code, working within the responsibilities shared by the internal team and vendors.
-
-The video platform launched within the six-month window. A delayed launch carried a risk of partner litigation; delivering on schedule helped avoid that risk. My contribution extended from proposing the interaction through prototyping and front-end implementation on the team that delivered it.
+I stayed involved while the proposals became production code, a responsibility that the internal team and the vendors shared. My share of that code included AngularJS components for the in-house CMS, which was built on Drupal, an open-source CMS. The video pages launched inside the six-month deadline. A late launch carried a risk of lawsuits from partners, and the launch on schedule helped avoid that risk.

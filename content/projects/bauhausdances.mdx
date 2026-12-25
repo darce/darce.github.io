@@ -2,14 +2,16 @@
 index: 50
 year: 2023
 title: 'bauhausdances.org: Visual Identity & Custom WordPress Theme'
-subtitle: 'Visual design drawn from the films, implemented in WordPress'
+subtitle: 'A website for films of reconstructed Bauhaus stage dances'
 description: >-
-  Designed a film-derived visual treatment and built a custom WordPress theme
-  for Debra McCall’s Bauhaus Dances, with self-hosted video and caching.
+  The Bauhaus Dances are stage works from the 1920s that Debra McCall
+  reconstructed in 1982. I designed and built the WordPress site that shows the
+  films of her reconstruction.
 details: >-
-  Debra McCall supplied the films of her 1982 reconstruction of Oskar
-  Schlemmer’s Bauhaus Dances. I designed and built their web presentation,
-  including the visual treatment and a custom WordPress theme.
+  Oskar Schlemmer created the Bauhaus Dances in the 1920s, when he ran the stage
+  workshop at the Bauhaus, the German art and design school. Debra McCall
+  reconstructed them in 1982. I designed and built the website that presents the
+  films of that reconstruction.
 links:
   - url: 'http://bauhausdances.org'
     label: Launch Project
@@ -25,27 +27,23 @@ tags:
   - JavaScript
   - Self-Hosted Video
 ---
-### A visual treatment drawn from the films
+### Rings from the Hoop Dance
 
-Debra McCall wanted a new website for the films of her 1982 reconstruction of Oskar Schlemmer’s Bauhaus Dances. She supplied the films. My work was to develop their web presentation and build a site she could manage independently.
+Debra McCall wanted a new website for the films. She supplied them, and she wanted a site that she could manage on her own. My task was to design how the films would appear on the web and to build that site.
 
-The visual direction came from the Hoop Dance sequence. White rings form changing geometric arrangements around the dancer against a dark stage. I used those rings as the basis for the site’s visual treatment and interaction language, connecting the surrounding design to a specific passage in the films.
+I took the design from one of the dances. In the Hoop Dance, white rings form changing geometric patterns around a dancer on a dark stage. Those rings became the basis for the look of the site and for the way that it responds to a visitor.
 
 <Figure
   src="bauhaus-dances-hoop-dance.jpg"
   alt="Hoop Dance performance. A dancer stands on one foot with her left foot stretched back, holding five white rings. Two rings form concentric circles near her head, three form concentric circles below her hips."
 />
 
-A subtle ring-based interaction carries that idea into the interface. The motion refers back to the filmed performance while leaving the films as the main material to watch. The same film sequence therefore informed both the graphic treatment and the motion I implemented.
+The image at the top of this page shows the result: thin white rings on a background as black as the stage. The rings respond to the visitor with a small movement, which refers back to the performance. I kept that movement subtle, because the films are the main thing to watch.
 
 <h3 id="implementation">A custom WordPress theme for the films</h3>
 
-I built the site as a custom WordPress theme using [Underscores](https://underscores.me/) as the starting point. The theme combined PHP with JavaScript and CSS animation. WordPress provided the content-management interface, while the custom theme let me implement the film-derived design.
+The site runs on WordPress, a CMS, which is the software that editors use to write and publish pages. I built a custom theme, the set of files that decides how a WordPress site looks. I began with [Underscores](https://underscores.me/), a bare starter theme. The finished theme combines PHP, the language of WordPress, with JavaScript and with animation in CSS, the language that controls how a page looks. WordPress holds the text and the films, and the theme controls how they appear. McCall can therefore change the content on her own, without a developer.
 
-That separation mattered for the handover. The visual treatment could be specific to this project without requiring the client to return to the code for routine content management. The client could manage the content through WordPress while the theme controlled its presentation.
+### Films on the site’s own server
 
-### Self-hosted video
-
-I implemented self-hosted video so the presentation did not depend on third-party embeds. I also added caching to support delivery of the media-heavy site.
-
-The result was a WordPress site built around McCall’s supplied films, with their presentation and supporting content under the site’s own management.
+The films are self-hosted, which means that they play from the site’s own server and need no outside video service. Video makes a site heavy to deliver, so I also added caching: the server keeps finished copies of the pages. The films can be watched at [bauhausdances.org](http://bauhausdances.org).
