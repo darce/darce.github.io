@@ -1,38 +1,38 @@
 # Daniel Arcé
-Daniel Arcé — Software and interfaces for media, photography, and archives. Production web systems, accessibility, on-device macOS tools, and editorial software.
+Daniel Arcé builds websites and desktop software for newsrooms, photographers and archives. Much of his work is about photographs, video and accessibility.
 
 ## About
 Hello, I’m Daniel Arcé.
 
-I build interfaces for newsrooms, photographers and archives. I want people to see what the software is doing and stay in charge of what happens next.
+I build interfaces for newsrooms, photographers and archives. I want software to show what it proposes, such as a name for a face in a photograph, and to let a person decide.
 
 ### Software for working with photographs
 
-In [PhotoShelter](https://darce.xyz/projects/photoshelter/), the browser’s default focus handling broke across nested Shadow DOM boundaries. I rebuilt keyboard navigation across the Polymer Web Components to keep menu items reachable. I led the fixes from a WCAG 2.1 audit and mentored four developers on accessibility. A React workflow prototype I built with the Chief Architect exposed integration issues and helped shape Smart Galleries.
+Organizations keep large collections of photographs in [PhotoShelter](https://darce.xyz/projects/photoshelter/), but its menus did not work properly for a person without a mouse. I led an audit against WCAG 2.1, the international guidelines for accessible web pages, and then the repairs. As part of the repairs, I rebuilt the keyboard navigation of the menus, which were custom page elements (Polymer, Web Components, Shadow DOM). I also mentored four developers on accessibility. With the Chief Architect, I built a React prototype that automated a workflow. It exposed problems between parts of the system and helped shape Smart Galleries, a later feature.
 
-The audit and the prototype both took me from an action on screen into the systems behind it. I take the same approach in [AltContext](https://darce.xyz/projects/altcontext/), a tool I’m building for WordPress editors. It drafts image descriptions from the photograph, the page copy and a people roster that editors maintain. An editor checks the names and wording before anything is saved to WordPress. The interface uses React and TypeScript, with PHP for WordPress and Python for the services.
+[AltContext](https://darce.xyz/projects/altcontext/) is a tool for WordPress editors, and I am still developing it. It drafts alternative text (alt text), the description of an image that software reads aloud to blind and low-vision users. A draft combines the photograph, the page text and names from the roster, a list of people that the editors maintain. Before anything is saved to WordPress, an editor checks the names and the wording. I use React and TypeScript for the interface, PHP for WordPress, and Python for the services that write the drafts.
 
-A photograph can also be a way into a folder. In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), you can choose a region of the similarity map and see its photographs in a linked grid. From there, you can pick an image and look for others that resemble it. I built the macOS app in SwiftUI. It processes photographs on the device, and I tested it on an 8 GB Apple Silicon Mac.
+[Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) is a Mac app that searches your own folders of photographs. Its similarity map draws each photograph as a dot, with similar photographs near each other. When you select a region of the map, its photographs appear in a grid, and you can choose one to find others like it. I built the app in SwiftUI, and it processes the photographs on the Mac itself. I tested it on a Mac with Apple Silicon and 8 GB of memory.
 
-### Front-end work in production
+### Web interfaces for MSNBC, Apple and Catch
 
-Readers on [MSNBC](https://darce.xyz/projects/msnbc/) needed to open coverage or comments while the live broadcast kept playing. I proposed and prototyped collapsible panels around the player so they could do both. I helped ship the AngularJS interface alongside internal teams and outside vendors in a six-month launch window.
+On the video pages of [MSNBC](https://darce.xyz/projects/msnbc/), the American news channel, viewers needed to open other coverage or comments while the live program kept playing. As Senior Design Technologist and Front-End Developer, I proposed and prototyped panels around the player that open and close. I then helped deliver the AngularJS interface with internal teams and outside vendors, in the six months before the launch.
 
-On a six- to nine-month contract through an embedded agency, I implemented responsive iPhone X launch pages for [Apple](https://darce.xyz/projects/apple/) and automated campaign build and preview steps. For Catch I built React and TypeScript interfaces connected to authentication and APIs, with Cypress tests.
+My contract at [Apple](https://darce.xyz/projects/apple/) was for six to nine months, through an agency that worked inside the company. I turned supplied designs for the iPhone X launch into responsive pages, which adapt to the screen width. I also automated the steps that build and preview an email campaign. For Catch, I built interfaces in React and TypeScript that connected to sign-in and to data services (APIs), with automated browser tests in Cypress.
 
 ### Exhibitions and archives
 
-Photographer Liam Maloney documented Syrians who had fled to Lebanon and used SMS to keep in touch with family in Homs. For [Texting Syria](https://darce.xyz/projects/texting-syria/), he supplied the photographs, text and translations. I built the exhibition software that paired the photographs with those recorded exchanges and sent the messages to visitors’ phones.
+The photographer Liam Maloney documented Syrians who had fled to Lebanon. They used text messages (SMS) to keep in touch with family in the Syrian city of Homs. For the exhibition [Texting Syria](https://darce.xyz/projects/texting-syria/), Maloney supplied the photographs, text and translations. I built the software that paired the photographs with the recorded messages and sent the messages to visitors’ phones.
 
-I recovered the photographs in [Barbara Beirne’s Flash archive](https://darce.xyz/projects/barbarabeirne/) from the published site when the original source files were unavailable. I also built the site documenting Debra McCall’s [Bauhaus Dances](https://darce.xyz/projects/bauhausdances/) around the films she supplied.
+[Barbara Beirne’s photographs](https://darce.xyz/projects/barbarabeirne/) were stored in a website made with Flash, a plug-in that browsers no longer run. The original files were not available, so I recovered the photographs from the published site. I also built a website around films that Debra McCall supplied. They show the [Bauhaus Dances](https://darce.xyz/projects/bauhausdances/), stage dances by Oskar Schlemmer that she reconstructed in 1982.
 
 ### How I work
 
-I built [WorkBay](https://darce.xyz/projects/workbay/) to keep task history and review findings in a local SQLite database outside coding chats. That gives me a place to pick up a project across sessions. I maintain [Heuristics Canon](https://darce.xyz/research/heuristics-canon/) so a critique of design, code or writing can point to a rule and the published source behind it.
+An AI coding assistant, a program that writes code from plain instructions, does not know what was said in the last session. I built [WorkBay](https://darce.xyz/projects/workbay/) to store the history of the work and the findings of reviews outside the chat, in a local SQLite database. With that record I can continue a project in a new session. I also maintain [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), a public collection of rules for the review of design, code and writing. Each point of critique can refer to a rule and to the published source behind it.
 
 ### Get in touch
 
-I’m based in Toronto and regularly work with teams in New York. I’m available for senior engineering roles, advisory work and collaborations.
+I am based in Toronto and regularly work with teams in New York. I am available for senior engineering roles, advisory work and collaborations.
 
 [Email me](mailto:daniel.arce@gmail.com)
 
@@ -41,463 +41,446 @@ Portrait by Liam Maloney.
 ## Projects
 
 ### Visual Search Workbench
-*Find a picture, then follow its visual neighbours*
+*A Mac app that searches photographs by words or example*
 Year: 2026
 Tags: Interaction Design, Visual Search, UMAP, SwiftUI, Core ML, macOS Development
-Summary: Designed and built a SwiftUI app for searching photo folders and following visual neighbours, with linked UMAP, Places, and Timeline views and local Core ML processing.
-I designed and built Visual Search Workbench in SwiftUI with local model processing. Release 0.2.10 is available for Apple Silicon and Intel Macs.
+Summary: Visual Search Workbench is a Mac app that searches the photographs in your own folders, by words or by an example photograph. A map places photographs that look alike near each other.
+Visual Search Workbench is a Mac app that searches the folders of photographs on your own computer. You can search with words or with an example photograph, and a map of the collection shows which photographs look alike. I designed the app and built it in SwiftUI, Apple’s toolkit for app interfaces.
 
-I built Visual Search Workbench around the point where finding a photograph turns into following a visual idea. A search may begin with something specific, then return a picture that suggests another direction. I wanted that picture to become the next query without making someone invent a new description for it.
+You often remember what a photograph shows, but its file name may be only a number from the camera. Visual Search Workbench searches by what the photograph shows, so the name does not matter. Nobody has to add tags, the descriptive words that people attach to files, before the first search. The app reads the folders that you choose and keeps what it learned about each photograph in a separate file, the index. The photographs themselves stay where they are and do not change.
 
-The app searches photographs in folders you choose. You can start with words or a reference image, inspect the results, and use a promising photograph to find related pictures. Explore adds a similarity map linked to an image grid, with Places and Timeline views for examining the same selection by location or date.
+The first screenshot shows a search for flowers in a collection of scanned film. The results fill a grid at the bottom of the window, and the selected photograph is open at the top. The dots between them are a map of the collection, with one dot for each photograph.
 
-![A search for flowers returns photographs from a film-scan collection, with a selected image open for inspection.](https://darce.xyz/images/work/sis-search-layer.png)
+![The app after a search for flowers. The photograph 56740009.JPG stands at the top, with its details and buttons beside it. Below are one experimental cutout, the Similarity map and a grid with the first results.](https://darce.xyz/images/work/sis-search-layer.png)
 
-*These application captures show version 0.2.0, under the earlier name Semantic Image Search. The downloadable release documented here is 0.2.10.*
+*A search for flowers. The screenshots on this page show version 0.2.0 of the app, which then had the name Semantic Image Search. The version that you can download is 0.2.10.*
 
-### Give the search a starting point
+### Two ways to search
 
-I keep the search index separate from the original photographs. The app reads the folders you select and leaves the files where they are. Its image representations let a query follow what a picture depicts even when the filename is only a camera number; you do not have to tag the collection first.
+A query, which is what you search with, can be words or a photograph. Words work well when you can describe what you remember. A photograph works well when the quality that you want is easier to show than to describe. You can drop a file into the app, or choose **Find similar** on a photograph that is already in the collection. That photograph is then the reference image, and the app looks for others that resemble it.
 
-A text query is useful when you can describe what you remember. A reference image is useful when the quality you are looking for is easier to show. You can drop a picture into the app or choose **Find similar** on one already in the collection.
+A search for flowers, for example, might find a photograph whose color makes you want to see others like it. I built the app so that this photograph can become the next query, and nobody has to invent words for the color. It can lead to photographs that would have been difficult to ask for in words. While a photograph is the query, a banner above the results names it, and the button **Back to text results** returns to the earlier search.
 
-When a photograph becomes the query, a banner names the reference. **Back to text results** returns to the earlier search. Those controls make the change of query visible and give it a way back, so following one image does not require starting over.
+![The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
 
-![A flower photograph is named as the reference for Find similar, above the resulting images.](https://darce.xyz/images/work/sis-similarity-search.png)
+*The banner names the photograph that is now the query. In the grid, the same photograph has the number 1 and an orange outline.*
 
-A search for flowers, for example, might turn up a picture worth following for its colour. That photograph can then lead to references that would have been difficult to request with the original search terms.
+### A map of similar photographs
 
-### Explore the collection on a map
+A search ranks its results, with the closest matches first. To look at the whole collection, you can open the part of the window called Explore. Its **Similarity** map draws each photograph as a dot, with similar photographs near each other.
 
-I used UMAP for the **Similarity** view. It takes the images’ numerical representations and looks for a two-dimensional arrangement that keeps neighbours near each other. This gives the collection regions to explore instead of presenting every result in one ranked list.
+To compare photographs, the app uses a model, which is a program that learned from many images. The model describes each photograph with a list of numbers, called an embedding, and the app keeps these lists in the index. Photographs that look alike get similar lists. The app then turns these lists into a map, with a layout in the style of UMAP. This published method gives each list a place on a flat surface and tries to keep similar lists close together.
 
-The map is linked to the grid. Select a region and the photographs behind it appear below, where you can judge the images themselves and choose one to follow. That connection is important: the layout offers an overview, but the photographs are still what the person needs to inspect.
+When you select a region, which is any part of the map, the grid below shows the photographs in it. There you can look at the photographs themselves and choose one as the next reference image.
 
-![A Similarity map of a 2,314-photo collection, with photographs from a selected region shown in the grid.](https://darce.xyz/images/work/sis-layers-umap.png)
+![The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG.](https://darce.xyz/images/work/sis-layers-umap.png)
 
-*Selecting a region connects the overview to the photographs it contains.*
+*The map after Find similar. Blue outlines mark photographs that resemble the chosen one, which has an orange outline. The grid below the map shows the same photographs.*
 
-The regions are not automatically named categories, and distances on the map are not exact measurements of visual difference. [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) develops the design idea; the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) follows the individual views and controls.
+A region is not a named category, and the distance between two dots is not an exact measure of how different the photographs are. My essay [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) looks at what the map adds to a search. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) is an illustrated guide to the views and controls.
 
-Look at the selection by place or time
+The same photographs by place and time
 
-A selection carries between **Similarity**, **Places**, and **Timeline**. Places uses recorded coordinates, while Timeline lets you examine wider or narrower periods. Each view retains its zoom and pan when you change tabs. Selecting a photograph opens the available metadata, including camera information, capture time, and location.
+Explore has two more views, **Places** and **Timeline**, and your selection stays the same when you move between the three. Places shows where the photographs were taken, from the coordinates that are stored in their files. Timeline shows when, over a period that you can make longer or shorter. When you come back to a view, its zoom and its position are as you left them. If you select one photograph, the app shows the information in its file, such as the camera, the capture time and the location.
 
-I also worked on what happens while that information is loading. In release 0.2.6, the plot and timeline appear before all dates and locations have been read, then fill in as the metadata arrives. An unfinished metadata read no longer has to hold back the whole view.
+The app needs time to read the dates and locations of a whole collection. Before release 0.2.6, the whole view had to wait for them. Now the map and the timeline appear right away and fill in as the information arrives. The time slider, which sets the period, needed a correction as well. While you drag it, the app works on one period after another, and an older one can finish late. The selection and the results now always end on the period that you chose last.
 
-The time slider needed a related correction. A request made earlier can finish after a newer one. I changed the handling so the selection and results settle on the range most recently requested, including after a drag or a change of time axis. An older response cannot replace the range the person has just chosen.
+The [release notes](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6) also describe smaller repairs, such as a crash of the preview on data from some cameras. Folders with the same name now show where they are stored. Counts have correct plurals, both on the screen and in VoiceOver, the screen reader that reads the Mac’s screen aloud.
 
-The same release fixed a preview crash caused by the people-name reader misinterpreting a metadata value in photographs from some cameras. It also made same-named folders distinguishable by their paths and corrected a count’s singular and plural forms on screen and in VoiceOver. The [release notes](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6) document these changes.
+### An experiment with cutouts
 
-### Take a cutout into another project
+A search can lead to a photograph whose subject you want to use in a composition. As a side experiment, I added a function that proposes cutouts. It separates the subject from the background and offers it as a layer, on which everything else is transparent. You can inspect each layer and save it for use elsewhere.
 
-Search can lead to a photograph whose subject would be useful in a composition. I added an experimental cutout feature that proposes subject layers with transparent backgrounds. The layers can be inspected and saved for use elsewhere.
+![A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
 
-![A cat photograph with proposed cutout layers, each marked experimental.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
+*Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent.*
 
-The proposed separation still needs judgment. An edge can be rough or a label can be wrong. Cutouts remain a secondary experiment alongside the search and exploration work.
+In this example, the app proposed three layers and gave each one a label, such as “cat” or “plant”. The result still needs your judgment, because an edge can be rough or a label can be wrong.
 
-### Keep the work on the Mac
+### Where the photographs are processed
 
-I built the macOS interface in SwiftUI and use Core ML for local model processing. The app bundles its search and cutout models, so it does not need to fetch them at first launch. The photographs are processed on the Mac; my network checks found no gallery data leaving the device in the tested flows.
+The app processes the photographs on the Mac itself. Core ML, which is part of Apple’s own software, runs the models on the device. The models for search and for cutouts come with the app, so it does not have to download them at the first launch. I also checked the network traffic of the app. In the sequences of steps that I tested, I found no sign that data from the collection left the Mac.
 
-My documented checks include an 8 GB Apple Silicon Mac. Larger-library performance and peak memory still need measurement. I have not yet run an outside-user study to test whether the app helps people find remembered images or develop useful references for a creative brief.
+### What has been tested so far
+
+My checks include a Mac with 8 GB of memory and Apple Silicon (a processor that Apple designs itself). I still have to measure how the app performs with larger collections and how much memory it uses at its peak. Does the app help people find photographs that they remember? Can they collect useful references with it for a creative brief, the short text that describes a design job? I have not yet run a study with people outside the project to find out.
 
 ### Download
 
-[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for Apple Silicon or Intel, macOS 14 or later.
+[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for a Mac with Apple Silicon or an Intel processor. It needs macOS 14 or later. The app is not notarized, which means that Apple has not scanned it for known malicious software. For this reason, macOS may block the first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain how to open the app in that case.
 
-The app is not notarized by Apple, so macOS may block its first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain the opening procedure. The [GitHub repository](https://github.com/darce/visual-search-workbench) distributes the built app, model-licence information, and checksums; it does not publish the application source.
+The [GitHub repository](https://github.com/darce/visual-search-workbench), the public folder of the project, offers the app itself, the license information for the models, and checksums. A checksum is a number with which you can check that a download arrived unchanged. The source code of the app is not published there.
 
 ### AltContext
-*Use the photograph, confirmed identities, and page context to draft image descriptions*
+*WordPress image descriptions, drafted by software and checked by editors*
 Year: 2026
 Tags: Interaction Design, Accessibility, React, TypeScript, WordPress, PHP, Python, FastAPI
-Summary: Developing a React interface, WordPress integration, and Python services that combine photographs, confirmed identities, and page context for editor-reviewed image descriptions.
-I am designing and developing AltContext’s React interface, WordPress integration, and supporting recognition and description services. The product is in development.
+Summary: AltContext is a WordPress tool that drafts image descriptions for blind readers. It combines the photograph, the publisher’s list of people and the page, and an editor checks each draft.
+AltContext is a tool for WordPress, the publishing software that many sites run on. It writes a draft description of a photograph and asks an editor to check it. I design the tool and write its code, and it is still in development.
 
-A description such as “a person singing on a stage” can explain an activity while leaving out who is pictured. On a page about a particular performer, that identity may be important to understanding why the photograph is there.
+A description such as “a person singing on a stage” tells what happens in a photograph, but it leaves out who is singing. A blind reader hears this description in place of the photograph, because a screen reader, the software that reads a page aloud, speaks it. The description is called alternative text, or alt text. On a page about a particular performer, the missing name may be important, because it explains why the photograph is there.
 
-I am building AltContext to bring that publishing context into WordPress image descriptions. The product combines the photograph with a site’s own people roster and information from the page. An editor reviews the proposed identity and the wording before applying the text. The intended benefit is more useful context for blind readers; establishing that benefit with readers is still part of the work ahead.
+I am building AltContext so that the image descriptions on WordPress sites can give blind readers more of this context. The software writes its draft from three sources:
 
-### What supports the draft description
+- the photograph
+- the roster, which is the site’s own list of people
+- the page on which the photograph appears
 
-The photograph supplies visual information: a microphone, clothing, or something else visible in the scene. An image model can describe those details without having to identify the person from its general knowledge.
+### How a draft is written
 
-Names come from the publisher’s roster. In WordPress, an editor associates groups of faces with people and corrects mistaken groupings. A face in a new photograph can then be compared with those site-specific references. The result is a proposed match for review. The naming policy also determines whether a name may be used in the generated text.
+The photograph shows what is visible, such as a microphone or clothing. An image model, a program that writes text about images, can describe such details. It does not have to know who the person is.
 
-The page supplies a different kind of information. A caption or surrounding paragraph can explain why the publisher chose an image and which details matter. A performer’s identity may be relevant to an event report, while an article about a garment may need more attention to the clothing. [W3C’s image guidance](https://www.w3.org/WAI/tutorials/images/) describes how purpose and context shape an image’s text alternative.
+The roster supplies the names. The faces are sorted into groups, each meant to show one person. In WordPress, an editor says who that person is and corrects groups that are wrong. The photographs of that person then serve as the reference, so the software can compare a new face with them and suggest a name. The publisher, the organization that runs the site, decides with a setting whether a name may appear in the draft at all.
 
-I keep those sources distinct in the drafting workflow. Mentioning a person in an article does not establish that the person appears in its photograph. The reconciliation step separates visual observations from page or event context before drafting, so background information is not presented as something the image shows.
+The page tells why the photograph is there. Its caption or a nearby paragraph can show which details matter to the publisher. A report about an event may need the name of the performer, while an article about a garment may need more about the clothing. The [image guidance](https://www.w3.org/WAI/tutorials/images/) of the W3C, the organization that publishes the standards of the web, says that purpose and context shape an image’s alt text.
 
-### Review the proposal before applying it
+An article can also mention a person who is not in its photograph. The draft must not claim that this person is visible. The software therefore separates what the photograph shows from what the page says before it writes the draft.
 
-The editor first needs enough information to judge the proposed identity. The workflow lets them compare the image with reference photographs and decide whether the person should be named. That decision informs the description, which can then be edited before it is saved.
+### What the editor does
 
-I separate generation from applying the text. A generated draft is a proposal in the interface; it does not become a stored WordPress description simply because the service returned it. The editor can change the wording or decline a suggested name before applying the result.
+The editor first compares the face with the reference photographs and accepts or declines the suggested name. The draft description then uses the names that the editor accepted. Next, the editor reads the draft, changes the wording where necessary, and applies the result to the photograph. Until that last step, the draft exists only in the interface, and the alt text that WordPress has saved does not change.
 
-The workflow also supports a longer description alongside alt text. Decorative images can skip generation and use an empty text alternative. The interface needs to accommodate those publishing decisions alongside the review of generated descriptions.
+An editor can also add a longer description next to the alt text. A decorative image, which adds no information to the page, does not need a draft. It gets an empty alt text, which tells a screen reader to skip the image.
 
-### Connect the interface to the stored decision
+### The public practice guide
 
-I am responsible for the interaction design and the implementation behind it. The admin interface uses React and TypeScript, with PHP for the WordPress integration and Python/FastAPI for the supporting services. Working across those parts lets me follow an editorial action from the control on screen to the record it changes.
+You can try the work of an editor in the [public practice guide](https://demo.altcontext.com/guide/), and you do not have to sign in. Its names and descriptions come from an earlier, recorded run of the software, so it compares no faces while you use the guide. Your changes affect only the demo image on that page, a reload clears them, and nothing is published to WordPress.
 
-The service is designed around tenant-scoped recognition data and API isolation between publishers. I use task briefs and acceptance tests to define the work, and code review as part of the versioned delivery process. An interface change has to be considered alongside the WordPress integration and supporting service it uses.
+Each photograph in the guide comes with two suggested names. For each one, you decide whether to use the name or to leave the person unnamed. After both choices, the prepared description appears in a text field, where you can change it. The button **Use this description** makes this text the alt text of the demo image. **Keep the current description** leaves the alt text as it is, and **Undo this change** restores the original.
 
-I also use [WorkBay’s UX-map workflow](https://darce.xyz/projects/workbay/#review-the-interface-as-well-as-the-code) to inventory an existing interface or examine a proposed change. The resulting screens and flows can be reviewed by people and AI tools, and findings can be checked in the running interface after implementation. This supports review of structure and behaviour; it does not replace evaluation with editors and readers.
+### My part in the project
 
-### Try the decisions in a practice copy
+I design the interface and write the code behind it. The screens where the editor works use React and TypeScript, two common tools for interfaces in a browser. For the plug-in, the part that runs inside WordPress, I use PHP, the language of WordPress itself. The services that compare faces and write drafts are programs on a server, written in Python with FastAPI. I work on all of these parts, so I can follow an editor’s action from the screen to the stored record that it changes.
 
-The [public practice guide](https://demo.altcontext.com/guide/) uses names and descriptions prepared in advance from a recorded run. Recognition is not running while someone uses the guide.
+For each change, a task brief says what must be done and acceptance tests show whether it is done. Code review is part of the delivery process. I also review the interface itself with a UX map (UX is short for user experience), a method from [WorkBay](https://darce.xyz/projects/workbay/#review-the-interface-as-well-as-the-code), another of my projects. The map lists the screens and the steps between them, as they are or as I plan them. People and AI programs can review it, and their findings can be checked on the real screens after the change.
 
-For each photograph, choose whether to use the suggested names or leave the people unnamed. Once both choices have been made, the prepared description appears in an editable textarea. **Use this description** changes the demo image’s alt text. **Keep the current description** leaves it as it is, and **Undo this change** restores the original.
+### Where the photographs and the names go
 
-The guide does not require sign-in. Its changes affect only the demo image on that page, clear on reload, and do not publish to WordPress.
+WordPress keeps the names, the editors’ corrections and the saved descriptions, and its version is the one that counts. The photographs, however, have to leave the WordPress host, which is the server of the site. The services that compare faces and write drafts run elsewhere, on Oracle Cloud Infrastructure, a network of servers that Oracle rents out. To compare faces, the services describe each face with numbers, and they store these numbers as face data. They are designed to keep the face data of each publisher apart from that of the others.
 
-### Make the processing and retention choices explicit
+The services keep the face data by default, but the publisher can select another setting. It is also possible to export the data or to purge it, which means to delete it. Each export and each purge leaves an entry in an audit trail, a list of what was done. After a purge, that list and the descriptions that WordPress has saved are still there. The saved descriptions also stay available when the services cannot process a new request.
 
-AltContext uses a WordPress host and a hosted processing service. WordPress remains the source of record for names, editorial corrections, and saved descriptions. Recognition and description processing run on Oracle Cloud Infrastructure, so images leave the WordPress host for that work. The hosted service also stores the recognition representations used for face comparison.
+### Checks so far and open questions
 
-Recognition data is retained by default unless another retention mode is selected. The hosted records have retention settings and export and purge operations, with controls for withholding names from generated text. Export and purge operations leave an audit trail.
+I have compared image models on two points. One is whether the names that a model receives also appear in its text. The other is whether the context from the page makes it claim things that it cannot support. Automated checks cover both the plug-in and the services. On the editor’s screens, they also look for barriers to people with disabilities, which is called an accessibility check.
 
-Purging hosted recognition data does not erase saved WordPress descriptions or that audit trail. Saved descriptions also remain available when a new service request cannot run. These are separate records with different lifetimes, and the controls have not undergone a legal compliance assessment.
-
-### Evaluate the description and the review
-
-Model comparisons have examined whether supplied identities survive into the text and whether page context introduces unsupported claims. Automated checks cover the plugin and services, including accessibility checks on the admin interface. The implementation has not had an independent security audit.
-
-Evaluation with blind readers and editors is still needed. Readers need descriptions that preserve useful context. Editors need to recognise plausible mistakes in a proposed match or a fluent draft and correct them before publication. Those are the outcomes that will establish whether the workflow is useful.
+There has been no assessment of legal compliance and no independent security audit. I have also not yet evaluated AltContext with blind readers and editors. It is useful only if readers get helpful context from the descriptions. Editors must also notice a wrong name, or a wrong sentence in a fluent draft, and correct it before publication. Whether they do is still an open question.
 
 ### PhotoShelter: Production Accessibility & Workflow Prototypes
-*Keyboard interaction, reusable patterns, and product prototyping*
+*Menus that work without a mouse, and product prototypes*
 Year: 2022
 Tags: Front-End Development, Accessibility, Web Components, React, Mocha, Jenkins, Interaction Prototyping, OpenCV.js
-Summary: Led production accessibility work at PhotoShelter, built keyboard behaviour across Web Components and Shadow DOM, maintained Mocha tests, and developed React workflow prototypes with the Chief Architect and UX team.
-I led PhotoShelter’s WCAG 2.1 audit and front-end remediation, including keyboard interaction across Web Components. I also mentored four developers and built exploratory prototypes with the Chief Architect and UX team.
+Summary: PhotoShelter stores large photograph collections for organizations. I led its accessibility audit, rebuilt keyboard navigation in its menus, and built workflow prototypes in React.
+Organizations use PhotoShelter, a digital asset management system, to store, find and share large collections of photographs and other files. I led an audit of its accessibility, and then the repairs to its front end, the part that people see and use. I also built prototypes of new workflows.
 
-### Keyboard access across the production interface
+### Keyboard access to the main menus
 
-PhotoShelter’s digital asset management platform served more than 80,000 users and hosted over a billion files at the time of this work. Its core menus needed keyboard support. A person who could operate a control with a mouse could encounter a different interface when trying to reach the same control from the keyboard.
+Some people work with a keyboard in place of a mouse, for example because they cannot see the pointer or cannot hold a mouse steady. In PhotoShelter, they could not move cleanly through the main menus. At the time of this work, the product served more than 80,000 users and hosted over a billion files.
 
-I led the WCAG 2.1 audit and front-end remediation. Some repairs concerned the information a control exposed: missing labels and ARIA attributes. Others required changes to how focus moved through the interface. Giving a control a name did not make it reachable, and making it reachable did not settle what its keyboard behaviour should be.
+The audit checked the product against WCAG 2.1, the international standard for accessible websites, and found two kinds of problem. One was about screen readers, software that reads a page aloud to a person who cannot see it. Some controls lacked labels, and some lacked ARIA attributes, which tell a screen reader what a custom control is and what state it is in. The other was about keyboard focus, the marker that shows which control the keyboard acts on, and how it moved through the interface.
 
-That work also addressed a commercial risk. Institutional contracts associated with $9.2M in annual recurring revenue depended on the product demonstrating the required accessibility compliance. The remediation helped reduce the risk to those existing contracts.
+Existing contracts with institutions depended on proof that the product met the required accessibility standard. Those contracts were worth $9.2M in annual recurring revenue, the income that continuing contracts bring in each year. The repairs helped reduce the risk to them.
+
+The focus problem came from the way that the menus were built. They were made of Web Components, which are custom page elements that a browser treats like its built-in ones. They used Polymer, a code library for such elements. Each component kept its inner parts in a Shadow DOM, where the rest of the page cannot reach them.
 
 ![Keyboard navigation for the main menu](https://darce.xyz/images/photoshelter-keyboard-navigation.gif)
 
 *Keyboard navigation for PhotoShelter’s main menu.*
 
-The interface used Polymer and Web Components, with interactive elements inside Shadow DOM boundaries. Those boundaries organised the implementation, but keyboard users still needed to move through a menu as a continuous interaction. Focus and keyboard events did not move cleanly between the components.
+The Shadow DOM kept the code in order, but it also split one menu into several separate places for the keyboard. Keyboard focus did not pass cleanly from one component to the next, and neither did key presses.
 
 ![The main menu goes from mouse to keyboard control](https://darce.xyz/images/photoshelter-empty-trash.gif)
 
 *Moving from mouse to keyboard control without a mode switch.*
 
-I built a custom keyboard layer to bridge them. It kept menu items reachable as people moved between components and supported switching between mouse and keyboard without a separate mode. This was behaviour I had to implement across the interface; changing individual controls’ markup would not resolve the navigation problem on its own.
+I built a custom keyboard layer, code that passed focus and key presses between the components. Menu items stayed reachable as a person moved from one component to the next. People could also change from the mouse to the keyboard and back, because there was no separate keyboard mode to turn on. Changes to single controls would not have solved the problem on their own, so I wrote this behavior across the whole interface.
 
-### Carrying the patterns into later changes
+### Conventions and tests for later changes
 
-The audit identified repairs in the existing product. New development also needed to use the resulting patterns. I established component conventions and review checklists that the team could apply to later work, and mentored four developers on accessibility practices.
+The audit led to repairs in the existing product, but new code had to follow the same patterns. So I set conventions for components, wrote checklists for reviews, and mentored four developers on accessibility. I also wrote and maintained tests in Mocha, a JavaScript test tool. They ran on a Jenkins server in CI/CD pipelines, the automatic steps that build and test each change. Together, the conventions and the tests gave the team an established process for changes to existing code.
 
-I also wrote and maintained Mocha tests used in Jenkins CI/CD pipelines. Those tests supported iterative changes to the production application. Together with the component conventions, they gave the team an established process for changing existing code instead of treating each repair as an isolated implementation.
+### A prototype that helped shape Smart Galleries
 
-### A workflow prototype that informed Smart Galleries
+Alongside the repairs, I explored new workflows with the Chief Architect and the user experience (UX) team. I built a prototype that automated one of them. It was written in React, a JavaScript library for interfaces, and it let us try the proposed behavior before we committed to a production version. It also brought out integration problems, the places where new code does not fit the system around it. The prototype informed [Smart Galleries](https://support.photoshelterbrands.com/hc/en-us/articles/10657698741655-Smart-Galleries), a PhotoShelter feature. By an internal estimate, it reduced the later implementation work by roughly 30%.
 
-Alongside the production work, I collaborated with the Chief Architect and UX team on exploratory workflow prototypes. I built a React-based automation prototype so we could try the proposed behaviour and expose integration problems before committing to the production implementation.
+### A blur comparison in the browser
 
-That prototype informed [Smart Galleries](https://support.photoshelterbrands.com/hc/en-us/articles/10657698741655-Smart-Galleries). An internal estimate put the reduction in later implementation effort at roughly 30%. The estimate concerned the later implementation effort; my work was on the exploratory prototype that informed it.
-
-### Testing image analysis in the browser
-
-I also built an OpenCV.js prototype to compare image blur without sending the analysis to a backend. It let me test a lightweight image-analysis workflow in a static-file environment, where the browser had to do the processing.
-
-The blur experiment remained a prototype and did not ship as a standalone feature.
+I also built a prototype that compared how blurred images were. It used OpenCV.js, a version of the OpenCV image-analysis library that runs in a browser. With it I tested a lightweight workflow, in which the browser does all of the processing. The server only sends static files, the same ones for every user. The experiment stayed a prototype and did not ship as a standalone feature.
 
 ### MSNBC Video: Browsing Around Continuous Playback
-*Interaction prototypes and production AngularJS development*
+*Video that kept playing while viewers browsed*
 Year: 2014
 Tags: Interaction Prototyping, Interaction Design, Front-End Development, AngularJS, Drupal, Media Products
-Summary: Proposed and prototyped browsing around continuous video playback, then helped deliver the responsive AngularJS interface and CMS components with MSNBC’s internal team and external vendors.
-As Senior Design Technologist and Front-End Developer, I proposed and prototyped the browsing behaviour for MSNBC’s dedicated video experience, then helped deliver the AngularJS interface with the internal team and external vendors.
+Summary: I proposed and prototyped panels that let MSNBC viewers browse while a video kept playing. I then helped deliver the AngularJS interface with the internal team and external vendors.
+The video pages of MSNBC, the American news channel, kept a program playing while viewers looked for the next one. As Senior Design Technologist and Front-End Developer, I proposed and prototyped how those pages should behave. I then helped deliver them with the internal team and external vendors.
 
-### A dedicated video experience after the site rebuild
+### Browsing during a live broadcast
 
-MSNBC needed viewers to be able to look for another story while continuing to watch live or archived coverage. Leaving the viewing page to browse would interrupt that activity. During a live broadcast, the programme could move on while someone was deciding what to watch next.
+A viewer watches live coverage and wants to find another story. If they have to leave the page to look for it, the video stops, and the live program moves on while they decide. MSNBC needed its viewers to be able to look around and watch at the same time, with live broadcasts and with archived coverage.
 
-The dedicated video experience followed the broader MSNBC.com rebuild described in [Lullabot’s account](https://www.lullabot.com/articles/msnbc-video-and-drupalcon-case-study). I worked on the video interface and components for the in-house CMS. The full site redesign was a separate team effort.
+A separate team had already rebuilt the whole MSNBC.com site, a project that [Lullabot’s account](https://www.lullabot.com/articles/msnbc-video-and-drupalcon-case-study) describes. My part came after that. I worked on the video pages, and on components for the in-house CMS, the software that editors use to write and publish pages.
 
-Working prototypes before production
+Panels and lists around the player
 
-I worked with MSNBC’s internal team, external vendors, and stakeholders, first proposing interactions in functional prototypes and then helping implement the agreed behaviour. We had a hard six-month launch deadline, so the prototypes needed to settle questions that would otherwise carry into production development.
-
-I used the prototypes to make the behaviour visible. A static layout could show a player beside a discussion panel. A working version let the team see what happened to the player’s width when that panel opened, and whether browsing still worked while a video was running. We went through several iterations before carrying the agreed interactions into the production AngularJS interface.
-
-Collapsible panels around a running player
-
-My proposal gave the content around the player its own collapsible panels. A viewer could open the discussion, scan the latest coverage, or close the surrounding panels to watch at full width. The player continued running while those browsing choices changed.
-
-Comments sat beside the video and could be dismissed. An “Up next” row below the player placed the next viewing choice near the current clip, while the adjacent video list offered a broader route through the coverage. These controls supported different amounts of browsing without requiring the viewer to leave the page.
-
-Adapting the browsing layout to the screen
-
-The panels also had to work within responsive layouts. A desktop could accommodate horizontal video rows beside a large player. At narrower widths, recommendations moved into vertical lists while the video remained prominent.
-
-I worked through those arrangements in the prototypes and helped carry them into the production interface. The desktop arrangement could not simply shrink to fit. The surrounding recommendations needed a different layout while the player retained its place as the main activity.
+I proposed to put the content around the player into collapsible panels, which a viewer could open and close. With them a viewer could bring up the comments beside the video, look through the latest coverage, or close everything and watch at full width. The video kept playing through all of these changes.
 
 ![MSNBC video interface with a large player, clip details and an Up next row on the left, and a list of latest videos on the right.](https://darce.xyz/images/msnbc-interface.png)
 
-*Surviving interface capture from December 2016, rather than launch day. The player, next-video choices, and broader browsing list share the same viewing surface.*
+*A screenshot from December 2016, not from the day of the launch. The player, the “Up next” row and the list of the latest videos share one page.*
 
-![MSNBC video mockup showing phone, tablet and desktop layouts: the player remains prominent, recommendations stack at narrower widths, and a discussion panel sits beside the desktop player.](https://darce.xyz/images/msnbc-watch-full-mockup.webp)
+Two lists led to other videos. An “Up next” row below the player held the next choices, close to the current clip. A second list, beside the player, showed the latest coverage and offered a wider choice. A viewer could browse a little or a lot and stay on the same page.
 
-*Responsive interface mockup showing the player and surrounding content at different screen widths.*
+What the prototypes settled
 
-Through production to launch
+The prototypes had to settle the open questions before the production work, because the launch had a hard deadline of six months. A static drawing could show a player beside a comments panel. It could not show what happened to the player’s width when that panel opened, or whether viewers could still browse while a video ran. My working versions showed both.
 
-My implementation work included AngularJS components for the in-house CMS, integrated with its Drupal backend. I stayed involved as the interaction proposals became production code, working within the responsibilities shared by the internal team and vendors.
+I went through several versions with MSNBC’s internal team, the external vendors and the stakeholders. What we agreed on went into the production interface, which was written in AngularJS, a JavaScript framework for interfaces.
 
-The video platform launched within the six-month window. A delayed launch carried a risk of partner litigation; delivering on schedule helped avoid that risk. My contribution extended from proposing the interaction through prototyping and front-end implementation on the team that delivered it.
+### The layout on narrow screens
+
+The video pages were responsive, which means that the layout adapted to the width of the screen. A desktop screen had room for a large player and for horizontal rows of other videos. On narrower screens, those rows of recommendations became vertical lists, and the video stayed prominent. I worked out these arrangements in the prototypes and helped carry them into the production interface.
+
+![Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player.](https://darce.xyz/images/msnbc-watch-full-mockup.webp)
+
+*A mockup of the video page for three screen widths. The player stays prominent at each width. On the two narrow screens, the rows of videos become vertical lists.*
+
+The finished interface and the launch
+
+I stayed involved while the proposals became production code, a responsibility that the internal team and the vendors shared. My share of that code included AngularJS components for the in-house CMS, which was built on Drupal, an open-source CMS. The video pages launched inside the six-month deadline. A late launch carried a risk of lawsuits from partners, and the launch on schedule helped avoid that risk.
 
 ### WorkBay
-*Keep coding tasks and review history available across AI sessions*
+*A project record that AI coding assistants can share*
 Year: 2026
 Tags: Developer Tooling, AI-Assisted Development, MCP, Python, SQLite, Review Workflows
-Summary: Built WorkBay to preserve task decisions, review findings, and test evidence across AI coding sessions, with SQLite records, MCP retrieval, and checks on the normal Git development path.
-I built WorkBay to keep task decisions, review findings, and test evidence available across AI coding sessions. I use it in my own development practice; its public source documents the task database and checks on the normal Git development path.
+Summary: WorkBay stores the decisions, review findings and test results of a software project. The next conversation with an AI coding assistant can then start from them.
+WorkBay is software for projects that are built with AI coding assistants, the programs that write and change code from instructions in plain language. It keeps a record of the project, and the assistant can read that record in every new conversation. I built WorkBay, and its source code is public.
 
-I move coding work between AI tools and sessions. While developing projects such as [AltContext](https://darce.xyz/projects/altcontext/), I found that a recap could describe a task as nearly finished while leaving out the review finding that still blocked it. The next session needed the finding and its evidence, not just an account of progress.
+A conversation with an AI coding assistant is called a session. Each new session starts without the last one and does not know what was said there. I move my work between sessions and between different assistants. I noticed a gap in projects such as [AltContext](https://darce.xyz/projects/altcontext/), my tool for image descriptions. A recap could describe a task as nearly finished and leave out a problem that a reviewer had reported, although it still blocked the task. The next session needed that report and its evidence.
 
-I built WorkBay to keep that record outside the conversation. It stores the active task and the decisions made against it, along with review findings and test evidence. A later session can retrieve what remains unresolved, including when I change coding tools.
+WorkBay keeps such information in a database, outside any conversation. Everything that it has stored about one project is the record of that project. A later session can read there what is still unresolved, even when it runs in a different assistant.
+
+The diagram follows one task from the plan to the merge, the step that joins new code to the main code. A session can end between two steps. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
 ![Plan, task, work, review, gate, and merge share one durable record. Sessions can end between stages; review findings persist into the gate.](https://darce.xyz/images/projects/workbay-journey.svg)
 
 *The task record carries decisions, findings, and evidence through the development workflow.*
 
-### Keep a record the next session can use
+### What the record contains
 
-Each repository has a SQLite database at `.task-state/handoff.db`. A task identifies the work, its branch, and its working copy. Decisions preserve their rationale. Review findings retain their severity and resolution status, while test records keep commands and results.
+Each repository, the folder in which the program Git tracks the versions of a project, has its own record. The record is a SQLite database, which consists of a single file, `.task-state/handoff.db`. Its main entries are:
 
-A session loads a selected context packet from that database. The packet gives it relevant recorded history without requiring the entire earlier conversation. Optional semantic retrieval can find an older decision when the new question uses different wording.
+- tasks, each with the work to do, its branch and its working copy
+- decisions, each with its reason
+- findings, each with its severity and its status
+- test records, each with a command and its result
 
-I keep retrieval separate from approval. Finding a similar earlier fix can help a session decide what to inspect, but it cannot close a review finding or authorise a merge. The retrieved record has to be considered against the code being changed now.
+A branch is a line of work apart from the main code, and a working copy is a folder with the files of that branch. An example of a finding is a button that does nothing. Its severity tells how serious the problem is, and its status tells whether it is resolved.
 
-### Resume in another coding tool
+### How a new session reads the record
 
-WorkBay exposes the database through Model Context Protocol (MCP) tools. Supported clients include Claude Code, Codex, Cursor, and VS Code Copilot. They can read the same project record even though they do not share a conversation.
+A new session first reads a context packet, a short selection from the record. The packet holds the entries that matter for the task, so the session does not need the whole earlier conversation. An optional search by meaning can find an older decision even if the new question uses other words. An earlier fix for a similar problem can show the session where to look. The session still has to check it against the present code, so a search result cannot close a finding or approve a merge.
 
-This makes a change of tool less dependent on access to the previous tool’s transcript. It also helps after a long session has compressed its context: WorkBay can reload the recorded state from the database.
+### One record for different assistants
 
-The continuity is limited to what was recorded. Authentication, available tools, and model capabilities still differ between clients, and unrecorded reasoning does not reappear. The useful property is that changing a coding tool does not mean abandoning the project’s accumulated task and review history.
+Assistants read the record through the Model Context Protocol (MCP), a standard way for AI programs to use other programs. The supported assistants include Claude Code, Codex, Cursor and VS Code Copilot. They do not share a conversation, but they can all read the same record. When I change from one to another, I depend less on the transcript of the earlier conversation. Each assistant still has its own sign-in, its own functions and its own model, the AI program that it runs on.
 
-### Carry a review finding through to a change
+The record also helps in a long session. When a conversation becomes too long, the assistant shortens it, and details can get lost. WorkBay can then load the recorded state from the database again. It brings back only what someone recorded, and a reason that nobody wrote down stays lost.
 
-An authoring agent can submit work to a reviewing agent without passing over its conversation. The reviewer writes findings against the task. When the author resumes, those findings are available to address rather than buried in a separate review transcript.
+### The path of one finding
 
-A finding carries commit references for the fix on the branch and its later merge. That lets another reviewer inspect the code history behind a reported resolution. The review gate checks for unresolved high- and medium-severity findings, including whether a finding has been explicitly deferred or otherwise given an allowed disposition.
+When one session has written a change, another session can review it, and nobody has to hand over the first conversation. The reviewing session writes its findings into the record. When the session that wrote the code continues, it reads them there and can address them.
 
-I also moved routine task operations into commands that can run without a model turn. Creating a working copy, checking merge readiness, and closing a task do not need an agent to improvise the bookkeeping. Git hooks check the normal development path while they are installed and configured. An unrestricted shell can disable or bypass them; they are not a security boundary.
+A commit is one saved version of the code. When a problem is fixed, its finding names the commit with the fix. Later it also names the merge that brought the fix into the main code. Another reviewer can therefore look at the exact change behind a finding that is marked as resolved. Before a merge, the gate looks for open findings of high or medium severity. It accepts a finding that was fixed, explicitly deferred, or closed in another permitted way.
 
-For self-contained work, WorkBay can hand a bounded task to another backend under a token cap. That worker does not merge its own changes. Review and merge authority remain outside the worker, so producing a change and accepting it are separate steps.
+### Routine steps and small tasks
 
-Review the interface as well as the code
+I moved routine steps into ordinary commands, which need no model. These commands create a working copy, check whether a branch is ready to merge, and close a task. Git can also run small programs at fixed moments, for example before a commit. While they are installed and configured, such programs, called Git hooks, check the normal path of work. Any person or program with full access to the command line can disable or bypass them, so nobody should rely on them for security.
 
-A code review may miss a problem that only becomes apparent when the interface is considered as a sequence of screens and states. I use WorkBay’s UX-map workflow to inventory an existing interface or examine a proposed change. The inventory describes screen regions, the states they can show, and the actions and flows between them.
+WorkBay can also give a small, separate task to a second assistant and limit how much text it may use. The limit counts tokens, the short pieces of text in which the use of a model is measured. The second assistant does not review or merge its own change, so a change and its approval stay separate steps.
 
-It can be rendered as ASCII screens, Mermaid flow diagrams, and Markdown. People and AI tools can inspect these representations against [Heuristics Canon](https://darce.xyz/research/heuristics-canon/). Findings can then be attached to the task, addressed in implementation, and checked again after the change.
+A map of the screens for design reviews
+
+Findings can also come from a review of the interface. A review of the code can miss a problem that shows only when you go through the screens of an app in order. For such reviews I make a UX map, which is an inventory of an interface (UX is short for user experience). It lists the screens, the parts of each screen, the states that they can show, such as empty or full, and the steps between them. The interface can be an existing one or a change that I plan.
+
+A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
 
 ![An inventory of jobs, screens, states, and flows feeds a renderer. It produces ASCII wireframes, Mermaid flows, and Markdown tables for critique by canon rule ID.](https://darce.xyz/images/projects/workbay-uxmap.svg)
 
 *The UX-map workflow makes the inventory and review material inspectable before implementation.*
 
-Validation checks whether the map has an acceptable structure. Rendering makes it readable, while critique considers the decisions represented in it. A limited automated check pack can catch an action pointing to a nonexistent screen. None of those operations implements the proposed repair or establishes that the interface will work for its users.
+One automatic check tests the structure of the map. Another can catch an action that leads to a screen that does not exist. Neither shows that the interface works for the people who use it.
 
-The public WorkBay repository contains the workflow instructions. The renderer and critique implementation belong to a companion Design Canvas package outside the public mirror. The [VSW interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) shows how text drawings can accompany a product explanation.
+The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public. For an example of drawn screens that explain an app, see the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) for Visual Search Workbench.
 
-### Use and evaluation
+### Use and open questions
 
-I use WorkBay in my own development practice. Wider adoption and quantified effort savings have not been established. The useful evidence available so far concerns persistence, retrieval, and checks against the recorded state.
+I use WorkBay in my own work. So far, I have confirmed that entries stay in the record, that a search finds them, and that the checks read what the record says. Whether other people will adopt WorkBay is not known yet. Installation instructions and details about the current software packages are in the [WorkBay repository](https://github.com/darce/workbay).
 
-[The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) explains the mechanism. [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/) follows its use, and [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) sets out the proposed evaluation. Installation instructions and current package details are in the [WorkBay repository](https://github.com/darce/workbay).
+Three essays go into more detail. [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) explains how an old decision reaches a new session. [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/) shows what I ask the record before I change the code. Does the record also save effort? That is not known yet, and [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) proposes a way to measure it.
 
 ### Apple: iPhone X Launch & Marketing Tooling
-*Responsive front-end implementation and campaign automation*
+*Launch pages, an animated email, and campaign tools*
 Year: 2017
 Tags: Front-End Development, Responsive Layout, CSS Animation, JavaScript, Node.js, Bash, Gulp, Campaign Tooling
-Summary: Implemented responsive iPhone X launch pages from supplied designs, developed a CSS-animated email campaign, and automated campaign build, preview, and deployment steps.
-I implemented responsive iPhone X launch pages with Apple’s marketing and design teams, and built tools to automate email campaign preparation, preview, and deployment.
+Summary: I turned Apple’s iPhone X launch designs into web pages that adapt to the screen. I also developed an email campaign animated with CSS and automated the steps that prepare a campaign.
+For the launch of the iPhone X in 2017, I built web pages from the designs of Apple’s marketing and design teams. I also developed an animated email campaign, and I wrote commands that replaced manual steps in campaign work.
 
 ### iPhone X launch pages
 
-I worked with Apple’s marketing and design teams to turn static iPhone X launch specifications into responsive landing pages. The designs established the visual treatment; I implemented that treatment in the browser under the launch deadlines.
+The design files showed each launch page at fixed sizes, but people open a web page on screens of every width. My code had to hold the same composition at all the widths in between. Pages that adapt in this way are called responsive. I worked from the design team’s specifications, and the pages had to be ready by the launch deadlines.
 
-I had to preserve the intended composition as the available width changed. The supplied layouts established the visual target; responsive code had to account for the sizes between them as well. My part of the launch was that implementation, working from the design team’s specifications.
+### An email animated with CSS
 
-### CSS-animated email campaign
+I also developed a direct email campaign with motion in it. The motion came from CSS, the language that controls how a page looks, and it used no JavaScript. Email programs differ in the CSS that they accept, so an animation that works on a web page can fail in an email. For that reason, I worked out the motion in a prototype before I built the campaign version.
 
-I also prototyped and developed a CSS-animated direct email campaign. The email itself carried the motion, without JavaScript. That introduced a different implementation constraint from the web pages: email clients varied in the CSS they supported.
+### Commands for campaign work
 
-I used the prototype to work through the motion before developing the campaign implementation. Email-client compatibility was part of that work: an animation that worked on a web page still had to be considered within the more restricted environment of an email.
-
-### Campaign tooling
-
-Preparing campaigns involved repeated build, preview, and deployment steps. I wrote command-line tools in Node.js, Bash, and Gulp to automate that preparation and give the team a repeatable production process.
-
-The automation replaced repeated manual preparation with defined commands. It gave the team a way to prepare another campaign through the same build and preview process, with deployment steps included in the tooling.
+Each campaign went through the same three steps: build the files, preview them, and deploy them, which means to put them into use. The team had to repeat this work by hand, so I wrote commands that did it. I used Node.js, Bash and Gulp. Node.js runs JavaScript outside a browser, Bash is a language for command-line scripts, and Gulp runs build steps in order. With these commands, the team could prepare the next campaign in the same way as the last one.
 
 ### Texting Syria: An Exhibition Across Photographs and Phones
-*PHP and Twilio development for Liam Maloney’s installation*
+*Recorded text messages sent to the phones of exhibition visitors*
 Year: 2014
 Tags: Exhibition, Interaction Development, PHP, Twilio, SMS, Documentary Photography
-Summary: Built the PHP and Twilio application for Liam Maloney’s Texting Syria installation, delivering previously recorded messages to exhibition visitors’ phones.
-I developed the PHP and Twilio application for Texting Syria. Liam Maloney supplied the photographs, text, and translations; I built the software that delivered the exhibition’s messages.
+Summary: Liam Maloney’s installation pairs photographs of Syrian refugees in Lebanon with text messages. I wrote the PHP and Twilio software that sent those messages to visitors’ phones.
+Texting Syria is Liam Maloney’s installation about Syrians who fled to Lebanon and kept in touch with family in Homs by text message. Maloney supplied the photographs, the text and the translations. I wrote the software that sent the messages to visitors’ phones.
 
-### Bringing the conversations into the exhibition
+### The families in the photographs
 
-Liam Maloney photographed Syrians who had fled to Lebanon and were using their phones to keep in touch with family in Homs. His installation paired those photographs with text messages received at the time they were taken. The [Moving Walls collection](https://www.movingwalls.org/moving-walls/23/texting-syria.html) includes the photographs and exchanges translated from Arabic.
+In July 2013, sixteen families lived in tents inside an abandoned slaughterhouse in Akkar, Lebanon, thirty minutes from the Syrian border. They had fled from Homs, and at night they texted friends and family who were still under siege. Liam Maloney photographed them as they used their phones. These details come from his captions in the [Moving Walls 23 collection](https://www.movingwalls.org/moving-walls/23/texting-syria.html) of the Open Society Foundations, which also shows messages translated from Arabic.
 
-The messages gave visitors words that the photographs could not show on their own. To bring those exchanges into the exhibition, I built an application that sent them to visitors’ phones through an SMS service.
+### Messages on the visitor’s own phone
 
-### Building the SMS application
+A photograph of a person with a phone cannot show what the messages say. Maloney wanted to give viewers “a degree of intimacy often missing from media coverage,” as he writes in his [artist statement](https://www.movingwalls.org/moving-walls/23/texting-syria.html). So the installation sent the words themselves to its visitors by SMS, the ordinary text messages of any phone.
 
-I wrote the application in PHP and integrated the Twilio API for message delivery. A visitor connected to the exhibition’s SMS service and received a sequence of texts drawn from the documented exchanges.
+According to the statement, viewers “connect to a remote SMS server” that sends a series of actual messages to their phones. Those messages had been received at the time the photographs were taken. They arrived one after another in the visitor’s own inbox, among the messages from people they knew. The exchange was a recording, so nobody from the photographs was at the other end.
 
-These were previously collected messages. Receiving them did not open a live conversation with the people in the photographs. Liam supplied the content and translations, and my work covered the software that made the SMS experience function.
+### The code and the credits
 
-### The visitor’s phone as part of the installation
-
-The visitor read the texts in their own message inbox, where they would ordinarily receive messages from people they knew. That familiar interface became part of the installation alongside the photographs on display.
-
-The application connected the exhibition material to that everyday act of receiving a message. It used the phone already in the visitor’s hand as the place where the written exchange appeared.
-
-Texting Syria’s [Photoville New York exhibition record](https://photoville.com/projects/texting-syria/) credits Liam Maloney, with coding by Daniel Arce. The [Moving Walls 23 artist statement](https://www.movingwalls.org/moving-walls/23/texting-syria.html) describes Liam’s documentary intent and the larger body of work to which the installation belongs.
+I wrote the application behind this in PHP, a language for web servers. When a visitor connected, it sent the recorded messages through the Twilio API, a service that lets a program send text messages. The [Photoville New York exhibition record](https://photoville.com/projects/texting-syria/) credits Liam Maloney, with coding by Daniel Arce. Maloney’s statement describes the installation as part of a larger body of work, Material Remains.
 
 ### barbarabeirne.com: Archive Recovery & Web Components Rebuild
-*Recovering the photographs and rebuilding their web presentation*
+*Photographs recovered from a Flash site that had stopped working*
 Year: 2026
 Tags: Web Components, JavaScript, Sass, Rollup, Accessibility, Archive Recovery
-Summary: Recovered the images embedded in Barbara Beirne’s defunct Flash site, then rebuilt its web presentation with Web Components, keyboard navigation, and a full-screen carousel.
-I recovered the photographs from Barbara Beirne’s non-functional Flash site and rebuilt her portfolio around them. A later Web Components rebuild added keyboard navigation and a full-screen carousel.
+Summary: Barbara Beirne’s photographs were locked in a Flash website that had stopped working. I recovered them from the one file that survived and rebuilt the site, later with Web Components.
+Barbara Beirne is a photographer whose archive was locked inside a website that had stopped working years earlier. I recovered the photographs and rebuilt the site around them. Later I rewrote it and added keyboard navigation and a full-screen carousel, a viewer that shows one photograph after another.
 
-### Recovering a Flash archive
+### An archive locked in a Flash file
 
-Barbara Beirne’s photography archive was held inside a Flash website that had stopped working years earlier. The original source files were unavailable, and the original developer could not be brought back into the project. Before I could rebuild the portfolio, I needed to recover the photographs from the published site.
+The old site was made with Flash, a browser plug-in that browsers no longer run. The source files, which a developer can edit, were unavailable, and the original developer could not be brought back into the project. What survived was one compiled `.SWF`, the finished file that the plug-in used to play. The photographs were inside it, but nobody could edit that file like a project or open it like a folder of photographs. Before I could rebuild the site, I had to get them out.
 
-The surviving file was a compiled `.SWF`. It contained the images, but it was not an editable source project or a folder of photographs ready to move into a new website. That made asset recovery the first part of the development work.
+### The recovery
 
-### Recovering the images
+I used [FFDec](https://blog.free-decompiler.com/), an open-source Flash decompiler, which is a program that takes a compiled Flash file apart. Clean copies of the images took extra work, but I recovered the complete set that the file contained. With them I made the first rebuild of the site, which showed the photographs without Flash.
 
-I used [FFDec](https://blog.free-decompiler.com/), an open-source Flash decompiler, to extract the images embedded in the binary. Getting clean exports took additional work, but I recovered the full embedded image set and used it for the initial rebuild.
+![Black-and-white photograph of three teenage students with schoolbooks in front of lockers. A printed statement at the right begins “In Cambodia, students do not study”.](https://darce.xyz/images/barbara-beirne-extracted-image.png)
 
-![Black and white image of three Cambodian teens standing in front of high school lockers](https://darce.xyz/images/barbara-beirne-extracted-image.png)
+*A photograph that I recovered from the Flash file. The printed statement at the right is part of the recovered image. Photograph by Barbara Beirne.*
 
-*Image extracted from the compiled Flash file using FFDec.*
+### The later rewrite
 
-Recovering those assets gave the project usable photographs again. It also let the new site present the work without depending on the Flash application that had previously contained it.
+With the photographs recovered and the first rebuild done, I came back and rewrote the site. The new version uses JavaScript and Web Components, which are custom page elements that a browser treats like its built-in ones. Rollup packs the JavaScript for the browser, and the styles are in Sass, which extends CSS, the language that controls how a page looks. I also wrote keyboard control for the navigation and for the full-screen carousel, so visitors can use both without a mouse.
 
-### Rebuilding with Web Components
+### The photographs on the page
 
-Once the archive was recovered and the initial site rebuilt, I returned to its web presentation. I rewrote the site with Web Components and JavaScript, using Rollup for the build and Sass for styling.
+We chose a minimal, stark design to give Barbara’s photographs room. The navigation and the viewing controls had to lead visitors through the archive, but they could not dominate the page. In the carousel, a photograph fills the screen and a visitor can stay with it. The navigation then leads on through the archive.
 
-I implemented keyboard interaction for the navigation and full-screen carousel. Visitors could use those parts of the interface without relying on a mouse.
+![A page of the rebuilt site. The menu is at the left, and the five buttons of the carousel are below it. The photograph shows six children on a high pile of wood, tires and furniture, some with the Ulster Banner.](https://darce.xyz/images/barbara-beirne-custom-carousel-belfast-8.jpg)
 
-### Presenting her images
-
-We chose a minimal, stark design to give Barbara’s photographs room. The navigation and viewing controls had to support looking through the archive without dominating the page.
-
-The full-screen carousel provides a larger view of a photograph, while the navigation supports moving through the archive. That made room for sustained viewing as well as moving on to the next photograph.
-
-![A group of children climbing on a large pile of debris, one waving the Ulster Banner. Image by Barbara Beirne](https://darce.xyz/images/barbara-beirne-custom-carousel-belfast-8.jpg)
+*The rebuilt site, with photograph 8 of 46 from the group Belfast. The buttons below the menu control the carousel. Photograph by Barbara Beirne.*
 
 ### Feedback on the recovery
 
-Alison Cornyn, an artist and the co-founder and creative director of Picture Projects, wrote after the recovery and initial rebuild:
+Alison Cornyn, an artist and the co-founder and creative director of Picture Projects, wrote after the recovery and the first rebuild:
 
 > “Daniel came up with suggestions and solutions that were beyond what the original site had and brought it all to life.”
 
 *Alison Cornyn.*
 
 ### bauhausdances.org: Visual Identity & Custom WordPress Theme
-*Visual design drawn from the films, implemented in WordPress*
+*A website for films of reconstructed Bauhaus stage dances*
 Year: 2023
 Tags: Visual Design, WordPress, Custom Theme, PHP, CSS Animation, JavaScript, Self-Hosted Video
-Summary: Designed a film-derived visual treatment and built a custom WordPress theme for Debra McCall’s Bauhaus Dances, with self-hosted video and caching.
-Debra McCall supplied the films of her 1982 reconstruction of Oskar Schlemmer’s Bauhaus Dances. I designed and built their web presentation, including the visual treatment and a custom WordPress theme.
+Summary: The Bauhaus Dances are stage works from the 1920s that Debra McCall reconstructed in 1982. I designed and built the WordPress site that shows the films of her reconstruction.
+Oskar Schlemmer created the Bauhaus Dances in the 1920s, when he ran the stage workshop at the Bauhaus, the German art and design school. Debra McCall reconstructed them in 1982. I designed and built the website that presents the films of that reconstruction.
 
-### A visual treatment drawn from the films
+### Rings from the Hoop Dance
 
-Debra McCall wanted a new website for the films of her 1982 reconstruction of Oskar Schlemmer’s Bauhaus Dances. She supplied the films. My work was to develop their web presentation and build a site she could manage independently.
+Debra McCall wanted a new website for the films. She supplied them, and she wanted a site that she could manage on her own. My task was to design how the films would appear on the web and to build that site.
 
-The visual direction came from the Hoop Dance sequence. White rings form changing geometric arrangements around the dancer against a dark stage. I used those rings as the basis for the site’s visual treatment and interaction language, connecting the surrounding design to a specific passage in the films.
+I took the design from one of the dances. In the Hoop Dance, white rings form changing geometric patterns around a dancer on a dark stage. Those rings became the basis for the look of the site and for the way that it responds to a visitor.
 
-![Hoop Dance performance. A dancer stands on one foot with her left foot stretched back, holding five white rings. Two rings form concentric circles near her head, three form concentric circles below her hips.](https://darce.xyz/images/bauhaus-dances-hoop-dance.jpg)
+![Black-and-white photograph of a dancer in profile on a dark stage. The dancer bends forward and holds five white rings, two around the head and three larger ones around the hips and legs.](https://darce.xyz/images/bauhaus-dances-hoop-dance.jpg)
 
-A subtle ring-based interaction carries that idea into the interface. The motion refers back to the filmed performance while leaving the films as the main material to watch. The same film sequence therefore informed both the graphic treatment and the motion I implemented.
+*The Hoop Dance, the source of the white rings on the site.*
+
+The image at the top of this page shows the result: thin white rings on a background as black as the stage. The rings respond to the visitor with a small movement, which refers back to the performance. I kept that movement subtle, because the films are the main thing to watch.
 
 A custom WordPress theme for the films
 
-I built the site as a custom WordPress theme using [Underscores](https://underscores.me/) as the starting point. The theme combined PHP with JavaScript and CSS animation. WordPress provided the content-management interface, while the custom theme let me implement the film-derived design.
+The site runs on WordPress, a CMS, which is the software that editors use to write and publish pages. I built a custom theme, the set of files that decides how a WordPress site looks. I began with [Underscores](https://underscores.me/), a bare starter theme. The finished theme combines PHP, the language of WordPress, with JavaScript and with animation in CSS, the language that controls how a page looks. WordPress holds the text and the films, and the theme controls how they appear. McCall can therefore change the content on her own, without a developer.
 
-That separation mattered for the handover. The visual treatment could be specific to this project without requiring the client to return to the code for routine content management. The client could manage the content through WordPress while the theme controlled its presentation.
+### Films on the site’s own server
 
-### Self-hosted video
-
-I implemented self-hosted video so the presentation did not depend on third-party embeds. I also added caching to support delivery of the media-heavy site.
-
-The result was a WordPress site built around McCall’s supplied films, with their presentation and supporting content under the site’s own management.
+The films are self-hosted, which means that they play from the site’s own server and need no outside video service. Video makes a site heavy to deliver, so I also added caching: the server keeps finished copies of the pages. The films can be watched at [bauhausdances.org](http://bauhausdances.org).
 
 ## Research
 
 ### Browsing Without Keywords
-*Exploring a photo archive by eye with a map of similar images*
+*A search and a map for photographs without tags*
 Tags: Visual Search, UMAP, Interaction Design, On-Device ML, Research
-Summary: Follow a visual lead through a photo archive by turning a promising image into the next query.
-A design study of what search ranking and the Similarity map each contribute to finding visual references.
+Summary: A design study of Visual Search Workbench, a Mac app for your own photographs. It compares two ways to find a photograph that you cannot describe, by search and by map.
+How do you find a photograph when you cannot name what you look for? Visual Search Workbench, a Mac app that I built to search the folders of photographs on your own computer, offers two ways to do it. This design study explains what its search and its map are each good for.
 
-You have thousands of untagged photographs and a colour in mind, something like the blue of a room at dusk. You might recognise it in a photograph of a lake. A search for rooms could send you right past it.
+You have thousands of photographs without tags, and you want one with a certain color, the blue of a room at dusk. A photograph of a lake can have that blue. But a search for rooms can miss it, because your words name a subject and you want a color.
 
-[Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) lets you search with a photograph that catches your eye. It also gives you a map where you can browse groups of related pictures and see them together in a grid.
+In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), you can search with a photograph that has the right color, and the app looks for others like it. You can also look around on a map that puts similar photographs near each other. When you select a group of them there, you see those photographs together in a grid.
 
-Chosen photo folders supply an index. Words or a reference image query that index to produce candidate photographs.
+Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.
 
-_Both ways of searching draw from the same folders._
+_A search can start with words or with a photograph. Either way, the app looks in the same folders._
 
-![An open portrait above the Similarity map, with highlighted photographs on the map and a grid of matches below.](https://darce.xyz/images/work/sis-layers-umap.png)
+The query, which is what you search with, can be words or a photograph. A photograph in this role is called a reference image. The app compares either kind of query with its index, a file of what it learned about each photograph in your folders. The photographs themselves do not change.
 
-*The Similarity map shows where matches for the open portrait sit in the collection. The grid below gives you a closer look at those photographs.*
+![The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG.](https://darce.xyz/images/work/sis-layers-umap.png)
 
-## Search can lead somewhere you did not expect
+*The map after Find similar. Blue outlines show where photographs that resemble the open portrait lie in the collection. The grid below shows them side by side.*
 
-If you remember a photograph of a red canoe, typing those words may bring it into view. You can recognise the picture you came for even if the filename is a string of digits.
+## Two kinds of query
 
-If you’re gathering references, a good result can change what you’re looking for. A search for flowers might turn up a picture with the colours you want. Use it as a reference and the next search can bring up similar colours in other subjects.
+Words are a good start when you remember what a photograph shows. If you remember a red canoe, type those words. The search can find the photograph even if its file name is only a string of digits, because it uses what the photograph shows.
 
-Choose **Find similar** to rank photographs against the selected image. Its name appears above the new results, and **Back to text results** returns you to the earlier search.
+Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.
 
-Text results contain photograph B. Open B, choose Find similar to use it as a reference, then return with Back to text results.
+_Photograph B is first a result. It then becomes the reference image for a new search, and a button leads back to the first results._
 
-_Follow the photograph that catches your eye, then pick up the search where you left it._
+When you collect references, photographs that give you ideas for your own work, a good result can change what you look for. A search for flowers may find a photograph with the colors that you want. If you use that photograph as the next query, the app can find similar colors in other subjects.
 
-![A photograph used as a Find similar reference, with the reference named and a return to text results available.](https://darce.xyz/images/work/sis-similarity-search.png)
+To do this, select the photograph and choose **Find similar**. The app then ranks the photographs by their likeness to the selected one, and its name stands above the new results. **Back to text results** returns you to the earlier search.
 
-## The map makes related images browsable
+![The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
 
-A ranked list brings the closest matches to the top. The **Similarity** map gives you a way to browse several neighbourhoods of photographs without picking a query first.
+*The results after Find similar. The banner above them names the reference image, which has the number 1 and an orange outline in the grid.*
 
-### How UMAP builds the map
+## The Similarity map
 
-The app’s image model turns each photograph into a list of numbers called an **embedding**. Think of the numbers as coordinates for the patterns the model picks out in the image. To find similar photographs, the app looks for nearby points in that space. Each point has many more than the two coordinates you can show on paper.
+A ranked list puts the closest matches at the top, so it always needs a query. The **Similarity** map needs none. It shows the whole collection, and you can look around first, from one group of similar photographs to the next.
 
-To draw the map, UMAP links each photograph to its neighbours in that space, giving closer neighbours more weight. It then looks for a flat layout that keeps many of those neighbours together. Think of a cartographer flattening a globe onto paper. Familiar neighbours can still sit together even as the space between distant groups stretches. The authors trace the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
+### How the app draws the map
 
-### What the arrangement means
+Before the app can draw the map, it has to compare the photographs. For this it uses a model, software that has learned from many images to recognize patterns. The model describes each photograph with a list of numbers, called an embedding, and photographs that look alike get similar lists. You can read such a list as the coordinates of a point. A point on paper needs two coordinates, and these points have many more. To find similar photographs, the app looks for points that lie near each other.
 
-Nearby points give you a place to start looking. One group can bunch closer together while another spreads out. A single neighbourhood can even appear to split in two. Those changes make the spacing a poor measure of how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
+The map has to show all these points on a flat surface. The app uses a layout in the style of UMAP, a published method for this problem. It links each photograph to its nearest neighbors, and closer neighbors count for more. Then it looks for a flat layout that keeps many of those neighbors together. A cartographer who flattens a globe onto paper has the same difficulty: neighbors can stay side by side, but the space between distant places stretches. The authors of UMAP explain the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
 
-Two settings help explain why the same photographs can produce different maps. **Neighbourhood size** sets how many neighbours UMAP considers around each photograph. A smaller neighbourhood brings out local detail, while a larger one takes more of the collection into account. **Minimum distance** shapes how tightly points can pack on the finished map. See both settings change the same data in the [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html).
+### What the distances mean
 
-## The image grid makes the map usable
+Dots that lie close together give you a place to start. The gaps between groups tell you much less. The method can pack one group tighter than another, and it can even show one group as two. So the size of a gap does not measure how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
 
-Select a patch of the map and its photographs appear together in the grid.
+The same photographs can also give different maps. Two settings of UMAP help to explain why, although the app has no controls for them. The neighborhood size sets how many neighbors the method considers around each photograph. A small neighborhood brings out local detail, and a large one takes more of the collection into account. The minimum distance sets how tightly the dots can pack on the finished map. The [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) shows how both settings change the same data.
+
+## From the map to the grid
+
+Select a region, which is a part of the map, and its photographs appear together in the grid.
 
 ```text
 Similarity overview
@@ -519,350 +502,350 @@ Similarity overview
       └───────────────────┘
 ```
 
-_Conceptual map-to-grid relationship, not a reconstruction of the application: selecting a region containing photographs A, B, and C shows those same photographs in the linked grid. Other regions remain outside the selection._
+_A sketch of the map and the grid, not a picture of the app. A region on the map holds photographs A, B and C, and the grid shows the same three photographs. The other dots lie outside the region._
 
-In the grid you can see whether two pictures really share that dusk blue, or whether something else about them caught the model’s eye. If one has the colour you came for, it can become the reference for another search.
+In the grid you can see whether two photographs really share the blue of dusk, or whether the model found them alike for another reason. If one of them has the color that you want, it can become the reference image for another search.
 
-## Keep the exploration on an everyday Mac
+## Processing on your own Mac
 
-I designed the macOS app to process photographs on the Mac. The files stay in your folders and the models come with the app. I tested it on an 8 GB Apple Silicon Mac. Speed and peak memory still need measuring with larger libraries.
+I designed the app to process the photographs on the Mac itself. The files stay in their folders, and the models come with the app. I tested it on a Mac with 8 GB of memory and Apple Silicon, the processors that Apple designs itself. I have not yet measured how fast it runs with larger libraries, or how much memory it then needs at its peak.
 
-Places and Timeline now fill in as the app reads dates and locations from the files. If you move the time slider while that work is underway, Timeline keeps the latest range you chose. The [case study](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes the changes that shipped in [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6).
+Two other views, **Places** and **Timeline**, show the photographs by location and by date. The app reads both from the files, and the views now fill in while it still reads. If you move the time slider during that work, **Timeline** keeps the range that you chose last. The [case study](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes these changes, which shipped in version [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6).
 
-## Test retrieval and exploration separately
+## Tests that are still open
 
-I use the running app to check what you can do with a photograph once it catches your eye. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) traces those steps, and [Heuristics Canon](https://darce.xyz/research/heuristics-canon/) informs how I review them.
+I use the running app to check what a person can do with a photograph that caught their eye. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) shows those steps one by one. When I review them, I draw on [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), my collection of rules for the review of design, code and writing.
 
-I still need to see how people outside the project use the app. For **retrieval**, I’d ask them to find a photograph they remember and see how long it takes and where they get stuck. For **exploration**, I’d give them a creative brief and ask what led them from one photograph to the next. Comparing browsing sessions with and without the map could show whether it helps people find references they would have passed by.
+I have not yet tested the app with people outside the project. Two questions need two separate tests. The first is about retrieval: can people find a photograph that they remember? I would ask them to look for one, and note how long it takes and where they get stuck.
+
+The second is about exploration, when people look around without a fixed target. I would give them a creative brief, a short description of a design task, and ask what led them from one photograph to the next. If only some sessions include the map, the test could show whether it helps people find references that they would have missed.
 
 ### Visual Search Workbench: Interaction Reference
-*Follow a query through similar images, the map, and the linked grid*
+*One search in five steps, with screenshots and diagrams*
 Tags: Visual Search, UMAP, Interaction Design, Interface Reference
-Summary: Start with words or an image, then explore selected photographs by similarity, place, or time.
-Application captures and diagrams show how queries and selections move between views.
+Summary: How to use Visual Search Workbench, a Mac app that searches your own photographs. One search in five steps, from the first words to a map, places, dates and a cutout.
+What can you do in Visual Search Workbench? I designed and built this Mac app to search the folders of photographs on your own computer. This page follows one search step by step, from the first words to a finished selection.
 
-Say a search for flowers turns up a photograph with a colour you want to follow. You can use that picture as a query, or browse the Similarity map and bring a group of photographs into the grid. Both are ways to follow a lead in [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/).
+The example starts with a search for flowers. One of the results has a color that interests you. From there, [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) offers two ways to continue. You can use the photograph as your next query, which is what you search with. Or you can open the Similarity map, which puts similar photographs near each other. When you select a group of them there, they appear in the grid, the rows of photographs that show the results.
 
-The screenshots show the 0.2.x macOS app. In the schematics, letters let you follow the same photograph from one view to the next.
+The screenshots show version 0.2.x of the app. In the diagrams, a letter always stands for the same photograph, so you can follow it from one view to the next.
 
 ## 1. Give the search a starting point
 
-Search choices: words and a reference image are alternative query inputs. Both lead to candidate photographs in the image grid.
+Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.
 
-_Schematic showing two ways to start a search._
+_Schematic. A search can start with words or with a reference image, and both lead to a grid of photographs._
 
-The search uses an index that the app builds from the folders you choose. Your photographs stay in those folders, and you can find them without tagging each one.
+The search uses an index, a file of what the app learned about each photograph in the folders that you choose. The photographs stay in those folders, and you do not have to tag them first.
 
-Use words when you can describe what you remember. Drop in a reference image when it’s easier to show the quality you’re after, such as the light falling across a face.
+Use words when you can describe the photograph that you remember. A photograph can also be the query, and then it is called a reference image. It helps when something is easier to show than to describe, for example the light on a face. You can drop such a photograph into the app.
 
 ## 2. Make a result the next query
 
-Open a result with a quality you want to follow and choose **Find similar**. That photograph becomes the query.
+Open a result with a color or another quality that you want to follow, and choose **Find similar**. That photograph becomes the query.
 
-The new results name the reference. **Back to text results** picks up the search you left.
+Its name stands above the new results. **Back to text results** returns you to the earlier search.
 
-Screen storyboard: open photograph B from text results. Find similar makes B the reference for new results E, F, and G. Back to text results returns to the original results.
+Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.
 
-_Schematic following B from a search result to the next query._
+_Schematic. Photograph B is first a search result and then the query for the next search._
 
-![Find similar results with a flower photograph identified as the reference image.](https://darce.xyz/images/work/sis-similarity-search.png)
+![The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
+
+*The same step in the app. The banner names the reference image and holds the button Back to text results.*
 
 ## 3. Explore a region on the Similarity map
 
-![The Similarity map with outlined photographs and a grid of matches below.](https://darce.xyz/images/work/sis-layers-umap.png)
+![The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG.](https://darce.xyz/images/work/sis-layers-umap.png)
 
-The **Similarity** view shows the collection as a cloud of dots, one per photograph. Nearby dots give you a place to look for pictures that resemble one another.
+*The Similarity view after Find similar. Blue outlines mark photographs that resemble the one with the orange outline.*
 
-UMAP is the technique that lays out the dots. It tries to keep neighbours together, though large gaps can stretch or shrink as it makes the map. For how to read that layout alongside a search ranking, see [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/).
+The **Similarity** view shows the collection as a cloud of dots, one for each photograph. Dots that lie close together are a good place to look for photographs that resemble each other.
 
-Linked views: selecting a map region containing A, B, and C shows the same photographs in the image grid. The outlined region and outlined grid items identify the same selection; other map points remain outside it.
+The app places the dots with a layout in the style of UMAP, a published method that puts similar items close together on a map. It tries to keep neighbors together, but the large gaps between groups can stretch or shrink. [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) explains how to read the map and how it differs from a list of search results.
 
-_Schematic showing the same selection on the map and in the grid._
+A region on the map holds photographs A, B, and C. An arrow leads to the image grid, which shows the same photographs. The other dots on the map lie outside the region.
 
-Select a region to bring its photographs into the grid. There you can see whether it’s the light or something else the pictures have in common, and decide which one is worth following.
+_Schematic. The photographs in the selected region of the map are the ones in the grid._
+
+Select a region, a part of the map, and its photographs fill the grid. There you can see what they have in common, the light or something else, and decide which one to follow.
 
 ## 4. Examine the selection by place or time
 
-Suppose you’ve picked a group of photos in **Similarity** because they share the same late-afternoon light. Switch to **Places** to see where you found that light, using the locations recorded in the files. Switch to **Timeline** to see whether the images came from one afternoon or from several visits. You can widen or narrow the period you’re looking at.
+One group on the map may share the same late afternoon light. Select it in **Similarity**, then switch to **Places** to see where the photographs were taken, from the locations that are stored in the files. **Timeline** shows whether they come from one afternoon or from several visits. You can widen or narrow the period that it covers.
 
-Your selection carries between the views, so you can ask each question of the same photographs. Each tab remembers where you were looking and how far you had zoomed in.
-
-A new selection in **Places** can pick up photographs outside the current text results. The grid includes those extra photographs without a search rank.
+The selection stays the same in every view, so you can ask both questions about the same photographs. Each view also keeps its position and its zoom while you are in another one. A new selection in **Places** can include photographs that the text search did not find. The grid shows them too, but they have no rank in the search results.
 
 ## 5. Inspect a photograph or use a cutout
 
-![A cat image with experimental cutout layers available for inspection.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
+![A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
 
-Open a photograph to see what the file records about the shot. If you want the subject for a composition, the experimental cutout tool can suggest a layer with a transparent background.
+*Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent.*
 
-Look closely at an edge, like the fur around the cat’s face, before you save a layer to use elsewhere.
+When you open a photograph, you see what its file records about it, such as the camera. If you want its subject, such as this cat, for a composition of your own, try the experimental cutout tool. It suggests a layer, which is the subject alone on a transparent background. Before you save a layer for use elsewhere, check its edges, such as the fur around the cat’s face.
 
-## Follow the sequence in the app
+## How I use this page
 
-I use this sequence to review the running app. I follow one photograph through the views, then check whether I can find my way back to the earlier search. When a control’s placement needs a closer look, I sketch the screen in text.
-
-For installation and release details, see the [product page](https://darce.xyz/projects/visual-search-workbench/).
+I use these steps to review the running app. I follow one photograph through all the views, and then I check that I can return to the earlier search. If the position of a control needs more thought, I sketch the screen in text. The [product page](https://darce.xyz/projects/visual-search-workbench/) has the details on installation and releases.
 
 ### The Record Outlives the Chat
-*How an old decision finds its way into a new coding session*
+*How an old decision reaches a new coding session*
 Tags: Agent Workflows, SQLite, Semantic Retrieval, Research
-Summary: WorkBay keeps the reasons behind a project’s decisions in a local record that a fresh coding session can read.
-A new question can lead back to an old note even when the two have no words in common.
+Summary: An AI coding assistant starts each session without the earlier conversations. I built WorkBay to store the decisions of a project with their reasons, so that the next session can look them up.
+An AI coding assistant is a program that writes and changes code from instructions in plain language. Each session with it is one conversation, and the next session does not know what was said in it. I built WorkBay to store the decisions of a project with their reasons, so that a later session can look them up.
 
-Suppose a capable colleague takes over a project and spots an obvious fix. They can read every file, yet the reason you ruled out that fix three weeks ago is still buried in a conversation they never saw. A fresh coding chat starts in much the same position. I save those reasons in [WorkBay](https://darce.xyz/projects/workbay/).
+When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw. How does a decision from an old session reach a new one? In [WorkBay](https://darce.xyz/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
 
-The **record** is a notebook for each repository, kept in a SQLite file on my machine at `.task-state/handoff.db`. It holds task details along with decisions, review findings, blockers and test records. **Retrieval** finds entries that might matter to the next task. A **context packet** gives the new session a short selection to read alongside the code.
+The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing below, the old session is A and the new one is B.
 
 ![Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet.](https://darce.xyz/images/research/memory-loop.svg?v=2)
 
 *The next session gets a selection from the project record. The earlier transcript can stay where it is.*
 
-## The record keeps the reasons and the checks
+## What each entry keeps
 
-A decision entry keeps the reason for a choice. A review finding shows whether the issue is still open and can record how it was resolved. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
+Each item in the record is an entry. The entry for a decision keeps the reason for the choice. A finding is a problem that a reviewer reported, and the reviewer can be a person or an AI program. The entry for a finding shows whether the problem is still open, and it can say how the problem was solved. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
 
-A test entry gives a claim like “the tests passed” something to stand on. It ties the command and its result to a task and a commit, a specific saved version of the code. I follow that trail in [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/).
+Tests are small programs that check whether the code does what it should. If someone writes “the tests passed” and nothing else, nobody can tell which version of the code they mean. A test record ties the test command and its result to a task and a commit, which is one saved version of the code. A later reader can then see which version was tested. I follow that trail in [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/).
 
-## A search can follow the meaning
+## Three ways to search the record
 
-If I know the ID of a task or finding, I can go straight to its entry. When I remember a phrase, I can search the text of the notes. A new session might have a good question and no idea which words someone used to write down the answer.
+Before a new session can use an old decision, it has to find the entry. This step is called retrieval, and there are three ways to do it. If I know the ID of a task or a finding, I go directly to its entry. If I remember a phrase, I search the text of the entries. The third way is an optional search by meaning, also called semantic search. It helps when a session has a good question but does not know which words the old entry uses.
 
-With optional **semantic search**, the question and each indexed note go through the same small neural model. It turns each piece of text into a list of numbers called an **embedding**. Those numbers act as coordinates on a mathematical map, where texts with similar meanings tend to sit near each other. Reimers and Gurevych describe this way of comparing sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
+For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is the marker that shows which button or link the keyboard acts on. The answer could be in an old entry, “Shadow DOM tab trapping,” about a page where the Tab key got stuck in one part. A Shadow DOM is such a part, closed off from the rest of the page. The question and the title share no words, but both are about trouble with the keyboard on a page.
 
-Suppose I ask “Why did keyboard focus vanish?” A search might turn up “Shadow DOM tab trapping,” an old note about pressing Tab and getting stuck in one part of a page. The phrases share no words. Their points can still land near each other because both are about trouble moving around a page with the keyboard. That closeness gives me a note to read. I’d check where Tab takes me in the current code before using the old explanation.
+The search by meaning can connect the two because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084). The drawing shows the steps for another question, about a retry, which is a second attempt after a failure.
 
 ![A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note.](https://darce.xyz/images/research/memory-vector.svg?v=2)
 
 *Here the question is about an earlier retry decision. A nearby rationale gives the session something to read and check.*
 
-### Each match leads back to a note
+What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
 
-Each point on the map links back to the note it came from. The index also keeps a fingerprint of the text it used. If I edit the note, the changed fingerprint shows which coordinates need to be recalculated. The notes are still there if I need to rebuild the index.
+## Limits of the search by meaning
 
-An empty list can mean there were no embeddings to search, or that none of the matches came close enough. If the model is unavailable or the index was made with an incompatible model, the session can try full-text search. Those outcomes are reported separately by the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py).
+WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so the index can always be rebuilt from them.
 
-Before marking two findings as duplicates, I read both entries and check the evidence for the overlap. I also check the underlying evidence before closing a finding or approving a merge.
+An empty result does not show that nobody had the problem. Perhaps there were no embeddings to search, or no entry was close enough to the question. Perhaps the small model was not available, or the index came from a different model, whose numbers cannot be compared with the new ones. In the last two cases the session can still search the full text. The code for this step, the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py), reports each case separately.
 
-## The packet leaves room for the code
+## What goes into the packet
 
-Either search path can supply entries for the context packet. Every note I include takes some of the space the model also needs for the task and its code. A short packet leaves room for the files the session needs to read.
+Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. In the drawing, the search by ID or phrase is one path to the packet and the search by meaning is the other.
 
 ![The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows.](https://darce.xyz/images/research/memory-layers.svg?v=2)
 
 *Either search path can supply a context packet with entries from the same record. The semantic index is optional.*
 
-In one snapshot across my repositories, review findings made up roughly four fifths of the embedded entries. The reasons behind decisions accounted for most of the rest. When I make a packet, a single open finding that could change the patch earns space ahead of several notes that happen to sound similar.
+In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. The reasons behind decisions accounted for most of the rest. A search by meaning therefore had mostly findings to choose from. When I make a packet, one open finding that could change the present work goes in before several entries that only sound similar.
 
-## The record can move between tools
+## Where the information goes
 
-I can export the record as structured data and read it in another coding tool that supports WorkBay. Each tool has its own setup and sign-in and may offer different features.
-
-WorkBay keeps the database out of version control by default because the notes can contain sensitive project details. Sharing an export takes the records I include outside my machine. Sending a context packet to a hosted model gives its provider the records in that packet.
+WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet.
 
 ![A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model.](https://darce.xyz/images/research/memory-boundary.svg?v=2)
 
 *The database stays local by default. A shared export or a packet sent to a hosted model carries selected records out.*
 
-## Measure what the packet changes
+An export also helps when I change to another assistant, which can read it if it supports WorkBay. Each assistant still has its own setup and sign-in, and may offer different functions.
 
-A packet can spare a session from investigating an old decision again if someone wrote down the reason and the search finds it. Measuring that benefit takes matched runs with and without a packet, with the results judged against the same quality standard. I compare recorded packet sizes with task totals and set out that trial in [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/).
+## Does the packet save work?
+
+A packet can save a session from a second investigation of an old decision. It does so only if someone wrote the reason down and the search finds it. I have not measured this yet. For that I need attempts at the same task with and without a packet, judged by the same quality standard. [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) compares the recorded size of packets with the size of whole tasks and describes that trial.
 
 ### Five Questions for a Cold Log
-*Reading the project log before changing the code*
+*What I ask the project record before I change code*
 Tags: Agent Workflows, Project Memory, Field Notes
-Summary: I use WorkBay’s project record to see what earlier sessions learned before deciding what to change.
-An old fix is worth revisiting when you can see what made it work and check whether those conditions still hold.
+Summary: Five questions that I ask before I change code. The answers come from WorkBay, my tool that stores what earlier sessions with an AI coding assistant decided, tested, fixed and gave up.
+A session is one conversation with an AI coding assistant, a program that writes and changes code from instructions in plain language. A new session starts without the conversations of the earlier ones. I built WorkBay to store what those sessions decided, tested and found, and I use it for my own projects.
 
-Before I change code, I sometimes need an answer from a conversation the current session never saw. A familiar failure sends me to the earlier findings. To see whether a task is ready to close, I go straight to its test records. What I need to decide tells me where to look in the [WorkBay project record](https://darce.xyz/projects/workbay/).
+Before I change code, I ask the record of the project five questions, because the answers come from sessions that the present one never saw. The record is everything that [WorkBay](https://darce.xyz/projects/workbay/) has stored about one project. It is a file on my machine, so another session can still search it long after the conversation has ended. [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) explains how an entry, one item in the record, reaches a new session.
 
-Those entries live in a local project file, where another session can find them well after the chat ends. I describe how they reach that session in [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/).
+The question decides which entries I read. If a failure looks familiar, I go to the earlier findings, the problems that reviewers reported. To see whether a task is ready to close, I go directly to its test records. A test is a small program that checks whether the code does what it should, and the test record keeps the command and the result.
 
 ## Where does trouble repeat?
 
-A review usually tells me how one task went. With reviews from several tasks side by side, I can see whether the same part of the code keeps drawing findings.
+A review, a check of the work by a person or an AI program, usually tells me how one task went. When I read the reviews of several tasks together, I can see whether one part of the code collects findings again and again. In the drawing, each row is one entry. A session that sees only the first two rows misses the group of failed reviews farther down.
 
 ![A column of records marks failed reviews in coral. One session sees only two rows, while a cluster of failures appears farther down the complete record.](https://darce.xyz/images/research/memory-window.svg?v=2)
 
 *These schematic rows show how a small slice of the log can miss a cluster of failures across tasks.*
 
-On one small project, roughly three quarters of the recorded reviews had failed. I stepped back from the individual patches to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. To justify a design change on those findings, I’d need to see that cause in the current code.
+On one small project, about three quarters of the recorded reviews had failed. I stepped back from the individual changes to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. Before I change the design because of them, I need to see that cause in the current code.
 
 ## Does a useful fix already exist?
 
-A new bug report can describe an old problem in different words. Searching by meaning can turn up an earlier finding with a resolution that says what the patch changed and why.
+A new report can describe an old problem in different words. WorkBay has an optional search by meaning, which can lead me to an earlier finding that uses none of the words in the report. If that problem was solved, the entry can say what was changed and why.
 
-Suppose a report says, “After I close the dialog, Tab starts at the top of the page.” A search could bring up an older finding called “Restore focus to opener.” Its resolution might say the patch returned focus to the button that opened the dialog, so you could keep tabbing from there. I’d check the finding’s status, then follow the same keystrokes in the current code before reusing the fix.
+For example, a report says, “After I close the dialog, Tab starts at the top of the page.” A dialog is a small window that opens on top of the page. The search could find an older entry with the title “Restore focus to opener.” The opener is the button that opened the dialog, and focus means keyboard focus, the marker that shows which control the keyboard acts on. The entry could say that the change moved the focus back to this button, so that the Tab key continues from there. I check whether the finding is still open and press the same keys in the current code before I use the fix again.
 
 ## Why was this approach chosen?
 
-The code shows the choice someone made. The decision entry can show what would have to change for another approach to make sense.
+The code shows what was chosen. The entry for the decision shows why, and so it also shows what would have to change before another approach makes sense.
 
-Suppose a site serves pages from files built ahead of time. The decision entry might say the web host could only serve files. If the host can now generate a page on request, I have a specific reason to reconsider the choice.
+One example is a website whose pages were built as files in advance. The decision could give the reason: the web host, the service that delivers the site to its visitors, could only serve files at that time. If the host can now build a page on request, I have a specific reason to decide again.
 
 ## What supports the completion claim?
 
-By the time I read “the tests passed,” the code may already have changed. I look up the task and commit to see exactly which version each check covered. WorkBay keeps the test command, its result and the review verdict alongside those identifiers.
+By the time I read “the tests passed,” the code may already have changed, and the sentence is true for one version only. WorkBay therefore stores the test command and its result together with the task and the commit, which is one saved version of the code. The verdict of the review is stored there too. I look up which version each check covered. If the passed test belongs to an older version, I run the command again on the version that I want to release.
 
-I can give a second model the changed code and the exact check records so it can review the work independently of the author’s chat. A search by meaning can point it to an earlier decision if it needs the reasoning. If a pass belongs to an earlier version, I can rerun the recorded command on the one I’m about to ship.
+A second model can also check the work. A model is the AI program that an assistant runs on. I give it the changed code and the exact test records, so it can judge the work without the earlier conversation. If it needs the reasons, a search by meaning can lead it to the earlier decision.
 
 ## What has already failed?
 
-An abandoned attempt is worth reading for the reason it stopped. Suppose a change needed a library the project couldn’t install at the time. The blocker tells me what to check with today’s setup. If the attempt had run and produced the wrong result, its notes would tell me which case to test before giving the approach another try.
+An attempt that was given up is still useful if its entry says why it stopped. Perhaps the change needed a library, a package of ready-made code, and the project could not install it at the time. Such an entry is a blocker, and it tells me what to check first: can the library be installed now? Another attempt may have run and given a wrong result. Its entry tells me which case to test before I try the same approach again.
 
-## Measure what the record saves
+## What is not known yet
 
-Once I find the right entry, it gives me something specific to check against the code. How often a search finds that entry is still open. To see whether supplying the right records saves work at comparable quality, I propose a paired trial in [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/).
+When I find the right entry, I have something specific to check in the code. I do not know how often a search finds that entry. I also do not know whether the record saves work when the quality of the result stays the same. [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) proposes a trial for that second question: two attempts at the same task, one of them with entries from the record.
 
 ### The Cost of Remembering
-*Does a note from an earlier coding session save an AI assistant work?*
+*Does a note from an earlier session save work?*
 Tags: Agent Workflows, Evaluation, Token Use, Research
-Summary: The sessions that got WorkBay’s notes lacked token totals for the whole task. A trial would count the work on the same task with and without the note.
-An audit of three WorkBay databases led to a proposed trial looking for at least 20% fewer tokens at comparable quality.
+Summary: Does a note from an earlier session save an AI coding assistant work? That is not known yet. An audit of three databases could not show it, and the trial that could has not been run.
+A new session with an AI coding assistant, a program that writes and changes code, starts without the conversations of the earlier ones. WorkBay, a tool that I built, gives the new session a short note about what the earlier ones decided and found. An audit of three WorkBay databases could not show whether that note saves work, so I planned a trial, which I have not run yet.
 
-A note about an old fix could spare an AI coding assistant a second trip through the code. In the WorkBay records I checked, a compact note averaged about 300 tokens, the chunks of text a model reads and writes. In a separate set of records, the median task took close to 300,000 tokens. Put the two figures side by side and the note comes to roughly a tenth of a percent.
+A note about an old fix could save an assistant a second search through the code. Does it? Work of this kind is counted in tokens, the short pieces of text that a model, the AI program behind the assistant, reads and writes. In the WorkBay records that I checked, a short note averaged about 300 tokens. In a separate set of records, I looked at the median task, the middle one when all tasks are put in order of size. It took close to 300,000 tokens, so the note comes to roughly a tenth of a percent of that.
 
-A note that small can still cost you work if the old advice sends the assistant looking in the wrong place. When I went looking for savings, I found that the sessions that read the note were missing the count I needed.
+The small size does not settle the question. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So the answer is not known yet. The trial that I planned counts the tokens for the same task with a note and without one.
 
-## How small is the note?
+## What the audit found
 
-I drew these figures from three project `handoff.db` databases. WorkBay calls the note a context packet. The packet is a selection from the project’s written history that the assistant gets at the start of a session.
+The numbers come from three databases. Each is a `handoff.db` file, in which WorkBay stores the record of one project: its decisions, the problems that reviewers reported, and the test results. WorkBay calls the note a context packet, or packet for short. It is a small selection of the entries in the record, and the assistant gets it at the start of a session.
 
-| Audit observation | What it describes |
+| Result | What it describes |
 | --- | --- |
-| About 300 tokens in the average compact packet | The recorded size of an initial selection of project history. |
-| A median recorded task near three hundred thousand tokens | The middle total when tasks are sorted by token use. Each total covers the full task. |
-| Recorded tasks ranging from a few thousand to hundreds of millions of tokens | The records cover small tasks as well as very large jobs split across background workers. |
-| About 99% of resolved findings carrying a written resolution; no audited codebase below 97% | How often a finding had a written record of how it was resolved. |
+| About 300 tokens in the average short packet | The recorded size of the first selection from the record. |
+| Close to three hundred thousand tokens for the median recorded task | The middle value when tasks are put in order of token use. Each total covers the whole task. |
+| From a few thousand to hundreds of millions of tokens for one recorded task | The records cover small tasks and also very large jobs, which were split among background workers, assistants that run on their own. |
+| About 99% of solved findings with a written resolution, and no audited project below 97% | A finding is a problem that a reviewer reported. The resolution is the text that says how it was solved. |
 
-The ruler below puts the two figures about three steps apart. Each step multiplies the token count by ten, so the average packet contains about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
+The scale below puts the packet and the median task about three steps apart. Each step is ten times as many tokens as the one before. The average packet therefore has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
 
 ![On a logarithmic ruler, the average packet is around three hundred tokens and the median recorded task around three hundred thousand, about three tenfold steps apart.](https://darce.xyz/images/research/econ-scale.svg?v=3)
 
 *Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory.*
 
-A written resolution gives the assistant something to look up. To save work, the packet has to bring back advice the assistant can still use. To check the audit figures independently, a reader would need a dated extract with the rows and counts behind each one.
+Almost every solved finding has a written resolution, so the assistant has something to look up. A packet saves work only if it brings back advice that still applies. A reader who wants to check these numbers would need a dated extract of the data, with the rows and counts behind each one.
 
-### The missing task total
+## Why the audit gives no answer
 
-Across the three databases, the interactive sessions got the packets and had no audited token count for the whole task. The background workers had the meter and ran without packets. They also did different work, so their totals couldn’t tell me what a packet changed on an interactive task.
+The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side and calls the background workers orchestrated lanes.
 
 ![Interactive sessions have packet marks but no audited token meter. Orchestrated lanes have meter marks but no packets. A crossed-out connection shows the missing overlap.](https://darce.xyz/images/research/econ-gap.svg?v=2)
 
 *In this audit, one group received the intervention and the other supplied the measurement. Neither group supplies both sides needed to estimate the effect.*
 
-## Give two fresh sessions the same task
+## The planned trial
 
-I’d put the same meter on two interactive runs, one with the packet and one without. Before that comparison, I’d check how far two fresh attempts can diverge on their own and whether it matters what the packet says.
+The trial is a plan: it gives the same task to two fresh sessions and counts the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order and uses the word memory for a run with a packet. The last step is the report on tokens and quality.
 
 ![Four stages: calibrate variation with A/A pairs, compare relevant and unrelated packets, run matched memory-versus-cold pairs, then report token effects alongside blinded quality.](https://darce.xyz/images/research/econ-design.svg?v=4)
 
 *The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality.*
 
-One attempt might find the right file on its first try while the other searches a dozen. If that happens when both start cold, with no packet, a modest saving in the trial could be ordinary luck. I’d start with pairs of these cold runs, called A/A pairs, to see how much the totals vary under identical conditions.
+The first step shows how much two runs differ by chance. Both runs of a pair start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
 
-Next I’d give one run a note about the task and another an unrelated note with exactly the same number of tokens. That holds the amount of added text steady while I test the value of the history it contains.
+The second step shows whether the content of a packet matters. One run gets a relevant packet, and the other gets an unrelated one with exactly the same number of tokens. The amount of added text is the same, so this step tests only the value of what the text says.
 
-In the main trial, one run would get a fixed, relevant packet and the other would start cold. Both would start from the same commit, or version of the code, with the same instructions, model settings and limits. I’d pick the order at random and keep the shared history fixed until both runs finish, so neither can inherit what the other learns.
+The third step is the main comparison. One run gets a fixed, relevant packet and the other starts cold. Both start from the same commit, one saved version of the code, with the same instructions, model settings and limits. I choose the order at random. The shared record does not change until both runs have finished, so neither can learn from the other.
 
-I’d count the tokens for the whole task, including failed attempts. For memory, that includes preparing the notes, turning them into numbers for search, looking them up and sending the text back to the model on later turns. I’d count replies, retries and review under the same rules in both runs. A dollar estimate would apply the rates for each kind of token. A service can price input it reuses from a cache differently from the output the model writes.
+## What counts as cost
 
-## A quick failure can look cheap
+The count covers all tokens of the task, failed attempts included. A run with a packet also has to pay for the packet. That includes the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It also includes the text of the packet, which is sent to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review count by the same rules in both runs.
 
-An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A reviewer who doesn’t know which run got the packet would score both results against the same guide. I’m looking for at least **20% fewer tokens**. Any drop in scores would have to fit inside a limit set in advance. I’d report how often each kind of run failed alongside the scores and token counts.
+An estimate in dollars uses the price of each kind of token. The prices can differ, for example between text that a service reads again from its short-term store, the cache, and text that the model writes.
 
-I’d compare each task with itself and report token counts as well as percentages, with small fixes reported separately from much bigger jobs. A 40% saving on a small fix can disappear into a 10% detour on a job many times its size. From the differences within pairs, I’d estimate the savings and give a range of plausible values. If the results left it unclear whether the trial met both the savings target and the quality limit, I’d call it inconclusive.
+## How the results are judged
 
-The first trial would cover the work in one repository. I’d need more runs to see whether the result carries over to other projects, models or teams.
+An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A low count alone therefore says nothing about the result. A reviewer scores both results of a pair with the same guide and does not know which run had the packet. The target is at least **20% fewer tokens**, and any fall in the scores must stay inside a limit that I set in advance. I report how often each kind of run failed, together with the scores and the token counts.
 
-## Set the rules before seeing the runs
+I compare each task with itself, and I report small fixes separately from much larger jobs. I give token counts as well as percentages. A saving of 40% on a small fix can be less than a loss of 10% on a job many times its size. From the differences within the pairs I estimate the saving as a range of plausible values. If that range does not show whether the trial met both the target and the quality limit, the trial is inconclusive.
 
-If the runs with memory happened to need more retries, leaving those retries out after seeing the results could make a costly run look cheap. A reader should be able to see what I agreed to count before I knew how the runs would turn out.
+The first trial covers the work in one repository, a project folder whose versions the program Git tracks. I need more runs to see whether the result also holds for other projects, models and teams.
 
-I’d write down what the meter counts, how I choose the packet and how the reviewer scores the work, including the largest drop in scores I’d accept. I’d also set how precise the savings estimate needs to be and spell out how I’ll use the variation between cold runs to choose enough pairs.
+## Rules fixed before the first run
 
-## What I use the notes for now
+I write the rules down before the first run, so that the results cannot change them. If the runs with a packet needed more retries, for example, I could leave those retries out afterward and make a costly run look cheap. With written rules, a reader can see what I agreed to count before I knew the results.
 
-I have yet to run the trial or register it externally. For now, I use WorkBay when I come back to a coding task and want to see what the earlier sessions found before I change the code.
+The rules say what is counted, how I choose the packet, and how the reviewer scores the work. They name the largest fall in the scores that I accept and how precise the estimate must be. They also say how the variation between cold runs sets the number of pairs.
 
-I describe how WorkBay keeps that history and show what I ask it when I return to a task in [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) and [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/).
+## Where the trial stands
+
+I have not run the trial or registered its plan with an outside service. For now, I use WorkBay when I come back to a coding task and want to see what the earlier sessions found. [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) describes how WorkBay keeps that record. [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/) shows what I ask it before I change the code.
 
 ### Against Vague Critique
-*How to turn a vague review comment into a claim someone can check*
+*How a vague review comment becomes a claim to check*
 Tags: Design Review, Engineering, Writing, Research
-Summary: Heuristics Canon gives people and AI reviewers a shared set of rules for design, code and writing critique.
-A photo map shows how I use two rules in a design review. Checking an AI review by hand narrowed a list of fixes.
+Summary: Heuristics Canon is a public collection of rules that I maintain for the review of design, code and writing. A rule helps a reviewer to say what is wrong, where, and why.
+Heuristics Canon, or the Canon for short, is a public collection of rules for the review of design, code and writing. I maintain it and use it in my own reviews. A reviewer, a person or an AI program, uses a rule to turn a vague comment into a claim that someone can check.
 
-“Improve the navigation” can sound decisive coming from a colleague or an AI reviewer. The designer still has to guess which screen to open. If the reviewer names a screen with two buttons labelled “Continue” that lead to different places, the designer can follow both routes and decide whether someone would get lost.
+“Improve the navigation” can sound decisive when a colleague or an AI program writes it in a review. The designer still has to guess which screen to open. Another reviewer might name a screen where two buttons with the label “Continue” lead to different places. The designer can follow both routes and decide whether someone would get lost. How does the first comment become one like the second?
 
-I maintain Heuristics Canon so reviewers can show what they saw and why they think it needs changing. The person doing the work can inspect the same thing and challenge the suggestion.
+It helps to have a rule that says what to look for. With a rule from the Canon, reviewers can show what they saw and why they think that it needs a change. The person who does the work can look at the same place and challenge the suggestion. The rules cover interaction design, accessibility, engineering and writing. A designer and a developer can therefore use the same review to trace a problem from the screen back to the code that produced it.
 
-## What a rule gives the reviewer
+## One rule in use
 
-A rule starts with something you can point to in the work. The Canon calls it a **trigger**. The rule suggests a remedy and gives you a question for deciding whether there’s a problem to fix. A short ID lets you find the rule again. Where a rule draws on a published source, the reference lets you read the original argument. The Canon marks provisional rules and rules based on practice alone.
+Visual Search Workbench is my Mac app that searches photographs by what they show. Its similarity map can hold thousands of photographs, each drawn as one dot, and its grid shows the photographs themselves in rows. In a review of the app, I select a group of dots on the map and look for the same photographs in the grid. If I lose track of them, I point to the two views and ask for a cue, such as a shared highlight. This check is the rule [VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15). Its source is Munzner’s book *Visualization Analysis and Design*.
 
-In **v0.25.6**, the release I use for these examples, a rule marked **B** stops the work until the issue is resolved. An **S** is a strong default you can set aside if you can name the exception that fits. A **J** asks the reviewer to decide what fits the situation. With all three I first check whether the trigger is there.
+VIZ-15 shows the parts of a rule. The trigger is the thing in the work that makes the rule apply, here a pair of views without a shared cue. The rule suggests a remedy, the highlight. It also gives a question that decides whether there is a problem: can I follow a selection from one view to the other? The short ID lets anyone find the rule again, and the published source lets them read the original argument.
 
-The collection spans interaction design, accessibility, engineering and writing. A designer and a developer can use the same review to trace a problem from the screen back to the code that produced it.
+## How strict a rule is
 
-## Follow the photographs from map to grid
+Each rule has a letter that says how strict it is. My examples come from release **v0.25.6**, one numbered and published version of the collection. In it, a **B** stops the work until the problem is solved. An **S** is a strong default, which I can set aside if I can name the exception that fits. A **J** asks the reviewer to decide what fits the situation.
 
-Visual Search Workbench can put thousands of photographs on a flat map, one dot per photo. The method it uses, UMAP, tries to keep similar photos near one another. Flattening those relationships can stretch or squeeze the gaps between groups, much as a paper atlas distorts the globe.
+With all three letters, I first check whether the trigger is there. If it is, I read the whole rule, together with the related principles and the reasoning notes that refer to it. They help me to understand when the rule applies. All of this is in the [public repository](https://github.com/darce/heuristics-canon), a project folder that anyone can read.
 
-I select a patch of dots on the map and look for those same photos in the grid. If I lose track of the selection, I can point to the two views and ask for a cue, such as a shared highlight, that lets me follow it. That check comes from Munzner’s *Visualization Analysis and Design*, cited in [VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15).
+The Canon marks rules that are provisional and rules that are based on practice alone. I treat a provisional rule as a reason to look more closely. A rule about repeated topics, for example, lets me ask whether the repetition helps the reader of a text. It does not show who or what wrote the text. That claim would need evidence of how the text was written.
 
-A caption could call the widest gap the biggest visual difference in the collection. Since the layout can stretch that gap, I’d ask for a measurement in the data the map was built from. On the map I can look for neighbours and inspect them in the grid. The UMAP paper is the source for that distinction in [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18).
+## Distances on the map
 
-I take up the question of whether that map helps people explore a collection in the [Visual Search Workbench design article](https://darce.xyz/research/visual-search-workbench-process/).
+A caption could call the widest gap on the similarity map the biggest visual difference in the collection. But the app uses a layout in the style of UMAP, a published method that tries to keep similar items near each other. On a flat map, such a layout can stretch or squeeze the gaps between groups, much as a paper atlas distorts the globe. The widest gap could come from the layout alone, so I ask for a measurement in the data behind the map.
 
-## Give the next reviewer a place to look
+The rule for this case is [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18). In plain words, a map that keeps neighbors together does not show true distances. The source is the UMAP paper. I can still look for neighbors on the map and check them in the grid. Whether the map helps people to explore a collection is a question for the [Visual Search Workbench design article](https://darce.xyz/research/visual-search-workbench-process/).
 
-When I’m trying to locate a problem in an interface, it helps to see how the screens connect. I can lay out those screens in text or draw the routes between them with [WorkBay](https://darce.xyz/projects/workbay/).
+## What a finding must contain
 
-I open the live interface to check details the diagram leaves out, such as what lights up when I make a selection. If I found a caption treating a gap as a measured distance, I’d quote it in the task for the fix and point to the distance claim. I’d include VIZ-18 by ID and name, the release and where to find its source. The next reviewer could check what the revised caption says about distance and record whether the issue is resolved.
+A finding is a problem that a reviewer reports. If I find a caption that treats a gap as a measured distance, I report it in the task for the fix. The finding quotes the caption and points to the claim about distance. It also gives the rule by ID and name, the release, and the place where the source can be found. The next reviewer can then read the new caption, check what it says about distance, and record whether the problem is solved.
 
-## Check the claim in the running code
+The finding has to explain itself, because the next reviewer may be an AI coding assistant, a program that writes and changes code. A new session, which is a new conversation with the assistant, starts without the earlier ones. I keep findings in [WorkBay](https://darce.xyz/projects/workbay/), my tool that stores the decisions, findings and test results of a project. WorkBay can also lay out the screens of an interface in text or draw the routes between them, which helps me to locate a problem. For details that a drawing leaves out, such as what lights up when I make a selection, I open the running interface.
 
-In one review, an AI flagged roughly forty places in the code as broken. I checked them against the running code by hand. About a third were false positives I could take off the fix list.
+## False positives in AI reviews
 
-On another pass, what the AI reported as a bug in the live product turned up only in a setup built for a test. I paired this essay with Jasper Johns’s *Ventriloquist* for that reason. A reviewer can borrow the voice of a published source and sound certain. I still have to see whether the problem is there.
+In one review, an AI program flagged roughly forty places in the code as broken. I checked them by hand against the running code. About a third were false positives, reported problems that turn out not to be problems, and I took them off the list of fixes. Another AI review reported a bug in the live product, but the bug existed only in a setup made for a test.
 
-## Keep the source and version with the reasoning
+For that reason I paired this essay with Jasper Johns’s *Ventriloquist*, the artwork at the top of the page. A ventriloquist makes a voice seem to come from somewhere else. A reviewer can borrow the voice of a published source in the same way and sound certain. I still have to see whether the problem is there.
 
-An ID can survive a change in wording or source. When I come back to a finding, the release number lets me read the rule as it stood when the reviewer used it.
+## Why the release number matters
 
-I treat a provisional rule as a reason to look closer. With a rule about repeated topics, I can ask whether returning to the topic helps a reader follow the passage. To make a claim about authorship I’d need evidence of how the text was written.
+A rule can keep its ID while its wording or its source changes. When I come back to an old finding, the release number lets me read the rule as it was when the reviewer used it. I can also check that the files I have are the files of that release. For this I compare checksums, short values computed from the content of each file, because a changed file gives a different value. The steps are in the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
 
-When a trigger fits what I see, I read the rule in full. The related principles and the reasoning notes that cite the rule help me understand when to apply it. Those are in the [public repository](https://github.com/darce/heuristics-canon).
+## What I have not measured
 
-For an older finding I can check that the files I have match the release the reviewer cited. The steps for comparing file checksums are in the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
-
-## Measure which defects the review catches
-
-I have yet to measure whether the Canon helps a reviewer catch problems a short checklist or another reviewer would miss. I’d compare reviews of similar work and check which consequential defects each review caught, which it missed, how often it raised a false alarm and how much effort it took.
-
-A citation count would tell me how often reviewers reached for the Canon. I’d judge the reviews by what I could confirm in the work.
+I do not know yet whether the Canon helps a reviewer to find problems that a short checklist or another reviewer would miss. To find out, I would compare reviews of similar work. For each review, I would count the serious defects that it caught and missed, the false alarms, and the effort that it took. The number of citations would only show how often reviewers used the Canon. I would judge the reviews by what I can confirm in the work.
 
 ### 3D Without Canvas or WebGL
-*Rotation matrices and perspective projection in TypeScript and CSS*
+*The geometry behind a turning cube on a web page*
 Tags: Linear Algebra, 3D Graphics, TypeScript, DOM Manipulation, CSS Transforms
-Summary: Eight HTML squares look like a spinning cube when each one moves to the screen position of a corner.
-Move your mouse or scroll on a small screen to see how TypeScript and CSS put the cube’s corners in motion.
+Summary: Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
+How can eight flat squares look like a turning cube? I built the demo on this page with TypeScript, a programming language for the web, and CSS, which sets the position of each square. The text and the drawings explain the idea, so you can skip every formula.
 
-Move your mouse to turn the cube. On a small screen, scroll. You’re looking at eight little HTML squares, one `div` for each corner. To make them look like a solid object turning, TypeScript works out where each corner goes in space and how it would look from your seat. CSS moves the square to that spot on the screen.
+Move your mouse to turn the cube. On a small screen, scroll. You see eight small HTML squares, one for each corner of the cube. Each square is a `div`, a plain box on a web page.
 
-## Rotate eight points
+Browsers have two usual ways to draw a 3D scene. Canvas is an area that code fills with pixels, and WebGL lets code use the graphics chip. This cube uses neither. The TypeScript code calculates where each corner is in space and where you would see it from your seat. CSS then moves the square to that spot on the screen. When all eight squares are in the right places, they look like a solid object that turns.
 
-A corner, or **vertex**, has three coordinates $(x, y, z)$. Together they tell you how far it sits from the centre along each axis.
+## The corners as numbers
 
-Give the cube a turn and each corner needs three new numbers. A **rotation matrix** is a table of numbers that works out those new coordinates from the old ones.
+Each corner of the cube, which the code calls a vertex, has three coordinates $(x, y, z)$. They say how far it is from the center of the cube: to the side, up or down, and toward you or away from you. Each of these three directions is called an axis.
 
-## One Axis at a Time
+When the cube turns, each corner needs three new numbers. A matrix, which is a table of numbers, calculates them from the old ones. A matrix that turns points is called a rotation matrix.
 
-Picture turning a sheet of paper around a pin. The pin is the axis, and the rest of the sheet moves around it. Turn the cube around $z$ and the $z$ coordinate stays the same while $x$ and $y$ change. For a turn around $x$, the $y$ and $z$ coordinates do the moving.
+## One axis at a time
 
-The axes stay put while the points move. Angles are in **radians**, so a quarter turn is $\pi/2$. Point your right thumb along the positive axis and curl your fingers to see the direction of a positive turn. That’s the right-hand rule used by Lynch and Park in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
+A sheet of paper that turns around a pin shows what an axis does. The pin is the axis, and the rest of the sheet moves around it. When the cube turns around the $z$-axis, the $z$ coordinate of each corner stays the same, while $x$ and $y$ change. In a turn around $x$, the coordinates $y$ and $z$ change. A turn around a diagonal axis follows the same idea, but the code for this demo does not use one.
 
-The two diagrams show a turn around $z$ that takes positive $x$ toward positive $y$. With $y$ pointing up in the first drawing, that looks counterclockwise. A browser counts $y$ down from the top, so the same change in numbers looks clockwise on screen.
+The axes stay in place while the points move. The code measures angles in radians, a unit in which a quarter turn is $\pi/2$. If you point your right thumb along the positive axis, your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in their textbook [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
+
+The two drawings show the same turn around $z$, from positive $x$ toward positive $y$. In the first drawing $y$ points up, so the turn looks counterclockwise. A browser counts $y$ from the top down, as in the second drawing. The numbers change in the same way, but on the screen the turn looks clockwise.
 
 ![A coral arrow starting on the x-axis and turning left by an angle theta, with y pointing up.](https://darce.xyz/images/research/rotation-ccw.svg?v=7)
 
@@ -872,9 +855,11 @@ The two diagrams show a turn around $z$ that takes positive $x$ toward positive 
 
 *θ measured right from +x. Screens number y downward, so the same matrix looks clockwise.*
 
-### Around X
+Each axis has its own matrix, and all three matrices follow one pattern. One row copies the coordinate that belongs to the axis, because the turn does not change it. The other two rows calculate the turn. They use the sine and the cosine of the angle $\theta$ (theta), two numbers that together give a position on a circle. The function below each formula applies the same table to every corner.
 
-The first row, $[1, 0, 0]$, copies $x$. The other two rows work out how the turn changes $y$ and $z$.
+### Around the x-axis
+
+The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$ and the new $z$.
 
 $$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
 
@@ -889,9 +874,9 @@ const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
 }
 ```
 
-### Around Y
+### Around the y-axis
 
-Turn around the $y$-axis and it’s the middle row, $[0, 1, 0]$, that copies a coordinate. Here $y$ stays put while $x$ and $z$ change.
+Here the middle row, $[0, 1, 0]$, copies $y$, while $x$ and $z$ change.
 
 $$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
 ```typescript
@@ -905,9 +890,9 @@ const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
 }
 ```
 
-### Around Z
+### Around the z-axis
 
-For a turn around $z$, the last row is $[0, 0, 1]$. It copies $z$ and lets the other rows turn the point in the $xy$-plane.
+Here the last row, $[0, 0, 1]$, copies $z$. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
 
 $$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
 
@@ -922,21 +907,21 @@ const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
 }
 ```
 
-## Applying a Rotation
+## The new position of a corner
 
-Write the three starting coordinates as a column. Each row of the rotation matrix multiplies and adds those numbers to give one coordinate of the new position.
+To use a matrix, write the three old coordinates under each other as a column. Each row of the matrix then gives one new coordinate. It multiplies the three old coordinates by its own three numbers and adds up the results. In the formula, $R$ is the matrix, and $x'$, $y'$ and $z'$ are the new coordinates.
 
 $$\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}$$
 
-A quarter turn around $z$ gives $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point moves from one step along positive $x$ to one step along positive $y$. The superscript $T$ means the coordinates are written as a column in the multiplication above.
+A quarter turn around $z$ is a simple example: $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point starts one step along positive $x$ and ends one step along positive $y$. The superscript $T$ means that the coordinates stand in a column, as in the formula above.
 
-The result $(x', y', z')$ is the corner’s new position. Do that for every corner and the whole shape turns around its centre without changing the distance between any two corners.
+The code does this for every corner, so the whole cube turns around its center. The distance between any two corners stays the same, and therefore the shape does too. The drawing shows this with the letter L, before and after a turn by the angle $\theta$.
 
 ![A flat x-y plane. A dashed L sits on the x-axis; a coral L is the same figure turned by theta. The turn arc has an arrow.](https://darce.xyz/images/research/rotation-apply.svg?v=7)
 
 *Apply R to every corner. Same L, turned by θ. Ghost is before, coral is after.*
 
-In TypeScript, each row of the matrix gives one output coordinate.
+In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
 ```typescript
 const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
     const result: number[][] = []
@@ -951,13 +936,9 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
 }
 ```
 
-## Combining Rotations
+## The order of the turns
 
-The cube’s code applies $R_x$, then $R_y$, then $R_z$. Moving the mouse or scrolling changes the first two angles. The $z$ angle stays at zero in this demo.
-
-Each turn takes the coordinates from the last one. In the notation $v' = Mv$, the matrix goes on the left of the coordinates it acts on. Write the three turns as one product and you read it from right to left, starting with the matrix next to the coordinates.
-
-Try turning an L on the floor and then tipping it up. If you tip it up first and then turn it, it ends in a different pose. The drawings follow the two orders.
+Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it, and then tip it up. If you tip it up first and then turn it, it ends in a different position. The drawings follow both orders. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
 
 ![Step 1. An L lies on the xy plane. Axes x, y, and z meet at the origin.](https://darce.xyz/images/research/rotation-combine-1.svg?v=7)
 
@@ -977,7 +958,11 @@ Try turning an L on the floor and then tipping it up. If you tip it up first and
 
 *5 · The two finals. Same turns, opposite order — not the same pose.*
 
-A turn can also happen around a diagonal axis $\hat{u}$. The part of $\vec{v}$ along that axis stays fixed. The rest turns by $\theta$ in the plane perpendicular to the axis.
+The code for the cube turns around $x$ first, then around $y$, and then around $z$. Each turn starts with the coordinates from the turn before it. When you move the mouse or scroll, you change the first two angles. The angle for $z$ stays at zero in this demo.
+
+A formula writes this order the other way around. In the notation $v' = Mv$, the matrix $M$ stands to the left of the coordinates $v$ that it acts on. The three turns in one product are $R_z R_y R_x v$, and you read them from right to left. The turn around $x$ comes first, because it stands next to the coordinates.
+
+The function `transformPoints` is the whole calculation in this order: three turns, then the scale, then the projection.
 
 ```typescript
 export const transformPoints = (
@@ -996,13 +981,15 @@ export const transformPoints = (
 }
 ```
 
-## From 3D to Screen
+The scale sets the size of the cube on the page. The projection turns each position in space into a position on the flat screen, and the next section explains how.
 
-Imagine a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where it crosses the glass. That spot is where the corner goes on screen. This is **perspective projection**.
+## From space to the screen
 
-Put the screen at $z = 0$ and count positive $z$ toward the eye, which sits at $z = d$. That puts the screen $d$ units from the eye. A point at $z$ is $d - z$ units from the eye in the viewing direction. That distance is its **depth**.
+Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube, and mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
 
-The line makes two triangles of the same shape, one reaching the screen and one reaching the point. In the drawing, the tree is behind the screen. Its image shrinks by the ratio of the shorter triangle’s depth to the longer one’s.
+In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing below, the arrow marked $z$ starts at the eye and shows this depth.
+
+The line makes two triangles of the same shape, a short one that reaches the screen and a long one that reaches the point. In the drawing, the tree stands behind the screen, so its image on the screen is smaller than the tree itself. The formula says how much smaller. It multiplies the height in space by the eye distance and divides the result by the depth.
 
 $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
 
@@ -1010,13 +997,13 @@ $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
 
 *Height on screen is a shrink of height in space. Same colors as the braces.*
 
-The same fraction shrinks the horizontal coordinate. Call the point in space $A$ and its spot on the screen $B$. If you start counting depth at the eye, $A_z$ is the full depth $d - z$, the long brace below. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the projected point lands to the centre.
+The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the long brace in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the drawing looks smaller than the near tree, although both have the same size.
 
 ![An eye at world z = d, a screen at world z = 0, and two same-size coral trees behind it at negative world z. The depth axis points away from the eye. Green rays intersect the physical screen: solid rays show the larger near image, dashed rays the smaller far image. A short brace marks eye-to-screen distance d; a long brace marks the whole eye-to-near-object depth d minus z. The equation is screen-plane scale = d/(d − z). Divide screen coordinates by d for the demo’s normalized scale.](https://darce.xyz/images/research/rotation-f-projection.svg?v=17)
 
 *Physical screen-plane scale = d/(d − z). Solid rays = near, dashed = far. Farther away → smaller on the screen, closer to the middle. Divide screen coordinates by d to get the demo’s normalized projection.*
 
-The diagram shows the physical screen-plane scale, $d/(d - z)$. The demo divides those screen coordinates by $d$, giving a **perspective scale** $s = 1/(d - z)$ that keeps the same near-to-far proportions. In the code, the eye distance $d$ is `eyeDistance`.
+The drawing shows the scale on the screen, $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
 
 ```typescript
 const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
@@ -1033,11 +1020,11 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
     return result
 }
 ```
-Try $d=4$ in the projection formula. A point with $x=2$ and $z=0$ lands at $x=0.5$. Move the point closer to the eye, to $z=2$, and it lands farther from the centre at $x=1$. At the eye plane $z=d$, the formula would divide by zero. This cube stays clear of that plane. A renderer for objects that can cross it clips them before projection.
+Here is an example with $d=4$. A point with $x=2$ and $z=0$ lands at $x=0.5$. If the point moves closer to the eye, to $z=2$, it lands farther from the center, at $x=1$. At $z=d$ the point is level with the eye, and the formula would divide by zero. This cube never comes that close. Programs for scenes in which objects can come that close cut them off before the projection.
 
-### The Render Loop
+### The squares on the page
 
-React stores the projected vertices. When your mouse or a scroll changes the angles, React gives each square a new CSS position relative to the centre of the demo.
+An animation loop writes each new position directly to the squares, so React, the code library behind this page, does not redraw them each time. The listing shows a simpler version, in which React stores the projected corners and sets the CSS position of each square. When the mouse or a scroll changes the angles, every square gets a new position, measured from the center of the demo.
 
 ```typescript
 {vertices.map((vertex, index) => (
@@ -1057,11 +1044,11 @@ React stores the projected vertices. When your mouse or a scroll changes the ang
 ))}
 ```
 
-The browser moves the squares with `translate3d`. You can inspect any one of them and see the coordinates that came out of the calculation.
+The CSS function `translate3d` moves each square. If you inspect a square with the developer tools of your browser, you see the coordinates that came out of the calculation.
 
 ## The complete code
 
-This listing mirrors `lib/matrixTransformations.ts` with a multiplication routine specific to three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged. The final JSX fragment uses `vertices`, `styles`, and `center` from the React component.
+This listing brings all the functions together. It follows `lib/matrixTransformations.ts`, the file with the calculation for the cube, but its multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The last part is JSX, a way to write HTML inside TypeScript. It uses `vertices`, `styles` and `center` from the React component, the part of the page that shows the cube.
 
 ```typescript
 interface Vertex {
@@ -1168,62 +1155,62 @@ export const transformPoints = (
 ---
 
 ### Live Order Book: Real-Time Market Visualization
-*Watch the prices and quantities buyers and sellers are offering right now*
+*Live offers to buy and sell, and what they mean*
 Tags: React, TypeScript, WebSocket, Binance API, Data Visualization, Market Microstructure, Cryptocurrency
-Summary: An interactive guide to bids, asks, spread, and visible market depth using live Binance WebSocket data
-An interactive explainer of bids, asks, spread, and order-book depth using Binance’s public depth stream. A 20-level stream supplies the metrics; the table shows 10 levels per side and the depth chart shows 15.
+Summary: An order book lists the waiting offers to buy and sell at an exchange. This page shows a live one from Binance and explains its numbers to readers who have never traded.
+What do the numbers in an order book mean? I built this page on the public data of Binance, an exchange, which is a company that runs a market for digital currencies. It shows the live numbers and explains them to a reader who has never traded.
 
-## Read the live book
+## The live order book
 
-At any moment, buyers are lined up at the prices they’re willing to pay. Sellers line up at the prices they’re willing to accept. The **order book** groups their waiting orders by price so you can see how close they are to a deal and how much is waiting on either side.
+The display below shows live offers to buy and sell a digital currency. The menu at its top selects a pair, which names what people trade and what they pay with. In BTC/USDT, for example, they trade bitcoin (BTC) and pay with Tether (USDT), a digital coin that is meant to stay at one US dollar. A price then says how many USDT one bitcoin costs. The display writes `$` as a short sign for USDT.
 
-The feed sends up to 20 prices on each side, starting with the buyers and sellers closest to a deal. While it’s connected, watch a row grow, shrink, or disappear as orders arrive, fill, or get cancelled. The demo requests updates every 100 ms from Binance’s [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams).
+Buyers wait at the prices that they are willing to pay, and sellers wait at the prices that they are willing to accept. The order book is the list of all these waiting orders, grouped by price. Each price with its orders is a price level. The book shows how close the two sides are to a deal, and how much waits on each side. The display marks the buyers in green and the sellers in red, and Size in the tables is the amount that waits at a price.
 
-The table shows up to 10 levels per side and the chart shows up to 15. The cards use all the levels that arrive. In BTC/USDT, prices tell you how many Tether (USDT) units one bitcoin costs. The widget uses `$` as shorthand for USDT.
+Binance sends up to 20 price levels for each side and starts with the ones closest to a deal. The page requests an update every 100 ms, which is ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). A WebSocket is a connection that stays open, so new data can arrive at any time. The four cards use all the levels that arrive. For each side, the table shows up to 10 levels and the chart shows up to 15. While the connection is open, a row grows, shrinks or disappears when orders arrive, trade or are canceled.
 
 ## Bids and asks
 
 ### Bids from buyers
 
-Each **bid** says how much someone wants to buy and what they’re willing to pay.
+A bid is an offer to buy. It says how much someone wants to buy, and what price that person is willing to pay.
 
 > "Buy 0.5 BTC at 93,000 USDT"
 
-The highest price any buyer is offering is the **best bid**. It’s the first price a seller can trade at immediately, up to the quantity available there.
+The best bid is the highest price that a buyer offers. The card above shows the current one for the pair in the menu. A person who wants to sell at once gets this price first, up to the amount that waits there.
 
 ### Asks from sellers
 
-Each **ask** says how much someone wants to sell and the price they’ll accept.
+An ask is an offer to sell. It says how much someone wants to sell, and what price that person will accept.
 
 > "Sell 0.3 BTC at 93,050 USDT"
 
-The lowest price a seller will accept is the **best ask**. These two prices are the **top of the book**.
+The best ask is the lowest price that a seller accepts. The best bid and the best ask together are called the top of the book.
 
 ---
 
-## Read the spread and depth
+## Spread and depth
 
 ### Spread
 
-The **spread** is the gap between the best ask and the best bid.
+The spread is the gap between the best ask and the best bid.
 
 > Spread = Best Ask − Best Bid
 
-Between a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. A narrow spread leaves less of a price gap for an immediate trade to cross. How much can trade at either price depends on the amount waiting there.
+With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT for each bitcoin. A person who buys at 93,050 and at once sells again at 93,000 loses those 50 USDT. With a narrow spread, this loss is smaller. How much can trade at either price depends on the amount that waits there.
 
 ### Market depth
 
-Each bar shows the exchange’s total for the orders at one price. A long bar just below the best bid shows plenty of buying interest there at this moment. That tells you where a sell order could find buyers after it uses up the best bid.
+Market depth is the amount that waits at each price. In the chart, one bar adds up all the orders at one price. A long bar marks a price at which a large amount waits at this moment. If that price is just below the best bid, a large sale can find buyers there after it has used up the best bid.
 
-## Compare the size of the two sides
+## The balance between the two sides
 
 ### Order imbalance
 
-Add up the amounts at the prices in the feed and you can see which side of the book has more waiting. **Order imbalance** expresses that difference as a share of the total. It describes the orders visible in this snapshot. A large order can disappear with a cancellation before the next trade takes place.
+The order imbalance says which side of the book has more waiting, and how much more. It is the difference between the two sides as a share of the total, and it includes all the price levels that arrive. The number describes one moment. Someone can cancel a large order before the next trade takes place.
 
-#### Where the quantities come from
+#### Where the amounts come from
 
-Here’s a small example for a made-up asset called BASE. Each pair of numbers gives a price in USDT followed by the amount of BASE waiting at that price.
+This small example uses a made-up asset with the name BASE. Each inner bracket holds two numbers, a price in USDT and the amount of BASE that waits at that price.
 
 ```json
 {
@@ -1232,19 +1219,23 @@ Here’s a small example for a made-up asset called BASE. Each pair of numbers g
 }
 ```
 
-The first bid level has buyers waiting for 1,500 units of BASE at 2.35 USDT each. At the first ask level, sellers are offering 1,200 units at 2.36 USDT each. The asset being traded is the **base asset**. Its price is given in the **quote asset**, USDT here. See Binance’s [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade).
+The first bid level has buyers for 1,500 units of BASE at 2.35 USDT each. At the first ask level, sellers offer 1,200 units at 2.36 USDT each. What is traded, here BASE, is called the base asset. What it is priced in, here USDT, is called the quote asset. Binance uses both names in its [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade).
 
-Add the quantities on each side to see how much BASE is waiting to trade.
+The sum of the amounts on each side shows how much BASE waits there.
 
-- **2,300 BASE** on the bid side (1,500 + 800)
-- **1,800 BASE** on the ask side (1,200 + 600)
+- 2,300 BASE on the bid side (1,500 + 800)
+- 1,800 BASE on the ask side (1,200 + 600)
+
+The page adds up the live amounts in the same way.
 
 ```typescript
 const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
 const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 ```
 
-#### Turn the quantities into a ratio
+#### From the amounts to a ratio
+
+The formula calls the two sums bid volume and ask volume. It divides the difference between them by the total.
 
 > **Order Imbalance** = (Bid Volume − Ask Volume) ÷ (Bid Volume + Ask Volume)
 
@@ -1252,7 +1243,7 @@ const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
 ```
 
-The ratio runs from -1 when all the volume is on the sell side to +1 when it’s all on the buy side. If both sides are empty, the calculation would divide by zero. In that case the card in this section shows zero as a placeholder.
+The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, and +1 when all of it is on the buy side. If both sides are empty, the calculation would divide by zero, so the card in this section then shows zero as a placeholder.
 
 | Result | What It Means |
 |--------|---------------|
@@ -1264,20 +1255,26 @@ The ratio runs from -1 when all the volume is on the sell side to +1 when it’s
 
 #### What the ratio tells you
 
-In the example, buyers are waiting for 2,300 BASE and sellers are offering 1,800. The last number below is rounded to two decimal places.
+In the example, buyers wait for 2,300 BASE and sellers offer 1,800. The last number below is rounded to two decimal places.
 
 $$\frac{2300 - 1800}{2300 + 1800} = \frac{500}{4100} = 0.12$$
 
-The card would show **12.20%** using the unrounded ratio. The positive number means there’s more BASE waiting to be bought than sold across the prices in the snapshot.
+The card would show **12.20%**, because it uses the ratio before that rounding. The number is positive, so across the prices in this example buyers want more BASE than sellers offer.
 
 ## How waiting orders turn into trades
 
-Say the lowest ask is still 93,050 USDT. A **market buy** starts with the sellers at that price. If their orders cover only part of the requested amount, the trade can continue at the next price up. A market sell starts with the highest bid and can work its way down.
+A market order trades at once, at the best prices in the book. If the lowest ask is 93,050 USDT, a market buy starts with the sellers at that price. If their orders cover only part of the amount, the trade can continue at the next higher price. A market sell starts with the highest bid and can work its way down.
 
-A **limit buy** sets a ceiling on what the buyer will pay. An order to buy at 93,000 USDT or less can trade if a seller is asking that price or below. With the lowest ask still at 93,050, it can wait in the book if the buyer’s instructions allow it.
+A limit order sets a limit on the price. With a limit buy at 93,000 USDT, the buyer pays that price or less. The order can trade if a seller asks 93,000 or less. While the lowest ask is still 93,050, the order can wait in the book, if its instructions allow that.
 
-When only part of an order trades, that’s a **partial fill**. The order’s instructions say what to do with the rest. A good-till-cancelled order can leave it waiting in the book. An immediate-or-cancel order takes what’s available now and drops the rest. A fill-or-kill order expires if the full amount can’t trade straight away. See Binance’s [order instructions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce).
+A partial fill is an order of which only a part has traded. The instructions that came with the order say what happens to the rest.
+
+- A good-till-canceled order can leave the rest in the book, where it waits.
+- An immediate-or-cancel order takes what is available now and drops the rest.
+- A fill-or-kill order trades the full amount at once, or it expires.
+
+Binance defines these [order instructions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce) in its documentation.
 
 ---
 
-*Data streamed from [Binance's public WebSocket API](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams).*
+*The live data comes from the [public WebSocket API of Binance](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams), an interface for other programs.*
