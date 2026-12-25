@@ -27,6 +27,18 @@ body {
     --color-background: #{$terminal};
 }
 
+// Radix keeps this rule in components.css, which only the order book loads.
+// The skip links, the header and the image viewer stack inside this context.
+.radix-themes:where([data-is-root-theme='true']) {
+    position: relative;
+    z-index: 0;
+    min-height: 100vh;
+
+    @supports (min-height: 100dvh) {
+        min-height: 100dvh;
+    }
+}
+
 body[data-theme='light'] {
     background-color: $paper;
 

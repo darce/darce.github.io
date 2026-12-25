@@ -67,6 +67,7 @@ const PortfolioGroups: React.FC<PortfolioGroupsProps> = ({ section, title, descr
     // the top-level navigation is off-screen from the last group onward, which
     // is the longest part of the page on a phone.
     const showJumpNav = groups.length > 1
+    const firstCards = groups.find(group => group.presentation !== 'list')
 
     return (
         <div className={styles.index}>
@@ -104,7 +105,7 @@ const PortfolioGroups: React.FC<PortfolioGroupsProps> = ({ section, title, descr
                             ))}
                         </ul>
                     ) : (
-                        <SectionCards section={section} items={group.items} headingLevel={4} />
+                        <SectionCards section={section} items={group.items} headingLevel={4} priority={group === firstCards} />
                     )}
                     {showJumpNav && (
                         <p className={styles.backToTop}>

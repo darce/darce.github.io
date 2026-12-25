@@ -93,6 +93,37 @@ describe('PortfolioGroups navigation', () => {
     })
 })
 
+describe('PortfolioGroups image loading', () => {
+    const cards = (id: string, slugs: string[]): PortfolioGroup => ({
+        id,
+        title: id,
+        items: slugs.map(slug => ({ slug, metaData: { title: slug, subtitle: slug, thumbnail: { src: `${slug}.svg`, alt: slug } } })),
+    })
+    const loadingOf = (groups: PortfolioGroup[]) => Array.from(
+        renderIndex(groups).querySelectorAll('img'),
+        image => [image.alt, image.getAttribute('loading'), image.getAttribute('fetchpriority')],
+    )
+
+    it('loads only the first images of the first group at once', () => {
+        expect(loadingOf([cards('first', ['a', 'b', 'c', 'd']), cards('second', ['e', 'f'])])).toEqual([
+            ['a', 'eager', 'high'],
+            ['b', 'eager', 'high'],
+            ['c', 'eager', 'high'],
+            ['d', 'lazy', null],
+            ['e', 'lazy', null],
+            ['f', 'lazy', null],
+        ])
+    })
+
+    it('takes the first group with cards when a list opens the page', () => {
+        const list: PortfolioGroup = { ...cards('list', ['a']), presentation: 'list' }
+        expect(loadingOf([list, cards('first', ['b']), cards('second', ['c'])])).toEqual([
+            ['b', 'eager', 'high'],
+            ['c', 'lazy', null],
+        ])
+    })
+})
+
 describe('PortfolioGroups presentation', () => {
     it('omits introduction paragraphs for missing, empty, and whitespace-only descriptions', () => {
         const container = renderIndex([

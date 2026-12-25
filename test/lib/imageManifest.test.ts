@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { getImageEntry, pickFallbackSrc, toSrcSet } from '../../lib/imageManifest'
 import manifest from '../../lib/generated/image-manifest.json'
@@ -6,10 +8,42 @@ const candidates = [
     { w: 320, src: 'small' }, { w: 480, src: 'medium' }, { w: 960, src: 'large' },
 ]
 
+const publicDirectory = path.join(process.cwd(), 'public')
+const sources = Object.keys(manifest)
+
+const publicUrls = (directory: string): string[] =>
+    fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+        const file = path.join(directory, entry.name)
+        return entry.isDirectory()
+            ? publicUrls(file)
+            : `/${path.relative(publicDirectory, file).split(path.sep).join('/')}`
+    })
+
 describe('responsive image data', () => {
+    // The script writes the files and the library builds their URLs. This fails
+    // when their lists of widths, or their rules for a name, are not the same.
+    it('returns exactly the generated files over all sources', () => {
+        const urls = sources.flatMap(src => {
+            const entry = getImageEntry(src)!
+            return [...entry.avif, ...entry.webp, ...entry.fallback.candidates].map(candidate => candidate.src)
+        })
+        expect(urls.length).toBeGreaterThan(0)
+        expect(urls.sort()).toEqual(publicUrls(path.join(publicDirectory, 'images', '_gen')).sort())
+    })
+    it('gives each candidate the width and the type of its file', () => {
+        for (const src of sources) {
+            const { avif, webp, fallback } = getImageEntry(src)!
+            const files = [[avif, 'avif'], [webp, 'webp'], [fallback.candidates, fallback.type === 'image/png' ? 'png' : 'jpg']] as const
+            for (const [candidates, extension] of files) {
+                expect(candidates.length).toBeGreaterThan(0)
+                for (const { w, src: url } of candidates) expect(url).toMatch(new RegExp(`-${w}\\.${extension}$`))
+            }
+        }
+    })
     it('resolves generated entries with leading slash or query parameters', () => {
-        const [src, entry] = Object.entries(manifest)[0]
-        expect(getImageEntry(src)).toEqual(entry)
+        const [src] = sources
+        const entry = getImageEntry(src)
+        expect(entry).toBeDefined()
         expect(getImageEntry(`/${src}?preview=1`)).toEqual(entry)
         expect(getImageEntry('a-missing-image.png')).toBeUndefined()
     })

@@ -6,6 +6,7 @@ const crypto = require('crypto')
 const IMAGES_DIR = path.join(__dirname, '..', 'public', 'images')
 const GEN_DIR = path.join(IMAGES_DIR, '_gen')
 const MANIFEST_PATH = path.join(__dirname, '..', 'lib', 'generated', 'image-manifest.json')
+// lib/imageManifest.ts repeats this list to build the URLs. Change both.
 const WIDTHS = [320, 480, 640, 960, 1280]
 const SOURCE_EXT = new Set(['.jpg', '.jpeg', '.png'])
 const AVIF = { quality: 50, effort: 4 }
@@ -76,7 +77,6 @@ async function main() {
         const sourceDirectory = path.posix.dirname(key)
         const basename = path.posix.basename(key, path.posix.extname(key))
         const fallbackExtension = sourceExtension === '.png' ? 'png' : 'jpg'
-        const fallbackType = sourceExtension === '.png' ? 'image/png' : 'image/jpeg'
         const buffer = fs.readFileSync(sourcePath)
         const hash = crypto.createHash('sha1').update(buffer).digest('hex').slice(0, 8)
         const metadata = await sharp(buffer).metadata()
@@ -88,11 +88,6 @@ async function main() {
         const widths = WIDTHS.filter((width) => width <= metadata.width)
         if (widths.length === 0) widths.push(metadata.width)
 
-        const candidates = {
-            avif: [],
-            webp: [],
-            fallback: [],
-        }
         const tasks = []
 
         for (const width of widths) {
@@ -112,10 +107,8 @@ async function main() {
                     ? filename
                     : path.posix.join(sourceDirectory, filename)
                 const outputPath = path.join(GEN_DIR, ...relativeOutput.split('/'))
-                const src = `/images/_gen/${relativeOutput}`
 
                 expectedOutputs.add(outputPath)
-                candidates[format.name].push({ w: width, src })
 
                 if (fs.existsSync(outputPath)) continue
 
@@ -138,22 +131,12 @@ async function main() {
 
         await Promise.all(tasks)
 
-        manifest[key] = {
-            width: metadata.width,
-            height: metadata.height,
-            hash,
-            avif: candidates.avif,
-            webp: candidates.webp,
-            fallback: {
-                type: fallbackType,
-                candidates: candidates.fallback,
-            },
-        }
+        manifest[key] = [metadata.width, metadata.height, hash]
     }
 
     const pruned = pruneGeneratedFiles(expectedOutputs)
     fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true })
-    fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`)
+    fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest)}\n`)
     console.error(`image-variants: ${sourcePaths.length} sources, ${filesWritten} files written, ${pruned} pruned`)
 }
 

@@ -6,6 +6,11 @@
 
 .orderBook {
     width: 100%;
+
+    // The Radix styles arrive after modern-normalize and reset this value.
+    [type='button'] {
+        appearance: button;
+    }
 }
 
 // Depth Chart - Custom visualization (not replaceable with Radix)
