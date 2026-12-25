@@ -88,7 +88,8 @@
             width: auto;
             position: absolute;
             top: 0;
-            right: $s-large;
+            // The middle of the cube is here. Its corners reach 50px from it.
+            right: $s-x-large + $s;
             height: 100%;
             z-index: 0;
             pointer-events: none;

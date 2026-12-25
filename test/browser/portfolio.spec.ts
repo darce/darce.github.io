@@ -120,6 +120,13 @@ test('with reduced motion, the pointer moves neither a card nor its shadow', asy
     }
 })
 
+test('the cube in the header starts with all eight corners on the screen', async ({ page }) => {
+    await page.goto('/')
+    const corners = page.getByRole('banner').locator('[data-vertex-id]')
+    await expect(corners).toHaveCount(8)
+    for (const corner of await corners.all()) await expect(corner).toBeInViewport({ ratio: 1 })
+})
+
 for (const { file, slug, section } of projects) {
     const { data, content } = matter(fs.readFileSync(file, 'utf8'))
     test(`${slug}: exported article matches current source and remains usable in both themes`, async ({ page }) => {
