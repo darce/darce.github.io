@@ -3,6 +3,24 @@
 @import 'layout.scss';
 @import 'mixins.scss';
 
+// Only here, not in vars.scss: a style sheet that arrives later with a copy of
+// these rules makes the browser load the fonts and lay out the page again.
+@font-face {
+    font-family: 'GeistMonoVariableVF';
+    src: url('/fonts/GeistMonoVariableVF.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Roboto Flex';
+    src: url('/fonts/RobotoFlex[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght].woff2') format('woff2-variations');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     color-scheme: dark light;
     accent-color: $sky-blue;
