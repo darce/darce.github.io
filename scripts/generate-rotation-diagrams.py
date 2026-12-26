@@ -28,6 +28,9 @@ GROUND = "#b9bdc8"
 FONT = "ui-monospace, GeistMonoVariableVF, Helvetica, monospace"
 # Font size of every label.
 SIZE = 13
+# Font size and depth of an index, as in R with a small z.
+INDEX_SIZE = 10
+INDEX_DROP = 3
 # Length and width of an arrow head.
 HEAD = 8
 
@@ -275,7 +278,8 @@ def _combine(
         body.append(_path(right))
         turn = left
     body.append(_arrow(turn))
-    body.append(_text(label[0], label[1], f"R{axis}"))
+    index = f'<tspan dy="{INDEX_DROP}" font-size="{INDEX_SIZE}">{axis}</tspan>'
+    body.append(_text(label[0], label[1], f"R{index}"))
     return _plate(312, 190, body)
 
 

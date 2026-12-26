@@ -10,6 +10,7 @@ const DRAWINGS = [
 ]
 const MAX_WIDTH = 312
 const MIN_FONT_SIZE = 13
+const MIN_INDEX_SIZE = 10
 const CHARACTER = 0.61 // em, the widest font of the list
 const MARGIN = 4
 
@@ -20,7 +21,9 @@ describe.each(DRAWINGS)('%s.svg', name => {
     const root = svg.match(/<svg\b[^>]*>/)![0]
     const width = Number(attribute(root, 'width'))
     const height = Number(attribute(root, 'height'))
-    const labels = [...svg.matchAll(/(<text\b[^>]*>)([\s\S]*?)<\/text>/g)].map(([, tag, words]) => {
+    const labels = [...svg.matchAll(/(<text\b[^>]*>)([\s\S]*?)<\/text>/g)].map(([, tag, content]) => {
+        // An index is a part of its label. The full size of each letter is a safe upper limit.
+        const words = content.replace(/<\/?tspan\b[^>]*>/g, '')
         const size = Number(attribute(tag, 'font-size'))
         const length = [...words].length * size * CHARACTER
         const anchor = attribute(tag, 'text-anchor') ?? 'start'
@@ -75,6 +78,15 @@ it('draws the 300,000 tokens of the task as 40 x 25 = 1,000 squares', () => {
     expect(new Set(squares)).toEqual(new Set([40]))
     expect(lines).toHaveLength(25)
     expect(squares.reduce((sum, count) => sum + count, 0)).toBe(1000)
+})
+
+it.each([1, 2, 3, 4])('writes the name of the turn in combine-%i with a small, lower index', step => {
+    const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research', `rotation-combine-${step}.svg`), 'utf8')
+    const [, index, axis] = svg.match(/>R(<tspan\b[^>]*>)([xz])<\/tspan><\/text>/)!
+    expect(axis).toBe(step === 1 || step === 4 ? 'z' : 'x')
+    expect(Number(attribute(index, 'dy'))).toBeGreaterThan(0)
+    expect(Number(attribute(index, 'font-size'))).toBeGreaterThanOrEqual(MIN_INDEX_SIZE)
+    expect(Number(attribute(index, 'font-size'))).toBeLessThan(MIN_FONT_SIZE)
 })
 
 // The rules of the text: x points right, y to the back and z up, and every turn follows the right hand.
