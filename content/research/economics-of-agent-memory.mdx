@@ -6,7 +6,7 @@ title: The Cost of Remembering
 subtitle: Does a note from an earlier session save work?
 type: experiment
 status: registered
-description: Does a note from an earlier session save an AI coding assistant work? That is not known yet. An audit of three databases could not show it, and the trial that could has not been run.
+description: It is not known yet whether a note from an earlier session saves an AI coding assistant work. An audit of three databases could not show it, and the trial that could has not been run.
 details: A new session with an AI coding assistant, a program that writes and changes code, starts without the conversations of the earlier ones. WorkBay, a tool that I built, gives the new session a short note about what the earlier ones decided and found. An audit of three WorkBay databases could not show whether that note saves work, so I planned a trial, which I have not run yet.
 thumbnail:
   src: research/stripe-drawing-danica-phelps.jpg
@@ -28,9 +28,9 @@ tags:
 
 <section>
 
-A note about an old fix could save an assistant a second search through the code. Does it? Work of this kind is counted in tokens, the short pieces of text that a model, the AI program behind the assistant, reads and writes. In the WorkBay records that I checked, a short note averaged about 300 tokens. In a separate set of records, I looked at the median task, the middle one when all tasks are put in order of size. It took close to 300,000 tokens, so the note comes to roughly a tenth of a percent of that.
+A note about an old fix could save an assistant a second search through the code. Work of this kind is counted in tokens, the short pieces of text that a model, the AI program behind the assistant, reads and writes. In the WorkBay records that I checked, a short note averaged about 300 tokens. In a separate set of records, I looked at the median task, the middle one when all tasks are put in order of size. It took close to 300,000 tokens, so the note comes to roughly a tenth of a percent of that.
 
-The small size does not settle the question. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So the answer is not known yet. The trial that I planned counts the tokens for the same task with a note and without one.
+The small size does not show that the note saves work. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So it is not known yet whether a note saves work. The trial that I planned will count the tokens for the same task with a note and without one.
 
 </section>
 
@@ -83,7 +83,7 @@ The packets and the token counts belong to different groups of sessions. The int
 
 ## The planned trial
 
-The trial is a plan: it gives the same task to two fresh sessions and counts the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order and uses the word memory for a run with a packet. The last step is the report on tokens and quality.
+The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order and uses the word memory for a run with a packet. The last step will be the report on tokens and quality.
 
 <Diagram
     src="/images/research/econ-design.svg?v=4"
@@ -94,11 +94,11 @@ The trial is a plan: it gives the same task to two fresh sessions and counts the
     caption="The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality."
 />
 
-The first step shows how much two runs differ by chance. Both runs of a pair start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
+The first step will show how much two runs differ by chance. Both runs of a pair will start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
 
-The second step shows whether the content of a packet matters. One run gets a relevant packet, and the other gets an unrelated one with exactly the same number of tokens. The amount of added text is the same, so this step tests only the value of what the text says.
+The second step will show whether the content of a packet matters. One run will get a relevant packet, and the other will get an unrelated one with exactly the same number of tokens. The amount of added text will be the same, so this step will test only the value of what the text says.
 
-The third step is the main comparison. One run gets a fixed, relevant packet and the other starts cold. Both start from the same commit, one saved version of the code, with the same instructions, model settings and limits. I choose the order at random. The shared record does not change until both runs have finished, so neither can learn from the other.
+The third step will be the main comparison. One run will get a fixed, relevant packet and the other will start cold. Both will start from the same commit, one saved version of the code, with the same instructions, model settings and limits. I will choose the order at random. The shared record will not change until both runs have finished, so neither can learn from the other.
 
 </section>
 
@@ -106,31 +106,31 @@ The third step is the main comparison. One run gets a fixed, relevant packet and
 
 ## What counts as cost
 
-The count covers all tokens of the task, failed attempts included. A run with a packet also has to pay for the packet. That includes the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It also includes the text of the packet, which is sent to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review count by the same rules in both runs.
+The count will cover all tokens of the task, failed attempts included. A run with a packet will also have to pay for the packet. That will include the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It will also include the text of the packet, which is sent to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review will count by the same rules in both runs.
 
-An estimate in dollars uses the price of each kind of token. The prices can differ, for example between text that a service reads again from its short-term store, the cache, and text that the model writes.
-
-</section>
-
-<section>
-
-## How the results are judged
-
-An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A low count alone therefore says nothing about the result. A reviewer scores both results of a pair with the same guide and does not know which run had the packet. The target is at least **20% fewer tokens**, and any fall in the scores must stay inside a limit that I set in advance. I report how often each kind of run failed, together with the scores and the token counts.
-
-I compare each task with itself, and I report small fixes separately from much larger jobs. I give token counts as well as percentages. A saving of 40% on a small fix can be less than a loss of 10% on a job many times its size. From the differences within the pairs I estimate the saving as a range of plausible values. If that range does not show whether the trial met both the target and the quality limit, the trial is inconclusive.
-
-The first trial covers the work in one repository, a project folder whose versions the program Git tracks. I need more runs to see whether the result also holds for other projects, models and teams.
+An estimate in dollars will use the price of each kind of token. The prices can differ, for example between text that a service reads again from its short-term store, the cache, and text that the model writes.
 
 </section>
 
 <section>
 
-## Rules fixed before the first run
+## How I will judge the results
 
-I write the rules down before the first run, so that the results cannot change them. If the runs with a packet needed more retries, for example, I could leave those retries out afterward and make a costly run look cheap. With written rules, a reader can see what I agreed to count before I knew the results.
+An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A low count alone therefore says nothing about the result. A reviewer will score both results of a pair with the same guide and will not know which run had the packet. The target is at least **20% fewer tokens**, and any fall in the scores must stay inside a limit that I will set in advance. I will report how often each kind of run fails, together with the scores and the token counts.
 
-The rules say what is counted, how I choose the packet, and how the reviewer scores the work. They name the largest fall in the scores that I accept and how precise the estimate must be. They also say how the variation between cold runs sets the number of pairs.
+I will compare each task with itself, and I will report small fixes separately from much larger jobs. I will give token counts as well as percentages. A saving of 40% on a small fix can be less than a loss of 10% on a job many times its size. From the differences within the pairs I will estimate the saving as a range of plausible values. If that range does not show whether the trial met both the target and the quality limit, I will call the trial inconclusive.
+
+The first trial will cover the work in one repository, a project folder whose versions the program Git tracks. I will need more runs to see whether the result also holds for other projects, models and teams.
+
+</section>
+
+<section>
+
+## Rules to fix before the first run
+
+I will write the rules down before the first run, so that the results cannot change them. If the runs with a packet needed more retries, for example, I could leave those retries out afterward and make a costly run look cheap. With written rules, a reader will see what I agreed to count before I knew the results.
+
+The rules will say what is counted, how I choose the packet, and how the reviewer scores the work. They will name the largest fall in the scores that I accept and how precise the estimate must be. They will also say how the variation between cold runs sets the number of pairs.
 
 </section>
 

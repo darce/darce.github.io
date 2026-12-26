@@ -7,7 +7,7 @@ subtitle: The geometry behind a turning cube on a web page
 type: note
 status: closed
 description: Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
-details: How can eight flat squares look like a turning cube? I built the demo on this page with TypeScript, a programming language for the web, and CSS, which sets the position of each square. The text and the drawings explain the idea, so you can skip every formula.
+details: On this page, eight flat squares look like a turning cube. I built the demo with TypeScript, a programming language for the web, and CSS, which sets the position of each square. The text and the drawings explain the idea, so you can skip every formula.
 links:
 - url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/
   label: Modern Robotics — rotation matrices
@@ -26,7 +26,7 @@ tags:
 
 <Cube />
 
-Move your mouse to turn the cube. On a small screen, scroll. You see eight small HTML squares, one for each corner of the cube. Each square is a `div`, a plain box on a web page.
+Move your mouse to turn the cube. On a phone or a tablet, scroll. You see eight small HTML squares, one for each corner of the cube. Each square is a `div`, a plain box on a web page.
 
 Browsers have two usual ways to draw a 3D scene. Canvas is an area that code fills with pixels, and WebGL lets code use the graphics chip. This cube uses neither. The TypeScript code calculates where each corner is in space and where you would see it from your seat. CSS then moves the square to that spot on the screen. When all eight squares are in the right places, they look like a solid object that turns.
 
@@ -324,7 +324,7 @@ The CSS function `translate3d` moves each square. If you inspect a square with t
 
 ## The complete code
 
-This listing brings all the functions together. It follows `lib/matrixTransformations.ts`, the file with the calculation for the cube, but its multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The last part is JSX, a way to write HTML inside TypeScript. It uses `vertices`, `styles` and `center` from the React component, the part of the page that shows the cube.
+This listing brings all the functions together. It follows `lib/matrixTransformations.ts`, the file with the calculation for the cube, but its multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The last part is JSX, a way to write HTML inside TypeScript. It uses `vertices`, `styles` and `center` from the simpler version of the React component, which the section above describes.
 
 ```typescript
 interface Vertex {

@@ -30,7 +30,7 @@ tags:
 
 <section>
 
-When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw. How does a decision from an old session reach a new one? In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
+When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw. In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
 
 The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing below, the old session is A and the new one is B.
 
@@ -80,7 +80,7 @@ What I get from the search is an entry to read, and the code may have changed si
 
 <section>
 
-## Limits of the search by meaning
+## The index and its limits
 
 WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so the index can always be rebuilt from them.
 
@@ -128,7 +128,7 @@ An export also helps when I change to another assistant, which can read it if it
 
 <section>
 
-## Does the packet save work?
+## The saving is not measured yet
 
 A packet can save a session from a second investigation of an old decision. It does so only if someone wrote the reason down and the search finds it. I have not measured this yet. For that I need attempts at the same task with and without a packet, judged by the same quality standard. [The Cost of Remembering](/research/economics-of-agent-memory/) compares the recorded size of packets with the size of whole tasks and describes that trial.
 
