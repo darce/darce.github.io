@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Box, Flex, Text, Callout } from '@radix-ui/themes'
 import './radixStyles'
 import { useOrderBook } from './useOrderBook'
@@ -43,7 +43,13 @@ const OrderBook: React.FC<OrderBookProps> = ({
 
     const error = sharedContext ? null : ownHook.error
 
-    if (loading && !data) {
+    // After the first book, the view stays mounted, so a change of the pair keeps the menu and its focus.
+    const [hasLoaded, setHasLoaded] = useState(false)
+    if (data && !hasLoaded) {
+        setHasLoaded(true)
+    }
+
+    if (!data && !hasLoaded) {
         return (
             <Box className={`${styles.orderBook} ${className || ''}`}>
                 <Flex align="center" justify="center" py="9">
@@ -53,35 +59,28 @@ const OrderBook: React.FC<OrderBookProps> = ({
         )
     }
 
-    if (error) {
-        return (
-            <Box className={`${styles.orderBook} ${className || ''}`}>
-                <Callout.Root color="red" variant="soft">
+    return (
+        <>
+            <OrderBookView
+                className={className}
+                data={data}
+                symbol={symbol}
+                loading={loading}
+                isConnected={isConnected}
+                showConnectionStatus={true}
+                onSymbolChange={setSymbol}
+                onRefresh={refresh}
+            />
+            {error && (
+                <Callout.Root color="red" variant="soft" mt="4">
                     <Callout.Text>
                         <Text weight="bold">Error:</Text> {error}
                         <br />
                         <Text size="1" color="gray">Reload this page to try connecting again.</Text>
                     </Callout.Text>
                 </Callout.Root>
-            </Box>
-        )
-    }
-
-    if (!data) {
-        return null
-    }
-
-    return (
-        <OrderBookView
-            className={className}
-            data={data}
-            symbol={symbol}
-            loading={loading}
-            isConnected={isConnected}
-            showConnectionStatus={true}
-            onSymbolChange={setSymbol}
-            onRefresh={refresh}
-        />
+            )}
+        </>
     )
 }
 
