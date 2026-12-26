@@ -55,6 +55,9 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
         const squares = Array.from(cube.children) as HTMLElement[]
         const mobileMax = Number.parseInt(getComputedStyle(cube).getPropertyValue('--mobile-max'), 10)
         const isSmallScreen = () => window.innerWidth <= mobileMax
+        // A tablet can be wider than a small screen, but it has no mouse.
+        const noHover = window.matchMedia('(hover: none)')
+        const followsScroll = () => isSmallScreen() || noHover.matches
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
         let current = START
         let target = START
@@ -80,6 +83,7 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
         }
 
         const follow = (angles: Angles) => {
+            if (!Number.isFinite(angles.x + angles.y)) return
             target = angles
             if (!frame) frame = requestAnimationFrame(step)
         }
@@ -89,10 +93,10 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
             return turned(turns, turns)
         }
         const handleScroll = () => {
-            if (isSmallScreen()) follow(scrolled())
+            if (followsScroll()) follow(scrolled())
         }
         const handleMouseMove = (event: MouseEvent) => {
-            if (!isSmallScreen()) follow(turned(event.clientY / window.innerHeight, event.clientX / window.innerWidth))
+            if (!followsScroll()) follow(turned(event.clientY / window.innerHeight, event.clientX / window.innerWidth))
         }
 
         const stop = () => {
@@ -108,8 +112,9 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
             } else if (!onScreen) {
                 stop()
             } else {
-                if (isSmallScreen()) {
-                    target = scrolled()
+                if (followsScroll()) {
+                    const angles = scrolled()
+                    if (Number.isFinite(angles.x + angles.y)) target = angles
                     place(target)
                 }
                 window.addEventListener('mousemove', handleMouseMove, { passive: true })

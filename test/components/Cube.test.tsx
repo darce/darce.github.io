@@ -28,10 +28,23 @@ const moveMouse = (turnsX: number, turnsY: number) =>
 const pendingFrames = () => vi.getTimerCount()
 const settle = () => vi.advanceTimersByTime(1000)
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+const NO_HOVER = '(hover: none)'
+
+/** Answers each media query by itself. A query that the test does not name does not match. */
+const answerMedia = (answers: Record<string, boolean>) => {
+    const queries = new Map<string, EventTarget & { matches: boolean }>()
+    const ask = (text: string) => {
+        if (!queries.has(text)) queries.set(text, Object.assign(new EventTarget(), { matches: answers[text] ?? false }))
+        return queries.get(text)!
+    }
+    vi.mocked(window.matchMedia).mockImplementation(text => ask(text) as unknown as MediaQueryList)
+    return ask
+}
+
 /** The system setting for reduced motion, which can change while the page is open. */
 const reduceMotion = (matches: boolean) => {
-    const query = Object.assign(new EventTarget(), { matches })
-    vi.mocked(window.matchMedia).mockReturnValue(query as unknown as MediaQueryList)
+    const query = answerMedia({ [REDUCED_MOTION]: matches })(REDUCED_MOTION)
     return {
         query,
         change: (next: boolean) => {
@@ -113,6 +126,48 @@ describe('Cube', () => {
         fireEvent.scroll(window)
         expect(pendingFrames()).toBe(0)
         style.remove()
+    })
+
+    it('turns with scrolling, and not with the mouse, in a wide window without hover', () => {
+        answerMedia({ [NO_HOVER]: true })
+        const { container } = render(<Cube />)
+        moveMouse(1 / 4, 1 / 4)
+        settle()
+        expect(positions(container)).toEqual(poseAfter(0, 0))
+
+        vi.stubGlobal('scrollY', window.innerHeight / 16)
+        fireEvent.scroll(window)
+        settle()
+        expect(positions(container)).toEqual(poseAfter(1 / 8, 1 / 8))
+    })
+
+    it('ignores an angle that is not a number, and follows the next valid event', () => {
+        const mouse = render(<Cube />)
+        fireEvent(window, new Event('mousemove'))
+        settle()
+        expect(pendingFrames()).toBe(0)
+        moveMouse(1 / 8, 1 / 4)
+        settle()
+        expect(positions(mouse.container)).toEqual(poseAfter(1 / 8, 1 / 4))
+        mouse.unmount()
+
+        // Without a height, a scroll position has no angle, also when the cube first appears.
+        const height = window.innerHeight
+        answerMedia({ [NO_HOVER]: true })
+        vi.stubGlobal('scrollY', 0)
+        vi.stubGlobal('innerHeight', 0)
+        const scroll = render(<Cube />)
+        expect(positions(scroll.container)).toEqual(poseAfter(0, 0))
+        fireEvent.scroll(window)
+        settle()
+        expect(pendingFrames()).toBe(0)
+
+        vi.stubGlobal('innerHeight', height)
+        vi.stubGlobal('scrollY', height / 16)
+        fireEvent.scroll(window)
+        settle()
+        expect(positions(scroll.container)).toEqual(poseAfter(1 / 8, 1 / 8))
+        expect(pendingFrames()).toBe(0)
     })
 
     it('with reduced motion, stands still as decoration and reaches the target in one step as content', () => {
