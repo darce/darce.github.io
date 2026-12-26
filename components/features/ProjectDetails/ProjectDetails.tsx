@@ -40,6 +40,9 @@ const MDXCube = () => (
     </div>
 )
 
+// A drawing up to this width, in px, leaves room for its caption at its side.
+const NARROW_DRAWING = 340
+
 // Custom components available in MDX content
 const Diagram = ({
     src,
@@ -63,7 +66,7 @@ const Diagram = ({
         layout={layout}
         width={width}
         height={height}
-        className={styles.diagram}
+        className={width && width <= NARROW_DRAWING ? `${styles.diagram} ${styles.narrowDiagram}` : styles.diagram}
     />
 )
 

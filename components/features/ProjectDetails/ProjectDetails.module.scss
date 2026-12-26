@@ -423,45 +423,6 @@
             margin: 0 0 $s-large;
         }
 
-        // Vector plates have small, explanatory labels. Keep their authored
-        // scale. Prose can flow below a float when its measure is too narrow,
-        // and the plate itself scrolls only when the canvas is too narrow.
-        .source .diagram {
-            inline-size: min(var(--figure-native-width, 100%), 100%);
-            max-inline-size: 100%;
-
-            .imageTrigger {
-                overflow-x: auto;
-
-                :global(.theme--dark) & {
-                    // Frame the plate without taking space from its viewport.
-                    box-shadow: 0 0 0 $s-line $terminal-sunk;
-
-                    img {
-                        border: 0;
-                    }
-                }
-            }
-
-            img {
-                inline-size: var(--figure-native-width, 100%);
-                min-inline-size: var(--figure-native-width, 0);
-                max-inline-size: none;
-                max-block-size: none;
-                block-size: auto;
-            }
-
-            &[data-layout='wide'] {
-                float: none;
-                clear: both;
-                margin: $s-large 0;
-
-                figcaption {
-                    contain: inline-size;
-                }
-            }
-        }
-
         // A percentage inside min() counts as nothing while the browser
         // measures a fit-content section. A definite width lets the section
         // enclose prose and drawing together, as it does for a photograph.
@@ -543,9 +504,6 @@
 
             img {
                 display: block;
-                width: 100%;
-                height: auto;
-                object-fit: contain;
                 border: $s-line solid;
 
                 @include themeComponent($themes) {
@@ -692,6 +650,64 @@
 
             h2 {
                 font-size: $type-h2-mobile;
+            }
+        }
+    }
+
+    // Vector plates have small, explanatory labels. Keep their authored
+    // scale. Prose can flow below a float when its measure is too narrow,
+    // and the plate itself scrolls only when the canvas is too narrow.
+    // It holds on both kinds of page. It follows the rules above, because some
+    // of them have the same weight.
+    .post .source .diagram {
+        inline-size: min(var(--figure-native-width, 100%), 100%);
+        max-inline-size: 100%;
+
+        .imageTrigger {
+            overflow-x: auto;
+
+            :global(.theme--dark) & {
+                // Frame the plate without taking space from its viewport.
+                box-shadow: 0 0 0 $s-line $terminal-sunk;
+
+                img {
+                    border: 0;
+                }
+            }
+        }
+
+        img {
+            inline-size: var(--figure-native-width, 100%);
+            min-inline-size: var(--figure-native-width, 0);
+            max-inline-size: none;
+            max-block-size: none;
+            block-size: auto;
+        }
+
+        &[data-layout='wide'] {
+            float: none;
+            clear: both;
+            margin: $s-large 0;
+
+            figcaption {
+                contain: inline-size;
+            }
+        }
+    }
+
+    // A narrow drawing alone in its row has its caption at its side, at the
+    // lower edge. Together they are as wide as a paragraph.
+    @media (min-width: #{$tabletMax + 1}) {
+        .post .source .narrowDiagram[data-layout='wide']:not(.diagramPair > *) {
+            display: grid;
+            grid-template-columns: var(--figure-native-width) minmax(0, 1fr);
+            column-gap: $s-large;
+            align-items: end;
+            inline-size: 100%;
+            max-inline-size: $type-measure;
+
+            figcaption {
+                margin-top: 0;
             }
         }
     }
