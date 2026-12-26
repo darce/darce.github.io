@@ -51,9 +51,9 @@ PITCH = 15
 WORD_ENTRY = 26
 
 
-def text(x, y, s, *, size=SIZE, fill=INK, anchor="start") -> str:
+def text(x, y, s, *, fill=INK, anchor="start") -> str:
     return (
-        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" '
+        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{SIZE}" '
         f'fill="{fill}" text-anchor="{anchor}">{s}</text>'
     )
 
@@ -187,26 +187,30 @@ def workbay_journey() -> str:
 
 def workbay_uxmap() -> str:
     b = []
-    # inventory in, artifacts out
-    b.append(box(24, 92, 160, 96))
-    b.append(text(104, 118, "inventory", anchor="middle"))
-    for i, s in enumerate(["jobs", "screens", "states", "flows"]):
-        b.append(text(104, 136 + i * 14, s, size=11, fill=INK2, anchor="middle"))
-    b.append(line(184, 140, 232, 140, end="uxm-ink"))
-    b.append(box(236, 116, 150, 48))
-    b.append(text(311, 136, "deterministic", size=12, anchor="middle"))
-    b.append(text(311, 152, "render", size=12, anchor="middle"))
-    for i, s in enumerate(["ASCII wireframes", "Mermaid flows", "Markdown tables"]):
-        yy = 74 + i * 52
-        b.append(line(386, 140, 430, yy + 20, end="uxm-ink", width=1))
-        b.append(box(434, yy, 172, 40))
-        b.append(text(520, yy + 24, s, size=12, anchor="middle"))
-    # artifacts meet the ruler before any code exists
-    b.append(line(520, 222, 520, 262, stroke=CORAL, width=2, end="uxm-coral"))
-    b.append(box(384, 266, 222, 44, stroke=CORAL, width=2))
-    b.append(text(495, 292, "critique by canon rule ID", size=12, fill=CORAL, anchor="middle"))
-    b.append(text(24, 300, "all before implementation", size=12, fill=INK2))
-    return svg(640, 330, "uxm", "".join(b))
+    middle = 156
+    b.append(box(32, 8, 248, 46))
+    b.append(label(middle, 23, "UX map", anchor="middle"))
+    b.append(label(middle, 39, "screens, parts, states, steps", fill=INK2, anchor="middle"))
+    b.append(arrow(middle, 54, 86, "uxm"))
+    b.append(label(middle + 8, 69, "program"))
+    # three results of the program, joined above and below
+    b.append(bracket_across(8, 304, 86, 6))
+    for x, words in [
+        (8, ("ASCII", "screens")),
+        (112, ("flow", "diagrams")),
+        (216, ("tables",)),
+    ]:
+        b.append(box(x, 98, 88, 42))
+        b.append(label(x + 44, 119, *words, anchor="middle"))
+    b.append(bracket_across(8, 304, 152, -6))
+    b.append(arrow(middle, 152, 180, "uxm"))
+    b.append(box(76, 180, 160, 28))
+    b.append(label(middle, 194, "review by rule ID", anchor="middle"))
+    b.append(arrow(middle, 208, 240, "uxm", stroke=CORAL))
+    b.append(label(middle + 8, 223, "findings", fill=CORAL))
+    b.append(record(8, 240, 208, 4, red={1}))
+    b.append(label(224, 240 + record_height(4) / 2, "the record"))
+    return svg(312, 240 + record_height(4) + 8, "uxm", "".join(b))
 
 
 PLATES = {

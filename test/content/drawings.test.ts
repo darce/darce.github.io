@@ -4,7 +4,7 @@ import path from 'path'
 // A drawing has its real size on every screen, so it must fit a 360px phone.
 const DRAWINGS = [
     ...['memory-loop', 'memory-vector', 'memory-layers', 'memory-boundary', 'memory-window'].map(name => `research/${name}`),
-    ...['workbay-journey'].map(name => `projects/${name}`),
+    ...['workbay-journey', 'workbay-uxmap'].map(name => `projects/${name}`),
 ]
 const MAX_WIDTH = 312
 const MIN_FONT_SIZE = 13
