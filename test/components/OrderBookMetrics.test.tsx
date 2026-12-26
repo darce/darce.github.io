@@ -33,7 +33,7 @@ describe('the order book cards', () => {
             [['$2.0000', 'green'], ['$2.5000', 'red'], ['$0.5000', null], ['0.00%', 'green']]],
         ['a normal book', data([level(2, 3)], [level(2.5, 1)]),
             [['$2.0000', 'green'], ['$2.5000', 'red'], ['$0.5000', null], ['50.00%', 'green']]],
-    ])('show the same values in the text and at the top of the page for %s', (_, value, expected) => {
+    ])('show the same values in the text and in the row of four cards for %s', (_, value, expected) => {
         book.data = value
         const text = render(<><BestBid /><BestAsk /><Spread /><OrderImbalance /></>, { wrapper: Theme })
         expect(cards()).toEqual(expected)
