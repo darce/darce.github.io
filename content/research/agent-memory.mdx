@@ -65,16 +65,16 @@ Before a new session can use an old decision, it has to find the entry. This ste
 
 For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is the marker that shows which button or link the keyboard acts on. The answer could be in an old entry, “Shadow DOM tab trapping,” about a page where the Tab key got stuck in one part. A Shadow DOM is such a part, closed off from the rest of the page. The question and the title share no words, but both are about trouble with the keyboard on a page.
 
-The search by meaning can connect the two because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084). The drawing shows the steps for another question, about a retry, which is a second attempt after a failure.
-
 <Diagram
-    src="/images/research/memory-vector.svg?v=2"
-    layout="wide"
-    width={420}
-    height={382}
-    alt="A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note."
-    caption="Here the question is about an earlier retry decision. A nearby rationale gives the session something to read and check."
+    src="/images/research/memory-vector.svg?v=3"
+    layout="inset"
+    width={312}
+    height={256}
+    alt="The question points down through a small model to a row of numbers, and from there to a map. On the map a dashed line joins the red point, the question, to a black point, the old decision. A gray point, an unrelated entry, lies far away."
+    caption="A small model turns the question, shown in red, into numbers, and the numbers give it a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example."
 />
+
+The search by meaning can connect the two because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084). The drawing shows the steps for another question, about a retry, which is a second attempt after a failure.
 
 What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
 
