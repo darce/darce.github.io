@@ -54,7 +54,7 @@ const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, h
 
     return (
         <figure
-            className={`${figureStyles.articleFigure} ${figureStyles.insetFigure}`}
+            className={`${figureStyles.articleFigure} ${figureStyles.insetFigure} ${figureStyles.clip}`}
             data-layout="inset"
             data-side="auto"
             style={{

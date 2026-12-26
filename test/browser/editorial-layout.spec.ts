@@ -123,56 +123,82 @@ test('work and research images share continuous inset or wide figure layouts', a
     }
 })
 
-test('PhotoShelter keeps narrative continuity around alternating evidence', async ({ page }) => {
-    await page.goto('/projects/photoshelter/')
-    await page.evaluate(() => document.fonts.ready)
-    const article = page.getByRole('article')
-    const figures = article.locator('figure[data-layout="inset"]')
-    await expect(figures).toHaveCount(3)
-    const body = article.locator('[data-article-body]')
-    const width = (await body.boundingBox())!.width
-    const rootSize = await page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).fontSize))
-    const wraps = page.viewportSize()!.width > tokens.breakpoint['tablet-end'].$value.value && width >= tokens.article.inset['minimum-container'].$value.value * rootSize
+test('PhotoShelter keeps narrative continuity around alternating evidence', async ({ page }, testInfo) => {
+    test.setTimeout(90_000)
+    const height = page.viewportSize()!.height
+    const widths = [page.viewportSize()!.width, ...(testInfo.project.name === 'desktop' ? [1025, 1440, 1680, 1920, 2560] : [])]
+    for (const viewportWidth of widths) await test.step(`${viewportWidth} px`, async () => {
+        await page.setViewportSize({ width: viewportWidth, height })
+        await page.goto('/projects/photoshelter/')
+        await page.evaluate(() => document.fonts.ready)
+        const article = page.getByRole('article')
+        const figures = article.locator('figure[data-layout="inset"]')
+        await expect(figures).toHaveCount(3)
+        const body = article.locator('[data-article-body]')
+        const width = (await body.boundingBox())!.width
+        const rootSize = await page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).fontSize))
+        const wraps = viewportWidth > tokens.breakpoint['tablet-end'].$value.value && width >= tokens.article.inset['minimum-container'].$value.value * rootSize
+        // From 64rem, the two clips and the text between them are three equal columns.
+        const columns = wraps && width >= 64 * rootSize
+        const gutter = tokens.spacing.large.$value.value
 
-    for (const [index, figure] of (await figures.all()).entries()) {
-        const media = figure.locator('img, video')
-        await expect(media).toHaveCount(1)
-        await expectMediaReady(media)
-        await expect(figure.locator('figcaption')).toContainText(/\S/)
-        const box = (await figure.boundingBox())!
-        expect(box.width / width).toBeCloseTo(wraps ? tokens.article.inset['width-share'].$value : 1, 1)
-        await expect(figure).toHaveCSS('float', wraps ? (index % 2 === 0 ? 'right' : 'left') : 'none')
-    }
+        for (const [index, figure] of (await figures.all()).entries()) {
+            const media = figure.locator('img, video')
+            await expect(media).toHaveCount(1)
+            await expectMediaReady(media)
+            await expect(figure.locator('figcaption')).toContainText(/\S/)
+            const box = (await figure.boundingBox())!
+            const isClip = await figure.locator('video').count() === 1
+            if (isClip && columns) {
+                const nativeWidth = await media.evaluate((element: HTMLVideoElement) => element.width)
+                expect(box.width, 'a clip is one column, up to its own pixel width').toBeCloseTo(Math.min((width - 2 * gutter) / 3, nativeWidth), 0)
+            } else {
+                expect(box.width / width).toBeCloseTo(wraps ? tokens.article.inset['width-share'].$value : 1, 1)
+            }
+            await expect(figure).toHaveCSS('float', wraps ? (index % 2 === 0 ? 'right' : 'left') : 'none')
+        }
 
-    // Both clips show the menu, so they follow each other on a phone too.
-    const keyboardClip = figures.nth(1)
-    const mouseClip = figures.nth(2)
-    expect(await keyboardClip.evaluate((element, next) => element.nextElementSibling === next, await mouseClip.elementHandle())).toBe(true)
+        // Both clips show the menu, so they follow each other on a phone too.
+        const keyboardClip = figures.nth(1)
+        const mouseClip = figures.nth(2)
+        expect(await keyboardClip.evaluate((element, next) => element.nextElementSibling === next, await mouseClip.elementHandle())).toBe(true)
 
-    const mouseBox = (await mouseClip.boundingBox())!
-    const nextSection = (await article.getByRole('heading', { name: 'Conventions and tests for later changes' }).boundingBox())!
-    expect(nextSection.y, 'the next section begins below the clips').toBeGreaterThanOrEqual(mouseBox.y + mouseBox.height)
-
-    if (wraps) {
-        // A second paragraph must continue beside each clip, rather than
-        // waiting for an image-and-paragraph row to finish.
-        const firstLine = (start: RegExp) => article.locator('p').filter({ hasText: start }).evaluate(element => {
-            const range = document.createRange()
-            range.selectNodeContents(element)
-            const line = range.getClientRects()[0]
-            return { x: line.x, y: line.y, right: line.right }
+        // One frame for all boxes, because the media checks scroll the page.
+        const nextHeading = article.getByRole('heading', { name: 'Conventions and tests for later changes' })
+        const { keyboardBox, mouseBox, headingTop, textEnd } = await nextHeading.evaluate(heading => {
+            const [keyboard, mouse] = [...heading.parentElement!.querySelectorAll('figure:has(video)')].map(clip => clip.getBoundingClientRect().toJSON() as DOMRect)
+            return {
+                keyboardBox: keyboard,
+                mouseBox: mouse,
+                headingTop: heading.getBoundingClientRect().top,
+                textEnd: heading.previousElementSibling!.getBoundingClientRect().bottom,
+            }
         })
-        const keyboardBox = (await keyboardClip.boundingBox())!
-        const besideKeyboard = await firstLine(/^The focus problem came from the way/)
-        expect(besideKeyboard.y).toBeGreaterThan(keyboardBox.y)
-        expect(besideKeyboard.y).toBeLessThan(keyboardBox.y + keyboardBox.height)
-        expect(besideKeyboard.x).toBeGreaterThan(keyboardBox.x + keyboardBox.width)
+        expect(headingTop, 'the next section begins below the keyboard clip').toBeGreaterThanOrEqual(keyboardBox.bottom)
+        expect(headingTop, 'the next section begins below the mouse clip').toBeGreaterThanOrEqual(mouseBox.bottom)
+        // On a screen wider than 1920 px the text is shorter than the clips.
+        if (viewportWidth <= 1920) expect(headingTop - textEnd, 'no large empty area above the next section').toBeLessThanOrEqual(130)
 
-        const besideMouse = await firstLine(/^I built a custom keyboard layer/)
-        expect(besideMouse.y).toBeGreaterThan(mouseBox.y)
-        expect(besideMouse.y).toBeLessThan(mouseBox.y + mouseBox.height)
-        expect(besideMouse.right).toBeLessThan(mouseBox.x)
-    }
+        if (wraps && viewportWidth <= 1920) {
+            // A second paragraph must continue beside each clip, rather than
+            // waiting for an image-and-paragraph row to finish.
+            const firstLine = (start: RegExp) => article.locator('p').filter({ hasText: start }).evaluate(element => {
+                const range = document.createRange()
+                range.selectNodeContents(element)
+                const line = range.getClientRects()[0]
+                return { x: line.x, y: line.y, right: line.right }
+            })
+            const besideKeyboard = await firstLine(/^The focus problem came from the way/)
+            expect(besideKeyboard.y).toBeGreaterThan(keyboardBox.y)
+            expect(besideKeyboard.y).toBeLessThan(keyboardBox.bottom)
+            expect(besideKeyboard.x).toBeGreaterThan(keyboardBox.right)
+
+            const besideMouse = columns ? besideKeyboard : await firstLine(/^I built a custom keyboard layer/)
+            expect(besideMouse.y).toBeGreaterThan(mouseBox.y)
+            expect(besideMouse.y).toBeLessThan(mouseBox.bottom)
+            expect(besideMouse.right).toBeLessThan(mouseBox.x)
+        }
+    })
 })
 
 test('shared case studies preserve the full canvas and limit standalone prose', async ({ page }, testInfo) => {

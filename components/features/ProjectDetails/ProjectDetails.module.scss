@@ -191,6 +191,24 @@
                 max-inline-size: none;
             }
         }
+
+        // On a wide canvas, half of the width makes a clip taller than the text
+        // beside it. Two clips and the text between them are three equal columns.
+        @container article-body (min-width: 64rem) {
+            .clip {
+                width: calc((100% - #{tokens.$article-inset-gutter * 2}) / 3);
+                max-inline-size: var(--figure-native-width);
+            }
+
+            .clip + .clip {
+                clear: none;
+            }
+
+            // On a very wide canvas, the text can still end above the clips.
+            .clip ~ h3 {
+                clear: both;
+            }
+        }
     }
 
     .divider {
