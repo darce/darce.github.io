@@ -904,7 +904,7 @@ const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 ### Around the z-axis
 
-Here the last row, $[0, 0, 1]$, copies $z$. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
+Here the last row, $[0, 0, 1]$, leaves $z$ unchanged. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
 
 $$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
 
