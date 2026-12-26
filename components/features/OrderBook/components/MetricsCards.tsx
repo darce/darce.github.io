@@ -37,6 +37,33 @@ export const MetricCard: React.FC<MetricCardProps> = ({ label, value, color, cla
   </Card>
 )
 
+export interface MetricValueProps {
+  /** The value is null when the book does not have it. The card then shows a dash without a color. */
+  value: number | null
+  className?: string
+}
+
+export const BestBidCard: React.FC<MetricValueProps> = ({ value, className }) => (
+  <MetricCard label="Best Bid" value={formatCardPrice(value)} color={value === null ? undefined : 'green'} className={className} />
+)
+
+export const BestAskCard: React.FC<MetricValueProps> = ({ value, className }) => (
+  <MetricCard label="Best Ask" value={formatCardPrice(value)} color={value === null ? undefined : 'red'} className={className} />
+)
+
+export const SpreadCard: React.FC<MetricValueProps> = ({ value, className }) => (
+  <MetricCard label="Spread" value={formatCardPrice(value)} className={className} />
+)
+
+export const OrderImbalanceCard: React.FC<MetricValueProps> = ({ value, className }) => (
+  <MetricCard
+    label="Order Imbalance"
+    value={value === null ? NO_VALUE : `${(value * 100).toFixed(2)}%`}
+    color={value === null ? undefined : value >= 0 ? 'green' : 'red'}
+    className={className}
+  />
+)
+
 export interface MetricsCardsProps {
   /** Each value is null when the book does not have it. */
   bestBid: number | null
@@ -56,25 +83,10 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({
 }) => {
   return (
     <Grid columns={{ initial: '2', md: '4' }} gap="3" mb="4">
-      <MetricCard
-        label="Best Bid"
-        value={formatCardPrice(bestBid)}
-        color="green"
-      />
-      <MetricCard
-        label="Best Ask"
-        value={formatCardPrice(bestAsk)}
-        color="red"
-      />
-      <MetricCard
-        label="Spread"
-        value={formatCardPrice(spread)}
-      />
-      <MetricCard
-        label="Order Imbalance"
-        value={orderImbalance === null ? NO_VALUE : `${(orderImbalance * 100).toFixed(2)}%`}
-        color={orderImbalance === null ? undefined : orderImbalance >= 0 ? 'green' : 'red'}
-      />
+      <BestBidCard value={bestBid} />
+      <BestAskCard value={bestAsk} />
+      <SpreadCard value={spread} />
+      <OrderImbalanceCard value={orderImbalance} />
     </Grid>
   )
 }
