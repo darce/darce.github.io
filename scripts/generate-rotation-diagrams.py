@@ -25,6 +25,7 @@ CORAL = "#d9253f"
 BLUE = "#3c00f7"
 GREEN = "#0c8a3e"
 FLOOR = "#eef0f3"
+GROUND = "#b9bdc8"
 FONT = "ui-monospace, GeistMonoVariableVF, Helvetica, monospace"
 # Equations: serif + italic variables (ISO 80000 / AMS). Words stay roman.
 MATH = "Cambria Math, 'STIX Two Math', 'Times New Roman', Times, serif"
@@ -173,9 +174,9 @@ def _after(pts: list) -> str:
     )
 
 
-def _path(pts: list, *, stroke: str = INK, width: float = 1.5) -> str:
+def _path(pts: list, *, stroke: str = INK, width: float = 1.5, extra: str = "") -> str:
     d = " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    return f'<path d="M{d}" fill="none" stroke="{stroke}" stroke-width="{width}"/>'
+    return f'<path d="M{d}" fill="none" stroke="{stroke}" stroke-width="{width}"{extra}/>'
 
 
 def _arrow(pts: list, *, stroke: str = INK, width: float = 1.5) -> str:
@@ -718,66 +719,86 @@ def combine_steps() -> list[tuple[str, str]]:
 
 
 # ---------------------------------------------------------------------------
-# Pinhole
+# Perspective: a flat view from the side
 # ---------------------------------------------------------------------------
 
 
+EYE_X = 22
+
+
+def _measure(x0: float, x1: float, y: float, label: str) -> list[str]:
+    """A line with a tick at each end and its label in a gap in the middle."""
+    middle = (x0 + x1) / 2
+    # The gap fits the widest font of the list, 0.61 em for each character.
+    half = len(label) * 13 * 0.61 / 2 + 5
+    return [
+        *(_path([(x, y - 4), (x, y + 4)], stroke=INK2, width=1) for x in (x0, x1)),
+        _path([(x0, y), (middle - half, y)], stroke=INK2, width=1),
+        _path([(middle + half, y), (x1, y)], stroke=INK2, width=1),
+        _text(middle, y + 4.5, label, fill=INK2, anchor="middle"),
+    ]
+
+
+def _side_view(
+    *,
+    ground: float,
+    screen: tuple[float, float, float],
+    tree: tuple[float, float, float],
+    prefix: str = "",
+) -> tuple[list[str], float]:
+    """An eye, a screen and a tree on one line, and the ray to the top of the tree.
+
+    `screen` is (x, top, bottom), `tree` is (x, height, width). Returns the
+    drawing and the y of the point where the ray crosses the screen. Red has one
+    meaning: the image on the screen. test/components/projectImageCaptions.test.tsx
+    finds the parts by their ids.
+    """
+    sx, s_top, s_bottom = screen
+    tx, height, width = tree
+    top = ground - height
+    crossing = ground - height * (sx - EYE_X) / (tx - EYE_X)
+    base = ground - 0.15 * height
+    outline = [
+        (tx, top),
+        (tx + width / 2, base),
+        (tx + 3, base),
+        (tx + 3, ground),
+        (tx - 3, ground),
+        (tx - 3, base),
+        (tx - width / 2, base),
+    ]
+
+    def named(name: str) -> str:
+        return f' id="{prefix}{name}"'
+
+    return [
+        _path([(EYE_X + 9, ground), (300, ground)], stroke=GROUND, width=1),
+        _path([(sx, s_top), (sx, s_bottom)], extra=named("screen")),
+        _polygon(outline, fill=PAPER, extra=f' stroke="{INK}" stroke-width="1.5"{named("tree")}'),
+        _path([(sx, ground), (sx, crossing)], stroke=CORAL, width=4, extra=named("image")),
+        _path([(EYE_X, ground), (tx, top)], width=1.2, extra=named("ray")),
+        # The eye covers the start of the ray, so the ray begins at its edge.
+        f'<path d="M{EYE_X - 9},{ground} Q{EYE_X},{ground - 10} {EYE_X + 9},{ground} '
+        f'Q{EYE_X},{ground + 10} {EYE_X - 9},{ground} Z" '
+        f'fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>',
+        f'<circle cx="{EYE_X}" cy="{ground}" r="2.5" fill="{INK}"{named("eye")}/>',
+    ], crossing
+
+
 def perspective() -> str:
-    cam = Camera(70, 250, 152, kind="pinhole")
-    d, Az, Ax = 1.45, 2.75, 1.18
-    eye = (0.0, 0.0, 0.0)
-    top, bot = (Ax, 0.0, Az), (0.0, 0.0, Az)
-    hit_top, hit_bot = _pin(top, d), _pin(bot, d)
-    screen = Screen(d)
-    scene = Scene(cam, "pj")
-    scene.add(
-        Axes(reach=(1.38, 0.95, Az + 0.22), prefix="pj"),
-        screen,
-        Seg(hit_top, hit_bot, INK2, 1, dash="3 3"),
-        Seg(top, bot, INK2, 1, dash="3 3"),
-        Tree(top, bot, CORAL),
-        Tree(hit_top, hit_bot, INK, halo=True),
-        Seg(_away(eye, top, 0.08), top, GREEN, 1.8, end="pj-green"),
-        Dot(hit_top, INK, 3.2),
-        Dot(hit_bot, INK, 3.2),
-        Brace(eye, hit_bot, "d", BLUE, offset=34, size=16),
-        Brace(eye, bot, "depth", INK2, offset=56, math=False),
-        Brace(bot, top, "height in space", CORAL, offset=86, size=13, math=False, nudge=(4, 4)),
-        Brace(hit_bot, hit_top, "height on screen", INK, offset=-86, size=13, math=False, nudge=(0, 0)),
-        Eye(),
-    )
-    parts, pts = scene.gather()
-    Pe, Pa, Pfa = cam.project(eye), cam.project(top), cam.project(bot)
-    parts.insert(
-        2,
-        f'<polygon points="{Pe[0]:.1f},{Pe[1]:.1f} {Pa[0]:.1f},{Pa[1]:.1f} {Pfa[0]:.1f},{Pfa[1]:.1f}" '
-        f'fill="{CORAL}" fill-opacity="0.06" stroke="none"/>',
-    )
-    left = min(p[0] for p in pts)
-    top_y = min(p[1] for p in pts)
-    eq1 = (left, top_y - 22)
-    eq2 = (left, top_y - 4)
-    parts.append(
-        _eq(eq1[0], eq1[1], [("height on screen", INK)], size=15)
-    )
-    parts.append(
-        _eq(
-            eq2[0],
-            eq2[1],
-            [
-                ("= ", INK),
-                ("height in space", CORAL),
-                (" × ", INK),
-                ("d", BLUE, True),
-                (" / ", INK),
-                ("depth", INK2),
-            ],
-            size=15,
-        )
-    )
-    pts.extend([eq1, eq2, (eq1[0] + 240, eq1[1] - 8), (eq2[0] + 280, eq2[1] + 8)])
-    x0, y0, w, h = _crop(pts, pad=24)
-    return _svg(w, h, "\n".join(parts), x=x0, y=y0)
+    screen, tree = 104, 214
+    view, _ = _side_view(ground=150, screen=(screen, 26, 160), tree=(tree, 122, 36))
+    return _plate(312, 234, [
+        *view,
+        _text(EYE_X, 133, "eye", anchor="middle"),
+        _text(screen, 18, "screen", anchor="middle"),
+        _text(screen + 9, 123, "height", fill=CORAL),
+        _text(screen + 9, 139, "on screen", fill=CORAL),
+        _text(tree + 25, 90, "height"),
+        _text(tree + 25, 106, "in space"),
+        *_measure(EYE_X, screen, 184, "d"),
+        *_measure(EYE_X, tree, 212, "depth"),
+    ])
 
 
 def f_projection() -> str:

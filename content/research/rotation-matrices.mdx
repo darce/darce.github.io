@@ -13,7 +13,8 @@ links:
   label: Modern Robotics — rotation matrices
 thumbnail:
   src: research/rotation-perspective.svg
-  alt: An eye in front of a screen. A coral tree in space projects to a smaller tree on the screen. Height on screen is a shrink of height in space.
+  alt: 'Seen from the side: an eye, a screen and a tree in a row. A line runs from the eye to the top of the tree. Where it crosses the screen, a short red mark shows the height of the image.'
+  position: top
 tags:
 - Linear Algebra
 - 3D Graphics
@@ -240,19 +241,19 @@ The scale sets the size of the cube on the page. The projection turns each posit
 
 Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
 
-In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing below, the arrow marked $z$ starts at the eye and shows this depth.
+In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing below, the longer line under the tree shows this depth.
 
 The line makes two triangles of the same shape, a short one that reaches the screen and a long one that reaches the point. In the drawing, the tree stands behind the screen, so its image on the screen is smaller than the tree itself. The formula says how much smaller. It multiplies the height in space by the eye distance and divides the result by the depth.
 
 $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
 
 <Diagram
-    src="/images/research/rotation-perspective.svg?v=17"
+    src="/images/research/rotation-perspective.svg?v=18"
     layout="wide"
-    width={606}
-    height={456}
-    alt="An eye in front of a screen. A coral tree in space spans height in space; its projection on the screen spans height on screen. A ray through both tops. Braces mark d and depth. The equation height on screen = height in space times d over depth sits at the top left."
-    caption="Height on screen is a shrink of height in space. Same colors as the braces."
+    width={312}
+    height={234}
+    alt="Seen from the side: an eye, a screen and a tree in a row. A line runs from the eye to the top of the tree. Where it crosses the screen, a short red mark shows the height of the image."
+    caption="Seen from the side: a line from the top of the tree to the eye crosses the screen. The crossing is the top of the image, shown in red. The image is as much smaller than the tree as d is shorter than the depth."
 />
 
 The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the long brace in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the next drawing looks smaller than the near tree, although both have the same size.
