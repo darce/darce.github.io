@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Geometry plates for the rotation-matrices article.
 
-Manim-shaped architecture (Scene / Mobject / Camera / copy+rotate), not
-the Manim library. Site tokens, hard-edge SVG. No focal-length F.
+Site tokens, hard-edge SVG, labels only (captions live in the MDX Diagram
+components).
+
+In the drawings of turns one unit is one pixel on every screen, and a plate is
+at most 312 wide, the content width of a 360px phone. Red is the position after
+the turn, dashes are the position before it. test/content/drawings.test.ts
+checks these plates.
 """
 
 from __future__ import annotations
@@ -24,10 +29,8 @@ FONT = "ui-monospace, GeistMonoVariableVF, Helvetica, monospace"
 # Equations: serif + italic variables (ISO 80000 / AMS). Words stay roman.
 MATH = "Cambria Math, 'STIX Two Math', 'Times New Roman', Times, serif"
 
-# Stroke hierarchy — subject louder than axes (Manim habit, site tokens).
+# Strokes of the pinhole plates.
 SW_AXIS = 1.5
-SW_SHAPE = 2.3
-SW_ARC = 2.8
 SW_BRACE = 1.8
 # Length and width of an arrow head in the drawings of turns.
 HEAD = 8
@@ -45,12 +48,9 @@ class Camera:
     ox: float
     oy: float
     scale: float
-    kind: str = "zup"  # zup | pinhole | flat
+    kind: str = "zup"  # zup | pinhole
 
     def project(self, p: tuple) -> tuple[float, float]:
-        if self.kind == "flat":
-            x, y = p[0], p[1]
-            return (self.ox + x, self.oy - y)
         if self.kind == "pinhole":
             x, y, z = p
             return (
@@ -78,14 +78,10 @@ def _svg(
     *,
     x: float = 0,
     y: float = 0,
-    width: float | None = None,
-    height: float | None = None,
 ) -> str:
-    ow = width if width is not None else w
-    oh = height if height is not None else h
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.1f} {y:.1f} {w:.1f} {h:.1f}" '
-        f'width="{ow:.0f}" height="{oh:.0f}" role="img">\n'
+        f'width="{w:.0f}" height="{h:.0f}" role="img">\n'
         f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{PAPER}"/>\n'
         f"{body}\n</svg>\n"
     )
@@ -221,12 +217,6 @@ def rx(p, a):
     return (x, y * c - z * s, y * s + z * c)
 
 
-def ry(p, a):
-    x, y, z = p
-    c, s = math.cos(a), math.sin(a)
-    return (x * c + z * s, y, -x * s + z * c)
-
-
 def rz(p, a):
     x, y, z = p
     c, s = math.cos(a), math.sin(a)
@@ -239,227 +229,43 @@ def rot2(p, a):
     return (x * c - y * s, x * s + y * c)
 
 
-_AXIS_FN = {"x": rx, "y": ry, "z": rz}
-
-
 # ---------------------------------------------------------------------------
 # Mobjects
 # ---------------------------------------------------------------------------
 
 
 @dataclass
-class Poly:
-    """Closed polygon in world space. copy() + rotate() is the Manim habit."""
-
-    points: list
-    stroke: str = CORAL
-    fill: str = CORAL
-    width: float = SW_SHAPE
-    opacity: float = 0.28
-    dash: str | None = None
-
-    def copy(self) -> Poly:
-        return Poly(list(self.points), self.stroke, self.fill, self.width, self.opacity, self.dash)
-
-    def faded(self) -> Poly:
-        g = self.copy()
-        g.stroke, g.fill, g.width, g.opacity, g.dash = INK2, INK2, 1.2, 0.10, "5 4"
-        return g
-
-    def rotate(self, axis: str, angle: float) -> Poly:
-        fn = _AXIS_FN[axis]
-        self.points = [fn(p, angle) for p in self.points]
-        return self
-
-    def rotate2(self, angle: float) -> Poly:
-        self.points = [rot2(p, angle) for p in self.points]
-        return self
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        q = [cam.project(p) for p in self.points]
-        d = " ".join(f"{x:.1f},{y:.1f}" for x, y in q)
-        extra = f' stroke-dasharray="{self.dash}"' if self.dash else ""
-        part = (
-            f'<polygon points="{d}" fill="{self.fill}" fill-opacity="{self.opacity}" '
-            f'stroke="{self.stroke}" stroke-width="{self.width}"{extra}/>'
-        )
-        return [part], q
-
-
-def L_floor() -> Poly:
-    """The letter L on the floor. The long arm follows y, the short arm follows x."""
-    return Poly(
-        [
-            (0, 0, 0),
-            (0.8, 0, 0),
-            (0.8, 0.36, 0),
-            (0.36, 0.36, 0),
-            (0.36, 1.32, 0),
-            (0, 1.32, 0),
-        ]
-    )
-
-
-def L_flat() -> Poly:
-    """2D L in the first quadrant, pixel units for the apply plate."""
-    return Poly(
-        [(36, 0), (168, 0), (168, 40), (76, 40), (76, 168), (36, 168)],
-        width=1.7,
-        opacity=0.12,
-    )
-
-
-@dataclass
 class Axes:
-    """Always-on basis. Highlight the axis that is changing this beat."""
+    """The three axes of a pinhole plate."""
 
     reach: tuple = (1.35, 1.35, 1.25)
-    highlight: str | None = None
     prefix: str = "ax"
     z_label: str = "z"
 
     def draw(self, cam: Camera) -> tuple[list[str], list]:
-        o = cam.project((0, 0, 0) if cam.kind != "flat" else (0, 0))
+        o = cam.project((0, 0, 0))
         tips = {
-            "x": cam.project((self.reach[0], 0, 0) if cam.kind != "flat" else (self.reach[0], 0)),
-            "y": cam.project((0, self.reach[1], 0) if cam.kind != "flat" else (0, self.reach[1])),
-            "z": cam.project((0, 0, self.reach[2])) if cam.kind != "flat" else None,
+            "x": cam.project((self.reach[0], 0, 0)),
+            "y": cam.project((0, self.reach[1], 0)),
+            "z": cam.project((0, 0, self.reach[2])),
         }
         parts = [_defs(self.prefix)]
         pts = [o]
         for name, tip in tips.items():
-            if tip is None:
-                continue
-            color = CORAL if self.highlight == name else INK
-            end = f"{self.prefix}-coral" if self.highlight == name else f"{self.prefix}-ink"
-            parts.append(_line(o[0], o[1], tip[0], tip[1], stroke=color, width=SW_AXIS, end=end))
+            end = f"{self.prefix}-ink"
+            parts.append(_line(o[0], o[1], tip[0], tip[1], width=SW_AXIS, end=end))
             if name == "x":
-                parts.append(_text(tip[0] + 8, tip[1] + 5, "x", size=15, fill=color))
+                parts.append(_text(tip[0] + 8, tip[1] + 5, "x", size=15))
             elif name == "y":
-                dy = 14 if cam.kind == "pinhole" else 6
-                parts.append(_text(tip[0] + 10, tip[1] + dy, "y", size=15, fill=color))
+                parts.append(_text(tip[0] + 10, tip[1] + 14, "y", size=15))
             else:
                 if self.z_label == "z":
-                    parts.append(_text(tip[0] - 16, tip[1] - 4, "z", size=15, fill=color))
+                    parts.append(_text(tip[0] - 16, tip[1] - 4, "z", size=15))
                 else:
-                    parts.append(_text(tip[0] + 8, tip[1] - 4, self.z_label, size=15, fill=color))
+                    parts.append(_text(tip[0] + 8, tip[1] - 4, self.z_label, size=15))
                     pts.append((tip[0] + 8 + len(self.z_label) * 9, tip[1] - 20))
             pts.append(tip)
         return parts, pts
-
-
-@dataclass
-class Floor:
-    size: float = 1.35
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        s = self.size
-        poly = Poly(
-            [(0, 0, 0), (s, 0, 0), (s, s, 0), (0, s, 0)],
-            stroke=INK2,
-            fill=INK2,
-            width=0.9,
-            opacity=0.07,
-        )
-        return poly.draw(cam)
-
-
-@dataclass
-class Arc:
-    """Turn arrow in the plane perpendicular to `axis`."""
-
-    axis: str
-    r: float = 0.86
-    a0: float = 0.08
-    a1: float = 0.98
-    color: str = CORAL
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        world = []
-        for i in range(19):
-            t = self.a0 + (self.a1 - self.a0) * i / 18
-            c, s = math.cos(t), math.sin(t)
-            if self.axis == "z":
-                world.append((self.r * c, self.r * s, 0.0))
-            else:
-                world.append((0.0, self.r * c, self.r * s))
-        q = [cam.project(p) for p in world]
-        d = f"M{q[0][0]:.1f},{q[0][1]:.1f}" + "".join(f" L{p[0]:.1f},{p[1]:.1f}" for p in q[1:])
-        a, b = q[-2], q[-1]
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        length = math.hypot(dx, dy) or 1.0
-        ux, uy = dx / length, dy / length
-        nx, ny = -uy, ux
-        ah, aw = 16, 9
-        p1 = (b[0] + ux * 2, b[1] + uy * 2)
-        p2 = (b[0] - ah * ux + aw * nx, b[1] - ah * uy + aw * ny)
-        p3 = (b[0] - ah * ux - aw * nx, b[1] - ah * uy - aw * ny)
-        parts = [
-            f'<path d="{d}" fill="none" stroke="{self.color}" stroke-width="{SW_ARC}" '
-            f'stroke-linecap="round" stroke-linejoin="round"/>',
-            f'<polygon points="{p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f} '
-            f'{p3[0]:.1f},{p3[1]:.1f}" fill="{self.color}"/>',
-        ]
-        return parts, q
-
-
-@dataclass
-class Label:
-    """next_to a world point — Manim attachment, not a free-floating string."""
-
-    point: tuple
-    text: str
-    color: str = INK
-    size: int = 13
-    dx: float = 8
-    dy: float = -8
-    anchor: str = "start"
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        x, y = cam.project(self.point)
-        px, py = x + self.dx, y + self.dy
-        span = 7.4 * len(self.text)
-        if self.anchor == "end":
-            box = [(px - span, py), (px, py)]
-        elif self.anchor == "middle":
-            box = [(px - span / 2, py), (px + span / 2, py)]
-        else:
-            box = [(px, py), (px + span, py)]
-        return [_text(px, py, self.text, size=self.size, fill=self.color, anchor=self.anchor)], box
-
-
-@dataclass
-class Title:
-    text: str
-    size: int = 16
-    color: str = INK
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        # Sit above the z-tip of the shared basis.
-        if cam.kind == "flat":
-            p = cam.project((0, cam.scale if False else 0))
-            pt = (cam.ox - 8, 28)
-        else:
-            z = cam.project((0, 0, 1.25))
-            pt = (cam.ox - 8, z[1] - 28)
-        return [_text(pt[0], pt[1], self.text, size=self.size, fill=self.color)], [pt]
-
-
-@dataclass
-class Note:
-    text: str
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        # Below the floor far corner.
-        if cam.kind == "zup":
-            far = cam.project((0.0, 1.35, 0.0))
-            pt = (cam.ox - 8, far[1] + 28)
-        else:
-            pt = (cam.ox - 8, cam.oy + 36)
-        return [_text(pt[0], pt[1], self.text, size=13, fill=INK2)], [
-            pt,
-            (pt[0] + 7.2 * len(self.text), pt[1]),
-        ]
 
 
 @dataclass
@@ -750,22 +556,6 @@ class Scene:
         self.items.extend(mobs)
         return self
 
-    def render(self, *, pad: float = 22, min_w: float = 0, min_h: float = 0) -> str:
-        parts: list[str] = []
-        pts: list = []
-        for mob in self.items:
-            p, q = mob.draw(self.camera)
-            parts.extend(p)
-            pts.extend(q)
-        x0, y0, w, h = _crop(pts, pad=pad)
-        if w < min_w:
-            x0 -= (min_w - w) / 2
-            w = min_w
-        if h < min_h:
-            y0 -= (min_h - h) / 2
-            h = min_h
-        return _svg(w, h, "\n".join(parts), x=x0, y=y0)
-
     def gather(self) -> tuple[list[str], list]:
         parts: list[str] = []
         pts: list = []
@@ -843,18 +633,26 @@ def apply_rotation() -> str:
 
 
 COMBINE_CAM = Camera(148, 172, 98)
-QUARTER = math.pi / 2
 
 
-def _free(shape: Poly, name: str) -> tuple:
+# The letter L on the floor. The long arm follows y, the short arm follows x.
+L_FLOOR = [(0, 0, 0), (0.8, 0, 0), (0.8, 0.36, 0), (0.36, 0.36, 0), (0.36, 1.32, 0), (0, 1.32, 0)]
+
+
+def _quarter(shape: list, axis: str) -> list:
+    turn = {"x": rx, "z": rz}[axis]
+    return [turn(p, math.pi / 2) for p in shape]
+
+
+def _free(shape: list, name: str) -> tuple:
     """Where the axis leaves the shape. A thin axis under dashes would hide them."""
     i = "xyz".index(name)
-    on_axis = [p[i] for p in shape.points if all(abs(p[j]) < 1e-9 for j in range(3) if j != i)]
+    on_axis = [p[i] for p in shape if all(abs(p[j]) < 1e-9 for j in range(3) if j != i)]
     return tuple(max(0, *on_axis) if j == i else 0 for j in range(3))
 
 
 def _combine(
-    before: Poly,
+    before: list,
     axis: str,
     *,
     radius: float,
@@ -878,9 +676,8 @@ def _combine(
     for name, (dx, dy) in {"x": (7, 4), "y": (8, 2), "z": (-17, 7)}.items():
         x, y = cam.project(tips[name])
         body.append(_text(x + dx, y + dy, name))
-    after = before.copy().rotate(axis, QUARTER)
-    body.append(_before([cam.project(p) for p in before.points]))
-    body.append(_after([cam.project(p) for p in after.points]))
+    body.append(_before([cam.project(p) for p in before]))
+    body.append(_after([cam.project(p) for p in _quarter(before, axis)]))
     turn = []
     for i in range(61):
         t = math.radians(a0 + (a1 - a0) * i / 60)
@@ -898,13 +695,12 @@ def _combine(
 
 
 def combine_steps() -> list[tuple[str, str]]:
-    start = L_floor()
-    turned = start.copy().rotate("z", QUARTER)
-    tipped = start.copy().rotate("x", QUARTER)
+    turned = _quarter(L_FLOOR, "z")
+    tipped = _quarter(L_FLOOR, "x")
     return [
         (
             "rotation-combine-1.svg",
-            _combine(start, "z", radius=1.36, a0=93, a1=161, label=(61, 127)),
+            _combine(L_FLOOR, "z", radius=1.36, a0=93, a1=161, label=(61, 127)),
         ),
         (
             "rotation-combine-2.svg",
@@ -912,7 +708,7 @@ def combine_steps() -> list[tuple[str, str]]:
         ),
         (
             "rotation-combine-3.svg",
-            _combine(start, "x", radius=1.32, a0=0, a1=90, at=0.44, label=(241, 45)),
+            _combine(L_FLOOR, "x", radius=1.32, a0=0, a1=90, at=0.44, label=(241, 45)),
         ),
         (
             "rotation-combine-4.svg",
@@ -1080,9 +876,6 @@ def main() -> None:
         _write("rotation-f-projection.svg", f_projection()),
     ]
     written += [_write(name, content) for name, content in combine_steps()]
-    stale = OUT / "rotation-combine.svg"
-    if stale.exists():
-        stale.unlink()
     root = Path(__file__).resolve().parents[1]
     for p in written:
         print(p.relative_to(root))
