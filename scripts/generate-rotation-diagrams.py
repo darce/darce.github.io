@@ -781,61 +781,41 @@ class Scene:
 # ---------------------------------------------------------------------------
 
 
-def _arc2(ox, oy, r, a0, a1, *, color=CORAL, ccw=True) -> str:
-    x0 = ox + r * math.cos(a0)
-    y0 = oy - r * math.sin(a0)
-    x1 = ox + r * math.cos(a1)
-    y1 = oy - r * math.sin(a1)
-    sweep = 0 if ccw else 1
-    am = a0 + 0.72 * (a1 - a0)
-    mx, my = ox + r * math.cos(am), oy - r * math.sin(am)
-    tang = am + (math.pi / 2 if ccw else -math.pi / 2)
-    ah, aw = 9, 5
-    tx, ty = math.cos(tang), -math.sin(tang)
-    nx, ny = -ty, tx
-    p1 = (mx + ah * tx, my + ah * ty)
-    p2 = (mx - aw * nx, my - aw * ny)
-    p3 = (mx + aw * nx, my + aw * ny)
-    return (
-        f'<path d="M{x0:.1f},{y0:.1f} A{r:.1f},{r:.1f} 0 0 {sweep} {x1:.1f},{y1:.1f}" '
-        f'fill="none" stroke="{color}" stroke-width="1.3"/>'
-        f'<polygon points="{p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f} '
-        f'{p3[0]:.1f},{p3[1]:.1f}" fill="{color}"/>'
-    )
+def _polar(ox: float, oy: float, r: float, degrees: float, up: int = 1) -> tuple[float, float]:
+    """A point at an angle from the x-axis. `up` is -1 on a plate where y points down."""
+    t = math.radians(degrees)
+    return (ox + r * math.cos(t), oy - up * r * math.sin(t))
+
+
+def _turn(ox: float, oy: float, r: float, degrees: float, up: int = 1) -> list[str]:
+    """The curved arrow from the x-axis, with θ outside, beside its middle."""
+    x, y = _polar(ox, oy, r + 9, degrees / 2, up)
+    return [
+        _arrow([_polar(ox, oy, r, degrees * i / 60, up) for i in range(61)]),
+        _text(x, y + 4.5, "θ"),
+    ]
+
+
+def _direction(oy: float, y_tip: float, up: int) -> str:
+    ox = 34
+    body = [
+        _arrow([(ox, oy), (212, oy)]),
+        _arrow([(ox, oy), (ox, y_tip)]),
+        _text(219, oy + 4, "x"),
+        _text(ox - 17, y_tip + (7 if up == 1 else 0), "y"),
+        _arrow([(ox, oy), _polar(ox, oy, 150, 35, up)], stroke=CORAL, width=2),
+        # The arc stops at the edge of the red arrow, not in its middle.
+        *_turn(ox, oy, 62, 34, up),
+    ]
+    return _plate(240, 200, body)
 
 
 def counterclockwise() -> str:
-    ox, oy, reach, ang = 78, 292, 230, math.radians(32)
-    px, py = ox + reach * math.cos(ang), oy - reach * math.sin(ang)
-    body = [
-        _defs("ccw"),
-        _line(ox, oy, ox + reach + 8, oy, width=SW_AXIS, end="ccw-ink"),
-        _line(ox, oy, ox, oy - reach - 8, width=SW_AXIS, end="ccw-ink"),
-        _line(ox, oy, px, py, stroke=CORAL, width=2, end="ccw-coral"),
-        _arc2(ox, oy, 72, 0, ang, ccw=True),
-        _text(ox + reach + 16, oy + 5, "x", size=16),
-        _text(ox - 20, oy - reach - 14, "y", size=16),
-        _text(ox + 88, oy - 18, "θ", size=16, fill=CORAL),
-        _text(24, 328, "y points up — the usual math picture", size=12, fill=INK2),
-    ]
-    return _svg(360, 348, "\n".join(body))
+    return _direction(172, 18, 1)
 
 
 def clockwise() -> str:
-    ox, oy, reach, ang = 78, 48, 230, math.radians(32)
-    px, py = ox + reach * math.cos(ang), oy + reach * math.sin(ang)
-    body = [
-        _defs("cw"),
-        _line(ox, oy, ox + reach + 8, oy, width=SW_AXIS, end="cw-ink"),
-        _line(ox, oy, ox, oy + reach + 8, width=SW_AXIS, end="cw-ink"),
-        _line(ox, oy, px, py, stroke=CORAL, width=2, end="cw-coral"),
-        _arc2(ox, oy, 72, 0, -ang, ccw=False),
-        _text(ox + reach + 16, oy + 5, "x", size=16),
-        _text(ox - 20, oy + reach + 22, "y", size=16),
-        _text(ox + 88, oy + 32, "θ", size=16, fill=CORAL),
-        _text(24, 328, "y points down — how a screen is numbered", size=12, fill=INK2),
-    ]
-    return _svg(360, 348, "\n".join(body))
+    return _direction(28, 182, -1)
 
 
 def apply_rotation() -> str:
