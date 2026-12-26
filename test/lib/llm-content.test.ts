@@ -13,6 +13,32 @@ const { absolutizeLocalLinks } = createRequire(import.meta.url)('../../scripts/g
 const full = fs.readFileSync(path.join(process.cwd(), 'public/llms-full.txt'), 'utf8')
 const index = fs.readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8')
 
+// llmstxt.org: a list entry is a link with a name, then optional notes after a colon.
+const entryPattern = /^- \[((?:\\[[\]]|[^[\]\\])+)\]\(((?:https:\/\/|mailto:)[^\s()]+)\)(?:: (\S.*))?$/
+const listEntries = (text: string) => text.split('\n').filter(line => line.startsWith('- '))
+const escapeTitle = (title: string) => title.replace(/[[\]]/g, '\\$&')
+
+/** Run the generator on a small site in a temporary folder. */
+function withGeneratedSite(contentFiles: Record<string, string>, check: (site: { read: (file: string) => string; generate: (...args: string[]) => void }) => void) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-export-'))
+    try {
+        for (const dir of ['scripts/lib', 'lib', 'public', 'content/research']) fs.mkdirSync(path.join(root, dir), { recursive: true })
+        for (const file of ['scripts/generate-llm-content.js', 'scripts/lib/strip-mdx-components.js', 'lib/siteMeta.json']) fs.copyFileSync(file, path.join(root, file))
+        for (const [file, text] of Object.entries(contentFiles)) fs.writeFileSync(path.join(root, file), text)
+        const nodeRequire = createRequire(import.meta.url)
+        check({
+            read: file => fs.readFileSync(path.join(root, file), 'utf8'),
+            generate: (...args) => vm.runInNewContext(fs.readFileSync('scripts/generate-llm-content.js', 'utf8'), {
+                __dirname: path.join(root, 'scripts'), process: { argv: ['node', 'generator', ...args] }, console,
+                require: (id: string) => id === 'child_process' ? { execSync: () => '2026-01-01' }
+                    : id.startsWith('.') ? nodeRequire(path.resolve(root, 'scripts', id)) : nodeRequire(id),
+            }),
+        })
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true })
+    }
+}
+
 describe('generated text exports reflect the current source inventory', () => {
     it('absolutizes local links and images while preserving code and other URLs', () => {
         const source = [
@@ -75,8 +101,25 @@ describe('generated text exports reflect the current source inventory', () => {
         const evidence = [...(content.match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
         for (const block of evidence) expect(full).toContain(block)
     })
-    it('links to the full export', () => {
-        expect(index).toContain('https://darce.xyz/llms-full.txt')
+    it('names each entry of the index with a link', () => {
+        const entries = listEntries(index)
+        expect(entries.length).toBeGreaterThan(articles.length)
+        for (const entry of entries) expect(entry).toMatch(entryPattern)
+    })
+    it.each(articles)('$section/$slug has its own title as the name of its link', ({ file, section, slug }) => {
+        const { data } = matter(fs.readFileSync(file, 'utf8'))
+        const link = `- [${escapeTitle(data.title)}](https://darce.xyz${buildItemPath(section, slug)}/)`
+        expect(listEntries(index)).toContain(data.description ? `${link}: ${data.description}` : link)
+    })
+    it('names the pages as the navigation does and ends their list with the full text', () => {
+        const pages = listEntries(index.split('## Pages\n')[1].split('\n\n')[0]).map(entry => entry.match(entryPattern)?.slice(1, 3))
+        expect(pages).toEqual([
+            ['Home', 'https://darce.xyz/'],
+            ['Work', 'https://darce.xyz/work/'],
+            ['About', 'https://darce.xyz/about/'],
+            ['Research', 'https://darce.xyz/research/'],
+            ['Full text', 'https://darce.xyz/llms-full.txt'],
+        ])
     })
     it('retains the About body rather than only its wrapper or an arbitrary character count', () => {
         const about = allContentFiles.find(file => path.basename(path.dirname(file)) === 'about')!
@@ -96,31 +139,32 @@ it('preserves existing diagram alternatives, paired diagrams, and their captions
 })
 
 
-it('test-only generation updates text exports idempotently without touching the sitemap', () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-export-'))
-    try {
-        for (const dir of ['scripts/lib', 'lib', 'public', 'content/research']) fs.mkdirSync(path.join(root, dir), { recursive: true })
-        for (const file of ['scripts/generate-llm-content.js', 'scripts/lib/strip-mdx-components.js', 'lib/siteMeta.json']) fs.copyFileSync(file, path.join(root, file))
-        fs.writeFileSync(path.join(root, 'public/sitemap.xml'), 'canonical sitemap sentinel')
-        fs.writeFileSync(path.join(root, 'content/research/example.mdx'), '---\ntitle: Fresh article\nsubtitle: Export check\n---\nFresh evidence.')
-        const nodeRequire = createRequire(import.meta.url)
-        const generate = (...args: string[]) => vm.runInNewContext(fs.readFileSync('scripts/generate-llm-content.js', 'utf8'), {
-            __dirname: path.join(root, 'scripts'), process: { argv: ['node', 'generator', ...args] }, console,
-            require: (id: string) => id === 'child_process' ? { execSync: () => '2026-01-01' }
-                : id.startsWith('.') ? nodeRequire(path.resolve(root, 'scripts', id)) : nodeRequire(id),
-        })
+it('escapes brackets in a title and writes only the link without a description', () => {
+    withGeneratedSite({
+        'content/research/brackets.mdx': '---\ntitle: "Arrays [part 1]"\n---\nText.',
+    }, ({ generate, read }) => {
         generate('--skip-sitemap')
-        const generatedIndex = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8')
+        const entry = listEntries(read('public/llms.txt')).find(line => line.includes('/research/brackets/'))
+        expect(entry).toBe('- [Arrays \\[part 1\\]](https://darce.xyz/research/brackets/)')
+        expect(entry).toMatch(entryPattern)
+    })
+})
+
+it('test-only generation updates text exports idempotently without touching the sitemap', () => {
+    withGeneratedSite({
+        'public/sitemap.xml': 'canonical sitemap sentinel',
+        'content/research/example.mdx': '---\ntitle: Fresh article\nsubtitle: Export check\n---\nFresh evidence.',
+    }, ({ generate, read }) => {
+        generate('--skip-sitemap')
+        const generatedIndex = read('public/llms.txt')
         expect(generatedIndex).toContain('https://darce.xyz/llms-full.txt')
         expect(generatedIndex).not.toContain('meanbias.com')
-        const first = fs.readFileSync(path.join(root, 'public/llms-full.txt'), 'utf8')
+        const first = read('public/llms-full.txt')
         expect(first).toContain('Fresh evidence.')
         generate('--skip-sitemap')
-        expect(fs.readFileSync(path.join(root, 'public/llms-full.txt'), 'utf8')).toBe(first)
-        expect(fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8')).toBe('canonical sitemap sentinel')
+        expect(read('public/llms-full.txt')).toBe(first)
+        expect(read('public/sitemap.xml')).toBe('canonical sitemap sentinel')
         generate()
-        expect(fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8')).toContain('/research/example/')
-    } finally {
-        fs.rmSync(root, { recursive: true, force: true })
-    }
+        expect(read('public/sitemap.xml')).toContain('/research/example/')
+    })
 })

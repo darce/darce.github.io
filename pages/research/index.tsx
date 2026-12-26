@@ -33,7 +33,7 @@ interface ResearchProps {
 }
 
 const Research: NextPageWithLayout<ResearchProps> = ({ researchData }) => {
-    const description = 'Notes on visual search, persistent project memory, and interface critique from daily engineering practice.'
+    const description = 'From my daily work: how AI coding assistants can use earlier decisions, how to critique design and code, and how to find photographs without keywords.'
     const groups = groupPortfolioItems(researchData, GROUPS, {
         id: 'further-studies',
         title: 'Further studies',
@@ -64,7 +64,7 @@ const Research: NextPageWithLayout<ResearchProps> = ({ researchData }) => {
             <PortfolioGroups
                 section="research"
                 title="Research"
-                description="Notes on visual search, persistent project memory, and interface critique—written from daily engineering practice rather than theory. Essays on memory and critique are paired with works of contemporary art."
+                description="These texts come from my own daily work. Some essays ask how an AI coding assistant, a program that writes code, can use what was decided in earlier sessions, and what that costs. Others are about rules for the critique of design, code and writing, and about how to find a photograph without keywords. The essays on assistants and critique each stand beside a work of contemporary art. One study is a tour of Visual Search Workbench, my Mac app for photographs. The others explain how arithmetic turns a cube on screen, and how to read a live order book, the list of offers in a market."
                 groups={groups}
             />
         </>

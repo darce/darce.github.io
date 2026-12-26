@@ -14,6 +14,7 @@
         "dev": "next dev",
         "prebuild": "npm run tokens && npm run images && node scripts/generate-llm-content.js",
         "build": "next build",
+        "postbuild": "cp out/404/index.html out/404.html",
         "start": "next start",
         "precheck": "npm run tokens && npm run images",
         "typecheck": "tsc --noEmit",

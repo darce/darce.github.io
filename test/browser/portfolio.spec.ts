@@ -53,6 +53,16 @@ test('index spacing, navigation targets, themes, and keyboard return paths use t
     await expect(backTarget).toBeFocused()
 })
 
+test('an unknown address shows the own 404 page of the site, with a way home', async ({ page }) => {
+    const response = await page.goto('/no-such-page/')
+    expect(response!.status()).toBe(404)
+    const main = page.getByRole('main')
+    await expect(main.getByRole('heading', { name: 'Page not found', exact: true })).toBeVisible()
+    await main.getByRole('link', { name: 'Home', exact: true }).click()
+    await expect(page).toHaveURL('/')
+    await expect(main.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible()
+})
+
 test('a chosen theme paints the page and survives a reload', async ({ page }) => {
     await page.goto('/')
     const body = page.locator('body')
@@ -91,6 +101,30 @@ test('a chosen theme paints the page and survives a reload', async ({ page }) =>
         releaseScripts()
     }
     await expect(themeButton(page)).toHaveAttribute('aria-label', 'Switch to dark mode')
+})
+
+test('with reduced motion, the pointer moves neither a card nor its shadow', async ({ page }) => {
+    await page.goto(workRoute)
+    const controls = [page.getByRole('main').getByRole('region').first().getByRole('link').first(), themeButton(page)]
+    const place = (element: Element) => [getComputedStyle(element).transform, getComputedStyle(element, '::after').translate]
+    // The first setting proves that the check sees a move.
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+        await page.emulateMedia({ reducedMotion })
+        for (const control of controls) {
+            await page.mouse.move(0, 0)
+            const atRest = await control.evaluate(place)
+            await control.hover()
+            if (reducedMotion === 'reduce') expect(await control.evaluate(place)).toEqual(atRest)
+            else await expect.poll(async () => (await control.evaluate(place)).filter((value, index) => value !== atRest[index])).toHaveLength(atRest.length)
+        }
+    }
+})
+
+test('the cube in the header starts with all eight corners on the screen', async ({ page }) => {
+    await page.goto('/')
+    const corners = page.getByRole('banner').locator('[data-vertex-id]')
+    await expect(corners).toHaveCount(8)
+    for (const corner of await corners.all()) await expect(corner).toBeInViewport({ ratio: 1 })
 })
 
 for (const { file, slug, section } of projects) {

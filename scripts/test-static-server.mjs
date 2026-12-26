@@ -15,7 +15,14 @@ const server = createServer((request, response) => {
         }
         if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html')
         if (!existsSync(file) || !statSync(file).isFile()) {
-            response.writeHead(404).end()
+            // GitHub Pages answers an unknown address with the file /404.html.
+            const notFound = path.join(root, '404.html')
+            if (!existsSync(notFound)) {
+                response.writeHead(404).end()
+                return
+            }
+            response.writeHead(404, { 'Content-Type': types['.html'] })
+            createReadStream(notFound).pipe(response)
             return
         }
         response.writeHead(200, { 'Content-Type': types[path.extname(file)] ?? 'application/octet-stream' })

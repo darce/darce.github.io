@@ -3,20 +3,20 @@ index: 5
 articleLayout: flow
 year: 2026
 title: The Cost of Remembering
-subtitle: Does a note from an earlier coding session save an AI assistant work?
+subtitle: Does a note from an earlier session save work?
 type: experiment
 status: registered
-description: The sessions that got WorkBay’s notes lacked token totals for the whole task. A trial would count the work on the same task with and without the note.
-details: An audit of three WorkBay databases led to a proposed trial looking for at least 20% fewer tokens at comparable quality.
+description: It is not known yet whether a note from an earlier session saves an AI coding assistant work. An audit of three databases could not show it, and the trial that could has not been run.
+details: A new session with an AI coding assistant, a program that writes and changes code, starts without the conversations of the earlier ones. WorkBay, a tool that I built, gives the new session a short note about what the earlier ones decided and found. An audit of three WorkBay databases could not show whether that note saves work, so I planned a trial, which I have not run yet.
 thumbnail:
   src: research/stripe-drawing-danica-phelps.jpg
-  alt: Looping grey lines overlap a car drawing; handwritten numbers and two rows of red, dark, and pale stripes sit below.
+  alt: Looping gray lines overlap a car drawing; handwritten numbers and two rows of red, dark, and pale stripes sit below.
   credit: Danica Phelps, Stripe Drawing, 2013
   caption: Danica Phelps, stripe drawing, 2013. Graphite and watercolor on paper. © Danica Phelps.
   position: center
 masthead:
   src: research/stripe-drawing-danica-phelps.jpg
-  alt: Looping grey lines overlap a car drawing; handwritten numbers and two rows of red, dark, and pale stripes sit below.
+  alt: Looping gray lines overlap a car drawing; handwritten numbers and two rows of red, dark, and pale stripes sit below.
   caption: Danica Phelps, stripe drawing, 2013. Graphite and watercolor on paper. © Danica Phelps.
   position: center
 tags:
@@ -28,26 +28,26 @@ tags:
 
 <section>
 
-A note about an old fix could spare an AI coding assistant a second trip through the code. In the WorkBay records I checked, a compact note averaged about 300 tokens, the chunks of text a model reads and writes. In a separate set of records, the median task took close to 300,000 tokens. Put the two figures side by side and the note comes to roughly a tenth of a percent.
+A note about an old fix could save an assistant a second search through the code. Work of this kind is counted in tokens, the short pieces of text that a model, the AI program behind the assistant, reads and writes. In the WorkBay records that I checked, a short note averaged about 300 tokens. In a separate set of records, I looked at the median task, the middle one when all tasks are put in order of size. It took close to 300,000 tokens, so the note comes to roughly a tenth of a percent of that.
 
-A note that small can still cost you work if the old advice sends the assistant looking in the wrong place. When I went looking for savings, I found that the sessions that read the note were missing the count I needed.
+The small size does not show that the note saves work. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So it is not known yet whether a note saves work. The trial that I planned will count the tokens for the same task with a note and without one.
 
 </section>
 
 <section>
 
-## How small is the note?
+## What the audit found
 
-I drew these figures from three project `handoff.db` databases. WorkBay calls the note a context packet. The packet is a selection from the project’s written history that the assistant gets at the start of a session.
+The numbers come from three databases. Each is a `handoff.db` file, in which WorkBay stores the record of one project: its decisions, the problems that reviewers reported, and the test results. WorkBay calls the note a context packet, or packet for short. It is a small selection of the entries in the record, and the assistant gets it at the start of a session.
 
-| Audit observation | What it describes |
+| Result | What it describes |
 | --- | --- |
-| About 300 tokens in the average compact packet | The recorded size of an initial selection of project history. |
-| A median recorded task near three hundred thousand tokens | The middle total when tasks are sorted by token use. Each total covers the full task. |
-| Recorded tasks ranging from a few thousand to hundreds of millions of tokens | The records cover small tasks as well as very large jobs split across background workers. |
-| About 99% of resolved findings carrying a written resolution; no audited codebase below 97% | How often a finding had a written record of how it was resolved. |
+| About 300 tokens in the average short packet | The recorded size of the first selection from the record. |
+| Close to three hundred thousand tokens for the median recorded task | The middle value when tasks are put in order of token use. Each total covers the whole task. |
+| From a few thousand to hundreds of millions of tokens for one recorded task | The records cover small tasks and also very large jobs, which were split among background workers, assistants that run on their own. |
+| About 99% of solved findings with a written resolution, and no audited project below 97% | A finding is a problem that a reviewer reported. The resolution is the text that says how it was solved. |
 
-The ruler below puts the two figures about three steps apart. Each step multiplies the token count by ten, so the average packet contains about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
+The scale below puts the packet and the median task about three steps apart. Each step is ten times as many tokens as the one before. The average packet therefore has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
 
 <Diagram
     src="/images/research/econ-scale.svg?v=3"
@@ -58,11 +58,15 @@ The ruler below puts the two figures about three steps apart. Each step multipli
     caption="Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory."
 />
 
-A written resolution gives the assistant something to look up. To save work, the packet has to bring back advice the assistant can still use. To check the audit figures independently, a reader would need a dated extract with the rows and counts behind each one.
+Almost every solved finding has a written resolution, so the assistant has something to look up. A packet saves work only if it brings back advice that still applies. A reader who wants to check these numbers would need a dated extract of the data, with the rows and counts behind each one.
 
-### The missing task total
+</section>
 
-Across the three databases, the interactive sessions got the packets and had no audited token count for the whole task. The background workers had the meter and ran without packets. They also did different work, so their totals couldn’t tell me what a packet changed on an interactive task.
+<section>
+
+## Why the audit gives no answer
+
+The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side and calls the background workers orchestrated lanes.
 
 <Diagram
     src="/images/research/econ-gap.svg?v=2"
@@ -77,9 +81,9 @@ Across the three databases, the interactive sessions got the packets and had no 
 
 <section>
 
-## Give two fresh sessions the same task
+## The planned trial
 
-I’d put the same meter on two interactive runs, one with the packet and one without. Before that comparison, I’d check how far two fresh attempts can diverge on their own and whether it matters what the packet says.
+The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order and uses the word memory for a run with a packet. The last step will be the report on tokens and quality.
 
 <Diagram
     src="/images/research/econ-design.svg?v=4"
@@ -90,44 +94,50 @@ I’d put the same meter on two interactive runs, one with the packet and one wi
     caption="The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality."
 />
 
-One attempt might find the right file on its first try while the other searches a dozen. If that happens when both start cold, with no packet, a modest saving in the trial could be ordinary luck. I’d start with pairs of these cold runs, called A/A pairs, to see how much the totals vary under identical conditions.
+The first step will show how much two runs differ by chance. Both runs of a pair will start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
 
-Next I’d give one run a note about the task and another an unrelated note with exactly the same number of tokens. That holds the amount of added text steady while I test the value of the history it contains.
+The second step will show whether the content of a packet matters. One run will get a relevant packet, and the other will get an unrelated one with exactly the same number of tokens. The amount of added text will be the same, so this step will test only the value of what the text says.
 
-In the main trial, one run would get a fixed, relevant packet and the other would start cold. Both would start from the same commit, or version of the code, with the same instructions, model settings and limits. I’d pick the order at random and keep the shared history fixed until both runs finish, so neither can inherit what the other learns.
-
-I’d count the tokens for the whole task, including failed attempts. For memory, that includes preparing the notes, turning them into numbers for search, looking them up and sending the text back to the model on later turns. I’d count replies, retries and review under the same rules in both runs. A dollar estimate would apply the rates for each kind of token. A service can price input it reuses from a cache differently from the output the model writes.
+The third step will be the main comparison. One run will get a fixed, relevant packet and the other will start cold. Both will start from the same commit, one saved version of the code, with the same instructions, model settings and limits. I will choose the order at random. The shared record will not change until both runs have finished, so neither can learn from the other.
 
 </section>
 
 <section>
 
-## A quick failure can look cheap
+## What counts as cost
 
-An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A reviewer who doesn’t know which run got the packet would score both results against the same guide. I’m looking for at least **20% fewer tokens**. Any drop in scores would have to fit inside a limit set in advance. I’d report how often each kind of run failed alongside the scores and token counts.
+The count will cover all tokens of the task, failed attempts included. A run with a packet will also have to pay for the packet. That will include the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It will also include the text of the packet, which is sent to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review will count by the same rules in both runs.
 
-I’d compare each task with itself and report token counts as well as percentages, with small fixes reported separately from much bigger jobs. A 40% saving on a small fix can disappear into a 10% detour on a job many times its size. From the differences within pairs, I’d estimate the savings and give a range of plausible values. If the results left it unclear whether the trial met both the savings target and the quality limit, I’d call it inconclusive.
-
-The first trial would cover the work in one repository. I’d need more runs to see whether the result carries over to other projects, models or teams.
+An estimate in dollars will use the price of each kind of token. The prices can differ, for example between text that a service reads again from its short-term store, the cache, and text that the model writes.
 
 </section>
 
 <section>
 
-## Set the rules before seeing the runs
+## How I will judge the results
 
-If the runs with memory happened to need more retries, leaving those retries out after seeing the results could make a costly run look cheap. A reader should be able to see what I agreed to count before I knew how the runs would turn out.
+An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A low count alone therefore says nothing about the result. A reviewer will score both results of a pair with the same guide and will not know which run had the packet. The target is at least **20% fewer tokens**, and any fall in the scores must stay inside a limit that I will set in advance. I will report how often each kind of run fails, together with the scores and the token counts.
 
-I’d write down what the meter counts, how I choose the packet and how the reviewer scores the work, including the largest drop in scores I’d accept. I’d also set how precise the savings estimate needs to be and spell out how I’ll use the variation between cold runs to choose enough pairs.
+I will compare each task with itself, and I will report small fixes separately from much larger jobs. I will give token counts as well as percentages. A saving of 40% on a small fix can be less than a loss of 10% on a job many times its size. From the differences within the pairs I will estimate the saving as a range of plausible values. If that range does not show whether the trial met both the target and the quality limit, I will call the trial inconclusive.
+
+The first trial will cover the work in one repository, a project folder whose versions the program Git tracks. I will need more runs to see whether the result also holds for other projects, models and teams.
 
 </section>
 
 <section>
 
-## What I use the notes for now
+## Rules to fix before the first run
 
-I have yet to run the trial or register it externally. For now, I use WorkBay when I come back to a coding task and want to see what the earlier sessions found before I change the code.
+I will write the rules down before the first run, so that the results cannot change them. If the runs with a packet needed more retries, for example, I could leave those retries out afterward and make a costly run look cheap. With written rules, a reader will see what I agreed to count before I knew the results.
 
-I describe how WorkBay keeps that history and show what I ask it when I return to a task in [The Record Outlives the Chat](/research/agent-memory/) and [Five Questions for a Cold Log](/research/interrogating-agent-memory/).
+The rules will say what is counted, how I choose the packet, and how the reviewer scores the work. They will name the largest fall in the scores that I accept and how precise the estimate must be. They will also say how the variation between cold runs sets the number of pairs.
+
+</section>
+
+<section>
+
+## Where the trial stands
+
+I have not run the trial or registered its plan with an outside service. For now, I use WorkBay when I come back to a coding task and want to see what the earlier sessions found. [The Record Outlives the Chat](/research/agent-memory/) describes how WorkBay keeps that record. [Five Questions for a Cold Log](/research/interrogating-agent-memory/) shows what I ask it before I change the code.
 
 </section>

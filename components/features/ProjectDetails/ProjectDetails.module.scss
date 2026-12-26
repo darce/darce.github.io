@@ -159,6 +159,15 @@
         }
     }
 
+    .noScript {
+        padding: $s-medium;
+        border: $s-line solid;
+
+        @include themeComponent($themes) {
+            border-color: t('text');
+        }
+    }
+
     // Half-width insets need both the desktop layout and enough actual reading
     // space. Enlarged default text turns this into a stacked figure again.
     @media (min-width: #{$tabletMax + 1}) {

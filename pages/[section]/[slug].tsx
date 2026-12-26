@@ -27,7 +27,7 @@ const SectionPage: NextPageWithLayout<SectionPageProps> = ({ section, selectedIt
     const title = selectedItem.metaData.title || ''
     const subtitle = selectedItem.metaData.subtitle || ''
     const pageTitle = `${title} — ${SITE_NAME}`
-    const pageDescription = subtitle ? `${title}: ${subtitle}` : title
+    const pageDescription = selectedItem.metaData.description || (subtitle ? `${title}: ${subtitle}` : title)
     const pageUrl = `${SITE_URL}/${section}/${selectedItem.slug}/`
     const sectionLabel = section === 'projects' ? 'Work' : 'Research'
     const sectionUrl = section === 'projects' ? '/work/' : '/research/'
@@ -36,7 +36,7 @@ const SectionPage: NextPageWithLayout<SectionPageProps> = ({ section, selectedIt
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         name: title,
-        description: selectedItem.metaData.description || pageDescription,
+        description: pageDescription,
         author: { '@type': 'Person', name: SITE_NAME },
         ...(selectedItem.metaData.year ? { datePublished: String(selectedItem.metaData.year) } : {}),
         ...(selectedItem.metaData.tags?.length ? { keywords: selectedItem.metaData.tags } : {}),
@@ -145,7 +145,14 @@ export const getStaticProps: GetStaticProps<SectionPageProps> = async ({ params 
                 metaData,
                 mdxSource,
             },
-            items: allItems,
+            // Menu and the links to the neighbors show no other field.
+            items: allItems.map(item => ({
+                slug: item.slug,
+                metaData: {
+                    ...(item.metaData.title && { title: item.metaData.title }),
+                    ...(item.metaData.subtitle && { subtitle: item.metaData.subtitle }),
+                },
+            })),
             headerData: headerProps.parsedMdxArray,
             footerData: footerProps.parsedMdxArray,
             breadcrumb: metaData.title ?? null,

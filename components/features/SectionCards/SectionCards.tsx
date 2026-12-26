@@ -11,11 +11,13 @@ interface SectionCardsProps {
     className?: string
     /** Heading level for card titles; one below whatever heading introduces the grid. */
     headingLevel?: 3 | 4
+    /** Load the first images at once. Only for cards that open the page. */
+    priority?: boolean
 }
 
 const EAGER_CARDS = 3
 
-const SectionCards: React.FC<SectionCardsProps> = ({ section, items, className, headingLevel = 3 }) => {
+const SectionCards: React.FC<SectionCardsProps> = ({ section, items, className, headingLevel = 3, priority = false }) => {
     const CardHeading = `h${headingLevel}` as const
     if (!items || items.length === 0) {
         return (
@@ -43,7 +45,7 @@ const SectionCards: React.FC<SectionCardsProps> = ({ section, items, className, 
                                         <ResponsiveImage
                                             src={thumb.src}
                                             alt={thumb.alt}
-                                            priority={index < EAGER_CARDS}
+                                            priority={priority && index < EAGER_CARDS}
                                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
                                             style={{
                                                 width: '100%',

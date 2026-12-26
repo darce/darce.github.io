@@ -6,7 +6,11 @@ import Head from "next/head";
 import Script from 'next/script'
 import { useRouter } from 'next/router'
 import { Theme } from '@radix-ui/themes'
-import '@radix-ui/themes/styles.css'
+// Only the variables of the root element. The styles of Radix components load
+// with the order book, the one page that has them (OrderBook/radixStyles.ts).
+import '@radix-ui/themes/tokens/colors/gray.css'
+import '@radix-ui/themes/tokens/colors/cyan.css'
+import '@radix-ui/themes/tokens/base.css'
 import { HeaderDataProvider } from '../contexts/HeaderContext'
 import { FooterDataProvider } from '../contexts/FooterContext'
 import { BreadcrumbProvider } from '../contexts/BreadcrumbContext'

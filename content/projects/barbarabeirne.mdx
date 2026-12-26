@@ -2,25 +2,27 @@
 index: 40
 year: 2026
 title: 'barbarabeirne.com: Archive Recovery & Web Components Rebuild'
-subtitle: Recovering the photographs and rebuilding their web presentation
+subtitle: Photographs recovered from a Flash site that had stopped working
 description: >-
-  Recovered the images embedded in Barbara Beirne’s defunct Flash site,
-  then rebuilt its web presentation with Web Components, keyboard navigation,
-  and a full-screen carousel.
+  Barbara Beirne’s photographs were locked in a Flash website that had stopped
+  working. I recovered them from the one file that survived and rebuilt the
+  site, later with Web Components.
 details: >-
-  I recovered the photographs from Barbara Beirne’s non-functional Flash site
-  and rebuilt her portfolio around them. A later Web Components rebuild added
-  keyboard navigation and a full-screen carousel.
+  Barbara Beirne is a photographer whose archive was locked inside a website
+  that had stopped working years earlier. I recovered the photographs and
+  rebuilt the site around them. Later I rewrote it and added keyboard navigation
+  and a full-screen carousel, a viewer that shows one photograph after another.
 links:
   - url: 'http://barbarabeirne.com/'
     label: Live Site
 thumbnail:
   src: barbara-beirne.jpg
-  alt: A boy holding a rock to his ear. Image by Barbara Beirne
+  alt: The rebuilt site with a photograph of a boy who holds a stone to his ear.
   position: top
 images:
   - src: barbara-beirne.jpg
-    alt: A boy holding a rock to his ear. Image by Barbara Beirne
+    alt: A page of the rebuilt site. A boy closes one eye and holds a stone to his ear. The menu of the site lies over the left part of the photograph.
+    caption: The rebuilt site, with a photograph from the group Children. Photograph by Barbara Beirne.
 tags:
   - Web Components
   - JavaScript
@@ -29,44 +31,37 @@ tags:
   - Accessibility
   - Archive Recovery
 ---
-### Recovering a Flash archive
+### An archive locked in a Flash file
 
-Barbara Beirne’s photography archive was held inside a Flash website that had stopped working years earlier. The original source files were unavailable, and the original developer could not be brought back into the project. Before I could rebuild the portfolio, I needed to recover the photographs from the published site.
+The old site was made with Flash, a browser plug-in that browsers no longer run. The source files, which a developer can edit, were unavailable, and the original developer could not be brought back into the project. What survived was one compiled `.SWF`, the finished file that the plug-in used to play. The photographs were inside it, but nobody could edit that file like a project or open it like a folder of photographs. Before I could rebuild the site, I had to get them out.
 
-The surviving file was a compiled `.SWF`. It contained the images, but it was not an editable source project or a folder of photographs ready to move into a new website. That made asset recovery the first part of the development work.
+### The recovery
 
-### Recovering the images
-
-I used [FFDec](https://blog.free-decompiler.com/), an open-source Flash decompiler, to extract the images embedded in the binary. Getting clean exports took additional work, but I recovered the full embedded image set and used it for the initial rebuild.
+I used [FFDec](https://blog.free-decompiler.com/), an open-source Flash decompiler, which is a program that takes a compiled Flash file apart. Clean copies of the images took extra work, but I recovered the complete set that the file contained. With them I made the first rebuild of the site, which showed the photographs without Flash.
 
 <Figure
   src="barbara-beirne-extracted-image.png"
-  alt="Black and white image of three Cambodian teens standing in front of high school lockers"
-  caption="Image extracted from the compiled Flash file using FFDec."
+  alt="Black-and-white photograph of three teenage students with schoolbooks in front of lockers. A printed statement at the right begins “In Cambodia, students do not study”."
+  caption="A photograph that I recovered from the Flash file. The printed statement at the right is part of the recovered image. Photograph by Barbara Beirne."
 />
 
-Recovering those assets gave the project usable photographs again. It also let the new site present the work without depending on the Flash application that had previously contained it.
+### The later rewrite
 
-### Rebuilding with Web Components
+With the photographs recovered and the first rebuild done, I came back and rewrote the site. The new version uses JavaScript and Web Components, which are custom page elements that a browser treats like its built-in ones. Rollup packs the JavaScript for the browser, and the styles are in Sass, which extends CSS, the language that controls how a page looks. I also wrote keyboard control for the navigation and for the full-screen carousel, so visitors can use both without a mouse.
 
-Once the archive was recovered and the initial site rebuilt, I returned to its web presentation. I rewrote the site with Web Components and JavaScript, using Rollup for the build and Sass for styling.
+### The photographs on the page
 
-I implemented keyboard interaction for the navigation and full-screen carousel. Visitors could use those parts of the interface without relying on a mouse.
-
-### Presenting her images
-
-We chose a minimal, stark design to give Barbara’s photographs room. The navigation and viewing controls had to support looking through the archive without dominating the page.
-
-The full-screen carousel provides a larger view of a photograph, while the navigation supports moving through the archive. That made room for sustained viewing as well as moving on to the next photograph.
+We chose a minimal, stark design to give Barbara’s photographs room. The navigation and the viewing controls had to lead visitors through the archive, but they could not dominate the page. In the carousel, a photograph fills the screen and a visitor can stay with it.
 
 <Figure
   src="barbara-beirne-custom-carousel-belfast-8.jpg"
-  alt="A group of children climbing on a large pile of debris, one waving the Ulster Banner. Image by Barbara Beirne"
+  alt="A page of the rebuilt site. The menu is at the left, and the five buttons of the carousel are below it. The photograph shows six children on a high pile of wood, tires and furniture, some with the Ulster Banner."
+  caption="The rebuilt site, with photograph 8 of 46 from the group Belfast. The buttons below the menu control the carousel. Photograph by Barbara Beirne."
 />
 
 ### Feedback on the recovery
 
-Alison Cornyn, an artist and the co-founder and creative director of Picture Projects, wrote after the recovery and initial rebuild:
+Alison Cornyn, an artist and the co-founder and creative director of Picture Projects, wrote after the recovery and the first rebuild:
 
 > “Daniel came up with suggestions and solutions that were beyond what the original site had and brought it all to life.”
 

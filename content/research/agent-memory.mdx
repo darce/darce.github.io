@@ -3,11 +3,11 @@ index: 3
 articleLayout: flow
 year: 2026
 title: The Record Outlives the Chat
-subtitle: How an old decision finds its way into a new coding session
+subtitle: How an old decision reaches a new coding session
 type: method
 status: running
-description: WorkBay keeps the reasons behind a project’s decisions in a local record that a fresh coding session can read.
-details: A new question can lead back to an old note even when the two have no words in common.
+description: An AI coding assistant starts each session without the earlier conversations. I built WorkBay to store the decisions of a project with their reasons, so that the next session can look them up.
+details: An AI coding assistant is a program that writes and changes code from instructions in plain language. Each session with it is one conversation, and the next session does not know what was said in it. I built WorkBay to store the decisions of a project with their reasons, so that a later session can look them up.
 thumbnail:
   src: research/dec-29-1977-on-kawara.jpg
   alt: A red canvas reads “DEC. 29, 1977” in white, above a box holding a newspaper front page.
@@ -30,9 +30,9 @@ tags:
 
 <section>
 
-Suppose a capable colleague takes over a project and spots an obvious fix. They can read every file, yet the reason you ruled out that fix three weeks ago is still buried in a conversation they never saw. A fresh coding chat starts in much the same position. I save those reasons in [WorkBay](/projects/workbay/).
+When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw. In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
 
-The **record** is a notebook for each repository, kept in a SQLite file on my machine at `.task-state/handoff.db`. It holds task details along with decisions, review findings, blockers and test records. **Retrieval** finds entries that might matter to the next task. A **context packet** gives the new session a short selection to read alongside the code.
+The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing below, the old session is A and the new one is B.
 
 <Diagram
     src="/images/research/memory-loop.svg?v=2"
@@ -47,23 +47,23 @@ The **record** is a notebook for each repository, kept in a SQLite file on my ma
 
 <section>
 
-## The record keeps the reasons and the checks
+## What each entry keeps
 
-A decision entry keeps the reason for a choice. A review finding shows whether the issue is still open and can record how it was resolved. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
+Each item in the record is an entry. The entry for a decision keeps the reason for the choice. A finding is a problem that a reviewer reported, and the reviewer can be a person or an AI program. The entry for a finding shows whether the problem is still open, and it can say how the problem was solved. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
 
-A test entry gives a claim like “the tests passed” something to stand on. It ties the command and its result to a task and a commit, a specific saved version of the code. I follow that trail in [Five Questions for a Cold Log](/research/interrogating-agent-memory/).
+Tests are small programs that check whether the code does what it should. If someone writes “the tests passed” and nothing else, nobody can tell which version of the code they mean. A test record ties the test command and its result to a task and a commit, which is one saved version of the code. A later reader can then see which version was tested. I follow that trail in [Five Questions for a Cold Log](/research/interrogating-agent-memory/).
 
 </section>
 
 <section>
 
-## A search can follow the meaning
+## Three ways to search the record
 
-If I know the ID of a task or finding, I can go straight to its entry. When I remember a phrase, I can search the text of the notes. A new session might have a good question and no idea which words someone used to write down the answer.
+Before a new session can use an old decision, it has to find the entry. This step is called retrieval, and there are three ways to do it. If I know the ID of a task or a finding, I go directly to its entry. If I remember a phrase, I search the text of the entries. The third way is an optional search by meaning, also called semantic search. It helps when a session has a good question but does not know which words the old entry uses.
 
-With optional **semantic search**, the question and each indexed note go through the same small neural model. It turns each piece of text into a list of numbers called an **embedding**. Those numbers act as coordinates on a mathematical map, where texts with similar meanings tend to sit near each other. Reimers and Gurevych describe this way of comparing sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
+For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is the marker that shows which button or link the keyboard acts on. The answer could be in an old entry, “Shadow DOM tab trapping,” about a page where the Tab key got stuck in one part. A Shadow DOM is such a part, closed off from the rest of the page. The question and the title share no words, but both are about trouble with the keyboard on a page.
 
-Suppose I ask “Why did keyboard focus vanish?” A search might turn up “Shadow DOM tab trapping,” an old note about pressing Tab and getting stuck in one part of a page. The phrases share no words. Their points can still land near each other because both are about trouble moving around a page with the keyboard. That closeness gives me a note to read. I’d check where Tab takes me in the current code before using the old explanation.
+The search by meaning can connect the two because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084). The drawing shows the steps for another question, about a retry, which is a second attempt after a failure.
 
 <Diagram
     src="/images/research/memory-vector.svg?v=2"
@@ -74,21 +74,25 @@ Suppose I ask “Why did keyboard focus vanish?” A search might turn up “Sha
     caption="Here the question is about an earlier retry decision. A nearby rationale gives the session something to read and check."
 />
 
-### Each match leads back to a note
-
-Each point on the map links back to the note it came from. The index also keeps a fingerprint of the text it used. If I edit the note, the changed fingerprint shows which coordinates need to be recalculated. The notes are still there if I need to rebuild the index.
-
-An empty list can mean there were no embeddings to search, or that none of the matches came close enough. If the model is unavailable or the index was made with an incompatible model, the session can try full-text search. Those outcomes are reported separately by the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py).
-
-Before marking two findings as duplicates, I read both entries and check the evidence for the overlap. I also check the underlying evidence before closing a finding or approving a merge.
+What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
 
 </section>
 
 <section>
 
-## The packet leaves room for the code
+## The index and its limits
 
-Either search path can supply entries for the context packet. Every note I include takes some of the space the model also needs for the task and its code. A short packet leaves room for the files the session needs to read.
+WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so the index can always be rebuilt from them.
+
+An empty result does not show that nobody had the problem. Perhaps there were no embeddings to search, or no entry was close enough to the question. Perhaps the small model was not available, or the index came from a different model, whose numbers cannot be compared with the new ones. In the last two cases the session can still search the full text. The code for this step, the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py), reports each case separately.
+
+</section>
+
+<section>
+
+## What goes into the packet
+
+Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. In the drawing, the search by ID or phrase is one path to the packet and the search by meaning is the other.
 
 <Diagram
     src="/images/research/memory-layers.svg?v=2"
@@ -99,17 +103,15 @@ Either search path can supply entries for the context packet. Every note I inclu
     caption="Either search path can supply a context packet with entries from the same record. The semantic index is optional."
 />
 
-In one snapshot across my repositories, review findings made up roughly four fifths of the embedded entries. The reasons behind decisions accounted for most of the rest. When I make a packet, a single open finding that could change the patch earns space ahead of several notes that happen to sound similar.
+In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. The reasons behind decisions accounted for most of the rest. A search by meaning therefore had mostly findings to choose from. When I make a packet, one open finding that could change the present work goes in before several entries that only sound similar.
 
 </section>
 
 <section>
 
-## The record can move between tools
+## Where the information goes
 
-I can export the record as structured data and read it in another coding tool that supports WorkBay. Each tool has its own setup and sign-in and may offer different features.
-
-WorkBay keeps the database out of version control by default because the notes can contain sensitive project details. Sharing an export takes the records I include outside my machine. Sending a context packet to a hosted model gives its provider the records in that packet.
+WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet.
 
 <Diagram
     src="/images/research/memory-boundary.svg?v=2"
@@ -120,12 +122,14 @@ WorkBay keeps the database out of version control by default because the notes c
     caption="The database stays local by default. A shared export or a packet sent to a hosted model carries selected records out."
 />
 
+An export also helps when I change to another assistant, which can read it if it supports WorkBay. Each assistant still has its own setup and sign-in, and may offer different functions.
+
 </section>
 
 <section>
 
-## Measure what the packet changes
+## The saving is not measured yet
 
-A packet can spare a session from investigating an old decision again if someone wrote down the reason and the search finds it. Measuring that benefit takes matched runs with and without a packet, with the results judged against the same quality standard. I compare recorded packet sizes with task totals and set out that trial in [The Cost of Remembering](/research/economics-of-agent-memory/).
+A packet can save a session from a second investigation of an old decision. It does so only if someone wrote the reason down and the search finds it. I have not measured this yet. For that I need attempts at the same task with and without a packet, judged by the same quality standard. [The Cost of Remembering](/research/economics-of-agent-memory/) compares the recorded size of packets with the size of whole tasks and describes that trial.
 
 </section>

@@ -3,11 +3,11 @@ index: 20
 articleLayout: flow
 year: 2024
 title: 'Live Order Book: Real-Time Market Visualization'
-subtitle: Watch the prices and quantities buyers and sellers are offering right now
+subtitle: Live offers to buy and sell, and what they mean
 type: 'note'
 status: 'closed'
-description: An interactive guide to bids, asks, spread, and visible market depth using live Binance WebSocket data
-details: An interactive explainer of bids, asks, spread, and order-book depth using Binance’s public depth stream. A 20-level stream supplies the metrics; the table shows 10 levels per side and the depth chart shows 15.
+description: An order book lists the waiting offers to buy and sell at an exchange. This page shows a live one from Binance and explains its numbers to readers who have never traded.
+details: I built this page on the public data of Binance, an exchange, which is a company that runs a market for digital currencies. It shows the live numbers of an order book and explains them to a reader who has never traded.
 links:
 - url: https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams
   label: Binance WebSocket Streams
@@ -29,13 +29,13 @@ tags:
 
 <section>
 
-## Read the live book
+## The live order book
 
-At any moment, buyers are lined up at the prices they’re willing to pay. Sellers line up at the prices they’re willing to accept. The **order book** groups their waiting orders by price so you can see how close they are to a deal and how much is waiting on either side.
+The display below shows live offers to buy and sell a digital currency. The menu at its top selects a pair, which names what people trade and what they pay with. In BTC/USDT, for example, they trade bitcoin (BTC) and pay with Tether (USDT), a digital coin that is meant to stay at one US dollar. A price then says how many USDT one bitcoin costs. The display writes `$` as a short sign for USDT.
 
-The feed sends up to 20 prices on each side, starting with the buyers and sellers closest to a deal. While it’s connected, watch a row grow, shrink, or disappear as orders arrive, fill, or get cancelled. The demo requests updates every 100 ms from Binance’s [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams).
+Buyers wait at the prices that they are willing to pay, and sellers wait at the prices that they are willing to accept. The order book is the list of all these waiting orders, grouped by price. Each price with its orders is a price level. The book shows how close the two sides are to a deal, and how much waits on each side. The display marks the buyers in green and the sellers in red, and Size in the tables is the amount that waits at a price.
 
-The table shows up to 10 levels per side and the chart shows up to 15. The cards use all the levels that arrive. In BTC/USDT, prices tell you how many Tether (USDT) units one bitcoin costs. The widget uses `$` as shorthand for USDT.
+Binance sends up to 20 price levels for each side and starts with the ones closest to a deal. The page requests an update every 100 ms, which is ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). A WebSocket is a connection that stays open, so new data can arrive at any time. The four cards use all the levels that arrive. For each side, the table shows up to 10 levels and the chart shows up to 15. While the connection is open, a row grows, shrinks or disappears when orders arrive, trade or are canceled.
 
 <OrderBook />
 
@@ -47,19 +47,19 @@ The table shows up to 10 levels per side and the chart shows up to 15. The cards
 
 ### Bids from buyers
 <BestBid />
-Each **bid** says how much someone wants to buy and what they’re willing to pay.
+A bid is an offer to buy. It says how much someone wants to buy, and what price that person is willing to pay.
 
 > "Buy 0.5 BTC at 93,000 USDT"
 
-The highest price any buyer is offering is the **best bid**. It’s the first price a seller can trade at immediately, up to the quantity available there.
+The best bid is the highest price that a buyer offers. With JavaScript on, the card above shows the current one for the pair in the menu. A person who wants to sell at once gets this price first, up to the amount that waits there.
 
 ### Asks from sellers
 <BestAsk />
-Each **ask** says how much someone wants to sell and the price they’ll accept.
+An ask is an offer to sell. It says how much someone wants to sell, and what price that person will accept.
 
 > "Sell 0.3 BTC at 93,050 USDT"
 
-The lowest price a seller will accept is the **best ask**. These two prices are the **top of the book**.
+The best ask is the lowest price that a seller accepts. The best bid and the best ask together are called the top of the book.
 
 ---
 
@@ -67,35 +67,35 @@ The lowest price a seller will accept is the **best ask**. These two prices are 
 
 <section>
 
-## Read the spread and depth
+## Spread and depth
 
 ### Spread
 <Spread />
 
-The **spread** is the gap between the best ask and the best bid.
+The spread is the gap between the best ask and the best bid.
 
 > Spread = Best Ask − Best Bid
 
-Between a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. A narrow spread leaves less of a price gap for an immediate trade to cross. How much can trade at either price depends on the amount waiting there.
+With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT for each bitcoin. A person who buys at 93,050 and at once sells again at 93,000 loses those 50 USDT. With a narrow spread, this loss is smaller. How much can trade at either price depends on the amount that waits there.
 
 ### Market depth
 
-Each bar shows the exchange’s total for the orders at one price. A long bar just below the best bid shows plenty of buying interest there at this moment. That tells you where a sell order could find buyers after it uses up the best bid.
+Market depth is the amount that waits at each price. In the chart, one bar adds up all the orders at one price. A long bar marks a price at which a large amount waits at this moment. If that price is just below the best bid, a large sale can find buyers there after it has used up the best bid.
 
 </section>
 
 <section>
 
-## Compare the size of the two sides
+## The balance between the two sides
 
 ### Order imbalance
 <OrderImbalance />
 
-Add up the amounts at the prices in the feed and you can see which side of the book has more waiting. **Order imbalance** expresses that difference as a share of the total. It describes the orders visible in this snapshot. A large order can disappear with a cancellation before the next trade takes place.
+The order imbalance says which side of the book has more waiting, and how much more. It is the difference between the two sides as a share of the total, and it includes all the price levels that arrive. The number describes one moment. Someone can cancel a large order before the next trade takes place.
 
-#### Where the quantities come from
+#### Where the amounts come from
 
-Here’s a small example for a made-up asset called BASE. Each pair of numbers gives a price in USDT followed by the amount of BASE waiting at that price.
+This small example uses a made-up asset with the name BASE. Each inner bracket holds two numbers, a price in USDT and the amount of BASE that waits at that price.
 
 ```json
 {
@@ -104,19 +104,23 @@ Here’s a small example for a made-up asset called BASE. Each pair of numbers g
 }
 ```
 
-The first bid level has buyers waiting for 1,500 units of BASE at 2.35 USDT each. At the first ask level, sellers are offering 1,200 units at 2.36 USDT each. The asset being traded is the **base asset**. Its price is given in the **quote asset**, USDT here. See Binance’s [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade).
+The first bid level has buyers for 1,500 units of BASE at 2.35 USDT each. At the first ask level, sellers offer 1,200 units at 2.36 USDT each. What is traded, here BASE, is called the base asset. What it is priced in, here USDT, is called the quote asset. Binance uses both names in its [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade).
 
-Add the quantities on each side to see how much BASE is waiting to trade.
+The sum of the amounts on each side shows how much BASE waits there.
 
-- **2,300 BASE** on the bid side (1,500 + 800)
-- **1,800 BASE** on the ask side (1,200 + 600)
+- 2,300 BASE on the bid side (1,500 + 800)
+- 1,800 BASE on the ask side (1,200 + 600)
+
+The page adds up the live amounts in the same way.
 
 ```typescript
 const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
 const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 ```
 
-#### Turn the quantities into a ratio
+#### From the amounts to a ratio
+
+The formula calls the two sums bid volume and ask volume. It divides the difference between them by the total.
 
 > **Order Imbalance** = (Bid Volume − Ask Volume) ÷ (Bid Volume + Ask Volume)
 
@@ -124,7 +128,7 @@ const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
 ```
 
-The ratio runs from -1 when all the volume is on the sell side to +1 when it’s all on the buy side. If both sides are empty, the calculation would divide by zero. In that case the card in this section shows zero as a placeholder.
+The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, and +1 when all of it is on the buy side. If both sides are empty, the calculation would divide by zero, so the card in this section then shows zero as a placeholder.
 
 | Result | What It Means |
 |--------|---------------|
@@ -136,11 +140,11 @@ The ratio runs from -1 when all the volume is on the sell side to +1 when it’s
 
 #### What the ratio tells you
 
-In the example, buyers are waiting for 2,300 BASE and sellers are offering 1,800. The last number below is rounded to two decimal places.
+In the example, buyers wait for 2,300 BASE and sellers offer 1,800. The last number below is rounded to two decimal places.
 
 $$\frac{2300 - 1800}{2300 + 1800} = \frac{500}{4100} = 0.12$$
 
-The card would show **12.20%** using the unrounded ratio. The positive number means there’s more BASE waiting to be bought than sold across the prices in the snapshot.
+The card would show **12.20%**, because it uses the ratio before that rounding. The number is positive, so across the prices in this example buyers want more BASE than sellers offer.
 
 </section>
 
@@ -148,15 +152,21 @@ The card would show **12.20%** using the unrounded ratio. The positive number me
 
 ## How waiting orders turn into trades
 
-Say the lowest ask is still 93,050 USDT. A **market buy** starts with the sellers at that price. If their orders cover only part of the requested amount, the trade can continue at the next price up. A market sell starts with the highest bid and can work its way down.
+A market order trades at once, at the best prices in the book. If the lowest ask is 93,050 USDT, a market buy starts with the sellers at that price. If their orders cover only part of the amount, the trade can continue at the next higher price. A market sell starts with the highest bid and can work its way down.
 
-A **limit buy** sets a ceiling on what the buyer will pay. An order to buy at 93,000 USDT or less can trade if a seller is asking that price or below. With the lowest ask still at 93,050, it can wait in the book if the buyer’s instructions allow it.
+A limit order sets a limit on the price. With a limit buy at 93,000 USDT, the buyer pays that price or less. The order can trade if a seller asks 93,000 or less. While the lowest ask is still 93,050, the order can wait in the book, if its instructions allow that.
 
-When only part of an order trades, that’s a **partial fill**. The order’s instructions say what to do with the rest. A good-till-cancelled order can leave it waiting in the book. An immediate-or-cancel order takes what’s available now and drops the rest. A fill-or-kill order expires if the full amount can’t trade straight away. See Binance’s [order instructions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce).
+A partial fill is an order of which only a part has traded. The instructions that came with the order say what happens to the rest.
+
+- A good-till-canceled order can leave the rest in the book, where it waits.
+- An immediate-or-cancel order takes what is available now and drops the rest.
+- A fill-or-kill order trades the full amount at once, or it expires.
+
+Binance defines these [order instructions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce) in its documentation.
 
 ---
 
-*Data streamed from [Binance's public WebSocket API](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams).*
+*The live data comes from the [public WebSocket API of Binance](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams), an interface for other programs.*
 
 </section>
 

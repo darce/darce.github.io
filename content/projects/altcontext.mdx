@@ -2,17 +2,16 @@
 index: 3
 year: 2026
 title: AltContext
-subtitle: >-
-  Use the photograph, confirmed identities, and page context to draft image
-  descriptions
+subtitle: 'WordPress image descriptions, drafted by software and checked by editors'
 description: >-
-  Developing a React interface, WordPress integration, and Python services that
-  combine photographs, confirmed identities, and page context for
-  editor-reviewed image descriptions.
+  AltContext is a WordPress tool that drafts image descriptions for blind
+  readers. It combines the photograph, the publisher’s list of people and the
+  page, and an editor checks each draft.
 details: >-
-  I am designing and developing AltContext’s React interface, WordPress
-  integration, and supporting recognition and description services. The product
-  is in development.
+  AltContext is a tool for WordPress, the publishing software that many sites
+  run on. It writes a draft description of a photograph and asks an editor to
+  check it. I design the tool and write its code, and it is still in
+  development.
 links:
   - url: 'https://demo.altcontext.com/guide/'
     label: Try the public practice guide
@@ -26,54 +25,50 @@ tags:
   - Python
   - FastAPI
 ---
-A description such as “a person singing on a stage” can explain an activity while leaving out who is pictured. On a page about a particular performer, that identity may be important to understanding why the photograph is there.
+A description such as “a person singing on a stage” tells what happens in a photograph, but it leaves out who is singing. A blind reader hears this description in place of the photograph, because a screen reader, the software that reads a page aloud, speaks it. The description is called alternative text, or alt text. On a page about a particular performer, the missing name may be important, because it explains why the photograph is there.
 
-I am building AltContext to bring that publishing context into WordPress image descriptions. The product combines the photograph with a site’s own people roster and information from the page. An editor reviews the proposed identity and the wording before applying the text. The intended benefit is more useful context for blind readers; establishing that benefit with readers is still part of the work ahead.
+I am building AltContext so that the image descriptions on WordPress sites can give blind readers more of this context. The software writes its draft from three sources:
 
-### What supports the draft description
+- the photograph
+- the roster, which is the site’s own list of people
+- the page on which the photograph appears
 
-The photograph supplies visual information: a microphone, clothing, or something else visible in the scene. An image model can describe those details without having to identify the person from its general knowledge.
+### How a draft is written
 
-Names come from the publisher’s roster. In WordPress, an editor associates groups of faces with people and corrects mistaken groupings. A face in a new photograph can then be compared with those site-specific references. The result is a proposed match for review. The naming policy also determines whether a name may be used in the generated text.
+The photograph shows what is visible, such as a microphone or clothing. An image model, a program that writes text about images, can describe such details. It does not have to know who the person is.
 
-The page supplies a different kind of information. A caption or surrounding paragraph can explain why the publisher chose an image and which details matter. A performer’s identity may be relevant to an event report, while an article about a garment may need more attention to the clothing. [W3C’s image guidance](https://www.w3.org/WAI/tutorials/images/) describes how purpose and context shape an image’s text alternative.
+The roster supplies the names. The faces are sorted into groups, each meant to show one person. In WordPress, an editor says who that person is and corrects groups that are wrong. The photographs of that person then serve as the reference, so the software can compare a new face with them and suggest a name. The publisher, the organization that runs the site, decides with a setting whether a name may appear in the draft at all.
 
-I keep those sources distinct in the drafting workflow. Mentioning a person in an article does not establish that the person appears in its photograph. The reconciliation step separates visual observations from page or event context before drafting, so background information is not presented as something the image shows.
+The page tells why the photograph is there. Its caption or a nearby paragraph can show which details matter to the publisher. A report about an event may need the name of the performer, while an article about a garment may need more about the clothing. The [image guidance](https://www.w3.org/WAI/tutorials/images/) of the W3C, the organization that publishes the standards of the web, says that purpose and context shape an image’s alt text.
 
-### Review the proposal before applying it
+An article can also mention a person who is not in its photograph. The draft must not claim that this person is visible. The software therefore separates what the photograph shows from what the page says before it writes the draft.
 
-The editor first needs enough information to judge the proposed identity. The workflow lets them compare the image with reference photographs and decide whether the person should be named. That decision informs the description, which can then be edited before it is saved.
+### What the editor does
 
-I separate generation from applying the text. A generated draft is a proposal in the interface; it does not become a stored WordPress description simply because the service returned it. The editor can change the wording or decline a suggested name before applying the result.
+The editor first compares the face with the reference photographs and accepts or declines the suggested name. The draft description then uses the names that the editor accepted. Next, the editor reads the draft, changes the wording where necessary, and applies the result to the photograph. Until that last step, the draft exists only in the interface, and the alt text that WordPress has saved does not change.
 
-The workflow also supports a longer description alongside alt text. Decorative images can skip generation and use an empty text alternative. The interface needs to accommodate those publishing decisions alongside the review of generated descriptions.
+An editor can also add a longer description next to the alt text. A decorative image, which adds no information to the page, does not need a draft. It gets an empty alt text, which tells a screen reader to skip the image.
 
-### Connect the interface to the stored decision
+### The public practice guide
 
-I am responsible for the interaction design and the implementation behind it. The admin interface uses React and TypeScript, with PHP for the WordPress integration and Python/FastAPI for the supporting services. Working across those parts lets me follow an editorial action from the control on screen to the record it changes.
+You can try the work of an editor in the [public practice guide](https://demo.altcontext.com/guide/), and you do not have to sign in. Its names and descriptions come from an earlier, recorded run of the software, so it compares no faces while you use the guide. Your changes affect only the demo image on that page, a reload clears them, and nothing is published to WordPress.
 
-The service is designed around tenant-scoped recognition data and API isolation between publishers. I use task briefs and acceptance tests to define the work, and code review as part of the versioned delivery process. An interface change has to be considered alongside the WordPress integration and supporting service it uses.
+Each photograph in the guide comes with two suggested names. For each one, you decide whether to use the name or to leave the person unnamed. After both choices, the prepared description appears in a text field, where you can change it. The button **Use this description** makes this text the alt text of the demo image. **Keep the current description** leaves the alt text as it is, and **Undo this change** restores the original.
 
-I also use [WorkBay’s UX-map workflow](/projects/workbay/#review-the-interface-as-well-as-the-code) to inventory an existing interface or examine a proposed change. The resulting screens and flows can be reviewed by people and AI tools, and findings can be checked in the running interface after implementation. This supports review of structure and behaviour; it does not replace evaluation with editors and readers.
+### My part in the project
 
-### Try the decisions in a practice copy
+I design the interface and write the code behind it. The screens where the editor works use React and TypeScript, two common tools for interfaces in a browser. For the plug-in, the part that runs inside WordPress, I use PHP, the language of WordPress itself. The services that compare faces and write drafts are programs on a server, written in Python with FastAPI. I work on all of these parts, so I can follow an editor’s action from the screen to the stored record that it changes.
 
-The [public practice guide](https://demo.altcontext.com/guide/) uses names and descriptions prepared in advance from a recorded run. Recognition is not running while someone uses the guide.
+For each change, a task brief says what must be done and acceptance tests show whether it is done. Code review is part of the delivery process. I also review the interface itself with a UX map (UX is short for user experience), a method from [WorkBay](/projects/workbay/#review-the-interface-as-well-as-the-code), another of my projects. The map lists the screens and the steps between them, as they are or as I plan them. People and AI programs can review it, and their findings can be checked on the real screens after the change.
 
-For each photograph, choose whether to use the suggested names or leave the people unnamed. Once both choices have been made, the prepared description appears in an editable textarea. **Use this description** changes the demo image’s alt text. **Keep the current description** leaves it as it is, and **Undo this change** restores the original.
+### Where the photographs and the names go
 
-The guide does not require sign-in. Its changes affect only the demo image on that page, clear on reload, and do not publish to WordPress.
+WordPress keeps the names, the editors’ corrections and the saved descriptions, and its version is the one that counts. The photographs, however, have to leave the WordPress host, which is the server of the site. The services that compare faces and write drafts run elsewhere, on Oracle Cloud Infrastructure, a network of servers that Oracle rents out. To compare faces, the services describe each face with numbers, and they store these numbers as face data. They are designed to keep the face data of each publisher apart from that of the others.
 
-### Make the processing and retention choices explicit
+The services keep the face data by default, but the publisher can select another setting. It is also possible to export the data or to purge it, which means to delete it. Each export and each purge leaves an entry in an audit trail, a list of what was done. After a purge, that list and the descriptions that WordPress has saved are still there. The saved descriptions also stay available when the services cannot process a new request.
 
-AltContext uses a WordPress host and a hosted processing service. WordPress remains the source of record for names, editorial corrections, and saved descriptions. Recognition and description processing run on Oracle Cloud Infrastructure, so images leave the WordPress host for that work. The hosted service also stores the recognition representations used for face comparison.
+### Checks so far and open questions
 
-Recognition data is retained by default unless another retention mode is selected. The hosted records have retention settings and export and purge operations, with controls for withholding names from generated text. Export and purge operations leave an audit trail.
+I have compared image models on two points. One is whether the names that a model receives also appear in its text. The other is whether the context from the page makes it claim things that it cannot support. Automated checks cover both the plug-in and the services. On the editor’s screens, they also look for barriers to people with disabilities, which is called an accessibility check.
 
-Purging hosted recognition data does not erase saved WordPress descriptions or that audit trail. Saved descriptions also remain available when a new service request cannot run. These are separate records with different lifetimes, and the controls have not undergone a legal compliance assessment.
-
-### Evaluate the description and the review
-
-Model comparisons have examined whether supplied identities survive into the text and whether page context introduces unsupported claims. Automated checks cover the plugin and services, including accessibility checks on the admin interface. The implementation has not had an independent security audit.
-
-Evaluation with blind readers and editors is still needed. Readers need descriptions that preserve useful context. Editors need to recognise plausible mistakes in a proposed match or a fluent draft and correct them before publication. Those are the outcomes that will establish whether the workflow is useful.
+There has been no assessment of legal compliance and no independent security audit. I have also not yet evaluated AltContext with blind readers and editors. It is useful only if readers get helpful context from the descriptions. Editors must also notice a wrong name, or a wrong sentence in a fluent draft, and correct it before publication. Whether they do is still an open question.

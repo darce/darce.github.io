@@ -2,15 +2,16 @@
 index: 30
 year: 2014
 title: 'Texting Syria: An Exhibition Across Photographs and Phones'
-subtitle: PHP and Twilio development for Liam Maloney’s installation
+subtitle: Recorded text messages sent to the phones of exhibition visitors
 description: >-
-  Built the PHP and Twilio application for Liam Maloney’s Texting Syria
-  installation, delivering previously recorded messages to exhibition visitors’
-  phones.
+  Liam Maloney’s installation pairs photographs of Syrian refugees in Lebanon
+  with text messages. I wrote the PHP and Twilio software that sent those
+  messages to visitors’ phones.
 details: >-
-  I developed the PHP and Twilio application for Texting Syria. Liam Maloney
-  supplied the photographs, text, and translations; I built the software that
-  delivered the exhibition’s messages.
+  Texting Syria is Liam Maloney’s installation about Syrians who fled to Lebanon
+  and kept in touch with family in Homs by text message. Maloney supplied the
+  photographs, the text and the translations. I wrote the software that sent the
+  messages to visitors’ phones.
 links:
   - url: 'https://photoville.com/projects/texting-syria/'
     label: Photoville exhibition record
@@ -22,22 +23,16 @@ tags:
   - SMS
   - Documentary Photography
 ---
-### Bringing the conversations into the exhibition
+### The families in the photographs
 
-Liam Maloney photographed Syrians who had fled to Lebanon and were using their phones to keep in touch with family in Homs. His installation paired those photographs with text messages received at the time they were taken. The [Moving Walls collection](https://www.movingwalls.org/moving-walls/23/texting-syria.html) includes the photographs and exchanges translated from Arabic.
+In July 2013, sixteen families lived in tents inside an abandoned slaughterhouse in Akkar, Lebanon, thirty minutes from the Syrian border. They had fled from Homs, and at night they texted friends and family who were still under siege. Liam Maloney photographed them as they used their phones. These details come from his captions in the [Moving Walls 23 collection](https://www.movingwalls.org/moving-walls/23/texting-syria.html) of the Open Society Foundations, which also shows messages translated from Arabic.
 
-The messages gave visitors words that the photographs could not show on their own. To bring those exchanges into the exhibition, I built an application that sent them to visitors’ phones through an SMS service.
+### Messages on the visitor’s own phone
 
-### Building the SMS application
+A photograph of a person with a phone cannot show what the messages say. Maloney wanted to give viewers “a degree of intimacy often missing from media coverage,” as he writes in his [artist statement](https://www.movingwalls.org/moving-walls/23/texting-syria.html). So the installation sent the words themselves to its visitors by SMS, the ordinary text messages of any phone.
 
-I wrote the application in PHP and integrated the Twilio API for message delivery. A visitor connected to the exhibition’s SMS service and received a sequence of texts drawn from the documented exchanges.
+According to the statement, viewers “connect to a remote SMS server” that sends a series of actual messages to their phones. Those messages had been received at the time the photographs were taken. They arrived one after another in the visitor’s own inbox, among the messages from people they knew. The exchange was a recording, so nobody from the photographs was at the other end.
 
-These were previously collected messages. Receiving them did not open a live conversation with the people in the photographs. Liam supplied the content and translations, and my work covered the software that made the SMS experience function.
+### The code and the credits
 
-### The visitor’s phone as part of the installation
-
-The visitor read the texts in their own message inbox, where they would ordinarily receive messages from people they knew. That familiar interface became part of the installation alongside the photographs on display.
-
-The application connected the exhibition material to that everyday act of receiving a message. It used the phone already in the visitor’s hand as the place where the written exchange appeared.
-
-Texting Syria’s [Photoville New York exhibition record](https://photoville.com/projects/texting-syria/) credits Liam Maloney, with coding by Daniel Arce. The [Moving Walls 23 artist statement](https://www.movingwalls.org/moving-walls/23/texting-syria.html) describes Liam’s documentary intent and the larger body of work to which the installation belongs.
+I wrote the application behind this in PHP, a language for web servers. When a visitor connected, it sent the recorded messages through the Twilio API, a service that lets a program send text messages. The [Photoville New York exhibition record](https://photoville.com/projects/texting-syria/) credits Liam Maloney, with coding by Daniel Arce. Maloney’s statement describes the installation as part of a larger body of work, Material Remains.

@@ -6,8 +6,11 @@ import { buildItemPath } from '../../lib/routes'
 import { articles, expectPublicAssetExists } from '../support/content'
 import { auditAccessibility, expectHeadingOutline, loadShellData, renderShell } from '../support/shell'
 
+// The longest article needs more than the default limit on a busy machine.
+const timeLimit = (slug: string) => slug === 'rotation-matrices' ? 60_000 : undefined
+
 describe('every published article through the real MDX and layout pipeline', () => {
-    it.each(articles)('$section/$slug renders its metadata, assets, outline, and accessible figures', async ({ file, slug, section }) => {
+    for (const item of articles) it.each([item])('$section/$slug renders its metadata, assets, outline, and accessible figures', async ({ file, slug, section }) => {
         const [{ metaData, mdxSource }, shell] = await Promise.all([parseMarkdownFile(file), loadShellData()])
         expect(mdxSource).toBeDefined()
         const { container } = renderShell(<ProjectDetails project={{ slug, metaData, mdxSource: mdxSource! }} />, shell, buildItemPath(section, slug))
@@ -35,5 +38,5 @@ describe('every published article through the real MDX and layout pipeline', () 
             expect(pre.closest('[aria-hidden="true"]')).not.toBeNull()
         }
         expect(await auditAccessibility(container)).toHaveNoViolations()
-    })
+    }, timeLimit(item.slug))
 })

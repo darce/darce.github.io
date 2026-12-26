@@ -19,12 +19,49 @@ const formatPrice = (price: number): string => {
   return price.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 })
 }
 
-/**
- * Format size/volume
- */
-const formatSize = (size: number): string => {
-  return size.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 })
+/** The full amount. It keeps every decimal, so a tiny amount does not read as 0. */
+const formatFullSize = (size: number): string => {
+  return size.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 20 })
 }
+
+/** Below this amount, a decimal number has too many zeros for the chart. */
+const SMALLEST_DECIMAL_SIZE = 1e-6
+
+/**
+ * Format size/volume in a short form with up to four significant digits
+ */
+const formatShortSize = (size: number): string => {
+  return size.toLocaleString('en-US', {
+    notation: size > 0 && size < SMALLEST_DECIMAL_SIZE ? 'scientific' : 'compact',
+    maximumSignificantDigits: 4
+  })
+}
+
+interface DepthSideProps {
+  entry?: OrderBookEntry
+  maxSize: number
+  barClassName: string
+  className: string
+}
+
+/**
+ * One side of a row. The bar lies behind the number, so its width cannot move the number.
+ */
+const DepthSide: React.FC<DepthSideProps> = ({ entry, maxSize, barClassName, className }) => (
+  <div className={`${styles.depthSide} ${className}`}>
+    {entry && entry.size > 0 && (
+      <div
+        className={`${styles.bar} ${barClassName}`}
+        style={{ width: `${(entry.size / maxSize) * 100}%`, minWidth: '1px' }}
+      />
+    )}
+    {entry && (
+      <Text size="1" className={styles.sizeText} title={formatFullSize(entry.size)}>
+        {formatShortSize(entry.size)}
+      </Text>
+    )}
+  </div>
+)
 
 const DepthChart: React.FC<DepthChartProps> = ({
   bids,
@@ -35,43 +72,26 @@ const DepthChart: React.FC<DepthChartProps> = ({
   const displayAsks = asks.slice(0, maxLevels)
 
   // Find max size for scaling bars
-  const allSizes = [...displayBids.map(b => b.size), ...displayAsks.map(a => a.size)]
-  const maxSize = allSizes.length > 0 ? Math.max(...allSizes) : 1
+  const maxSize = Math.max(0, ...displayBids.map(b => b.size), ...displayAsks.map(a => a.size))
+  const rowCount = Math.max(displayBids.length, displayAsks.length)
 
   return (
     <Card size="2" variant="surface" mb="4">
       <Heading as="h3" size="3" mb="3">Order Book Depth</Heading>
       <div className={styles.depthChart}>
-        {displayBids.map((bid, index) => {
+        {Array.from({ length: rowCount }, (_, index) => {
+          const bid = displayBids[index]
           const ask = displayAsks[index]
-          const bidWidth = (bid.size / maxSize) * 100
-          const askWidth = ask ? (ask.size / maxSize) * 100 : 0
 
           return (
             <div key={index} className={styles.depthRow}>
-              <div
-                className={styles.bidBar}
-                style={{ width: `${bidWidth}%`, marginLeft: 'auto' }}
-              >
-                <Text size="1" className={styles.sizeText}>{formatSize(bid.size)}</Text>
-              </div>
+              <DepthSide entry={bid} maxSize={maxSize} className={styles.bidSide} barClassName={styles.bidBar} />
               <div className={styles.priceColumn}>
-                <Text size="1" color="green">${formatPrice(bid.price)}</Text>
-                {ask && (
-                  <>
-                    <Text size="1" color="gray"> | </Text>
-                    <Text size="1" color="red">${formatPrice(ask.price)}</Text>
-                  </>
-                )}
+                {bid && <Text size="1" color="green" className={styles.bidPrice}>${formatPrice(bid.price)}</Text>}
+                {bid && ask && <Text size="1" color="gray" className={styles.priceDivider}>|</Text>}
+                {ask && <Text size="1" color="red" className={styles.askPrice}>${formatPrice(ask.price)}</Text>}
               </div>
-              {ask && (
-                <div
-                  className={styles.askBar}
-                  style={{ width: `${askWidth}%` }}
-                >
-                  <Text size="1" className={styles.sizeText}>{formatSize(ask.size)}</Text>
-                </div>
-              )}
+              <DepthSide entry={ask} maxSize={maxSize} className={styles.askSide} barClassName={styles.askBar} />
             </div>
           )
         })}

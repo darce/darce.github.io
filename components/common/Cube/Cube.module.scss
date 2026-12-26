@@ -8,15 +8,20 @@
 }
 
 .cube {
+    // Cube.tsx reads the breakpoint here, because the build drops the
+    // `:export` block of breakpoints.module.scss.
+    --mobile-max: #{$mobileMax};
+    position: relative;
     height: 100%;
 }
 
 .vertex {
     display: inline-block;
     position: absolute;
+    top: 50%;
+    left: 50%;
     width: $s-small;
     height: $s-small;
-    transition: transform 0.3s $ease-decel;
     image-rendering: pixelated;
 
     @include themeComponent($themes) {

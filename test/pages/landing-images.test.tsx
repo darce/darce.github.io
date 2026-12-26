@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { render, within } from '@testing-library/react'
 import Landing, { FEATURED_METRICS, FEATURED_SLUGS, getStaticProps } from '../../pages/index'
-import manifest from '../../lib/generated/image-manifest.json'
+import { getImageEntry } from '../../lib/imageManifest'
 import { buildItemPath } from '../../lib/routes'
 import { expectPublicAssetExists } from '../support/content'
 
@@ -11,13 +11,16 @@ describe('featured cards through the actual page data loader', () => {
         expect(props.featuredProjects.map(project => project.slug)).toEqual(FEATURED_SLUGS)
         const { container } = render(<Landing {...props} />)
         const view = within(container)
-        const candidateSources = Object.values(manifest).flatMap(entry => [...entry.fallback.candidates, ...entry.webp, ...entry.avif]).map(candidate => candidate.src)
         for (const project of props.featuredProjects) {
             const href = buildItemPath('projects', project.slug)
             const card = view.getAllByRole('link').find(link => link.getAttribute('href')?.replace(/\/$/, '') === href)!
             expect(card).toHaveAccessibleName()
             expect(card).toHaveTextContent(FEATURED_METRICS[project.slug])
             const media = [project.metaData.thumbnail, project.metaData.masthead, ...(project.metaData.images ?? [])].filter(Boolean)
+            const candidateSources = media.flatMap(image => {
+                const entry = getImageEntry(image!.src)
+                return entry ? [...entry.fallback.candidates, ...entry.webp, ...entry.avif] : []
+            }).map(candidate => candidate.src)
             const icon = card.querySelector('img')
             if (!media.length) {
                 expect(icon).toBeNull()

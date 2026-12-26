@@ -6,10 +6,12 @@ import ResponsiveImage from '../../common/ResponsiveImage/ResponsiveImage'
 import ArticleFigure from './ArticleFigure'
 import SearchWorkflow from './SearchWorkflow'
 import ArticleCode, { CodeIsIllustration } from './ArticleCode'
-import { OrderBookProvider } from '../OrderBook/OrderBookMetrics'
+import { OrderBookProvider } from '../OrderBook/OrderBookProvider'
+import Cube from '../../common/Cube/Cube'
 
-import 'katex/dist/katex.min.css'
 import 'highlight.js/styles/github.css'
+// A dynamic import would bring these styles after an article that opens by a link.
+import 'katex/dist/katex.min.css'
 
 import cubeStyles from '../../common/Cube/Cube.module.scss'
 import { formatResearchMeta } from '../../../lib/researchEvidenceLabels'
@@ -18,9 +20,7 @@ import styles from './ProjectDetails.module.scss'
 // Dynamic imports for MDX components — render noscript fallback when JS is unavailable
 const NoScriptFallback = () => (
     <noscript>
-        <p style={{ padding: '1rem', border: '1px solid var(--gray-a6)', borderRadius: 4 }}>
-            This interactive component requires JavaScript to run.
-        </p>
+        <p className={styles.noScript}>This interactive component requires JavaScript to run.</p>
     </noscript>
 )
 
@@ -31,7 +31,6 @@ const BestBid = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod =
 const BestAsk = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.BestAsk), { ssr: false })
 const Spread = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.Spread), { ssr: false })
 const OrderImbalance = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.OrderImbalance), { ssr: false })
-const Cube = dynamic(() => import('../../common/Cube/Cube'), { ssr: false })
 
 // Wrapped Cube for MDX content with constrained height
 const MDXCube = () => (

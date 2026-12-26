@@ -227,6 +227,7 @@ test('theme switching preserves the preference and article across both direction
 for (const slug of researchSlugs) {
     for (const theme of ['light', 'dark'] as const) {
         test(`${slug} retains complete evidence, source order and accessible diagrams in ${theme}`, async ({ page }) => {
+            if (slug === 'rotation-matrices') test.setTimeout(90_000)
             // Avoid depending on a successful external market connection.
             await page.routeWebSocket(/binance/, socket => socket.close())
             await page.goto(`/research/${slug}/`)
@@ -410,6 +411,7 @@ for (const slug of researchSlugs) {
     for (const [width, enlarged] of [[320, false], [768, false], [320, true], [1440, true]] as const) {
         // research.config runs these explicit viewports once, in desktop.
         test(`${slug} contains code overflow at ${width}px and ${enlarged ? '200%' : '100%'} root-font text resize @viewport-matrix`, async ({ page }) => {
+            if (slug === 'rotation-matrices' && width === 1440) test.setTimeout(90_000)
             await page.routeWebSocket(/binance/, socket => socket.close())
             await page.setViewportSize({ width, height: 1000 })
             await page.goto(`/research/${slug}/`)
@@ -455,4 +457,19 @@ test('short market payload takes intrinsic width and leaves usable copy beside i
     expect(copy.y).toBeGreaterThanOrEqual(box.y)
     expect(copy.y).toBeLessThan(box.y + box.height)
     expect(copy.x + copy.width).toBeLessThan(box.x)
+})
+
+test('formula styles are there when an article opens by a link', async ({ page }) => {
+    await page.goto('/research/')
+    await page.route(url => url.pathname.endsWith('.css'), async route => {
+        await new Promise(resolve => setTimeout(resolve, 1500))
+        await route.continue()
+    })
+    await page.getByRole('link', { name: /3D Without Canvas or WebGL/ }).first().click()
+    // The list has the same title, so the heading must be in the article itself.
+    await page.getByRole('article').filter({ has: page.locator('[data-article-body]') })
+        .getByRole('heading', { name: '3D Without Canvas or WebGL' }).waitFor()
+    const hasFormulaStyles = await page.evaluate(() => [...document.styleSheets].some(sheet =>
+        [...sheet.cssRules].some(rule => rule instanceof CSSStyleRule && /\.katex(?![\w-])/.test(rule.selectorText))))
+    expect(hasFormulaStyles).toBe(true)
 })

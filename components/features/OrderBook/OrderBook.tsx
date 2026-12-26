@@ -1,7 +1,8 @@
 import React from 'react'
 import { Box, Flex, Text, Callout } from '@radix-ui/themes'
+import './radixStyles'
 import { useOrderBook } from './useOrderBook'
-import { useOrderBookContext } from './OrderBookMetrics'
+import { useOrderBookContext } from './OrderBookProvider'
 import OrderBookView from './OrderBookView'
 import styles from './OrderBook.module.scss'
 

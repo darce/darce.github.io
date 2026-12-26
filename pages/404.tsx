@@ -14,6 +14,7 @@ const NotFoundPage: NextPageWithLayout = () => {
                 <meta name="robots" content="noindex" />
             </Head>
             <h2>Page not found</h2>
+            <p>The address may be old or have a typing error, but these pages exist:</p>
             <p>
                 <Link href="/">Home</Link>
                 {' | '}

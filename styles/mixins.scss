@@ -1,4 +1,3 @@
-    @use "sass:math";
     @import 'spacing.scss';
     @import 'palettes.scss';
 
@@ -8,11 +7,6 @@
     /// @param {Length} $offset-hover - shadow offset on hover
     /// @param {Number} $opacity - shadow opacity (0–1)
     /// @param {Length} $dot-size - size of each dither cell (smaller = finer grain)
-    @keyframes dither-bob {
-        0%, 100% { translate: 0 0; }
-        50% { translate: 0 (math.div(-$s-small, 2)); }
-    }
-
     @mixin ditheredShadow(
         $offset: $s-small,
         $offset-hover: $s-medium,
@@ -27,8 +21,8 @@
             z-index: -1;
             translate: $offset $offset;
             opacity: $opacity;
-            transition: translate 200ms $ease-accel,
-                        opacity 200ms $ease-accel;
+            transition: translate 200ms $ease-decel,
+                        opacity 200ms $ease-decel;
 
             @include themeComponent($themes) {
                 background: repeating-conic-gradient(
@@ -41,51 +35,55 @@
             }
         }
 
-        /// $hover: false keeps the shadow but drops the bob and lift, for
-        /// blocks that carry the card idiom without being a link (INT-01).
+        /// $hover: false keeps the shadow at one length, for blocks that
+        /// carry the card idiom without being a link (INT-01). Reduced
+        /// motion keeps it at that length for every block.
         @if $hover {
-            @media (hover: hover) {
-                &:hover {
-                    animation: dither-bob 3s ease-in-out infinite;
-
-                    @media (prefers-reduced-motion: reduce) {
-                        animation: none;
-                    }
-                }
-
+            @media (hover: hover) and (prefers-reduced-motion: no-preference) {
                 &:hover::after {
                     translate: $offset-hover $offset-hover;
-                    transition: translate 200ms $ease-decel,
-                                opacity 200ms $ease-decel;
                 }
             }
         }
     }
 
-    /// Interactive card with dithered shadow, border, and hover lift.
-    /// Combines ditheredShadow + transition easing + hover border shift.
-    @mixin ditheredCard {
-        position: relative;
-        border: $s-line solid;
-        transition: border-color 200ms $ease-accel,
-                    transform 200ms $ease-accel;
-
-        @include themeComponent($themes) {
-            border-color: t('text');
-        }
-
-        @include ditheredShadow;
+    /// What a hover changes: the element lifts and its border turns coral.
+    /// With reduced motion the border turns at once and nothing lifts.
+    /// @param {Length} $lift - distance the element rises
+    @mixin hoverLift($lift: $s-small) {
+        transition: border-color 200ms $ease-decel,
+                    transform 200ms $ease-decel;
 
         @media (hover: hover) {
             &:hover {
-                transform: translateY(-$s-small);
-                transition: border-color 200ms $ease-decel,
-                            transform 200ms $ease-decel;
+                transform: translateY(-$lift);
 
                 @include themeComponent($themes) {
                     border-color: t('border');
                 }
             }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+
+    /// Interactive card with dithered shadow, border, and hover lift.
+    /// Combines ditheredShadow + hoverLift.
+    @mixin ditheredCard {
+        position: relative;
+        border: $s-line solid;
+
+        @include hoverLift;
+        @include ditheredShadow;
+
+        @include themeComponent($themes) {
+            border-color: t('text');
         }
     }
 

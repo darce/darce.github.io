@@ -26,24 +26,12 @@
     flex: 1;
     min-width: 0;
     border: $s-line solid;
-    transition: border-color 200ms $ease-accel,
-                transform 200ms $ease-accel;
+
+    @include hoverLift;
 
     @include themeComponent($themes) {
         color: t('text');
         border-color: t('text');
-    }
-
-    @media (hover: hover) {
-        &:hover {
-            transform: translateY(-$s-small);
-            transition: border-color 200ms $ease-decel,
-                        transform 200ms $ease-decel;
-
-            @include themeComponent($themes) {
-                border-color: t('border');
-            }
-        }
     }
 }
 

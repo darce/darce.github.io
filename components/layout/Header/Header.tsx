@@ -29,7 +29,7 @@ const Header: React.FC<HeaderProps> = ({ headerData, className }) => {
                 </Link>
 
                 <section className={styles.decoration} aria-hidden="true">
-                    <Cube />
+                    <Cube decorative />
                 </section>
             </section>
             <Nav className="nav" />

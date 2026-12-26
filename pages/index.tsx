@@ -12,10 +12,10 @@ import styles from '../styles/landingPage.module.scss'
 export const FEATURED_SLUGS = ['photoshelter', 'msnbc', 'visual-search-workbench', 'altcontext']
 
 export const FEATURED_METRICS: Record<string, string> = {
-    photoshelter: 'The browser’s default focus handling broke down across nested Polymer Web Components. I rebuilt keyboard navigation across Shadow DOM and mentored four developers while leading the WCAG 2.1 remediation. An earlier React workflow prototype I built helped shape Smart Galleries.',
-    msnbc: 'The live broadcast needed to keep playing when readers opened coverage or comments. I proposed and prototyped collapsible panels for that layout, then helped ship the AngularJS interface with MSNBC’s team and outside vendors.',
-    'visual-search-workbench': 'Search a photo folder by resemblance, starting with a phrase or a photograph. Follow related images through a similarity map and linked grid. The SwiftUI app processes the photos on your Mac.',
-    altcontext: 'When a publisher needs to name someone in alt text, the editor checks suggested matches from the site’s own roster. AltContext drafts from the photograph and page copy, using the names the editor confirms. The editor reviews the wording before saving it in WordPress.',
+    photoshelter: 'Organizations keep large collections of photographs in PhotoShelter, but its menus did not work properly without a mouse. I led an audit against WCAG 2.1, the international guidelines for accessible web pages, and the repairs that followed. I rebuilt the keyboard navigation and mentored four developers. My prototype of a workflow, built with React, a code library for web pages, helped shape the Smart Galleries feature.',
+    msnbc: 'On the video pages of MSNBC, the American news channel, the live program had to keep playing while viewers opened coverage or comments beside it. I proposed and prototyped panels that open and close around the player. I then helped deliver the interface, built with AngularJS, a framework for web apps, with MSNBC’s own team and outside vendors.',
+    'visual-search-workbench': 'This Mac app finds photographs by how they look, even when the file name is only a number. You search with words or a photograph, then browse similar photographs on a map, where they sit near each other, and in a grid. I built it with SwiftUI, Apple’s toolkit for app interfaces, and it processes the photographs on the Mac itself.',
+    altcontext: 'I am building a tool for WordPress editors that drafts alt text, the description that software reads aloud to people who cannot see a photograph. It suggests names from the publisher’s own roster of people, and the editor checks them. The draft uses those names, the photograph and the page text, and nothing is saved until the editor has reviewed it.',
 }
 
 const FEATURED_TITLES: Record<string, string> = {
@@ -27,8 +27,8 @@ const FEATURED_TITLES: Record<string, string> = {
 
 const FEATURED_LABELS: Record<string, string> = {
     photoshelter: 'Accessibility & Prototyping',
-    msnbc: 'Live Video & Front-End',
-    'visual-search-workbench': 'macOS · On-Device',
+    msnbc: 'Live Video & Web Interface',
+    'visual-search-workbench': 'Mac App · Photograph Search',
     altcontext: 'WordPress · In Development',
 }
 
@@ -85,11 +85,13 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
                         </figure>
                         <div className={styles.heroText}>
                             <p className={styles.positioning}>
-                                I build web interfaces and desktop software for newsrooms and archives, often around
-                                photographs. I use working prototypes to see where an interface gets in the way.
-                                Before working independently, I spent years shipping front ends at PhotoShelter and
-                                MSNBC. I rebuilt keyboard navigation across nested Shadow DOM and helped build a
-                                layout that kept live video playing while readers browsed.
+                                I build websites and desktop software for newsrooms and archives, often around
+                                photographs. I use working prototypes, because people can try an idea and find out
+                                where an interface gets in their way. Before I worked independently, I spent years at
+                                PhotoShelter, where organizations store their photographs, and at the news channel
+                                MSNBC. At PhotoShelter, I rebuilt the keyboard navigation so that people could use the
+                                menus without a mouse. At MSNBC, I helped build a page on which live video kept
+                                playing while viewers looked for another story.
                             </p>
                             <a className={styles.cta} href="mailto:daniel.arce@gmail.com">
                                 <span className={styles.ctaInner}>Get in touch</span>
