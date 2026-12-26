@@ -66,15 +66,15 @@ Almost every solved finding has a written resolution, so the assistant has somet
 
 ## Why the audit gives no answer
 
-The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side and calls the background workers orchestrated lanes.
+The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side.
 
 <Diagram
-    src="/images/research/econ-gap.svg?v=2"
+    src="/images/research/econ-gap.svg?v=3"
     layout="wide"
-    width={520}
-    height={300}
-    alt="Interactive sessions have packet marks but no audited token meter. Orchestrated lanes have meter marks but no packets. A crossed-out connection shows the missing overlap."
-    caption="In this audit, one group received the intervention and the other supplied the measurement. Neither group supplies both sides needed to estimate the effect."
+    width={312}
+    height={136}
+    alt="A grid with two columns. The interactive sessions have packets, but their token count is missing. The background workers have a token count, but their packets are missing. The two missing fields are red."
+    caption="Each group has one half of what the comparison needs, and red marks the missing half. No group has both, so the audit cannot show what a packet changes."
 />
 
 </section>

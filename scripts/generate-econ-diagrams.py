@@ -108,33 +108,32 @@ def econ_scale() -> str:
 
 def econ_gap() -> str:
     b = []
-    panels = [
-        (34, "interactive sessions", "packet: supplied", "no audited task meter", True),
-        (304, "orchestrated lanes", "meter: audited", "packet: not supplied", False),
-    ]
-    for px, title, ink_note, coral_note, packet_side in panels:
-        cx = px + 91
-        b.append(text(cx, 42, title, anchor="middle"))
-        b.append(box(px, 54, 182, 158))
-        for i in range(8):
-            y = 64 + 18 * i
-            b.append(box(px + 16, y, 150, 12, width=1))
-            if packet_side:
-                b.append(sq(px + 22, y + 2, 8, CORAL))
-            else:
-                b.append(sq(px + 152, y + 2, 8, INK))
-        b.append(text(cx, 238, ink_note, size=12, fill=INK2, anchor="middle"))
-        b.append(text(cx, 256, coral_note, size=12, fill=CORAL, anchor="middle"))
-    # the join that returns nothing
-    b.append(line(216, 133, 304, 133, width=1, dash="4 4"))
-    b.append(line(254, 127, 266, 139, stroke=CORAL, width=2))
-    b.append(line(254, 139, 266, 127, stroke=CORAL, width=2))
-    b.append(text(260, 115, "no overlap", size=12, fill=CORAL, anchor="middle"))
-    b.append(sq(34, 278, 8, CORAL))
-    b.append(text(50, 286, "packet injected", size=12, fill=INK2))
-    b.append(sq(304, 278, 8, INK))
-    b.append(text(320, 286, "tokens metered", size=12, fill=INK2))
-    return svg(520, 300, "gap", "".join(b))
+    w, h = 112, 36
+    rows = [(46, ("packet",)), (92, ("token", "count"))]
+    for y, words in rows:
+        b.append(label(8, y + h / 2, *words))
+    for x, words, present in [
+        (68, ("interactive", "sessions"), 0),
+        (192, ("background", "workers"), 1),
+    ]:
+        b.append(label(x + w / 2, 23, *words, anchor="middle"))
+        for i, (y, _) in enumerate(rows):
+            there = i == present
+            b.append(
+                box(x, y, w, h, fill=INK)
+                if there
+                else box(x, y, w, h, stroke=CORAL, dash="4 3")
+            )
+            b.append(
+                label(
+                    x + w / 2,
+                    y + h / 2,
+                    "yes" if there else "missing",
+                    fill=PAPER if there else CORAL,
+                    anchor="middle",
+                )
+            )
+    return svg(312, 136, "gap", "".join(b))
 
 
 def econ_design() -> str:
