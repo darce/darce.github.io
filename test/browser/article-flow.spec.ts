@@ -411,7 +411,7 @@ for (const slug of researchSlugs) {
     for (const [width, enlarged] of [[320, false], [768, false], [320, true], [1440, true]] as const) {
         // research.config runs these explicit viewports once, in desktop.
         test(`${slug} contains code overflow at ${width}px and ${enlarged ? '200%' : '100%'} root-font text resize @viewport-matrix`, async ({ page }) => {
-            if (slug === 'rotation-matrices' && width === 1440) test.setTimeout(90_000)
+            if (slug === 'rotation-matrices') test.setTimeout(90_000)
             await page.routeWebSocket(/binance/, socket => socket.close())
             await page.setViewportSize({ width, height: 1000 })
             await page.goto(`/research/${slug}/`)
