@@ -256,18 +256,18 @@ $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
     caption="Seen from the side: a line from the top of the tree to the eye crosses the screen. The crossing is the top of the image, shown in red. The image is as much smaller than the tree as d is shorter than the depth."
 />
 
-The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the long brace in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the next drawing looks smaller than the near tree, although both have the same size.
+The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the longer line under each tree in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the next drawing looks smaller than the near tree, although both have the same size.
 
 <Diagram
-    src="/images/research/rotation-f-projection.svg?v=17"
+    src="/images/research/rotation-f-projection.svg?v=18"
     layout="wide"
-    width={577}
-    height={452}
-    alt="An eye at world z = d, a screen at world z = 0, and two same-size coral trees behind it at negative world z. The depth axis points away from the eye. Green rays intersect the physical screen: solid rays show the larger near image, dashed rays the smaller far image. A short brace marks eye-to-screen distance d; a long brace marks the whole eye-to-near-object depth d minus z. The equation is screen-plane scale = d/(d − z). Divide screen coordinates by d for the demo’s normalized scale."
-    caption="Physical screen-plane scale = d/(d − z). Solid rays = near, dashed = far. Farther away → smaller on the screen, closer to the middle. Divide screen coordinates by d to get the demo’s normalized projection."
+    width={312}
+    height={312}
+    alt="Two side views, one above the other, each with an eye, a screen and a tree. A line runs from the eye to the top of the tree, A, and crosses the screen at B. The red image is half as high for the far tree as for the near one."
+    caption="A is the top of each tree, and B is its spot on the screen. Both trees have the same height. The far tree has twice the depth of the near one, so its image, shown in red, is half as high."
 />
 
-The drawing shows the scale on the screen, $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
+In the drawing, the scale on the screen is $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
 
 ```typescript
 const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {

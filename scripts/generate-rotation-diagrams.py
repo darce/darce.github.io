@@ -802,90 +802,29 @@ def perspective() -> str:
 
 
 def f_projection() -> str:
-    cam = Camera(70, 250, 142, kind="pinhole")
-    d, hgt = 1.38, 0.78
-    # Opposite sides so the two images do not nest; y_near kept inside the film.
-    y_near, y_far = 0.56, -0.60
-    # Article world convention: eye at z=d, screen at z=0, objects
-    # behind the screen at negative world z. The drawing's third component
-    # is eye-relative depth d-z, not world z or the screen-to-object gap.
-    world_z_near, world_z_far = -0.92, -2.05
-    eye = (0.0, 0.0, 0.0)
-    zn, zf = d - world_z_near, d - world_z_far
-    near_top, near_bot = (hgt, y_near, zn), (0.0, y_near, zn)
-    far_top, far_bot = (hgt, y_far, zf), (0.0, y_far, zf)
-    sn_top, sn_bot = _pin(near_top, d), _pin(near_bot, d)
-    sf_top, sf_bot = _pin(far_top, d), _pin(far_bot, d)
-    plane = (0.0, 0.0, d)
-    n_z = (0.0, 0.0, zn)
-    screen = Screen(d, hx=1.22, hy=1.10, clip_id="fp-film")
-    scene = Scene(cam, "fp")
-    scene.add(
-        Axes(reach=(1.32, 1.20, zf + 0.22), prefix="fp", z_label="depth"),
-        screen,
-        Tree(far_top, far_bot, CORAL),
-        Tree(near_top, near_bot, CORAL),
-        Tree(sf_top, sf_bot, INK2, halo=True, clip="fp-film"),
-        Tree(sn_top, sn_bot, INK, halo=True, clip="fp-film"),
-        # Rays after the trees so the arrow sits on the edge, not under the canopy.
-        Seg(_away(eye, far_bot, 0.08), far_bot, GREEN, 1.25, dash="5 3", end="fp-green"),
-        Seg(_away(eye, far_top, 0.08), far_top, GREEN, 1.45, dash="5 3", end="fp-green"),
-        Seg(_away(eye, near_bot, 0.08), near_bot, GREEN, 1.55, end="fp-green"),
-        Seg(_away(eye, near_top, 0.08), near_top, GREEN, 1.8, end="fp-green"),
-        Dot(sf_top, INK2, 2.8),
-        Dot(sf_bot, INK2, 2.8),
-        Dot(sn_top, INK, 3.0),
-        Dot(sn_bot, INK, 3.0),
-        Brace(eye, plane, "d", BLUE, offset=34, size=16),
-        Brace(eye, n_z, "d − z", INK2, offset=62, math=True),
-        Eye(),
-    )
-    parts, pts = scene.gather()
-    left = min(p[0] for p in pts)
-    top_y = min(p[1] for p in pts)
-    eq = (left, top_y - 6)
-    parts.append(
-        _eq(
-            eq[0],
-            eq[1] - 18,
-            [("screen-plane scale", INK)],
-            size=15,
-        )
-    )
-    parts.append(
-        _eq(
-            eq[0],
-            eq[1],
-            [
-                ("= ", INK),
-                ("d", BLUE, True),
-                (" / (", INK),
-                ("d", BLUE, True),
-                (" − ", INK2),
-                ("z", INK2, True),
-                (")", INK),
-            ],
-            size=15,
-        )
-    )
-    # One stacked key: solid = near, dashed = far.
-    kx, ky = eq[0], eq[1] + 22
-    parts += [
-        _line(kx, ky, kx + 22, ky, stroke=GREEN, width=1.8),
-        _text(kx + 28, ky + 4, "near", size=13, fill=INK),
-        _line(kx, ky + 18, kx + 22, ky + 18, stroke=GREEN, width=1.45, dash="5 3"),
-        _text(kx + 28, ky + 22, "far", size=13, fill=INK),
+    """The same tree at twice and at four times the distance to the screen."""
+    screen, height, width = 80, 80, 30
+    body = [
+        _text(EYE_X, 86, "eye", anchor="middle"),
+        _text(screen, 18, "screen", anchor="middle"),
     ]
-    pts.extend(
-        [
-            eq,
-            (eq[0] + 200, eq[1] - 28),
-            (kx, ky - 8),
-            (kx + 70, ky + 28),
+    for name, dy, factor in (("near", 0, 2), ("far", 150, 4)):
+        tree, ground = EYE_X + factor * (screen - EYE_X), 104 + dy
+        view, crossing = _side_view(
+            ground=ground,
+            screen=(screen, 26 + dy, 113 + dy),
+            tree=(tree, height, width),
+            prefix=f"{name}-",
+        )
+        body += [
+            *view,
+            _text(tree + 8, ground - height + 6, "A"),
+            _text(screen - 6, crossing - 7, "B", anchor="end"),
+            _text(tree + 23, ground - 32, name),
+            *_measure(EYE_X, screen, 126 + dy, "d"),
+            *_measure(EYE_X, tree, 146 + dy, "d − z"),
         ]
-    )
-    x0, y0, w, hgt_box = _crop(pts, pad=22)
-    return _svg(w, hgt_box, "\n".join(parts), x=x0, y=y0)
+    return _plate(312, 312, body)
 
 
 def main() -> None:
