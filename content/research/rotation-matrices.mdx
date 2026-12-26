@@ -82,13 +82,19 @@ The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$
 $$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
 
 ```typescript
-const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationX = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [1, 0, 0],
         [0, Math.cos(angle), -Math.sin(angle)],
         [0, Math.sin(angle), Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 ```
 
@@ -98,13 +104,19 @@ Here the middle row, $[0, 1, 0]$, copies $y$, while $x$ and $z$ change.
 
 $$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
 ```typescript
-const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationY = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), 0, Math.sin(angle)],
         [0, 1, 0],
         [-Math.sin(angle), 0, Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 ```
 
@@ -115,13 +127,19 @@ Here the last row, $[0, 0, 1]$, leaves $z$ unchanged. The other two rows turn th
 $$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
 
 ```typescript
-const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationZ = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), -Math.sin(angle), 0],
         [Math.sin(angle), Math.cos(angle), 0],
         [0, 0, 1]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 ```
 
@@ -150,7 +168,10 @@ The code does this for every corner, so the whole cube turns around its center. 
 
 In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
 ```typescript
-const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
+const matrixMultiplyVertex = (
+    matrix: number[][],
+    vertex: Vertex
+): Vertex => {
     const result: number[][] = []
     for (let i = 0; i < matrix.length; i++) {
         let sum = 0
@@ -270,7 +291,10 @@ The same fraction applies to $x$ and to $y$, to distances to the side as well as
 In the drawing, the scale on the screen is $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
 
 ```typescript
-const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
+const projectPoints = (
+    vertexArray: Vertex[],
+    eyeDistance: number
+): Vertex[] => {
     const result: Vertex[] = []
     vertexArray.forEach(vertex => {
         const perspectiveScale = 1 / (eyeDistance - vertex.z)
@@ -279,7 +303,9 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
             [0, perspectiveScale, 0],
             [0, 0, 1]
         ]
-        result.push(matrixMultiplyVertex(projectionMatrix, vertex))
+        result.push(
+            matrixMultiplyVertex(projectionMatrix, vertex)
+        )
     })
     return result
 }
@@ -296,8 +322,9 @@ An animation loop writes each new position directly to the squares, so React, th
         key={index}
         className={styles.vertex}
         style={{
-            // Template literal: backticks allow embedded expressions ${...}
-            // to inject computed coordinates directly into the CSS string
+            // Template literal: backticks allow embedded
+            // expressions ${...} to inject computed coordinates
+            // directly into the CSS string
             transform: `translate3d(
                 ${vertex.x + center.x}px,
                 ${vertex.y + center.y}px,
@@ -325,38 +352,64 @@ interface Vertex {
     z: number
 }
 
-const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationX = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [1, 0, 0],
         [0, Math.cos(angle), -Math.sin(angle)],
         [0, Math.sin(angle), Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 
-const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationY = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), 0, Math.sin(angle)],
         [0, 1, 0],
         [-Math.sin(angle), 0, Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 
-const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationZ = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), -Math.sin(angle), 0],
         [Math.sin(angle), Math.cos(angle), 0],
         [0, 0, 1]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 
-const transformPointsWithMatrix = (vertexArray: Vertex[], matrix: number[][]): Vertex[] => {
-    return vertexArray.map(vertex => matrixMultiplyVertex(matrix, vertex))
+const transformPointsWithMatrix = (
+    vertexArray: Vertex[],
+    matrix: number[][]
+): Vertex[] => {
+    return vertexArray.map(vertex =>
+        matrixMultiplyVertex(matrix, vertex)
+    )
 }
 
-const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
+const matrixMultiplyVertex = (
+    matrix: number[][],
+    vertex: Vertex
+): Vertex => {
     const result: number[][] = []
     for (let i = 0; i < matrix.length; i++) {
         let sum = 0
@@ -368,7 +421,10 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
     return { x: result[0][0], y: result[1][0], z: result[2][0] }
 }
 
-const scaleXYZ = (vertexArray: Vertex[], scale: number): Vertex[] => {
+const scaleXYZ = (
+    vertexArray: Vertex[],
+    scale: number
+): Vertex[] => {
     const scaleMatrix = [
         [scale, 0, 0],
         [0, scale, 0],
@@ -377,7 +433,10 @@ const scaleXYZ = (vertexArray: Vertex[], scale: number): Vertex[] => {
     return transformPointsWithMatrix(vertexArray, scaleMatrix)
 }
 
-const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
+const projectPoints = (
+    vertexArray: Vertex[],
+    eyeDistance: number
+): Vertex[] => {
     const result: Vertex[] = []
     vertexArray.forEach(vertex => {
         const perspectiveScale = 1 / (eyeDistance - vertex.z)
@@ -386,7 +445,9 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
             [0, perspectiveScale, 0],
             [0, 0, 1]
         ]
-        result.push(matrixMultiplyVertex(projectionMatrix, vertex))
+        result.push(
+            matrixMultiplyVertex(projectionMatrix, vertex)
+        )
     })
     return result
 }
