@@ -113,16 +113,16 @@ In one snapshot across my repositories, review findings made up roughly four fif
 
 ## Where the information goes
 
-WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet.
-
 <Diagram
-    src="/images/research/memory-boundary.svg?v=2"
-    layout="wide"
-    width={520}
-    height={300}
-    alt="A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model."
-    caption="The database stays local by default. A shared export or a packet sent to a hosted model carries selected records out."
+    src="/images/research/memory-boundary.svg?v=3"
+    layout="inset"
+    width={312}
+    height={230}
+    alt="A frame marks my machine and holds the record. Two red arrows lead from the record out of the frame, one to a shared export and one to a hosted model. A black line toward version control stops just inside the edge of the frame."
+    caption="The record is a file on my machine. The red entries leave the machine in two cases: I share an export, or I send a packet to a model that a company hosts. By default, nothing goes to version control."
 />
+
+WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet. The drawing shows what stays on my machine and what leaves it.
 
 An export also helps when I change to another assistant, which can read it if it supports WorkBay. Each assistant still has its own setup and sign-in, and may offer different functions.
 
