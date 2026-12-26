@@ -4,16 +4,17 @@
 Site tokens, hard-edge SVG, labels only (captions live in the MDX Diagram
 components).
 
-In the drawings of turns one unit is one pixel on every screen, and a plate is
-at most 312 wide, the content width of a 360px phone. Red is the position after
-the turn, dashes are the position before it. test/content/drawings.test.ts
+One unit is one pixel on every screen, and a plate is at most 312 wide, the
+content width of a 360px phone. In the drawings of turns, red is the position
+after the turn, and dashes are the position before it. In the drawings of
+perspective, red is the image on the screen. test/content/drawings.test.ts
 checks these plates.
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "public" / "images" / "research"
@@ -22,18 +23,12 @@ PAPER = "#ffffff"
 INK = "#171920"
 INK2 = "#464c5c"
 CORAL = "#d9253f"
-BLUE = "#3c00f7"
-GREEN = "#0c8a3e"
 FLOOR = "#eef0f3"
 GROUND = "#b9bdc8"
 FONT = "ui-monospace, GeistMonoVariableVF, Helvetica, monospace"
-# Equations: serif + italic variables (ISO 80000 / AMS). Words stay roman.
-MATH = "Cambria Math, 'STIX Two Math', 'Times New Roman', Times, serif"
-
-# Strokes of the pinhole plates.
-SW_AXIS = 1.5
-SW_BRACE = 1.8
-# Length and width of an arrow head in the drawings of turns.
+# Font size of every label.
+SIZE = 13
+# Length and width of an arrow head.
 HEAD = 8
 
 
@@ -44,20 +39,13 @@ HEAD = 8
 
 @dataclass
 class Camera:
-    """Projects world points to SVG. One camera per scene; frames share it."""
+    """Projects a point in space to a drawing. The four drawings of two turns share one."""
 
     ox: float
     oy: float
     scale: float
-    kind: str = "zup"  # zup | pinhole
 
     def project(self, p: tuple) -> tuple[float, float]:
-        if self.kind == "pinhole":
-            x, y, z = p
-            return (
-                self.ox + 0.88 * self.scale * z + 0.52 * self.scale * y,
-                self.oy - 0.92 * self.scale * x - 0.38 * self.scale * z + 0.30 * self.scale * y,
-            )
         # x points right, y points to the back and z points up, so a positive
         # turn follows the right-hand rule in the picture too.
         x, y, z = p
@@ -72,77 +60,10 @@ class Camera:
 # ---------------------------------------------------------------------------
 
 
-def _svg(
-    w: float,
-    h: float,
-    body: str,
-    *,
-    x: float = 0,
-    y: float = 0,
-) -> str:
+def _text(x, y, s, *, fill=INK, anchor="start") -> str:
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.1f} {y:.1f} {w:.1f} {h:.1f}" '
-        f'width="{w:.0f}" height="{h:.0f}" role="img">\n'
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{PAPER}"/>\n'
-        f"{body}\n</svg>\n"
-    )
-
-
-def _crop(pts: list, pad: float = 22) -> tuple[float, float, float, float]:
-    xs = [p[0] for p in pts]
-    ys = [p[1] for p in pts]
-    x0, y0 = min(xs) - pad, min(ys) - pad
-    return x0, y0, max(xs) - x0 + pad, max(ys) - y0 + pad
-
-
-def _defs(prefix: str) -> str:
-    parts = []
-    for name, color in (("ink", INK), ("coral", CORAL), ("blue", BLUE), ("green", GREEN)):
-        parts.append(
-            f'<marker id="{prefix}-{name}" viewBox="0 0 10 10" refX="9" refY="5" '
-            f'markerWidth="6.5" markerHeight="6.5" orient="auto">'
-            f'<path d="M0,0 L10,5 L0,10 z" fill="{color}"/>'
-            f"</marker>"
-        )
-    return "<defs>\n" + "\n".join(parts) + "\n</defs>"
-
-
-def _text(x, y, s, *, size=13, fill=INK, anchor="start", italic=False, math=False) -> str:
-    face = MATH if math else FONT
-    ital = ' font-style="italic"' if italic else ""
-    return (
-        f'<text x="{x:.1f}" y="{y:.1f}" font-family="{face}" font-size="{size}" '
-        f'fill="{fill}" text-anchor="{anchor}"{ital}>{s}</text>'
-    )
-
-
-def _line(x1, y1, x2, y2, *, stroke=INK, width=1.2, end=None, dash=None) -> str:
-    extra = ""
-    if end:
-        extra += f' marker-end="url(#{end})"'
-    if dash:
-        extra += f' stroke-dasharray="{dash}"'
-    return (
-        f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-        f'stroke="{stroke}" stroke-width="{width}" fill="none"{extra}/>'
-    )
-
-
-def _circle(x, y, r, *, fill=INK) -> str:
-    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}"/>'
-
-
-def _eq(x, y, parts, *, size=16, anchor="start") -> str:
-    """Left-aligned displayed math. parts: (text, color, italic?)."""
-    inner = []
-    for item in parts:
-        s, c = item[0], item[1]
-        italic = item[2] if len(item) > 2 else False
-        st = ' font-style="italic"' if italic else ""
-        inner.append(f'<tspan fill="{c}"{st}>{s}</tspan>')
-    return (
-        f'<text x="{x:.1f}" y="{y:.1f}" font-family="{MATH}" font-size="{size}" '
-        f'text-anchor="{anchor}">{"".join(inner)}</text>'
+        f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{SIZE}" '
+        f'fill="{fill}" text-anchor="{anchor}">{s}</text>'
     )
 
 
@@ -228,343 +149,6 @@ def rot2(p, a):
     x, y = p[0], p[1]
     c, s = math.cos(a), math.sin(a)
     return (x * c - y * s, x * s + y * c)
-
-
-# ---------------------------------------------------------------------------
-# Mobjects
-# ---------------------------------------------------------------------------
-
-
-@dataclass
-class Axes:
-    """The three axes of a pinhole plate."""
-
-    reach: tuple = (1.35, 1.35, 1.25)
-    prefix: str = "ax"
-    z_label: str = "z"
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        o = cam.project((0, 0, 0))
-        tips = {
-            "x": cam.project((self.reach[0], 0, 0)),
-            "y": cam.project((0, self.reach[1], 0)),
-            "z": cam.project((0, 0, self.reach[2])),
-        }
-        parts = [_defs(self.prefix)]
-        pts = [o]
-        for name, tip in tips.items():
-            end = f"{self.prefix}-ink"
-            parts.append(_line(o[0], o[1], tip[0], tip[1], width=SW_AXIS, end=end))
-            if name == "x":
-                parts.append(_text(tip[0] + 8, tip[1] + 5, "x", size=15))
-            elif name == "y":
-                parts.append(_text(tip[0] + 10, tip[1] + 14, "y", size=15))
-            else:
-                if self.z_label == "z":
-                    parts.append(_text(tip[0] - 16, tip[1] - 4, "z", size=15))
-                else:
-                    parts.append(_text(tip[0] + 8, tip[1] - 4, self.z_label, size=15))
-                    pts.append((tip[0] + 8 + len(self.z_label) * 9, tip[1] - 20))
-            pts.append(tip)
-        return parts, pts
-
-
-@dataclass
-class Brace:
-    """Hard-edge brace attached to a world-space segment."""
-
-    a: tuple
-    b: tuple
-    label: str
-    color: str = INK2
-    offset: float = 30
-    size: int = 14
-    nudge: tuple[float, float] = (0.0, 0.0)
-    math: bool | None = None
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        a, b = cam.project(self.a), cam.project(self.b)
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        length = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / length, dx / length
-        off = self.offset
-        if off < 0:
-            nx, ny = -nx, -ny
-            off = abs(off)
-        tick, nub = 9.0, 7.0
-        a2 = (a[0] + nx * off, a[1] + ny * off)
-        b2 = (b[0] + nx * off, b[1] + ny * off)
-        a1 = (a[0] + nx * (off - tick), a[1] + ny * (off - tick))
-        b1 = (b[0] + nx * (off - tick), b[1] + ny * (off - tick))
-        mx, my = (a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2
-        nub_pt = (mx + nx * nub, my + ny * nub)
-        words = self.label.split()
-        lines = (
-            [words[0], " ".join(words[1:])]
-            if len(words) >= 3 and any(len(w) > 2 for w in words)
-            else [self.label]
-        )
-        # Just past the nub — stacked lines stay next to the bar, not on it.
-        use_math = self.math if self.math is not None else len(self.label) <= 3
-        gap = 14.0 if len(lines) > 1 else 22.0
-        char_w = 9.0 if use_math else 7.4
-        span = char_w * max(len(line) for line in lines)
-        ly = my + ny * (nub + gap) + self.nudge[1]
-        # Word labels are left-justified. Math stays centered on the nub.
-        if use_math:
-            lx = mx + nx * (nub + gap) + self.nudge[0]
-            anchor = "middle"
-        elif nx < 0:
-            # Label is on the left of the bar: block ends near the nub.
-            lx = nub_pt[0] - 8 - span + self.nudge[0]
-            ly = nub_pt[1] + self.nudge[1]
-            anchor = "start"
-        else:
-            lx = nub_pt[0] + 10 + self.nudge[0]
-            ly = nub_pt[1] + self.nudge[1]
-            anchor = "start"
-        parts = [
-            _line(a1[0], a1[1], a2[0], a2[1], stroke=self.color, width=SW_BRACE),
-            _line(a2[0], a2[1], b2[0], b2[1], stroke=self.color, width=SW_BRACE),
-            _line(b2[0], b2[1], b1[0], b1[1], stroke=self.color, width=SW_BRACE),
-            _line(mx, my, nub_pt[0], nub_pt[1], stroke=self.color, width=SW_BRACE),
-        ]
-        box = [a1, b1, a2, b2, nub_pt]
-        line_h = self.size + 3
-        y0 = ly - (len(lines) - 1) * line_h / 2 + 4
-        for i, line in enumerate(lines):
-            yy = y0 + i * line_h
-            parts.append(
-                _text(
-                    lx,
-                    yy,
-                    line,
-                    size=self.size,
-                    fill=self.color,
-                    anchor=anchor,
-                    italic=use_math,
-                    math=use_math,
-                )
-            )
-            if anchor == "middle":
-                box.extend([(lx - span / 2, yy), (lx + span / 2, yy)])
-            else:
-                box.extend([(lx, yy), (lx + char_w * len(line), yy)])
-        return parts, box
-
-
-def _away(a: tuple, b: tuple, t: float = 0.2) -> tuple:
-    """Point a fraction of the way from a to b — keeps rays off the eye."""
-    return tuple(a[i] + t * (b[i] - a[i]) for i in range(len(a)))
-
-
-def _pin(p: tuple, d: float) -> tuple:
-    """Pinhole hit: ray from the origin through p, onto the plane z = d."""
-    x, y, z = p
-    t = d / z
-    return (x * t, y * t, d)
-
-
-def _tree(
-    top: tuple[float, float],
-    bot: tuple[float, float],
-    *,
-    fill: str,
-    stroke: str,
-    opacity: float = 1.0,
-    halo: bool = False,
-) -> list[str]:
-    """Deciduous tree: visible canopy top is `top`, trunk base is `bot` (SVG)."""
-    cx, ty = top
-    _, by = bot
-    h = max(by - ty, 1.0)
-    r = min(0.28 * h, 0.50 * h)
-    # Main disc top sits on `top`, so the pinhole ray hits the visible edge.
-    discs = (
-        (cx, ty + r, r),
-        (cx - 0.58 * r, ty + 1.32 * r, 0.70 * r),
-        (cx + 0.58 * r, ty + 1.32 * r, 0.70 * r),
-    )
-    tw, trunk_top = 0.08 * h, ty + 1.85 * r
-    if trunk_top > by - 2:
-        trunk_top = (ty + by) * 0.62
-    op = f' fill-opacity="{opacity:.2f}"' if opacity < 1 else ""
-    parts: list[str] = []
-    if halo:
-        hw = 3.2
-        parts.append(
-            f'<rect x="{cx - tw:.1f}" y="{trunk_top:.1f}" width="{2 * tw:.1f}" '
-            f'height="{by - trunk_top:.1f}" fill="none" stroke="{PAPER}" stroke-width="{hw}"/>'
-        )
-        for x, y, rr in discs:
-            parts.append(
-                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rr:.1f}" fill="none" '
-                f'stroke="{PAPER}" stroke-width="{hw}"/>'
-            )
-    parts.append(
-        f'<rect x="{cx - tw:.1f}" y="{trunk_top:.1f}" width="{2 * tw:.1f}" '
-        f'height="{by - trunk_top:.1f}" fill="{stroke}"{op} stroke="{stroke}" stroke-width="1.1"/>'
-    )
-    # Opaque fills so the three discs read as one canopy, not a Venn diagram.
-    for x, y, rr in discs:
-        parts.append(
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rr:.1f}" fill="{fill}"{op} '
-            f'stroke="{stroke}" stroke-width="1.2"/>'
-        )
-    return parts
-
-
-@dataclass
-class Tree:
-    """Tree spanning a world-space top→bottom edge (same path for world and screen)."""
-
-    top: tuple
-    bottom: tuple
-    color: str = CORAL
-    label: str = ""
-    label_color: str = CORAL
-    opacity: float = 1.0
-    halo: bool = False
-    clip: str | None = None
-    ray_style: str | None = None  # "solid" | "dashed" — swatch next to the label
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        pt, pb = cam.project(self.top), cam.project(self.bottom)
-        h = max(pb[1] - pt[1], 1.0)
-        r = 0.28 * h
-        parts = _tree(
-            pt, pb, fill=self.color, stroke=self.color, opacity=self.opacity, halo=self.halo
-        )
-        if self.clip:
-            parts = [f'<g clip-path="url(#{self.clip})">', *parts, "</g>"]
-        pts = [
-            (pt[0] - 1.35 * r, pt[1]),
-            (pt[0] + 1.35 * r, pb[1]),
-            pt,
-            pb,
-        ]
-        if self.label:
-            lx, ly = pt[0] + 1.55 * r, pt[1] + 0.32 * h
-            if self.ray_style:
-                x1, x2, ym = lx, lx + 22, ly - 4
-                dash = "5 3" if self.ray_style == "dashed" else None
-                parts.append(_line(x1, ym, x2, ym, stroke=BLUE, width=1.8, dash=dash))
-                parts.append(_text(x2 + 6, ly, self.label, size=14, fill=self.label_color))
-                pts.append((x2 + 6 + 8 * len(self.label), ly))
-            else:
-                parts.append(_text(lx, ly, self.label, size=14, fill=self.label_color))
-                pts.append((lx + 8 * len(self.label), ly))
-        return parts, pts
-
-
-@dataclass
-class Eye:
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        cx, cy = cam.project((0.0, 0.0, 0.0))
-        r, arm = 18.0, 22.0
-        a0, a1 = math.radians(-45), math.radians(45)
-        ux, uy = cx + arm * math.cos(a1), cy - arm * math.sin(a1)
-        lx, ly = cx + arm * math.cos(a0), cy - arm * math.sin(a0)
-        ax0, ay0 = cx + r * math.cos(a1), cy - r * math.sin(a1)
-        ax1, ay1 = cx + r * math.cos(a0), cy - r * math.sin(a0)
-        parts = [
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="20" fill="{PAPER}" stroke="none"/>',
-            f'<path d="M{cx:.1f},{cy:.1f} L{ax0:.1f},{ay0:.1f} '
-            f'A{r:.1f},{r:.1f} 0 0 1 {ax1:.1f},{ay1:.1f} Z" fill="{PAPER}" stroke="none"/>',
-            f'<path d="M{ux:.1f},{uy:.1f} L{cx:.1f},{cy:.1f} L{lx:.1f},{ly:.1f}" '
-            f'fill="none" stroke="{INK}" stroke-width="1.8" stroke-linejoin="miter"/>',
-            f'<path d="M{ax0:.1f},{ay0:.1f} A{r:.1f},{r:.1f} 0 0 1 {ax1:.1f},{ay1:.1f}" '
-            f'fill="none" stroke="{INK}" stroke-width="1.8"/>',
-        ]
-        return parts, [(cx, cy), (ux, uy), (lx, ly), (cx - 24, cy - 24)]
-
-
-@dataclass
-class Dot:
-    point: tuple
-    color: str = INK
-    r: float = 5.5
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        x, y = cam.project(self.point)
-        return [_circle(x, y, self.r, fill=self.color)], [(x, y)]
-
-
-@dataclass
-class Seg:
-    a: tuple
-    b: tuple
-    color: str = INK
-    width: float = 1.4
-    dash: str | None = None
-    end: str | None = None
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        a, b = cam.project(self.a), cam.project(self.b)
-        return [_line(a[0], a[1], b[0], b[1], stroke=self.color, width=self.width, end=self.end, dash=self.dash)], [
-            a,
-            b,
-        ]
-
-
-@dataclass
-class Screen:
-    d: float
-    hx: float = 1.28
-    hy: float = 0.82
-    clip_id: str | None = None
-
-    def corners(self) -> list:
-        return [
-            (self.hx, -self.hy, self.d),
-            (self.hx, self.hy, self.d),
-            (-self.hx * 0.56, self.hy, self.d),
-            (-self.hx * 0.56, -self.hy, self.d),
-        ]
-
-    def top(self, cam: Camera) -> tuple[float, float]:
-        q = [cam.project(p) for p in self.corners()[:2]]
-        return ((q[0][0] + q[1][0]) / 2, min(q[0][1], q[1][1]))
-
-    def draw(self, cam: Camera) -> tuple[list[str], list]:
-        q = [cam.project(p) for p in self.corners()]
-        d = " ".join(f"{x:.1f},{y:.1f}" for x, y in q)
-        tx, ty = self.top(cam)
-        lab = (tx, ty - 14)
-        parts = []
-        if self.clip_id:
-            parts.append(f'<clipPath id="{self.clip_id}"><polygon points="{d}"/></clipPath>')
-        parts += [
-            f'<polygon points="{d}" fill="{BLUE}" fill-opacity="0.10" '
-            f'stroke="{BLUE}" stroke-width="1.6"/>',
-            _text(lab[0], lab[1], "screen", size=14, fill=BLUE, anchor="middle"),
-        ]
-        return parts, [*q, lab]
-
-
-# ---------------------------------------------------------------------------
-# Scene
-# ---------------------------------------------------------------------------
-
-
-@dataclass
-class Scene:
-    camera: Camera
-    prefix: str = "sc"
-    items: list = field(default_factory=list)
-
-    def add(self, *mobs) -> Scene:
-        self.items.extend(mobs)
-        return self
-
-    def gather(self) -> tuple[list[str], list]:
-        parts: list[str] = []
-        pts: list = []
-        for mob in self.items:
-            p, q = mob.draw(self.camera)
-            parts.extend(p)
-            pts.extend(q)
-        return parts, pts
 
 
 # ---------------------------------------------------------------------------
@@ -730,7 +314,7 @@ def _measure(x0: float, x1: float, y: float, label: str) -> list[str]:
     """A line with a tick at each end and its label in a gap in the middle."""
     middle = (x0 + x1) / 2
     # The gap fits the widest font of the list, 0.61 em for each character.
-    half = len(label) * 13 * 0.61 / 2 + 5
+    half = len(label) * SIZE * 0.61 / 2 + 5
     return [
         *(_path([(x, y - 4), (x, y + 4)], stroke=INK2, width=1) for x in (x0, x1)),
         _path([(x0, y), (middle - half, y)], stroke=INK2, width=1),
