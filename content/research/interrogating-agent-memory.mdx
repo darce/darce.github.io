@@ -39,16 +39,16 @@ The question decides which entries I read. If a failure looks familiar, I go to 
 
 ## Where does trouble repeat?
 
-A review, a check of the work by a person or an AI program, usually tells me how one task went. When I read the reviews of several tasks together, I can see whether one part of the code collects findings again and again. In the drawing, each row is one entry. A session that sees only the first two rows misses the group of failed reviews farther down.
-
 <Diagram
-    src="/images/research/memory-window.svg?v=2"
-    layout="wide"
-    width={380}
-    height={360}
-    alt="A column of records marks failed reviews in coral. One session sees only two rows, while a cluster of failures appears farther down the complete record."
-    caption="These schematic rows show how a small slice of the log can miss a cluster of failures across tasks."
+    src="/images/research/memory-window.svg?v=3"
+    layout="inset"
+    width={312}
+    height={252}
+    alt="Sixteen rows stand for the whole record. A bracket marks the first two rows as the ones that one session sees, and one of them has a red square. Farther down, five neighboring rows have red squares and the label failed reviews."
+    caption="Each row is one entry, and a red square marks a failed review. One session sees only two entries and misses the group of five farther down. The rows are only an example."
 />
+
+A review, a check of the work by a person or an AI program, usually tells me how one task went. When I read the reviews of several tasks together, I can see whether one part of the code collects findings again and again. The drawing shows why the first few entries are not enough for this.
 
 On one small project, about three quarters of the recorded reviews had failed. I stepped back from the individual changes to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. Before I change the design because of them, I need to see that cause in the current code.
 
