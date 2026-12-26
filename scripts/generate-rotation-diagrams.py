@@ -819,39 +819,22 @@ def clockwise() -> str:
 
 
 def apply_rotation() -> str:
-    cam = Camera(200, 312, 1, kind="flat")
-    ang = math.radians(50)
-    before = L_flat().faded()
-    after = L_flat().rotate2(ang)
-    before.opacity = 0.12
-    after.opacity = 0.12
-    r = 56
-    ax0, ay0 = cam.project((r, 0))
-    ax1, ay1 = cam.ox + r * math.cos(ang), cam.oy - r * math.sin(ang)
-    mid = cam.project(rot2((r - 10, 0), ang * 0.42))
-    scene = Scene(cam, "rd")
-    # axes drawn by hand so the 2D frame can extend past the L
-    parts, pts = [], []
-    parts.append(_defs("rd"))
-    parts.append(_line(cam.ox - 160, cam.oy, cam.ox + 220, cam.oy, width=SW_AXIS, end="rd-ink"))
-    parts.append(_line(cam.ox, cam.oy + 20, cam.ox, cam.oy - 250, width=SW_AXIS, end="rd-ink"))
-    for mob in (before, after):
-        p, q = mob.draw(cam)
-        parts.extend(p)
-        pts.extend(q)
-    parts.append(
-        f'<path d="M{ax0:.1f},{ay0:.1f} A{r:.1f},{r:.1f} 0 0 0 {ax1:.1f},{ay1:.1f}" '
-        f'fill="none" stroke="{CORAL}" stroke-width="1.4" marker-end="url(#rd-coral)"/>'
-    )
-    parts.append(_circle(cam.ox, cam.oy, 3.5, fill=INK))
-    parts.append(_text(cam.ox + 228, cam.oy + 5, "x", size=16))
-    parts.append(_text(cam.ox - 18, cam.oy - 256, "y", size=16))
-    tip_b = cam.project(before.points[1])
-    tip_a = cam.project(after.points[1])
-    parts.append(_text(tip_b[0] + 8, tip_b[1] + 20, "before", fill=INK2, size=13))
-    parts.append(_text(tip_a[0] + 10, tip_a[1] - 6, "after", fill=CORAL, size=14))
-    parts.append(_text(mid[0] - 4, mid[1] + 2, "θ", fill=CORAL, size=16, anchor="end"))
-    return _svg(460, 360, "\n".join(parts))
+    ox, oy = 146, 176
+    before = [(0, 0), (86, 0), (86, 38), (38, 38), (38, 142), (0, 142)]
+    after = [rot2(p, math.radians(50)) for p in before]
+    body = [
+        # The axes leave out the two edges of the dashed L, or they would hide the dashes.
+        _path([(28, oy), (ox, oy)], stroke=INK2, width=1),
+        _arrow([(ox + 86, oy), (280, oy)], stroke=INK2, width=1),
+        _path([(ox, 188), (ox, oy)], stroke=INK2, width=1),
+        _arrow([(ox, oy - 142), (ox, 16)], stroke=INK2, width=1),
+        _text(287, oy + 4, "x"),
+        _text(ox - 17, 23, "y"),
+        _before([(ox + x, oy - y) for x, y in before]),
+        _after([(ox + x, oy - y) for x, y in after]),
+        *_turn(ox, oy, 106, 48),
+    ]
+    return _plate(312, 200, body)
 
 
 # ---------------------------------------------------------------------------

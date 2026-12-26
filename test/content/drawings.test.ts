@@ -6,7 +6,7 @@ const DRAWINGS = [
     ...['memory-loop', 'memory-vector', 'memory-layers', 'memory-boundary', 'memory-window'].map(name => `research/${name}`),
     ...['workbay-journey', 'workbay-uxmap'].map(name => `projects/${name}`),
     ...['econ-scale', 'econ-gap', 'econ-design'].map(name => `research/${name}`),
-    ...['ccw', 'cw', 'combine-1', 'combine-2', 'combine-3', 'combine-4'].map(name => `research/rotation-${name}`),
+    ...['ccw', 'cw', 'apply', 'combine-1', 'combine-2', 'combine-3', 'combine-4'].map(name => `research/rotation-${name}`),
 ]
 const MAX_WIDTH = 312
 const MIN_FONT_SIZE = 13

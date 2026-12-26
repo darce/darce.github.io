@@ -139,12 +139,12 @@ A quarter turn around $z$ is a simple example: $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$
 The code does this for every corner, so the whole cube turns around its center. The distance between any two corners stays the same, and therefore the shape does too. The drawing shows this with the letter L, before and after a turn by the angle $\theta$.
 
 <Diagram
-    src="/images/research/rotation-apply.svg?v=7"
+    src="/images/research/rotation-apply.svg?v=8"
     layout="wide"
-    width={460}
-    height={360}
-    alt="A flat x-y plane. A dashed L sits on the x-axis; a coral L is the same figure turned by theta. The turn arc has an arrow."
-    caption="Apply R to every corner. Same L, turned by θ. Ghost is before, coral is after."
+    width={312}
+    height={200}
+    alt="A dashed letter L stands on the x-axis. A red L of the same size leans to the left, turned around the point where the axes meet. An arc named θ leads from the dashed L to the red one."
+    caption="The dashed L shows the position before the turn, and the red L shows the position after it. Every corner turns by the same angle θ, so the shape stays the same."
 />
 
 In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
