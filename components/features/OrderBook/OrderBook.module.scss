@@ -14,51 +14,77 @@
 }
 
 // Depth Chart - Custom visualization (not replaceable with Radix)
+// All rows share one grid, so the prices have the same column in each row.
 .depthChart {
-    display: flex;
-    flex-direction: column;
-    gap: math.div($s-small, 2);
-}
-
-.depthRow {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: $s-small;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    gap: math.div($s-small, 2) $s-small;
     font-variant-numeric: tabular-nums;
 }
 
-.bidBar {
-    height: $s-large;
-    background: linear-gradient(to left, var(--green-a4), var(--green-a2));
-    border-radius: 2px;
+.depthRow {
+    display: contents;
+}
+
+.depthSide {
+    position: relative;
+    // Keep the bar behind the number, but in front of the card.
+    isolation: isolate;
     display: flex;
     align-items: center;
+    min-height: $s-large;
+    padding: 0 $s-small;
+}
+
+.bidSide {
     justify-content: flex-end;
-    padding-right: $s-small;
+}
+
+.bar {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    box-sizing: border-box;
+}
+
+// The solid line at the center keeps a bar of 1px visible.
+.bidBar {
+    right: 0;
+    background: linear-gradient(to left, var(--green-a4), var(--green-a2));
+    border-right: $s-line solid var(--green-9);
 }
 
 .askBar {
-    height: $s-large;
+    left: 0;
     background: linear-gradient(to right, var(--red-a4), var(--red-a2));
-    border-radius: 2px;
-    display: flex;
-    align-items: center;
-    padding-left: $s-small;
+    border-left: $s-line solid var(--red-9);
 }
 
 .priceColumn {
-    text-align: center;
-    font-weight: 500;
-    min-width: 100px;
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: math.div($s-small, 2);
     align-items: center;
-    gap: math.div($s-small, 2);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.bidPrice {
+    grid-column: 1;
+    text-align: right;
+}
+
+.priceDivider {
+    grid-column: 2;
+}
+
+.askPrice {
+    grid-column: 3;
 }
 
 .sizeText {
-    opacity: 0.7;
+    white-space: nowrap;
 }
 
 // Loading & Error states
@@ -78,18 +104,20 @@
     color: var(--red-11);
 }
 
-// Responsive adjustments
+// Two prices next to each other leave no room for the amounts on a phone.
 @media (max-width: $mobileMax) {
-    .depthRow {
-        font-size: 0.75rem;
-    }
-
-    .bidBar,
-    .askBar {
-        height: 20px;
-    }
-
     .priceColumn {
-        min-width: 80px;
+        grid-template-columns: auto;
+        align-content: center;
+    }
+
+    .bidPrice,
+    .askPrice {
+        grid-column: 1;
+        text-align: center;
+    }
+
+    .priceDivider {
+        display: none;
     }
 }
