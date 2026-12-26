@@ -94,16 +94,16 @@ An empty result does not show that nobody had the problem. Perhaps there were no
 
 ## What goes into the packet
 
-Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. In the drawing, the search by ID or phrase is one path to the packet and the search by meaning is the other.
-
 <Diagram
-    src="/images/research/memory-layers.svg?v=2"
-    layout="wide"
-    width={520}
-    height={378}
-    alt="The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows."
-    caption="Either search path can supply a context packet with entries from the same record. The semantic index is optional."
+    src="/images/research/memory-layers.svg?v=3"
+    layout="inset"
+    width={312}
+    height={236}
+    alt="At the top is the record with two red entries. Arrows lead to two boxes side by side: search by ID or phrase, and search by meaning, which has a dashed border. An arrow from each box leads to the context packet with the two red entries."
+    caption="Both searches look through the same record, and both can supply entries, shown in red, for the context packet. The dashed border shows that the search by meaning is optional."
 />
+
+Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. The drawing shows both paths from the record to the packet.
 
 In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. The reasons behind decisions accounted for most of the rest. A search by meaning therefore had mostly findings to choose from. When I make a packet, one open finding that could change the present work goes in before several entries that only sound similar.
 
