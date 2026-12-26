@@ -5,7 +5,7 @@ import path from 'path'
 const DRAWINGS = [
     ...['memory-loop', 'memory-vector', 'memory-layers', 'memory-boundary', 'memory-window'].map(name => `research/${name}`),
     ...['workbay-journey', 'workbay-uxmap'].map(name => `projects/${name}`),
-    ...['econ-scale', 'econ-gap'].map(name => `research/${name}`),
+    ...['econ-scale', 'econ-gap', 'econ-design'].map(name => `research/${name}`),
 ]
 const MAX_WIDTH = 312
 const MIN_FONT_SIZE = 13

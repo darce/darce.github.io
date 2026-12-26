@@ -44,9 +44,9 @@ SIZE = 13
 LEADING = 16
 
 
-def text(x, y, s, *, size=SIZE, fill=INK, anchor="start") -> str:
+def text(x, y, s, *, fill=INK, anchor="start") -> str:
     return (
-        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" '
+        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{SIZE}" '
         f'fill="{fill}" text-anchor="{anchor}">{s}</text>'
     )
 
@@ -81,10 +81,6 @@ def box(x, y, w, h, *, stroke=INK, width=1.5, dash=None, fill="none") -> str:
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
         f'stroke="{stroke}" stroke-width="{width}"{extra}/>'
     )
-
-
-def sq(x, y, side, fill) -> str:
-    return f'<rect x="{x}" y="{y}" width="{side}" height="{side}" fill="{fill}"/>'
 
 
 def econ_scale() -> str:
@@ -137,24 +133,27 @@ def econ_gap() -> str:
 
 
 def econ_design() -> str:
-    stages = [
-        (20, 30, "A/A pairs", ["two cold runs", "estimate variation"], INK),
-        (230, 30, "content probe", ["relevant vs", "unrelated packet"], INK),
-        (230, 218, "paired trial", ["memory vs cold", "randomized order"], CORAL),
-        (20, 218, "readout", ["token effect", "+ blinded quality"], INK),
-    ]
     b = []
-    for i, (x, y, title, sub, stroke) in enumerate(stages):
-        cx = x + 85
-        b.append(box(x, y, 170, 104, stroke=stroke, width=2 if stroke == CORAL else 1.5))
-        b.append(text(cx, y + 30, f"{i + 1}. {title}", size=15, fill=stroke, anchor="middle"))
-        for j, label in enumerate(sub):
-            b.append(text(cx, y + 58 + 22 * j, label, size=14, fill=INK2, anchor="middle"))
-    b.append(line(190, 82, 226, 82, end="des-ink"))
-    b.append(line(315, 134, 315, 214, end="des-ink"))
-    b.append(line(230, 270, 194, 270, end="des-ink"))
-    b.append(text(210, 366, "proposed sequence; no trial result yet", size=14, fill=INK2, anchor="middle"))
-    return svg(420, 390, "des", "".join(b))
+    left, w, h, gap, step = 24, 136, 32, 8, 48
+    steps = [
+        (("cold run", "cold run"), INK),
+        (("relevant packet", "unrelated packet"), INK),
+        (("with packet", "cold run"), CORAL),
+        (("tokens and quality",), INK),
+    ]
+    for i, (words, color) in enumerate(steps):
+        y = 8 + step * i
+        b.append(label(12, y + h / 2, str(i + 1), anchor="middle"))
+        # one box alone is as wide as a pair
+        each = w if len(words) == 2 else 2 * w + gap
+        for j, word in enumerate(words):
+            x = left + (w + gap) * j
+            b.append(box(x, y, each, h, stroke=color))
+            b.append(label(x + each / 2, y + h / 2, word, fill=color, anchor="middle"))
+        if i:
+            # from number to number, 5 away from both
+            b.append(arrow(12, y - step + h / 2 + 10, y + h / 2 - 10, "des"))
+    return svg(312, 8 + step * 3 + h + 8, "des", "".join(b))
 
 
 PLATES = {

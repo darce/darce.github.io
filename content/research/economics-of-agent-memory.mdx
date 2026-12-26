@@ -83,15 +83,15 @@ The packets and the token counts belong to different groups of sessions. The int
 
 ## The planned trial
 
-The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order and uses the word memory for a run with a packet. The last step will be the report on tokens and quality.
+The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order. The last step will be the report on tokens and quality.
 
 <Diagram
-    src="/images/research/econ-design.svg?v=4"
-    layout="wide"
-    width={420}
-    height={390}
-    alt="Four stages: calibrate variation with A/A pairs, compare relevant and unrelated packets, run matched memory-versus-cold pairs, then report token effects alongside blinded quality."
-    caption="The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality."
+    src="/images/research/econ-design.svg?v=5"
+    layout="inset"
+    width={312}
+    height={192}
+    alt="Four numbered steps from top to bottom. Steps 1 to 3 are pairs of boxes: two cold runs, a relevant beside an unrelated packet, and a packet beside a cold run. The third pair is red. Step 4 is one box for tokens and quality."
+    caption="Two boxes side by side are a pair, two runs of the same task. Step 1 measures chance, step 2 tests the content of the packet, and step 3, in red, is the main comparison. The trial has not run yet."
 />
 
 The first step will show how much two runs differ by chance. Both runs of a pair will start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
