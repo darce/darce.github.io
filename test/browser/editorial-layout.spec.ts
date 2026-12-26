@@ -222,6 +222,8 @@ test('PhotoShelter keeps narrative continuity around alternating evidence', asyn
 })
 
 test('table headers keep their words whole on a phone @viewport-matrix', async ({ page }) => {
+    // It opens each article two times, which can take more than 30 seconds.
+    test.setTimeout(90_000)
     let tables = 0
     for (const { section, slug } of articles) {
         for (const width of [360, 390]) {
