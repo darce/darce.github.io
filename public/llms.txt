@@ -1,37 +1,36 @@
 # darce.xyz
-> Portfolio and case studies for Daniel Arcé.
-> Daniel Arcé — Software and interfaces for media, photography, and archives. Production web systems, accessibility, on-device macOS tools, and editorial software.
+> The portfolio of Daniel Arcé: what he built, what he wrote about it, and how to reach him.
+> Daniel Arcé builds websites and desktop software for newsrooms, photographers and archives. Much of his work is about photographs, video and accessibility.
 
 ## Pages
-- https://darce.xyz/ — Home
-- https://darce.xyz/work/ — Index of project case studies
-- https://darce.xyz/about/ — Background, practice, and contact
-- https://darce.xyz/research/ — Index of technical writing and experiments
-
-- https://darce.xyz/llms-full.txt — Full plain-text copy of About, Projects, and Research
+- [Home](https://darce.xyz/): What Daniel Arcé builds and for whom, with selected projects
+- [Work](https://darce.xyz/work/): All projects: websites and products made with teams, his own tools, and software for archives and exhibitions
+- [About](https://darce.xyz/about/): What he has done, what he works on now, and how to reach him
+- [Research](https://darce.xyz/research/): Essays and studies from his own daily work
+- [Full text](https://darce.xyz/llms-full.txt): The full text of the About page, the projects and the research, in one plain-text file
 
 ## Projects
-- https://darce.xyz/projects/visual-search-workbench/ — Designed and built a SwiftUI app for searching photo folders and following visual neighbours, with linked UMAP, Places, and Timeline views and local Core ML processing.
-- https://darce.xyz/projects/altcontext/ — Developing a React interface, WordPress integration, and Python services that combine photographs, confirmed identities, and page context for editor-reviewed image descriptions.
-- https://darce.xyz/projects/photoshelter/ — Led production accessibility work at PhotoShelter, built keyboard behaviour across Web Components and Shadow DOM, maintained Mocha tests, and developed React workflow prototypes with the Chief Architect and UX team.
-- https://darce.xyz/projects/msnbc/ — Proposed and prototyped browsing around continuous video playback, then helped deliver the responsive AngularJS interface and CMS components with MSNBC’s internal team and external vendors.
-- https://darce.xyz/projects/workbay/ — Built WorkBay to preserve task decisions, review findings, and test evidence across AI coding sessions, with SQLite records, MCP retrieval, and checks on the normal Git development path.
-- https://darce.xyz/projects/apple/ — Implemented responsive iPhone X launch pages from supplied designs, developed a CSS-animated email campaign, and automated campaign build, preview, and deployment steps.
-- https://darce.xyz/projects/texting-syria/ — Built the PHP and Twilio application for Liam Maloney’s Texting Syria installation, delivering previously recorded messages to exhibition visitors’ phones.
-- https://darce.xyz/projects/barbarabeirne/ — Recovered the images embedded in Barbara Beirne’s defunct Flash site, then rebuilt its web presentation with Web Components, keyboard navigation, and a full-screen carousel.
-- https://darce.xyz/projects/bauhausdances/ — Designed a film-derived visual treatment and built a custom WordPress theme for Debra McCall’s Bauhaus Dances, with self-hosted video and caching.
+- [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/): Visual Search Workbench is a Mac app that searches the photographs in your own folders, by words or by an example photograph. A map places photographs that look alike near each other.
+- [AltContext](https://darce.xyz/projects/altcontext/): AltContext is a WordPress tool that drafts image descriptions for blind readers. It combines the photograph, the publisher’s list of people and the page, and an editor checks each draft.
+- [PhotoShelter: Production Accessibility & Workflow Prototypes](https://darce.xyz/projects/photoshelter/): PhotoShelter stores large photograph collections for organizations. I led its accessibility audit, rebuilt keyboard navigation in its menus, and built workflow prototypes in React.
+- [MSNBC Video: Browsing Around Continuous Playback](https://darce.xyz/projects/msnbc/): I proposed and prototyped panels that let MSNBC viewers browse while a video kept playing. I then helped deliver the AngularJS interface with the internal team and external vendors.
+- [WorkBay](https://darce.xyz/projects/workbay/): WorkBay stores the decisions, review findings and test results of a software project. The next conversation with an AI coding assistant can then start from them.
+- [Apple: iPhone X Launch & Marketing Tooling](https://darce.xyz/projects/apple/): I turned Apple’s iPhone X launch designs into web pages that adapt to the screen. I also developed an email campaign animated with CSS and automated the steps that prepare a campaign.
+- [Texting Syria: An Exhibition Across Photographs and Phones](https://darce.xyz/projects/texting-syria/): Liam Maloney’s installation pairs photographs of Syrian refugees in Lebanon with text messages. I wrote the PHP and Twilio software that sent those messages to visitors’ phones.
+- [barbarabeirne.com: Archive Recovery & Web Components Rebuild](https://darce.xyz/projects/barbarabeirne/): Barbara Beirne’s photographs were locked in a Flash website that had stopped working. I recovered them from the one file that survived and rebuilt the site, later with Web Components.
+- [bauhausdances.org: Visual Identity & Custom WordPress Theme](https://darce.xyz/projects/bauhausdances/): The Bauhaus Dances are stage works from the 1920s that Debra McCall reconstructed in 1982. I designed and built the WordPress site that shows the films of her reconstruction.
 
 ## Research
-- https://darce.xyz/research/visual-search-workbench-process/ — Follow a visual lead through a photo archive by turning a promising image into the next query.
-- https://darce.xyz/research/visual-search-workbench-screen-reference/ — Start with words or an image, then explore selected photographs by similarity, place, or time.
-- https://darce.xyz/research/agent-memory/ — WorkBay keeps the reasons behind a project’s decisions in a local record that a fresh coding session can read.
-- https://darce.xyz/research/interrogating-agent-memory/ — I use WorkBay’s project record to see what earlier sessions learned before deciding what to change.
-- https://darce.xyz/research/economics-of-agent-memory/ — The sessions that got WorkBay’s notes lacked token totals for the whole task. A trial would count the work on the same task with and without the note.
-- https://darce.xyz/research/heuristics-canon/ — Heuristics Canon gives people and AI reviewers a shared set of rules for design, code and writing critique.
-- https://darce.xyz/research/rotation-matrices/ — Eight HTML squares look like a spinning cube when each one moves to the screen position of a corner.
-- https://darce.xyz/research/order-book/ — An interactive guide to bids, asks, spread, and visible market depth using live Binance WebSocket data
+- [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/): A design study of Visual Search Workbench, a Mac app for your own photographs. It compares two ways to find a photograph that you cannot describe, by search and by map.
+- [Visual Search Workbench: Interaction Reference](https://darce.xyz/research/visual-search-workbench-screen-reference/): How to use Visual Search Workbench, a Mac app that searches your own photographs. One search in five steps, from the first words to a map, places, dates and a cutout.
+- [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/): An AI coding assistant starts each session without the earlier conversations. I built WorkBay to store the decisions of a project with their reasons, so that the next session can look them up.
+- [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/): Five questions that I ask before I change code. The answers come from WorkBay, my tool that stores what earlier sessions with an AI coding assistant decided, tested, fixed and gave up.
+- [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/): It is not known yet whether a note from an earlier session saves an AI coding assistant work. An audit of three databases could not show it, and the trial that could has not been run.
+- [Against Vague Critique](https://darce.xyz/research/heuristics-canon/): Heuristics Canon is a public collection of rules that I maintain for the review of design, code and writing. A rule helps a reviewer to say what is wrong, where, and why.
+- [3D Without Canvas or WebGL](https://darce.xyz/research/rotation-matrices/): Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
+- [Live Order Book: Real-Time Market Visualization](https://darce.xyz/research/order-book/): An order book lists the waiting offers to buy and sell at an exchange. This page shows a live one from Binance and explains its numbers to readers who have never traded.
 
 ## Contact
-- Email: daniel.arce@gmail.com
-- GitHub: https://github.com/darce
-- LinkedIn: https://www.linkedin.com/in/danarce/
+- [Email](mailto:daniel.arce@gmail.com)
+- [GitHub](https://github.com/darce)
+- [LinkedIn](https://www.linkedin.com/in/danarce/)
