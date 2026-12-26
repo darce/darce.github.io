@@ -144,24 +144,34 @@ test('PhotoShelter keeps narrative continuity around alternating evidence', asyn
         await expect(figure).toHaveCSS('float', wraps ? (index % 2 === 0 ? 'right' : 'left') : 'none')
     }
 
+    // Both clips show the menu, so they follow each other on a phone too.
+    const keyboardClip = figures.nth(1)
+    const mouseClip = figures.nth(2)
+    expect(await keyboardClip.evaluate((element, next) => element.nextElementSibling === next, await mouseClip.elementHandle())).toBe(true)
+
+    const mouseBox = (await mouseClip.boundingBox())!
+    const nextSection = (await article.getByRole('heading', { name: 'Conventions and tests for later changes' }).boundingBox())!
+    expect(nextSection.y, 'the next section begins below the clips').toBeGreaterThanOrEqual(mouseBox.y + mouseBox.height)
+
     if (wraps) {
-        // A second paragraph must continue beside the first clip, rather than
+        // A second paragraph must continue beside each clip, rather than
         // waiting for an image-and-paragraph row to finish.
-        const firstClip = (await figures.nth(1).boundingBox())!
-        const nextParagraph = article.locator('p').filter({ hasText: /^I built a custom keyboard layer/ })
-        const firstLine = await nextParagraph.evaluate(element => {
+        const firstLine = (start: RegExp) => article.locator('p').filter({ hasText: start }).evaluate(element => {
             const range = document.createRange()
             range.selectNodeContents(element)
             const line = range.getClientRects()[0]
-            return { x: line.x, y: line.y }
+            return { x: line.x, y: line.y, right: line.right }
         })
-        expect(firstLine.y).toBeGreaterThan(firstClip.y)
-        expect(firstLine.y).toBeLessThan(firstClip.y + firstClip.height)
-        expect(firstLine.x).toBeGreaterThan(firstClip.x + firstClip.width)
+        const keyboardBox = (await keyboardClip.boundingBox())!
+        const besideKeyboard = await firstLine(/^The focus problem came from the way/)
+        expect(besideKeyboard.y).toBeGreaterThan(keyboardBox.y)
+        expect(besideKeyboard.y).toBeLessThan(keyboardBox.y + keyboardBox.height)
+        expect(besideKeyboard.x).toBeGreaterThan(keyboardBox.x + keyboardBox.width)
 
-        const lastMedia = (await figures.last().locator('img, video').boundingBox())!
-        const nextSection = (await article.getByRole('heading', { name: 'Conventions and tests for later changes' }).boundingBox())!
-        expect(nextSection.y).toBeLessThan(lastMedia.y + lastMedia.height)
+        const besideMouse = await firstLine(/^I built a custom keyboard layer/)
+        expect(besideMouse.y).toBeGreaterThan(mouseBox.y)
+        expect(besideMouse.y).toBeLessThan(mouseBox.y + mouseBox.height)
+        expect(besideMouse.right).toBeLessThan(mouseBox.x)
     }
 })
 

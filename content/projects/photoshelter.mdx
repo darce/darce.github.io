@@ -39,10 +39,6 @@ Some people work with a keyboard in place of a mouse, for example because they c
 
 The audit checked the product against WCAG 2.1, the international guidelines for accessible web pages, and found two kinds of problem. One was about screen readers, software that reads a page aloud to a person who cannot see it. Some controls lacked labels, and some lacked ARIA attributes, which tell a screen reader what a custom control is and what state it is in. The other was about keyboard focus, the marker that shows which control the keyboard acts on, and how it moved through the interface.
 
-Existing contracts with institutions depended on proof that the product met the required accessibility standard. Those contracts were associated with $9.2M in annual recurring revenue, the income that continuing contracts bring in each year. The repairs helped reduce the risk to those contracts.
-
-The focus problem came from the way that the menus were built. They were made of Web Components, which are custom page elements that a browser treats like its built-in ones. They used Polymer, a code library for such elements. Each component kept its inner parts in a Shadow DOM, where the rest of the page cannot reach them.
-
 <Video
   src="photoshelter-keyboard-navigation"
   alt="The library page of PhotoShelter. In the menu at the left, a gray highlight closes the list of one library and opens another. Then it moves down the new list row by row, and the list scrolls with it."
@@ -51,8 +47,6 @@ The focus problem came from the way that the menus were built. They were made of
   height={446}
 />
 
-The Shadow DOM kept the code in order, but it also split one menu into several separate places for the keyboard. Keyboard focus did not pass cleanly from one component to the next, and neither did key presses.
-
 <Video
   src="photoshelter-empty-trash"
   alt="The library page of PhotoShelter. A mouse pointer moves down the menu at the left, from the tab “Library” to “Trash”. The item under it has a gray background."
@@ -60,6 +54,12 @@ The Shadow DOM kept the code in order, but it also split one menu into several s
   width={640}
   height={326}
 />
+
+Existing contracts with institutions depended on proof that the product met the required accessibility standard. Those contracts were associated with $9.2M in annual recurring revenue, the income that continuing contracts bring in each year. The repairs helped reduce the risk to those contracts.
+
+The focus problem came from the way that the menus were built. They were made of Web Components, which are custom page elements that a browser treats like its built-in ones. They used Polymer, a code library for such elements. Each component kept its inner parts in a Shadow DOM, where the rest of the page cannot reach them.
+
+The Shadow DOM kept the code in order, but it also split one menu into several separate places for the keyboard. Keyboard focus did not pass cleanly from one component to the next, and neither did key presses.
 
 I built a custom keyboard layer, code that passed focus and key presses between the components. Menu items stayed reachable as a person moved from one component to the next. People could also change from the mouse to the keyboard and back, because there was no separate keyboard mode to turn on. Changes to single controls would not have solved the problem on their own, so I wrote this behavior across the whole interface.
 
