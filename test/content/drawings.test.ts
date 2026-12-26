@@ -57,6 +57,26 @@ describe.each(DRAWINGS)('%s.svg', name => {
     })
 })
 
+// A <pattern> is no option: some browsers round its tile to whole pixels, and the field then holds more squares.
+it('draws the 300,000 tokens of the task as 40 x 25 = 1,000 squares', () => {
+    const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research/econ-scale.svg'), 'utf8')
+    expect(svg).not.toMatch(/<pattern\b/)
+    const fields = [...svg.matchAll(/<path\b[^>]*stroke-dasharray[^>]*>/g)]
+    expect(fields).toHaveLength(1)
+    const field = fields[0][0]
+    const [dash, gap] = attribute(field, 'stroke-dasharray')!.split(' ').map(Number)
+    expect(attribute(field, 'stroke-width')).toBe(String(dash))
+    expect(attribute(field, 'stroke-linecap')).toBeUndefined()
+
+    const lines = [...attribute(field, 'd')!.matchAll(/M([\d.]+) ([\d.]+)h([\d.]+)/g)].map(line => line.slice(1).map(Number))
+    expect(lines.map(([, y]) => y)).toEqual(lines.map((_, row) => lines[0][1] + row * (dash + gap)))
+    // The last square of a line is whole, and no gap follows it.
+    const squares = lines.map(([, , length]) => (length + gap) / (dash + gap))
+    expect(new Set(squares)).toEqual(new Set([40]))
+    expect(lines).toHaveLength(25)
+    expect(squares.reduce((sum, count) => sum + count, 0)).toBe(1000)
+})
+
 // The rules of the text: x points right, y to the back and z up, and every turn follows the right hand.
 describe('the letter L in the four drawings of two turns', () => {
     type Point = [number, number, number]

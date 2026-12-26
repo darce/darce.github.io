@@ -88,18 +88,21 @@ def econ_scale() -> str:
     # 40 x 25 squares for the 300,000 of the task.
     side, pitch, columns, rows = 5, 7, 40, 25
     left, top = 8, 54
-    w, h = pitch * columns, pitch * rows
+    gap = pitch - side
+    w, h = pitch * columns - gap, pitch * rows - gap
+    field = "".join(
+        f"M{left} {top + side / 2 + pitch * row}h{w}" for row in range(rows)
+    )
     b = [
         f'<rect x="{left}" y="13" width="{side}" height="{side}" fill="{CORAL}"/>',
         label(left + 13, 15.5, "average packet", fill=CORAL),
         label(left, 41, "median task"),
-        f'<pattern id="scale-square" x="{left}" y="{top}" width="{pitch}" '
-        f'height="{pitch}" patternUnits="userSpaceOnUse">'
-        f'<rect width="{side}" height="{side}" fill="{INK}"/></pattern>',
-        f'<rect x="{left}" y="{top}" width="{w}" height="{h}" fill="url(#scale-square)"/>',
+        # A line of dashes for each row. Safari rounds the tile of a <pattern>
+        # to whole pixels, and then the field shows part of a 26th row.
+        f'<path d="{field}" fill="none" stroke="{INK}" '
+        f'stroke-width="{side}" stroke-dasharray="{side} {gap}"/>',
     ]
-    gap = pitch - side
-    return svg(left + w - gap + 8, top + h - gap + 8, "scale", "".join(b))
+    return svg(left + w + 8, top + h + 8, "scale", "".join(b))
 
 
 def econ_gap() -> str:
