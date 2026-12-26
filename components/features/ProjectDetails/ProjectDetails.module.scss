@@ -533,6 +533,8 @@
         }
 
         .diagramPair {
+            margin-bottom: $s-large;
+
             @media (min-width: #{$tabletMax + 1}) {
                 display: grid;
                 grid-template-columns: 1fr 1fr;

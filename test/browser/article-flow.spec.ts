@@ -459,6 +459,19 @@ test('short market payload takes intrinsic width and leaves usable copy beside i
     expect(copy.x + copy.width).toBeLessThan(box.x)
 })
 
+test('a pair of drawings keeps space below it @viewport-matrix', async ({ page }) => {
+    for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto('/research/rotation-matrices/')
+        await page.evaluate(() => document.fonts.ready)
+        const pairs = page.getByRole('article').locator('[data-diagram-pair]')
+        await expect(pairs).toHaveCount(3)
+        const spaces = await pairs.evaluateAll(elements => elements.map(element =>
+            element.nextElementSibling!.getBoundingClientRect().top - element.getBoundingClientRect().bottom))
+        for (const space of spaces) expect.soft(space, `space below a pair at ${width} px`).toBeCloseTo(24, 0)
+    }
+})
+
 test('formula styles are there when an article opens by a link', async ({ page }) => {
     await page.goto('/research/')
     await page.route(url => url.pathname.endsWith('.css'), async route => {
