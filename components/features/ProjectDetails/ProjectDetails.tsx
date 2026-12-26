@@ -10,6 +10,8 @@ import { OrderBookProvider } from '../OrderBook/OrderBookProvider'
 import Cube from '../../common/Cube/Cube'
 
 import 'highlight.js/styles/github.css'
+// A dynamic import would bring these styles after an article that opens by a link.
+import 'katex/dist/katex.min.css'
 
 import cubeStyles from '../../common/Cube/Cube.module.scss'
 import { formatResearchMeta } from '../../../lib/researchEvidenceLabels'
@@ -29,10 +31,6 @@ const BestBid = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod =
 const BestAsk = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.BestAsk), { ssr: false })
 const Spread = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.Spread), { ssr: false })
 const OrderImbalance = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.OrderImbalance), { ssr: false })
-
-// Renders nothing. An article that includes it links the KaTeX style sheet in
-// its static HTML, so the formulas have their form before JavaScript runs.
-const MathStyles = dynamic(() => import('./MathStyles'))
 
 // Wrapped Cube for MDX content with constrained height
 const MDXCube = () => (
@@ -122,11 +120,9 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
 
     const editorialMeta = formatResearchMeta(project.metaData.type, project.metaData.status)
     const { subtitle, details } = project.metaData
-    const hasFormulas = project.mdxSource.compiledSource.includes('"katex"')
 
     return (
         <article className={`${styles.projectDetails} ${className || ''} `}>
-            {hasFormulas && <MathStyles />}
             <h2>{project.metaData.title}</h2>
             {editorialMeta && <p className={styles.editorialMeta}>{editorialMeta}</p>}
             <div className={styles.lede}>

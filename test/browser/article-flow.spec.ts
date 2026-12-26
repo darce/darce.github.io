@@ -456,3 +456,18 @@ test('short market payload takes intrinsic width and leaves usable copy beside i
     expect(copy.y).toBeLessThan(box.y + box.height)
     expect(copy.x + copy.width).toBeLessThan(box.x)
 })
+
+test('formula styles are there when an article opens by a link', async ({ page }) => {
+    await page.goto('/research/')
+    await page.route(url => url.pathname.endsWith('.css'), async route => {
+        await new Promise(resolve => setTimeout(resolve, 1500))
+        await route.continue()
+    })
+    await page.getByRole('link', { name: /3D Without Canvas or WebGL/ }).first().click()
+    // The list has the same title, so the heading must be in the article itself.
+    await page.getByRole('article').filter({ has: page.locator('[data-article-body]') })
+        .getByRole('heading', { name: '3D Without Canvas or WebGL' }).waitFor()
+    const hasFormulaStyles = await page.evaluate(() => [...document.styleSheets].some(sheet =>
+        [...sheet.cssRules].some(rule => rule instanceof CSSStyleRule && /\.katex(?![\w-])/.test(rule.selectorText))))
+    expect(hasFormulaStyles).toBe(true)
+})
