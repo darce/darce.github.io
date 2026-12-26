@@ -37,7 +37,7 @@ I am building AltContext so that the image descriptions on WordPress sites can g
 
 The photograph shows what is visible, such as a microphone or clothing. An image model, a program that writes text about images, can describe such details. It does not have to know who the person is.
 
-The roster supplies the names. The faces are sorted into groups, each meant to show one person. In WordPress, an editor says who that person is and corrects groups that are wrong. The photographs of that person then serve as the reference, so the software can compare a new face with them and suggest a name. The publisher, the organization that runs the site, decides with a setting whether a name may appear in the draft at all.
+The roster supplies the names. The software sorts the faces into groups, and each group should show one person. In WordPress, an editor says who that person is and corrects groups that are wrong. The photographs of that person then serve as the reference, so the software can compare a new face with them and suggest a name. The publisher, the organization that runs the site, decides with a setting whether a name may appear in the draft at all.
 
 The page tells why the photograph is there. Its caption or a nearby paragraph can show which details matter to the publisher. A report about an event may need the name of the performer, while an article about a garment may need more about the clothing. The [image guidance](https://www.w3.org/WAI/tutorials/images/) of the W3C, the organization that publishes the standards of the web, says that purpose and context shape an image’s alt text.
 
@@ -57,7 +57,7 @@ Each photograph in the guide comes with two suggested names. For each one, you d
 
 ### My part in the project
 
-I design the interface and write the code behind it. The screens where the editor works use React and TypeScript, two common tools for interfaces in a browser. For the plug-in, the part that runs inside WordPress, I use PHP, the language of WordPress itself. The services that compare faces and write drafts are programs on a server, written in Python with FastAPI. I work on all of these parts, so I can follow an editor’s action from the screen to the stored record that it changes.
+I design the interface and write the code behind it. The screens where the editor works use React and TypeScript, two common tools for interfaces in a browser. For the plug-in, the part that runs inside WordPress, I use PHP, the language of WordPress itself. The services that compare faces and write drafts are programs on a server, written in Python with FastAPI, a framework for web services. I work on all of these parts, so I can follow an editor’s action from the screen to the stored record that it changes.
 
 For each change, a task brief says what must be done and acceptance tests show whether it is done. Code review is part of the delivery process. I also review the interface itself with a UX map (UX is short for user experience), a method from [WorkBay](/projects/workbay/#review-the-interface-as-well-as-the-code), another of my projects. The map lists the screens and the steps between them, as they are or as I plan them. People and AI programs can review it, and their findings can be checked on the real screens after the change.
 

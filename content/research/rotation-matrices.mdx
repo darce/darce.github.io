@@ -247,7 +247,7 @@ The scale sets the size of the cube on the page. The projection turns each posit
 
 ## From space to the screen
 
-Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube, and mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
+Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
 
 In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing below, the arrow marked $z$ starts at the eye and shows this depth.
 
@@ -264,7 +264,7 @@ $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
     caption="Height on screen is a shrink of height in space. Same colors as the braces."
 />
 
-The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the long brace in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the drawing looks smaller than the near tree, although both have the same size.
+The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the long brace in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the next drawing looks smaller than the near tree, although both have the same size.
 
 <Diagram
     src="/images/research/rotation-f-projection.svg?v=17"

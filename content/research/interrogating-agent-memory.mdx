@@ -68,7 +68,7 @@ For example, a report says, “After I close the dialog, Tab starts at the top o
 
 ## Why was this approach chosen?
 
-The code shows what was chosen. The entry for the decision shows why, and so it also shows what would have to change before another approach makes sense.
+The code shows what someone chose. The entry for the decision shows why, and so it also shows what would have to change before another approach makes sense.
 
 One example is a website whose pages were built as files in advance. The decision could give the reason: the web host, the service that delivers the site to its visitors, could only serve files at that time. If the host can now build a page on request, I have a specific reason to decide again.
 
@@ -78,7 +78,7 @@ One example is a website whose pages were built as files in advance. The decisio
 
 ## What supports the completion claim?
 
-By the time I read “the tests passed,” the code may already have changed, and the sentence is true for one version only. WorkBay therefore stores the test command and its result together with the task and the commit, which is one saved version of the code. The verdict of the review is stored there too. I look up which version each check covered. If the passed test belongs to an older version, I run the command again on the version that I want to release.
+By the time I read “the tests passed,” the code may already have changed, and the sentence is true for one version only. WorkBay therefore stores the test command and its result together with the task and the commit, which is one saved version of the code. WorkBay stores the verdict of the review there too. I look up which version each check covered. If the passed test belongs to an older version, I run the command again on the version that I want to release.
 
 A second model can also check the work. A model is the AI program that an assistant runs on. I give it the changed code and the exact test records, so it can judge the work without the earlier conversation. If it needs the reasons, a search by meaning can lead it to the earlier decision.
 
