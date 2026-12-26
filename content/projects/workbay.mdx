@@ -46,9 +46,12 @@ WorkBay keeps such information in a database, outside any conversation. Everythi
 The diagram follows one task from the plan to the merge, the step that joins new code to the main code. A session can end between two steps. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
 <Diagram
-    src="/images/projects/workbay-journey.svg"
-    alt="Plan, task, work, review, gate, and merge share one durable record. Sessions can end between stages; review findings persist into the gate."
-    caption="The task record carries decisions, findings, and evidence through the development workflow."
+    src="/images/projects/workbay-journey.svg?v=2"
+    layout="wide"
+    width={312}
+    height={306}
+    alt="Five boxes from top to bottom: plan, work, review, gate, merge. Brackets divide them among three sessions. Beside them stands the record as one tall stack. A red line leads from the review to a finding in the record, and from there back to the gate."
+    caption="One task can run through several sessions, and all of them share one record. A finding from the review, shown in red, comes up again at the gate, the check before the merge."
 />
 
 ### What the record contains

@@ -2,7 +2,10 @@ import fs from 'fs'
 import path from 'path'
 
 // A drawing has its real size on every screen, so it must fit a 360px phone.
-const DRAWINGS = ['memory-loop', 'memory-vector', 'memory-layers', 'memory-boundary', 'memory-window']
+const DRAWINGS = [
+    ...['memory-loop', 'memory-vector', 'memory-layers', 'memory-boundary', 'memory-window'].map(name => `research/${name}`),
+    ...['workbay-journey'].map(name => `projects/${name}`),
+]
 const MAX_WIDTH = 312
 const MIN_FONT_SIZE = 13
 const CHARACTER = 0.61 // em, the widest font of the list
@@ -11,7 +14,7 @@ const MARGIN = 4
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
 
 describe.each(DRAWINGS)('%s.svg', name => {
-    const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research', `${name}.svg`), 'utf8')
+    const svg = fs.readFileSync(path.join(process.cwd(), 'public/images', `${name}.svg`), 'utf8')
     const root = svg.match(/<svg\b[^>]*>/)![0]
     const width = Number(attribute(root, 'width'))
     const height = Number(attribute(root, 'height'))
