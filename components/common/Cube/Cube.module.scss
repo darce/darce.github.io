@@ -5,6 +5,25 @@
     height: 280px;
     width: 100%;
     overflow: visible;
+
+    // In a row of an essay, the box is as high as the text beside it. The cube
+    // finds its center at 50% of this box. A larger zoom keeps that center.
+    @media (min-width: #{$tabletMax + 1}) {
+        @container article-body (min-width: 61rem) {
+            :global([data-essay-row]) & {
+                height: 100%;
+                min-height: 280px;
+
+                > .cube {
+                    zoom: 2.5;
+                    // The corner of a square is at the center of the box. Half
+                    // a square back, the middle of the whole cube is there.
+                    top: calc(#{$s-small} / -2);
+                    left: calc(#{$s-small} / -2);
+                }
+            }
+        }
+    }
 }
 
 .cube {
