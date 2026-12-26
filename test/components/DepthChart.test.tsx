@@ -33,20 +33,20 @@ describe('DepthChart', () => {
     })
 
     it.each([
-        [1234567, '1.235M', '1,234,567.0000'],
-        [12345.6, '12.35K', '12,345.6000'],
-        [999.99, '1K', '999.9900'],
-        [999999, '1M', '999,999.0000'],
-        [2.5, '2.5', '2.5000'],
-        [0.001234, '0.001234', '0.001234'],
-        [0.00001, '0.00001', '0.00001'],
-        [0.00000000123456, '1.235E-9', '0.00000000123456'],
-        [0, '0', '0.0000'],
-    ])('writes %d as %s and keeps the full amount in the title', (size, short, full) => {
+        [1234567, '1.235M'],
+        [12345.6, '12.35K'],
+        [999.99, '1K'],
+        [999999, '1M'],
+        [2.5, '2.5'],
+        [0.001234, '0.001234'],
+        [0.00001, '0.00001'],
+        [0.00000000123456, '1.235E-9'],
+        [0, '0'],
+    ])('writes %d as %s, without a title that only a mouse can open', (size, short) => {
         render(<DepthChart bids={[level(1, size)]} asks={[]} />)
         const amount = rows()[0].firstElementChild!
         expect(amount.textContent).toBe(short)
-        expect(amount.querySelector('[title]')).toHaveAttribute('title', full)
+        expect(amount.querySelector('[title]')).toBeNull()
     })
 
     it('keeps a linear scale and a visible bar next to one huge order', () => {

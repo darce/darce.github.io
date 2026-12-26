@@ -13,6 +13,11 @@
     }
 }
 
+// The green text of Radix is slightly too light on a card in the light theme.
+:global(body[data-theme='light']) :is(.orderBook, .metricCard) [data-accent-color='green'] {
+    --accent-a11: #1f7a52;
+}
+
 // Depth Chart - Custom visualization (not replaceable with Radix)
 // All rows share one grid, so the prices have the same column in each row.
 .depthChart {
