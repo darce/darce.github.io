@@ -485,6 +485,8 @@ async function openEssay(page: Page, width: number, enlarged = false) {
     await page.evaluate(() => document.fonts.ready)
     const body = page.getByRole('article').locator('[data-article-body]')
     await expectImagesReady(body.locator('img'))
+    // The short column of a row moves with the window, so measure from the top.
+    await page.evaluate(() => window.scrollTo(0, 0))
     return body
 }
 
@@ -575,6 +577,58 @@ test('the rows of the rotation essay keep their parts apart and in the page @vie
             expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `page overflow at ${width}px, enlarged=${enlarged}`).toBeLessThanOrEqual(0)
             if (width <= 768) expect.soft(await body.locator('[data-essay-row]').evaluateAll(rows => rows.map(row => getComputedStyle(row).display)), `one column at ${width}px`).not.toContain('grid')
         }
+    }
+})
+
+test('the short column of an essay row stays in view beside the long one @viewport-matrix', async ({ page }) => {
+    const body = await openEssay(page, 1920)
+    // The columns differ by more than 200 px in each of these rows.
+    const rows = [
+        { name: 'a pair of drawings', holds: 'img[src*="rotation-ccw"]', short: '[data-essay-figure]', long: '[data-essay-text]' },
+        { name: 'the drawing of the projection', holds: 'img[src*="rotation-perspective"]', short: '[data-essay-figure]', long: '[data-essay-text]' },
+        { name: 'the group of four drawings', holds: 'img[src*="rotation-combine-1"]', short: '[data-essay-text]', long: '[data-essay-figure]' },
+        { name: 'the text beside a plate', holds: 'h3:text("Around the x-axis")', short: '[data-essay-text]', long: '[data-essay-code]' },
+        { name: 'the plate beside a long text', holds: 'pre:has-text("export const transformPoints")', short: '[data-essay-code]', long: '[data-essay-text]' },
+    ]
+    for (const { name, holds, short, long } of rows) {
+        const row = body.locator('[data-essay-row]:not([data-essay-row="complete"])').filter({ has: page.locator(holds) })
+        await expect(row).toHaveCount(1)
+        const boxes = await row.evaluate(async (element, [short, long]) => {
+            const [shortPart, longPart] = [element.querySelector(short)!, element.querySelector(long)!]
+            // The window shows only the end of the long column, as high as the short one.
+            const space = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 2
+            window.scrollBy({ top: longPart.getBoundingClientRect().bottom - shortPart.getBoundingClientRect().height - space, behavior: 'instant' })
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+            const box = (part: Element) => part.getBoundingClientRect().toJSON() as DOMRect
+            return { row: box(element), short: box(shortPart), long: box(longPart) }
+        }, [short, long])
+        expect.soft(boxes.long.top, `${name}: the start of the long column is out of view`).toBeLessThan(0)
+        expect.soft(boxes.short.top, `${name}: the short column is in view`).toBeGreaterThanOrEqual(0)
+        expect.soft(boxes.short.bottom, `${name}: the short column is in view`).toBeLessThanOrEqual(1000)
+        expect.soft(boxes.short.top, `${name}: the short column is in its row`).toBeGreaterThanOrEqual(boxes.row.top)
+        expect.soft(boxes.short.bottom, `${name}: the short column is in its row`).toBeLessThanOrEqual(boxes.row.bottom + 1)
+    }
+})
+
+test('a column that stays in view fits into a low window @viewport-matrix', async ({ page }) => {
+    for (const width of [1440, 1680, 1920, 2240, 2560]) {
+        const body = await openEssay(page, width)
+        await page.setViewportSize({ width, height: 640 })
+        const { count, high } = await body.evaluate(element => {
+            const parts = [...element.querySelectorAll('[data-essay-row] > *')].filter(part => getComputedStyle(part).position === 'sticky')
+            return {
+                count: parts.length,
+                high: parts.filter(part => {
+                    const height = part.getBoundingClientRect().height
+                    // The longest part of a row has no space to move in.
+                    return height < part.parentElement!.getBoundingClientRect().height - 1 && height + Number.parseFloat(getComputedStyle(part).top) > innerHeight
+                }).map(part => part.textContent!.trim().slice(0, 40)),
+            }
+        })
+        expect.soft(count, `columns that stay in view at ${width} px`).toBeGreaterThan(0)
+        expect.soft(high, `columns higher than the window at ${width} px`).toEqual([])
+        await page.setViewportSize({ width, height: 639 })
+        expect.soft(await body.locator('[data-essay-row] > *').evaluateAll(parts => parts.filter(part => getComputedStyle(part).position === 'sticky').length), `no column stays in a lower window at ${width} px`).toBe(0)
     }
 })
 

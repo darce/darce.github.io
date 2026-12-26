@@ -617,6 +617,17 @@ $essay-pair: 240px;
                     }
                 }
 
+                // The short column of a row stays in view beside the long one.
+                // Two drawings one above the other are too high for that.
+                @media (min-height: 40rem) {
+                    .source [data-essay-row='drawing'] > [data-essay-text],
+                    .source [data-essay-row='drawing'] > [data-essay-figure]:not(:has(.diagramPair)),
+                    .source [data-essay-row='code'] > [data-essay-code] {
+                        position: sticky;
+                        inset-block-start: $s-large;
+                    }
+                }
+
                 // The text stays in view beside the two long plates.
                 .source [data-essay-row='complete'] {
                     > [data-essay-code] {
@@ -689,6 +700,18 @@ $essay-pair: 240px;
                         figcaption {
                             margin-top: 0;
                         }
+                    }
+                }
+
+                // Here a pair stands side by side and fits into the window. The
+                // group is the long column, and its text stays in view.
+                @media (min-height: 40rem) {
+                    .source [data-essay-row='drawing'] > [data-essay-figure]:has(.diagramPair),
+                    .source [data-essay-row='group'] > [data-essay-text],
+                    .source [data-essay-row='code'] > [data-essay-text],
+                    .source [data-essay-row='code'] > [data-essay-figure] {
+                        position: sticky;
+                        inset-block-start: $s-large;
                     }
                 }
 
