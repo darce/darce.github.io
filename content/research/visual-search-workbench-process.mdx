@@ -70,7 +70,9 @@ A ranked list puts the closest matches at the top, so it always needs a query. T
 
 Before the app can draw the map, it has to compare the photographs. For this it uses a model, software that has learned from many images to recognize patterns. The model describes each photograph with a list of numbers, called an embedding, and photographs that look alike get similar lists. You can read such a list as the coordinates of a point. A point on paper needs two coordinates, and these points have many more. To find similar photographs, the app looks for points that lie near each other.
 
-The map has to show all these points on a flat surface. The app uses a layout in the style of UMAP, a published method for this problem. It links each photograph to its nearest neighbors, and closer neighbors count for more. Then it looks for a flat layout that keeps many of those neighbors together. A cartographer who flattens a globe onto paper has the same difficulty: neighbors can stay side by side, but the space between distant places stretches. The authors of UMAP explain the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
+The map has to show all these points on a flat surface. UMAP is a published method for this problem, and its authors explain the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html). The app does not contain the UMAP software. It has a shorter method in the same style. First it finds the 15 nearest neighbors of each photograph and puts all the dots into a simple flat arrangement. Then it moves the dots in small steps. Neighbors pull each other closer, and photographs that the app picks at random push each other a little apart.
+
+The result keeps many neighbors together, but not all of them. A cartographer who flattens a globe onto paper has the same difficulty: neighbors can stay side by side, but the space between distant places stretches.
 
 ### What the distances mean
 
