@@ -290,7 +290,7 @@
                 inline-size: fit-content;
                 max-inline-size: 100%;
 
-                &:has(> table, > pre[data-code-layout='wide'], > figure[data-layout='wide'], > .insetFigure.diagram) {
+                &:has(> table, > pre[data-code-layout='wide'], > figure[data-layout='wide']) {
                     inline-size: 100%;
                 }
 
@@ -460,6 +460,13 @@
                     contain: inline-size;
                 }
             }
+        }
+
+        // A percentage inside min() counts as nothing while the browser
+        // measures a fit-content section. A definite width lets the section
+        // enclose prose and drawing together, as it does for a photograph.
+        .source > section > .insetFigure.diagram {
+            inline-size: var(--figure-native-width, 100%);
         }
 
         .source .diagramPair {

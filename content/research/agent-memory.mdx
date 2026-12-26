@@ -30,18 +30,20 @@ tags:
 
 <section>
 
-When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw. In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
-
-The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing below, the old session is A and the new one is B.
+When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw.
 
 <Diagram
-    src="/images/research/memory-loop.svg?v=2"
-    layout="wide"
-    width={520}
-    height={310}
-    alt="Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet."
-    caption="The next session gets a selection from the project record. The earlier transcript can stay where it is."
+    src="/images/research/memory-loop.svg?v=3"
+    layout="inset"
+    width={312}
+    height={260}
+    alt="Three parts from top to bottom. Session A holds the lines of its conversation and has an arrow to the record. Two of the five entries in the record are red. A red arrow takes them to session B, which holds only these two entries."
+    caption="Session A writes its decisions and findings into the record as entries. Session B does not see the conversation of session A. It first reads the context packet, a short selection of the entries, shown in red."
 />
+
+In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
+
+The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing, the old session is A and the new one is B.
 
 </section>
 
