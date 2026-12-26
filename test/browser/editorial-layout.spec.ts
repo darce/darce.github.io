@@ -201,6 +201,40 @@ test('PhotoShelter keeps narrative continuity around alternating evidence', asyn
     })
 })
 
+test('table headers keep their words whole on a phone @viewport-matrix', async ({ page }) => {
+    let tables = 0
+    for (const { section, slug } of articles) {
+        for (const width of [360, 390]) {
+            await page.setViewportSize({ width, height: 900 })
+            await page.goto(buildItemPath(section, slug))
+            await page.evaluate(() => document.fonts.ready)
+            const found = page.getByRole('article').locator('table')
+            tables += await found.count()
+            const broken = await found.locator('th').evaluateAll(cells => cells.flatMap(cell => {
+                const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT)
+                const words: string[] = []
+                while (walker.nextNode()) {
+                    const text = walker.currentNode
+                    for (const word of text.textContent!.matchAll(/[\p{L}\p{N}]+/gu)) {
+                        const range = document.createRange()
+                        range.setStart(text, word.index)
+                        range.setEnd(text, word.index + word[0].length)
+                        if (new Set([...range.getClientRects()].map(line => Math.round(line.top))).size > 1) words.push(word[0])
+                    }
+                }
+                return words
+            }))
+            expect.soft(broken, `${section}/${slug} at ${width} px: words that break`).toEqual([])
+            expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${section}/${slug} at ${width} px: no page overflow`).toBeLessThanOrEqual(0)
+            for (const table of await found.all()) {
+                const box = (await table.boundingBox())!
+                expect.soft(box.x + box.width, `${section}/${slug} at ${width} px: table in the screen`).toBeLessThanOrEqual(width)
+            }
+        }
+    }
+    expect(tables).toBeGreaterThan(0)
+})
+
 test('shared case studies preserve the full canvas and limit standalone prose', async ({ page }, testInfo) => {
     if (testInfo.project.name === 'desktop') await page.setViewportSize({ width: 1920, height: 1080 })
     for (const route of ['/projects/photoshelter/', '/projects/msnbc/', '/projects/workbay/']) {

@@ -592,6 +592,11 @@
             }
         }
 
+        // A column is at least as wide as the longest word of its header.
+        th {
+            overflow-wrap: normal;
+        }
+
         thead th {
             border-bottom-width: 2px;
             font-weight: 600;
