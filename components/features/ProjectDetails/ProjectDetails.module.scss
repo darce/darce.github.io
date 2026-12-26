@@ -821,15 +821,17 @@ $essay-pair: 240px;
             margin-bottom: $s-large;
 
             @media (min-width: #{$tabletMax + 1}) {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: $s-medium;
-                align-items: start;
-                margin: $s-large 0;
+                @container article-body (min-width: #{$type-inset-min}) {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: $s-medium;
+                    align-items: start;
+                    margin: $s-large 0;
 
-                .diagram,
-                :global(figure.diagram) {
-                    margin: 0;
+                    .diagram,
+                    :global(figure.diagram) {
+                        margin: 0;
+                    }
                 }
             }
         }
@@ -1006,18 +1008,21 @@ $essay-pair: 240px;
     }
 
     // A narrow drawing alone in its row has its caption at its side, at the
-    // lower edge. Together they are as wide as a paragraph.
+    // lower edge. Together they are as wide as a paragraph. With enlarged text
+    // the column has no space for both, and the caption stands below.
     @media (min-width: #{$tabletMax + 1}) {
-        .post .source .narrowDiagram[data-layout='wide']:not(.diagramPair > *) {
-            display: grid;
-            grid-template-columns: var(--figure-native-width) minmax(0, 1fr);
-            column-gap: $s-large;
-            align-items: end;
-            inline-size: 100%;
-            max-inline-size: $type-measure;
+        @container article-body (min-width: #{$type-inset-min}) {
+            .post .source .narrowDiagram[data-layout='wide']:not(.diagramPair > *) {
+                display: grid;
+                grid-template-columns: var(--figure-native-width) minmax(0, 1fr);
+                column-gap: $s-large;
+                align-items: end;
+                inline-size: 100%;
+                max-inline-size: $type-measure;
 
-            figcaption {
-                margin-top: 0;
+                figcaption {
+                    margin-top: 0;
+                }
             }
         }
     }

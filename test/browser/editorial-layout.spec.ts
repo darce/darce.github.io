@@ -43,6 +43,26 @@ test('article captions share the masthead treatment without controls', async ({ 
     }
 })
 
+test('captions keep a readable width beside a drawing and with large text @viewport-matrix', async ({ page }) => {
+    test.setTimeout(120_000)
+    for (const route of ['/projects/workbay/', '/research/economics-of-agent-memory/', '/research/agent-memory/', '/research/interrogating-agent-memory/', '/research/rotation-matrices/']) {
+        for (const enlarged of [false, true]) {
+            await page.goto(route)
+            if (enlarged) await page.addStyleTag({ content: 'html { font-size: 200%; }' })
+            await page.evaluate(() => document.fonts.ready)
+            const captions = page.getByRole('article').locator('figcaption')
+            expect(await captions.count()).toBeGreaterThan(0)
+            for (const width of [1025, 1100, 1280, 1440]) {
+                await page.setViewportSize({ width, height: 1000 })
+                const narrow = await captions.evaluateAll(elements => elements
+                    .map(element => ({ width: Math.round(element.getBoundingClientRect().width), height: Math.round(element.getBoundingClientRect().height), text: element.textContent!.slice(0, 40) }))
+                    .filter(caption => caption.width < 160))
+                expect.soft(narrow, `${route} at ${width} px, enlarged=${enlarged}: narrow captions`).toEqual([])
+            }
+        }
+    }
+})
+
 test('work and research images share continuous inset or wide figure layouts', async ({ page }) => {
     test.setTimeout(90_000)
     for (const { section, slug, file } of articles) {
