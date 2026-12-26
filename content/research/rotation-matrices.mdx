@@ -168,53 +168,44 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
 
 ## The order of the turns
 
-Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it, and then tip it up. If you tip it up first and then turn it, it ends in a different position. The drawings follow both orders. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
+Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it by 90 degrees, and then tip it up by 90 degrees. It ends on its long arm, with the short arm in the air. If you tip it up first and then turn it, it stands upright. The first two drawings show one order, and the next two show the other. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
 
 <DiagramPair>
 <Diagram
-    src="/images/research/rotation-combine-1.svg?v=7"
+    src="/images/research/rotation-combine-1.svg?v=8"
     layout="inset"
-    width={490}
-    height={320}
-    alt="Step 1. An L lies on the xy plane. Axes x, y, and z meet at the origin."
-    caption="1 · Start. The L sits on the xy plane."
+    width={312}
+    height={190}
+    alt="Three axes on a gray floor: x points right, y points to the back, z points up. A dashed L lies on the floor with its long arm along y. A curved arrow named Rz leads to a red L on the floor with its long arm to the left."
+    caption="First order, step 1: the L turns around z by 90 degrees and stays on the floor. The dashed L is its position before the turn, and the red L is its position after it. The thick line is the axis of the turn."
 />
 <Diagram
-    src="/images/research/rotation-combine-2.svg?v=7"
+    src="/images/research/rotation-combine-2.svg?v=8"
     layout="inset"
-    width={490}
-    height={320}
-    alt="Step 2. The L has turned around z. Ghost shows the start pose. The L is still on the floor."
-    caption="2 · Apply Rz. It turns around z and stays on the floor."
+    width={312}
+    height={190}
+    alt="A dashed L lies on the floor with its long arm to the left. A curved arrow named Rx leads up to a red L that stands on its long arm. Its short arm points up."
+    caption="First order, step 2: from there, the L tips up around x by 90 degrees. It ends on its long arm, with the short arm in the air."
 />
 </DiagramPair>
 <DiagramPair>
 <Diagram
-    src="/images/research/rotation-combine-3.svg?v=7"
+    src="/images/research/rotation-combine-3.svg?v=8"
     layout="inset"
-    width={490}
-    height={320}
-    alt="Step 3. The L from step 2 has now tipped around x. Ghost is the after-Rz pose."
-    caption="3 · Then Rx. That pose tips around x."
+    width={312}
+    height={190}
+    alt="A dashed L lies on the floor with its long arm along y. A curved arrow named Rx leads up to a red L that stands upright, like the printed letter."
+    caption="Second order, step 1: the L starts in the same position on the floor, but it tips up around x first."
 />
 <Diagram
-    src="/images/research/rotation-combine-4.svg?v=7"
+    src="/images/research/rotation-combine-4.svg?v=8"
     layout="inset"
-    width={490}
-    height={320}
-    alt="Step 4. Other order: the L first tipped around x, then turned around z. A coral arrow marks the last turn. The pose does not match step 3."
-    caption="4 · Other order: Rx first, then Rz. Same two turns, different pose."
+    width={312}
+    height={190}
+    alt="A dashed L stands upright, like the printed letter. A curved arrow named Rz leads to a red L that is upright too, but its short arm now points to the back."
+    caption="Second order, step 2: from there, the L turns around z by 90 degrees. It ends upright, while the first order ends with the L on its long arm."
 />
 </DiagramPair>
-
-<Diagram
-    src="/images/research/rotation-combine-5.svg?v=7"
-    layout="wide"
-    width={860}
-    height={320}
-    alt="Two coral L poses side by side. Left is Rz then Rx. Right is Rx then Rz. A not-equals sign sits between them."
-    caption="5 · The two finals. Same turns, opposite order — not the same pose."
-/>
 
 The code for the cube turns around $x$ first, then around $y$, and then around $z$. Each turn starts with the coordinates from the turn before it. When you move the mouse or scroll, you change the first two angles. The angle for $z$ stays at zero in this demo.
 

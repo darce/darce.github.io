@@ -1,25 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-41.3 -27.0 464.9 352.9" width="490" height="320" role="img">
-<rect x="-41.3" y="-27.0" width="464.9" height="352.9" fill="#ffffff"/>
-<defs>
-<marker id="s4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171920"/></marker>
-<marker id="s4-coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9253f"/></marker>
-<marker id="s4-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3c00f7"/></marker>
-<marker id="s4-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0c8a3e"/></marker>
-</defs>
-<line x1="90.0" y1="210.0" x2="289.8" y2="210.0" stroke="#171920" stroke-width="1.5" fill="none" marker-end="url(#s4-ink)"/>
-<text x="297.8" y="215.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="15" fill="#171920" text-anchor="start">x</text>
-<line x1="90.0" y1="210.0" x2="199.9" y2="273.9" stroke="#171920" stroke-width="1.5" fill="none" marker-end="url(#s4-ink)"/>
-<text x="209.9" y="279.9" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="15" fill="#171920" text-anchor="start">y</text>
-<line x1="90.0" y1="210.0" x2="90.0" y2="25.0" stroke="#d9253f" stroke-width="1.5" fill="none" marker-end="url(#s4-coral)"/>
-<text x="74.0" y="21.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="15" fill="#d9253f" text-anchor="start">z</text>
-<polygon points="90.0,210.0 289.8,210.0 399.7,273.9 199.9,273.9" fill="#464c5c" fill-opacity="0.07" stroke="#464c5c" stroke-width="0.9"/>
-<text x="82.0" y="-3.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="16" fill="#171920" text-anchor="start">4 · other order</text>
-<path d="M222.5,213.3 L225.3,215.3 L227.8,217.3 L229.9,219.3 L231.7,221.3 L233.1,223.2 L234.2,225.1 L234.9,227.0 L235.2,228.8 L235.2,230.6 L234.8,232.3 L234.1,234.0 L233.0,235.6 L231.5,237.2 L229.7,238.6 L227.6,240.1 L225.1,241.4 L222.2,242.6 L219.0,243.8" fill="none" stroke="#d9253f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="217.2,244.5 230.9,229.8 237.2,246.7" fill="#d9253f"/>
-<text x="305.1" y="243.5" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="16" fill="#d9253f" text-anchor="start">Rz</text>
-<polygon points="100.9,203.2 287.4,203.2 298.4,166.6 159.3,166.6 191.6,59.4 144.3,59.4" fill="#464c5c" fill-opacity="0.1" stroke="#464c5c" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="152.3" y="49.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="12" fill="#464c5c" text-anchor="start">after Rx</text>
-<polygon points="95.7,205.0 267.4,259.1 253.9,218.9 125.8,178.6 86.2,60.4 42.5,46.7" fill="#d9253f" fill-opacity="0.28" stroke="#d9253f" stroke-width="2.3"/>
-<text x="34.5" y="36.7" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#d9253f" text-anchor="end">then Rz</text>
-<text x="82.0" y="301.9" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#464c5c" text-anchor="start">same two turns, reverse order ≠ step 3</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 190" width="312" height="190" role="img">
+<rect x="0" y="0" width="312" height="190" fill="#ffffff"/>
+<polygon points="8.8,172.0 246.0,172.0 304.4,113.6 67.3,113.6" fill="#eef0f3"/>
+<path d="M226.4,172.0 L242.9,172.0" fill="none" stroke="#464c5c" stroke-width="1"/><polygon points="250.9,172.0 242.9,176.0 242.9,168.0" fill="#464c5c"/>
+<path d="M148.0,172.0 L206.1,113.9" fill="none" stroke="#464c5c" stroke-width="1"/><polygon points="211.8,108.2 209.0,116.7 203.3,111.0" fill="#464c5c"/>
+<path d="M148.0,172.0 L148.0,31.0" fill="none" stroke="#171920" stroke-width="2"/><polygon points="148.0,23.0 152.0,31.0 144.0,31.0" fill="#171920"/>
+<text x="257.9" y="176.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">x</text>
+<text x="219.8" y="110.2" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">y</text>
+<text x="131.0" y="30.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">z</text>
+<polygon points="148.0,172.0 226.4,172.0 226.4,136.7 183.3,136.7 183.3,42.6 148.0,42.6" fill="none" stroke="#464c5c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="148.0,172.0 180.9,139.1 180.9,103.8 162.8,121.9 162.8,27.8 148.0,42.6" fill="#d9253f" fill-opacity="0.12" stroke="#d9253f" stroke-width="1.7"/>
+<path d="M261.5,161.2 L261.8,160.3 L262.1,159.4 L262.3,158.6 L262.5,157.7 L262.7,156.8 L262.8,155.9 L262.8,155.1 L262.8,154.2 L262.7,153.4 L262.6,152.5 L262.5,151.7 L262.2,150.9 L262.0,150.0 L261.7,149.2 L261.3,148.4 L260.9,147.7 L260.4,146.9 L259.9,146.1 L259.4,145.4 L258.8,144.6 L258.1,143.9 L257.4,143.2 L256.7,142.5 L255.9,141.8 L255.0,141.1 L254.1,140.5 L253.2,139.8 L252.2,139.2 L251.2,138.6 L250.1,137.9 L249.0,137.4 L247.8,136.8 L246.6,136.2 L245.3,135.7 L244.0,135.1 L242.7,134.6 L241.3,134.1 L239.9,133.7 L238.4,133.2 L236.9,132.8 L235.4,132.3 L233.8,131.9 L232.2,131.5 L230.6,131.1 L228.9,130.8 L227.1,130.4 L225.4,130.1 L223.6,129.8 L221.8,129.5 L219.9,129.3 L218.0,129.0 L216.1,128.8 L214.1,128.6 L212.2,128.4 L210.2,128.2 L208.1,128.1 L207.7,128.1" fill="none" stroke="#171920" stroke-width="1.5"/><polygon points="199.7,127.7 207.9,124.1 207.5,132.0" fill="#171920"/>
+<text x="267.0" y="141.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Rz</text>
 </svg>

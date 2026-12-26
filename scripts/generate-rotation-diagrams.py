@@ -19,6 +19,7 @@ INK2 = "#464c5c"
 CORAL = "#d9253f"
 BLUE = "#3c00f7"
 GREEN = "#0c8a3e"
+FLOOR = "#eef0f3"
 FONT = "ui-monospace, GeistMonoVariableVF, Helvetica, monospace"
 # Equations: serif + italic variables (ISO 80000 / AMS). Words stay roman.
 MATH = "Cambria Math, 'STIX Two Math', 'Times New Roman', Times, serif"
@@ -28,6 +29,8 @@ SW_AXIS = 1.5
 SW_SHAPE = 2.3
 SW_ARC = 2.8
 SW_BRACE = 1.8
+# Length and width of an arrow head in the drawings of turns.
+HEAD = 8
 
 
 # ---------------------------------------------------------------------------
@@ -54,14 +57,13 @@ class Camera:
                 self.ox + 0.88 * self.scale * z + 0.52 * self.scale * y,
                 self.oy - 0.92 * self.scale * x - 0.38 * self.scale * z + 0.30 * self.scale * y,
             )
+        # x points right, y points to the back and z points up, so a positive
+        # turn follows the right-hand rule in the picture too.
         x, y, z = p
         return (
-            self.ox + self.scale * x + 0.55 * self.scale * y,
-            self.oy - self.scale * z + 0.32 * self.scale * y,
+            self.ox + self.scale * (x + 0.42 * y),
+            self.oy - self.scale * (z + 0.42 * y),
         )
-
-    def shifted(self, dx: float) -> Camera:
-        return Camera(self.ox + dx, self.oy, self.scale, self.kind)
 
 
 # ---------------------------------------------------------------------------
@@ -144,6 +146,60 @@ def _eq(x, y, parts, *, size=16, anchor="start") -> str:
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-family="{MATH}" font-size="{size}" '
         f'text-anchor="{anchor}">{"".join(inner)}</text>'
+    )
+
+
+def _plate(w: int, h: int, body: list[str]) -> str:
+    """A drawing at its real size: one unit is one pixel on every screen."""
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
+        f'width="{w}" height="{h}" role="img">\n'
+        f'<rect x="0" y="0" width="{w}" height="{h}" fill="{PAPER}"/>\n'
+        + "\n".join(body)
+        + "\n</svg>\n"
+    )
+
+
+def _polygon(pts: list, *, fill: str = "none", extra: str = "") -> str:
+    d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    return f'<polygon points="{d}" fill="{fill}"{extra}/>'
+
+
+def _before(pts: list) -> str:
+    """Dashes have one meaning: the position before the turn."""
+    return _polygon(pts, extra=f' stroke="{INK2}" stroke-width="1.2" stroke-dasharray="5 4"')
+
+
+def _after(pts: list) -> str:
+    """Red has one meaning: the position after the turn."""
+    return _polygon(
+        pts, fill=CORAL, extra=f' fill-opacity="0.12" stroke="{CORAL}" stroke-width="1.7"'
+    )
+
+
+def _path(pts: list, *, stroke: str = INK, width: float = 1.5) -> str:
+    d = " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    return f'<path d="M{d}" fill="none" stroke="{stroke}" stroke-width="{width}"/>'
+
+
+def _arrow(pts: list, *, stroke: str = INK, width: float = 1.5) -> str:
+    """A line or a curve through pts. The head has one size for every width."""
+    tip = pts[-1]
+    i = len(pts) - 2
+    while i > 0 and math.dist(pts[i], tip) < HEAD:
+        i -= 1
+    # The line ends inside the head, so its square end does not show at the tip.
+    gap = math.dist(pts[i], tip)
+    ux, uy = (tip[0] - pts[i][0]) / gap, (tip[1] - pts[i][1]) / gap
+    base = (tip[0] - HEAD * ux, tip[1] - HEAD * uy)
+    half = HEAD / 2
+    wings = [
+        (base[0] - half * uy, base[1] + half * ux),
+        (base[0] + half * uy, base[1] - half * ux),
+    ]
+    return (
+        _path([*pts[: i + 1], base], stroke=stroke, width=width)
+        + _polygon([tip, *wings], fill=stroke)
     )
 
 
@@ -231,14 +287,15 @@ class Poly:
 
 
 def L_floor() -> Poly:
+    """The letter L on the floor. The long arm follows y, the short arm follows x."""
     return Poly(
         [
-            (0.06, 0.06, 0.0),
-            (1.32, 0.06, 0.0),
-            (1.32, 0.38, 0.0),
-            (0.38, 0.38, 0.0),
-            (0.38, 1.32, 0.0),
-            (0.06, 1.32, 0.0),
+            (0, 0, 0),
+            (0.8, 0, 0),
+            (0.8, 0.36, 0),
+            (0.36, 0.36, 0),
+            (0.36, 1.32, 0),
+            (0, 1.32, 0),
         ]
     )
 
@@ -818,127 +875,87 @@ def apply_rotation() -> str:
 
 
 # ---------------------------------------------------------------------------
-# Combining — same L, successive rotate()
+# Combining: the same L, two quarter turns, both orders
 # ---------------------------------------------------------------------------
 
 
-COMBINE_CAM = Camera(90, 210, 148, kind="zup")
-COMBINE_SIZE = (490.0, 320.0)
+COMBINE_CAM = Camera(148, 172, 98)
+QUARTER = math.pi / 2
 
 
-def _combine_scene(
-    prefix: str,
-    title: str,
-    current: Poly,
-    ghost: Poly | None = None,
+def _free(shape: Poly, name: str) -> tuple:
+    """Where the axis leaves the shape. A thin axis under dashes would hide them."""
+    i = "xyz".index(name)
+    on_axis = [p[i] for p in shape.points if all(abs(p[j]) < 1e-9 for j in range(3) if j != i)]
+    return tuple(max(0, *on_axis) if j == i else 0 for j in range(3))
+
+
+def _combine(
+    before: Poly,
+    axis: str,
     *,
-    change: str | None = None,
-    ghost_label: str = "",
-    ghost_at: int = 5,
-    now_label: str = "",
-    now_at: int = 5,
-    note: str = "",
-    camera: Camera | None = None,
-) -> Scene:
-    cam = camera or COMBINE_CAM
-    scene = Scene(cam, prefix)
-    scene.add(Axes(highlight=change, prefix=prefix), Floor(), Title(title))
-    if change == "z":
-        scene.add(Arc("z"), Label((1.08, 0.58, 0.0), "Rz", CORAL, 16, dx=8, dy=6))
-    elif change == "x":
-        scene.add(Arc("x", r=0.62, a0=0.12, a1=1.05), Label((0.68, 0.0, 0.0), "Rx", CORAL, 14, dx=0, dy=-16, anchor="middle"))
-    if ghost is not None:
-        scene.add(ghost)
-        if ghost_label:
-            scene.add(Label(ghost.points[ghost_at], ghost_label, INK2, 12, dx=8, dy=-10))
-    scene.add(current)
-    if now_label:
-        scene.add(Label(current.points[now_at], now_label, CORAL, 13, dx=-8, dy=-10, anchor="end"))
-    if note:
-        scene.add(Note(note))
-    return scene
+    radius: float,
+    a0: float,
+    a1: float,
+    label: tuple[float, float],
+    at: float = 0.0,
+) -> str:
+    """One quarter turn around `axis`. The curved arrow runs from a0 to a1 degrees."""
+    cam = COMBINE_CAM
+    floor = [cam.project(p) for p in ((-1.42, 0, 0), (1, 0, 0), (1, 1.42, 0), (-1.42, 1.42, 0))]
+    body = [_polygon(floor, fill=FLOOR)]
+    tips = {"x": (1.05, 0, 0), "y": (0, 1.55, 0), "z": (0, 0, 1.52)}
+    # The axis of the turn comes last, on top of the thin ones.
+    for name in sorted(tips, key=lambda name: name == axis):
+        if name == axis:
+            body.append(_arrow([cam.project((0, 0, 0)), cam.project(tips[name])], width=2))
+        else:
+            start = cam.project(_free(before, name))
+            body.append(_arrow([start, cam.project(tips[name])], stroke=INK2, width=1))
+    for name, (dx, dy) in {"x": (7, 4), "y": (8, 2), "z": (-17, 7)}.items():
+        x, y = cam.project(tips[name])
+        body.append(_text(x + dx, y + dy, name))
+    after = before.copy().rotate(axis, QUARTER)
+    body.append(_before([cam.project(p) for p in before.points]))
+    body.append(_after([cam.project(p) for p in after.points]))
+    turn = []
+    for i in range(61):
+        t = math.radians(a0 + (a1 - a0) * i / 60)
+        c, s = radius * math.cos(t), radius * math.sin(t)
+        turn.append(cam.project((c, s, 0) if axis == "z" else (at, c, s)))
+    # On the floor the arrow can pass behind the z-axis. A small gap shows that.
+    right = [p for p in turn if p[0] > cam.ox + 4]
+    left = [p for p in turn if p[0] < cam.ox - 4]
+    if right and left:
+        body.append(_path(right))
+        turn = left
+    body.append(_arrow(turn))
+    body.append(_text(label[0], label[1], f"R{axis}"))
+    return _plate(312, 190, body)
 
 
 def combine_steps() -> list[tuple[str, str]]:
-    ang = math.radians(65)
     start = L_floor()
-    after_z = start.copy().rotate("z", ang)
-    after_zx = after_z.copy().rotate("x", ang)
-    after_x = start.copy().rotate("x", ang)
-    after_xz = after_x.copy().rotate("z", ang)
-
-    beats = [
-        ("rotation-combine-1.svg", _combine_scene("s1", "1 · start", start.copy(), note="on the xy floor")),
+    turned = start.copy().rotate("z", QUARTER)
+    tipped = start.copy().rotate("x", QUARTER)
+    return [
+        (
+            "rotation-combine-1.svg",
+            _combine(start, "z", radius=1.36, a0=93, a1=161, label=(61, 127)),
+        ),
         (
             "rotation-combine-2.svg",
-            _combine_scene(
-                "s2",
-                "2 · apply Rz",
-                after_z,
-                start.copy().faded(),
-                change="z",
-                now_label="after Rz",
-                note="changing: turn around z — still flat",
-            ),
+            _combine(turned, "x", radius=0.86, a0=4, a1=84, label=(183, 85)),
         ),
         (
             "rotation-combine-3.svg",
-            _combine_scene(
-                "s3",
-                "3 · then Rx",
-                after_zx,
-                after_z.copy().faded(),
-                change="x",
-                ghost_label="after Rz",
-                now_label="tipped",
-                now_at=2,
-                note="changing: that pose tips around x",
-            ),
+            _combine(start, "x", radius=1.32, a0=0, a1=90, at=0.44, label=(241, 45)),
         ),
         (
             "rotation-combine-4.svg",
-            _combine_scene(
-                "s4",
-                "4 · other order",
-                after_xz,
-                after_x.copy().faded(),
-                change="z",
-                ghost_label="after Rx",
-                now_label="then Rz",
-                note="same two turns, reverse order ≠ step 3",
-            ),
+            _combine(tipped, "z", radius=1.08, a0=14, a1=86, label=(267, 141)),
         ),
     ]
-    gathered = [(name, scene.gather()) for name, scene in beats]
-    # Same output box; each beat is framed on its own subject (Manim still).
-    out_w, out_h = COMBINE_SIZE
-    written = []
-    for name, (parts, pts) in gathered:
-        x0, y0, vw, vh = _crop(pts, pad=24)
-        written.append(
-            (name, _svg(vw, vh, "\n".join(parts), x=x0, y=y0, width=out_w, height=out_h))
-        )
-    return written
-
-
-def combine_compare() -> str:
-    ang = math.radians(65)
-    start = L_floor()
-    left = start.copy().rotate("z", ang).rotate("x", ang)
-    right = start.copy().rotate("x", ang).rotate("z", ang)
-    gap = 340
-    a = _combine_scene("c5a", "Rz then Rx", left)
-    b = _combine_scene("c5b", "Rx then Rz", right, camera=COMBINE_CAM.shifted(gap))
-    pa, qa = a.gather()
-    pb, qb = b.gather()
-    left_x = COMBINE_CAM.project((1.35, 0, 0))
-    right_o = COMBINE_CAM.shifted(gap).project((0, 0, 0))
-    left_o = COMBINE_CAM.project((0, 0, 0))
-    neq = ((left_x[0] + right_o[0]) / 2, left_o[1] - 18)
-    parts = pa + pb + [_text(neq[0], neq[1], "≠", size=28, fill=CORAL, anchor="middle")]
-    pts = [*qa, *qb, neq, (neq[0] - 16, neq[1] - 16), (neq[0] + 16, neq[1] + 16)]
-    x0, y0, vw, vh = _crop(pts, pad=40)
-    return _svg(vw, vh, "\n".join(parts), x=x0, y=y0, width=860, height=COMBINE_SIZE[1])
 
 
 # ---------------------------------------------------------------------------
@@ -1100,7 +1117,6 @@ def main() -> None:
         _write("rotation-f-projection.svg", f_projection()),
     ]
     written += [_write(name, content) for name, content in combine_steps()]
-    written.append(_write("rotation-combine-5.svg", combine_compare()))
     stale = OUT / "rotation-combine.svg"
     if stale.exists():
         stale.unlink()

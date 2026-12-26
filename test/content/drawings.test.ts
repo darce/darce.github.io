@@ -6,6 +6,7 @@ const DRAWINGS = [
     ...['memory-loop', 'memory-vector', 'memory-layers', 'memory-boundary', 'memory-window'].map(name => `research/${name}`),
     ...['workbay-journey', 'workbay-uxmap'].map(name => `projects/${name}`),
     ...['econ-scale', 'econ-gap', 'econ-design'].map(name => `research/${name}`),
+    ...['combine-1', 'combine-2', 'combine-3', 'combine-4'].map(name => `research/rotation-${name}`),
 ]
 const MAX_WIDTH = 312
 const MIN_FONT_SIZE = 13
@@ -53,5 +54,37 @@ describe.each(DRAWINGS)('%s.svg', name => {
                 .filter(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
                 .map(b => `"${a.words}" and "${b.words}" overlap`),
         ])).toEqual([])
+    })
+})
+
+// The rules of the text: x points right, y to the back and z up, and every turn follows the right hand.
+describe('the letter L in the four drawings of two turns', () => {
+    type Point = [number, number, number]
+    const aroundZ = ([x, y, z]: Point): Point => [-y, x, z]
+    const aroundX = ([x, y, z]: Point): Point => [x, -z, y]
+    const view = ([x, y, z]: Point) => [148 + 98 * (x + 0.42 * y), 172 - 98 * (z + 0.42 * y)]
+    const start: Point[] = [[0, 0, 0], [0.8, 0, 0], [0.8, 0.36, 0], [0.36, 0.36, 0], [0.36, 1.32, 0], [0, 1.32, 0]]
+    const turned = start.map(aroundZ)
+    const tipped = start.map(aroundX)
+
+    it.each([
+        ['combine-1', start, turned],
+        ['combine-2', turned, turned.map(aroundX)],
+        ['combine-3', start, tipped],
+        ['combine-4', tipped, tipped.map(aroundZ)],
+    ])('%s shows the position before and after the turn', (name, before, after) => {
+        const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research', `rotation-${name}.svg`), 'utf8')
+        const polygons = svg.match(/<polygon\b[^>]*>/g)!
+        const shapes = [
+            [before, polygons.filter(tag => attribute(tag, 'stroke-dasharray'))],
+            [after, polygons.filter(tag => attribute(tag, 'stroke') === '#d9253f')],
+        ] as const
+        for (const [corners, tags] of shapes) {
+            expect(tags).toHaveLength(1)
+            const points = attribute(tags[0], 'points')!.split(' ').map(point => point.split(',').map(Number))
+            expect(points).toHaveLength(corners.length)
+            const distances = corners.map(view).flatMap(([x, y], index) => [Math.abs(points[index][0] - x), Math.abs(points[index][1] - y)])
+            expect(Math.max(...distances)).toBeLessThanOrEqual(0.06)
+        }
     })
 })
