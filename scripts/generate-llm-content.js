@@ -16,12 +16,13 @@ const CONTACT = {
 const CONTENT_DIR = path.join(__dirname, '..', 'content')
 const PUBLIC_DIR = path.join(__dirname, '..', 'public')
 
+// The title is the word that the navigation of the site uses (lib/routes.ts).
 const STATIC_PAGES = [
-    { loc: '/', priority: '1.0', label: 'What Daniel Arcé builds and for whom, with selected projects' },
-    { loc: '/work/', priority: '0.9', label: 'All projects: websites and products made with teams, his own tools, and software for archives and exhibitions' },
-    { loc: '/about/', priority: '0.8', label: 'What he has done, what he works on now, and how to reach him' },
-    { loc: '/research/', priority: '0.7', label: 'Essays and studies from his own daily work' },
-    { loc: '/privacy/', priority: '0.3', label: 'Privacy policy' },
+    { loc: '/', title: 'Home', priority: '1.0', label: 'What Daniel Arcé builds and for whom, with selected projects' },
+    { loc: '/work/', title: 'Work', priority: '0.9', label: 'All projects: websites and products made with teams, his own tools, and software for archives and exhibitions' },
+    { loc: '/about/', title: 'About', priority: '0.8', label: 'What he has done, what he works on now, and how to reach him' },
+    { loc: '/research/', title: 'Research', priority: '0.7', label: 'Essays and studies from his own daily work' },
+    { loc: '/privacy/', title: 'Privacy', priority: '0.3', label: 'Privacy policy' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -48,6 +49,12 @@ function readSection(subDir) {
 // Generate llms.txt
 // ---------------------------------------------------------------------------
 
+/** One list entry in the format of llmstxt.org: a link with a name, then optional notes. */
+function llmsEntry(title, url, notes) {
+    const name = title.replace(/[[\]]/g, '\\$&')
+    return `- [${name}](${url})${notes ? `: ${notes}` : ''}`
+}
+
 function generateLlmsTxt(projects, research) {
     const lines = [
         `# ${SITE_URL.replace('https://', '')}`,
@@ -57,24 +64,19 @@ function generateLlmsTxt(projects, research) {
         '## Pages',
         ...STATIC_PAGES
             .filter(p => p.loc !== '/privacy/')
-            .map(p => `- ${SITE_URL}${p.loc} — ${p.label}`),
-        '',
-        `- ${SITE_URL}/llms-full.txt — The full text of the About page, the projects and the research, in one plain-text file`,
+            .map(p => llmsEntry(p.title, `${SITE_URL}${p.loc}`, p.label)),
+        llmsEntry('Full text', `${SITE_URL}/llms-full.txt`, 'The full text of the About page, the projects and the research, in one plain-text file'),
         '',
         '## Projects',
-        ...projects.map(p =>
-            `- ${SITE_URL}/projects/${p.slug}/ — ${p.data.description || p.data.title}`
-        ),
+        ...projects.map(p => llmsEntry(p.data.title, `${SITE_URL}/projects/${p.slug}/`, p.data.description)),
         '',
         '## Research',
-        ...research.map(r =>
-            `- ${SITE_URL}/research/${r.slug}/ — ${r.data.description || r.data.title}`
-        ),
+        ...research.map(r => llmsEntry(r.data.title, `${SITE_URL}/research/${r.slug}/`, r.data.description)),
         '',
         '## Contact',
-        `- Email: ${CONTACT.email}`,
-        `- GitHub: ${CONTACT.github}`,
-        `- LinkedIn: ${CONTACT.linkedin}`,
+        llmsEntry('Email', `mailto:${CONTACT.email}`),
+        llmsEntry('GitHub', CONTACT.github),
+        llmsEntry('LinkedIn', CONTACT.linkedin),
         '',
     ]
     return lines.join('\n')
