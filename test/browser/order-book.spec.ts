@@ -18,7 +18,7 @@ const books: Record<string, Book> = {
     'one huge order': hugeOrderBook(1.234567),
     'long small amounts': hugeOrderBook(0.001234),
     'fewer asks than bids': hugeOrderBook(1.234567, 4),
-    'many decimals': hugeOrderBook(1.23456789),
+    'many digits': hugeOrderBook(12345.12345678),
 }
 
 /** The page talks to this fixed book. Without connectToServer, nothing reaches Binance. */
@@ -147,6 +147,12 @@ for (const width of [320, 390, 1440]) {
                 await expect.soft(table.getByRole('row')).toHaveCount(SHOWN_LEVELS + 1)
                 expect.soft(await table.evaluate(element => element.scrollWidth - element.closest('.rt-TableRoot')!.clientWidth), 'the table fits in its card').toBeLessThanOrEqual(0)
             }
+            const splitPrices = await tables.getByText(/^\$[\d.,]+$/).evaluateAll(prices => prices.filter(price => {
+                const range = document.createRange()
+                range.selectNodeContents(price)
+                return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size > 1
+            }).length)
+            expect.soft(splitPrices, 'prices of the table on more than one line').toBe(0)
             const bestBids = page.getByText('Best Bid', { exact: true }).locator('..')
             await expect(bestBids, 'one card in the display and one in the text').toHaveCount(2)
             const contrasts = {

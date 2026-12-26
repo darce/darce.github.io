@@ -92,6 +92,11 @@
     white-space: nowrap;
 }
 
+// A long amount takes its space from the price, which must stay on one line.
+.tablePrice {
+    white-space: nowrap;
+}
+
 // Loading & Error states
 .loading {
     display: flex;
