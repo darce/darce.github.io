@@ -38,7 +38,7 @@ When a capable colleague takes over a project, they may see an obvious fix that 
     width={312}
     height={260}
     alt="Three parts from top to bottom. Session A holds the lines of its conversation and has an arrow to the record. Two of the five entries in the record are red. A red arrow takes them to session B, which holds only these two entries."
-    caption="Session A writes its decisions and findings into the record as entries. Session B does not see the conversation of session A. It first reads the context packet, a short selection of the entries, shown in red."
+    caption="Session A writes its decisions and findings, the problems that reviewers reported, into the record as entries. Session B does not see the conversation of session A. It first reads the context packet, a short selection of the entries, shown in red."
 />
 
 In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
@@ -71,10 +71,10 @@ For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is
     width={312}
     height={256}
     alt="The question points down through a small model to a row of numbers, and from there to a map. On the map a dashed line joins the red point, the question, to a black point, the old decision. A gray point, an unrelated entry, lies far away."
-    caption="A small model turns the question, shown in red, into numbers, and the numbers give it a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example."
+    caption="The drawing uses another question, about a retry, a second attempt after a failure. A small model turns the question, shown in red, into a list of numbers, called an embedding. The numbers give the question a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example."
 />
 
-The search by meaning can connect the two because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084). The drawing shows the steps for another question, about a retry, which is a second attempt after a failure.
+The search by meaning can connect the question and the old entry because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
 What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
 
@@ -119,7 +119,7 @@ In one snapshot across my repositories, review findings made up roughly four fif
     width={312}
     height={230}
     alt="A frame marks my machine and holds the record. Two red arrows lead from the record out of the frame, one to a shared export and one to a hosted model. A black line toward version control stops just inside the edge of the frame."
-    caption="The record is a file on my machine. The red entries leave the machine in two cases: I share an export, or I send a packet to a model that a company hosts. By default, nothing goes to version control."
+    caption="The record is a file on my machine. Red entries leave the machine in two cases. In one, I share an export, a copy of entries. In the other, I send a packet to a model that a company hosts. By default, nothing goes to version control, the system that stores and shares the versions of the code."
 />
 
 WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet. The drawing shows what stays on my machine and what leaves it.
