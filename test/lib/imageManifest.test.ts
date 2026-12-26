@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { getImageEntry, pickFallbackSrc, toSrcSet } from '../../lib/imageManifest'
 import manifest from '../../lib/generated/image-manifest.json'
 
@@ -46,6 +46,23 @@ describe('responsive image data', () => {
         expect(entry).toBeDefined()
         expect(getImageEntry(`/${src}?preview=1`)).toEqual(entry)
         expect(getImageEntry('a-missing-image.png')).toBeUndefined()
+    })
+    it('returns an entry of a list in the old format as it is', async () => {
+        const entry = {
+            width: 640, height: 480, hash: 'abc',
+            avif: [{ w: 320, src: '/images/_gen/old.abc-320.avif' }],
+            webp: [{ w: 320, src: '/images/_gen/old.abc-320.webp' }],
+            fallback: { type: 'image/png', candidates: [{ w: 320, src: '/images/_gen/old.abc-320.png' }] },
+        }
+        vi.resetModules()
+        vi.doMock('../../lib/generated/image-manifest.json', () => ({ default: { 'old.png': entry } }))
+        try {
+            const library = await import('../../lib/imageManifest')
+            expect(library.getImageEntry('/old.png')).toEqual(entry)
+        } finally {
+            vi.doUnmock('../../lib/generated/image-manifest.json')
+            vi.resetModules()
+        }
     })
     it('formats source candidates using their declared widths', () => {
         const parsed = toSrcSet(candidates).split(',').map(value => {

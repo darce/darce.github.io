@@ -14,12 +14,14 @@ export type ImageManifest = Record<string, ImageManifestEntry>
 // scripts/generate-image-variants.js repeats this list to write the files. Change both.
 const WIDTHS = [320, 480, 640, 960, 1280]
 
-const manifest = rawManifest as unknown as Record<string, [width: number, height: number, hash: string]>
+const manifest = rawManifest as unknown as Record<string, ImageManifestEntry | [width: number, height: number, hash: string]>
 
 export const getImageEntry = (src: string): ImageManifestEntry | undefined => {
     const key = src.replace(/^\/+/, '').replace(/\?.*$/, '')
     const source = manifest[key]
     if (!source) return undefined
+    // A list in the old format has complete entries.
+    if (!Array.isArray(source)) return source
 
     const [width, height, hash] = source
     const [, name, extension] = key.match(/^(.*)(\.[^.]*)$/)!
