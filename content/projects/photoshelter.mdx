@@ -43,24 +43,22 @@ Existing contracts with institutions depended on proof that the product met the 
 
 The focus problem came from the way that the menus were built. They were made of Web Components, which are custom page elements that a browser treats like its built-in ones. They used Polymer, a code library for such elements. Each component kept its inner parts in a Shadow DOM, where the rest of the page cannot reach them.
 
-<Figure
-  src="photoshelter-keyboard-navigation.gif"
-  alt="Keyboard navigation for the main menu"
-  caption="Keyboard navigation for PhotoShelter’s main menu."
+<Video
+  src="photoshelter-keyboard-navigation"
+  alt="The library page of PhotoShelter. In the menu at the left, a gray highlight closes the list of one library and opens another. Then it moves down the new list row by row, and the list scrolls with it."
+  caption="The menu under keyboard control. The gray highlight marks the active item. It closes one library, opens another and moves down the list, which scrolls with it."
   width={640}
   height={446}
-  inspectable
 />
 
 The Shadow DOM kept the code in order, but it also split one menu into several separate places for the keyboard. Keyboard focus did not pass cleanly from one component to the next, and neither did key presses.
 
-<Figure
-  src="photoshelter-empty-trash.gif"
-  alt="The main menu goes from mouse to keyboard control"
-  caption="Moving from mouse to keyboard control without a mode switch."
+<Video
+  src="photoshelter-empty-trash"
+  alt="The library page of PhotoShelter. A mouse pointer moves down the menu at the left, from the tab “Library” to “Trash”. The item under it has a gray background."
+  caption="The same menu with a mouse. The item under the pointer gets the same gray highlight as with the keyboard, down to “Trash” at the end."
   width={640}
-  height={329}
-  inspectable
+  height={326}
 />
 
 I built a custom keyboard layer, code that passed focus and key presses between the components. Menu items stayed reachable as a person moved from one component to the next. People could also change from the mouse to the keyboard and back, because there was no separate keyboard mode to turn on. Changes to single controls would not have solved the problem on their own, so I wrote this behavior across the whole interface.

@@ -4,6 +4,7 @@ import { MarkdownData } from '../../../types'
 import { MDXRemote } from 'next-mdx-remote'
 import ResponsiveImage from '../../common/ResponsiveImage/ResponsiveImage'
 import ArticleFigure from './ArticleFigure'
+import ArticleVideo from './ArticleVideo'
 import SearchWorkflow from './SearchWorkflow'
 import ArticleCode, { CodeIsIllustration } from './ArticleCode'
 import { OrderBookProvider } from '../OrderBook/OrderBookProvider'
@@ -98,6 +99,7 @@ const mdxComponents = {
     AsciiScreen,
     SearchWorkflow,
     Figure: ArticleFigure,
+    Video: ArticleVideo,
     pre: ArticleCode,
     hr: () => null,
 }

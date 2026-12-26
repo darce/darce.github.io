@@ -1,9 +1,27 @@
 import fs from 'node:fs'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 import tokens from '../../design-tokens/portfolio.tokens.json'
 import { articles } from '../support/content'
 import { buildItemPath } from '../../lib/routes'
 import { expectImagesReady, themeButton } from '../support/browser'
+
+/** An image has loaded, or the poster of a clip has, and its box has the authored ratio. */
+async function expectMediaReady(media: Locator) {
+    await media.scrollIntoViewIfNeeded()
+    if (await media.evaluate(element => element instanceof HTMLImageElement)) {
+        await expect.poll(() => media.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
+        return
+    }
+    const { posterWidth, ratio, authored } = await media.evaluate(async (element: HTMLVideoElement) => {
+        const poster = new Image()
+        poster.src = element.poster
+        await poster.decode()
+        const box = element.getBoundingClientRect()
+        return { posterWidth: poster.naturalWidth, ratio: box.width / box.height, authored: element.width / element.height }
+    })
+    expect(posterWidth).toBeGreaterThan(0)
+    expect(ratio, 'clip keeps its ratio').toBeCloseTo(authored, 2)
+}
 
 test('article captions share the masthead treatment without controls', async ({ page }) => {
     await page.goto('/projects/workbay/')
@@ -117,9 +135,9 @@ test('PhotoShelter keeps narrative continuity around alternating evidence', asyn
     const wraps = page.viewportSize()!.width > tokens.breakpoint['tablet-end'].$value.value && width >= tokens.article.inset['minimum-container'].$value.value * rootSize
 
     for (const [index, figure] of (await figures.all()).entries()) {
-        const image = figure.locator('img')
-        await image.scrollIntoViewIfNeeded()
-        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
+        const media = figure.locator('img, video')
+        await expect(media).toHaveCount(1)
+        await expectMediaReady(media)
         await expect(figure.locator('figcaption')).toContainText(/\S/)
         const box = (await figure.boundingBox())!
         expect(box.width / width).toBeCloseTo(wraps ? tokens.article.inset['width-share'].$value : 1, 1)
@@ -127,9 +145,9 @@ test('PhotoShelter keeps narrative continuity around alternating evidence', asyn
     }
 
     if (wraps) {
-        // A second paragraph must continue beside the first GIF, rather than
+        // A second paragraph must continue beside the first clip, rather than
         // waiting for an image-and-paragraph row to finish.
-        const firstGif = (await figures.nth(1).boundingBox())!
+        const firstClip = (await figures.nth(1).boundingBox())!
         const nextParagraph = article.locator('p').filter({ hasText: /^I built a custom keyboard layer/ })
         const firstLine = await nextParagraph.evaluate(element => {
             const range = document.createRange()
@@ -137,13 +155,13 @@ test('PhotoShelter keeps narrative continuity around alternating evidence', asyn
             const line = range.getClientRects()[0]
             return { x: line.x, y: line.y }
         })
-        expect(firstLine.y).toBeGreaterThan(firstGif.y)
-        expect(firstLine.y).toBeLessThan(firstGif.y + firstGif.height)
-        expect(firstLine.x).toBeGreaterThan(firstGif.x + firstGif.width)
+        expect(firstLine.y).toBeGreaterThan(firstClip.y)
+        expect(firstLine.y).toBeLessThan(firstClip.y + firstClip.height)
+        expect(firstLine.x).toBeGreaterThan(firstClip.x + firstClip.width)
 
-        const lastImage = (await figures.last().locator('img').boundingBox())!
+        const lastMedia = (await figures.last().locator('img, video').boundingBox())!
         const nextSection = (await article.getByRole('heading', { name: 'Conventions and tests for later changes' }).boundingBox())!
-        expect(nextSection.y).toBeLessThan(lastImage.y + lastImage.height)
+        expect(nextSection.y).toBeLessThan(lastMedia.y + lastMedia.height)
     }
 })
 
@@ -187,11 +205,13 @@ test('shared case studies preserve the full canvas and limit standalone prose', 
 })
 
 test('full-size evidence opens a fitted modal with an icon close control and keyboard dismissal', async ({ page }) => {
-    await page.goto('/projects/photoshelter/')
+    const firstAlt = 'MSNBC video interface with a large player, clip details and an Up next row on the left, and a list of latest videos on the right.'
+    const secondAlt = 'Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player.'
+    await page.goto('/projects/msnbc/')
     const originalURL = page.url()
     const originalPages = page.context().pages().length
     const originalOverflow = await page.evaluate(() => document.body.style.overflow)
-    const opener = page.getByRole('button', { name: 'Expand image: Keyboard navigation for the main menu', exact: true })
+    const opener = page.getByRole('button', { name: `Expand image: ${firstAlt}`, exact: true })
     const body = page.locator('body')
     await expect(body).toHaveAttribute('data-theme', /^(light|dark)$/)
     const start = (await body.getAttribute('data-theme')) === 'dark' ? 'dark' : 'light'
@@ -200,12 +220,12 @@ test('full-size evidence opens a fitted modal with an icon close control and key
         if (theme === other) await themeButton(page).click()
         await expect(body).toHaveAttribute('data-theme', theme)
         await opener.scrollIntoViewIfNeeded()
-        const inlineImage = page.getByRole('article').locator('img[alt="Keyboard navigation for the main menu"]')
+        const inlineImage = page.getByRole('article').locator(`img[alt="${firstAlt}"]`)
         await expect.poll(() => inlineImage.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
         const inlineWidth = (await inlineImage.boundingBox())!.width
         await opener.focus()
         await page.keyboard.press('Enter')
-        const dialog = page.getByRole('dialog', { name: 'Keyboard navigation for the main menu', exact: true })
+        const dialog = page.getByRole('dialog', { name: firstAlt, exact: true })
         await expect(dialog).toBeVisible()
         await expect(dialog).toHaveCSS('font-family', await page.getByRole('article').evaluate(element => getComputedStyle(element).fontFamily))
         await expect(dialog.getByRole('button', { name: 'Close', exact: true })).toBeFocused()
@@ -222,7 +242,7 @@ test('full-size evidence opens a fitted modal with an icon close control and key
         }
         await opener.evaluate(element => element.focus())
         expect(await dialog.evaluate(element => element.contains(document.activeElement))).toBe(true)
-        const image = dialog.getByRole('img', { name: 'Keyboard navigation for the main menu', exact: true })
+        const image = dialog.getByRole('img', { name: firstAlt, exact: true })
         await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
         // Measure painted pixels, not the larger object-fit element box.
         const paintedWidth = () => image.evaluate((element: HTMLImageElement) => Math.min(element.clientWidth, element.clientHeight * element.naturalWidth / element.naturalHeight))
@@ -254,9 +274,9 @@ test('full-size evidence opens a fitted modal with an icon close control and key
     }
 
     await page.addStyleTag({ content: 'html { font-size: 200%; }' })
-    const secondOpener = page.getByRole('button', { name: 'Expand image: The main menu goes from mouse to keyboard control', exact: true })
+    const secondOpener = page.getByRole('button', { name: `Expand image: ${secondAlt}`, exact: true })
     await secondOpener.click()
-    const secondDialog = page.getByRole('dialog', { name: 'The main menu goes from mouse to keyboard control', exact: true })
+    const secondDialog = page.getByRole('dialog', { name: secondAlt, exact: true })
     await expect(secondDialog).toBeVisible()
     expect(await secondDialog.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1)
     const closeButton = secondDialog.getByRole('button', { name: 'Close', exact: true })
@@ -278,10 +298,89 @@ test('inset figures reflow with narrow screens and reader text settings', async 
         await expect(figures).toHaveCount(3)
         for (const figure of await figures.all()) await expect(figure).toHaveCSS('float', 'none')
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
-        for (const image of await figures.locator('img').all()) {
-            const box = (await image.boundingBox())!
+        const media = figures.locator('img, video')
+        await expect(media).toHaveCount(3)
+        for (const item of await media.all()) {
+            await expectMediaReady(item)
+            const box = (await item.boundingBox())!
             expect(box.x).toBeGreaterThanOrEqual(0)
             expect(box.x + box.width).toBeLessThanOrEqual(width)
         }
     }
+})
+
+test.describe('the clips of the PhotoShelter menu', () => {
+    const state = (clip: Locator) => clip.evaluate((element: HTMLVideoElement) => ({
+        ended: element.ended, paused: element.paused, atEnd: element.duration > 0 && element.duration - element.currentTime < 0.1,
+    }))
+    /** Counts the starts and keeps the position of each one. */
+    const recordStarts = (clip: Locator) => clip.evaluate((element: HTMLVideoElement) => {
+        element.dataset.starts = '[]'
+        element.addEventListener('play', () => {
+            element.dataset.starts = JSON.stringify([...JSON.parse(element.dataset.starts!), element.currentTime])
+        })
+    })
+    const starts = async (clip: Locator) => JSON.parse((await clip.getAttribute('data-starts'))!) as number[]
+
+    test('play one time in view, stop on the last frame and start again with the button', async ({ page }) => {
+        const errors: string[] = []
+        page.on('pageerror', error => errors.push(error.message))
+        await page.goto('/projects/photoshelter/')
+        const figure = page.getByRole('article').locator('figure').filter({ has: page.locator('video') }).first()
+        const clip = figure.locator('video')
+        const button = figure.getByRole('button')
+        await expect(clip).not.toHaveAttribute('controls')
+        await expect(button).toHaveText('Play')
+        await expect(button).toHaveAccessibleName(`Play clip: ${await clip.getAttribute('aria-label')}`)
+        await recordStarts(clip)
+        expect(await state(clip), 'the clip waits outside the viewport').toMatchObject({ paused: true, ended: false })
+
+        await clip.scrollIntoViewIfNeeded()
+        await expect(button).toHaveText('Pause')
+        await expect(button).toHaveAccessibleName(/^Pause clip: /)
+        const buttonWidth = (await button.boundingBox())!.width
+        await expect.poll(() => state(clip), { timeout: 15_000 }).toEqual({ ended: true, paused: true, atEnd: true })
+        await expect(button).toHaveText('Play')
+        expect((await button.boundingBox())!.width, 'the caption does not move').toBeCloseTo(buttonWidth, 1)
+
+        // Out of view and back: the clip stays on its last frame.
+        await page.evaluate(() => scrollTo(0, 0))
+        await expect(clip).not.toBeInViewport()
+        await clip.scrollIntoViewIfNeeded()
+        await page.waitForTimeout(500)
+        expect(await state(clip)).toEqual({ ended: true, paused: true, atEnd: true })
+        expect(await starts(clip)).toHaveLength(1)
+
+        await button.click()
+        await expect(button).toHaveText('Pause')
+        await expect.poll(() => clip.evaluate((element: HTMLVideoElement) => !element.paused && element.currentTime > 0 && element.currentTime < 5)).toBe(true)
+        const second = (await starts(clip))
+        expect(second).toHaveLength(2)
+        expect(second[1], 'the second start is at the beginning').toBeLessThan(0.5)
+
+        await button.click()
+        await expect(button).toHaveText('Play')
+        expect(await state(clip)).toMatchObject({ paused: true, ended: false })
+        expect(errors).toEqual([])
+    })
+
+    test('wait for the button with reduced motion', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await page.goto('/projects/photoshelter/')
+        const figure = page.getByRole('article').locator('figure').filter({ has: page.locator('video') }).first()
+        const clip = figure.locator('video')
+        const button = figure.getByRole('button')
+        await expect(clip).not.toHaveAttribute('controls')
+        await recordStarts(clip)
+        await clip.scrollIntoViewIfNeeded()
+        await expect(clip).toBeInViewport({ ratio: 0.5 })
+        await page.waitForTimeout(1000)
+        expect(await starts(clip)).toEqual([])
+        await expect(button).toHaveText('Play')
+        await button.click()
+        await expect(button).toHaveText('Pause')
+        await expect.poll(() => clip.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0)
+        await button.click()
+        await expect(button).toHaveText('Play')
+    })
 })
