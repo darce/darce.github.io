@@ -4,6 +4,10 @@
 Same contract as generate-memory-diagrams.py: site tokens, hard-edge SVG,
 labels only (captions live in the MDX Diagram components). No absolute
 counts in labels; the record's numbers change daily, the shapes do not.
+
+One unit is one pixel on every screen, and a plate is at most 312 wide, the
+content width of a 360px phone. A label needs up to 8 units per character in
+the widest fallback font. test/content/drawings.test.ts checks these rules.
 """
 
 from __future__ import annotations
@@ -35,10 +39,24 @@ def svg(w: float, h: float, prefix: str, body: str) -> str:
     )
 
 
-def text(x, y, s, *, size=13, fill=INK, anchor="start") -> str:
+# Every label has one size. Lines of a label stand 16 apart.
+SIZE = 13
+LEADING = 16
+
+
+def text(x, y, s, *, size=SIZE, fill=INK, anchor="start") -> str:
     return (
         f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" '
         f'fill="{fill}" text-anchor="{anchor}">{s}</text>'
+    )
+
+
+def label(x, middle, *lines, fill=INK, anchor="start") -> str:
+    """One or more lines of text, centered on the height `middle`."""
+    first = middle + 4.5 - LEADING * (len(lines) - 1) / 2
+    return "".join(
+        text(x, first + LEADING * i, s, fill=fill, anchor=anchor)
+        for i, s in enumerate(lines)
     )
 
 
@@ -51,10 +69,16 @@ def line(x1, y1, x2, y2, *, stroke=INK, width=1.5, end=None, dash=None) -> str:
     )
 
 
-def box(x, y, w, h, *, stroke=INK, width=1.5, dash=None) -> str:
+def arrow(x, top, bottom, prefix, *, stroke=INK) -> str:
+    """An arrow down from the edge `top`; its tip touches the edge `bottom`."""
+    end = f"{prefix}-coral" if stroke == CORAL else f"{prefix}-ink"
+    return line(x, top, x, bottom - 1.5, stroke=stroke, end=end)
+
+
+def box(x, y, w, h, *, stroke=INK, width=1.5, dash=None, fill="none") -> str:
     extra = f' stroke-dasharray="{dash}"' if dash else ""
     return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" '
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
         f'stroke="{stroke}" stroke-width="{width}"{extra}/>'
     )
 
@@ -64,31 +88,22 @@ def sq(x, y, side, fill) -> str:
 
 
 def econ_scale() -> str:
-    # Absolute log10 axis. Only the two reported aggregates are plotted;
-    # unverified task-range endpoints are not invented as coordinates.
-    from math import log10
-
-    def at(tokens: float) -> float:
-        return 44 + 62 * (log10(tokens) - 2)
-
-    b = [line(at(100), 124, at(1_000_000_000), 124)]
-    for exponent in range(2, 10):
-        x = at(10 ** exponent)
-        b.append(line(x, 118, x, 130, width=1))
-    for value, label in [(100, "100"), (10_000, "10k"),
-                         (1_000_000, "1M"), (100_000_000, "100M")]:
-        b.append(text(at(value), 154, label, size=14, anchor="middle"))
-    for value, label, color in [(300, "mean packet ≈300", CORAL),
-                                (300_000, "median task ≈300k", INK)]:
-        x = at(value)
-        b.append(sq(x - 5, 104, 10, color))
-        label_y = 56 if value == 300 else 82
-        b.append(line(x, 104, x, label_y + 8, stroke=color, width=1))
-        b.append(text(x, label_y, label, size=14, fill=color,
-                      anchor="start" if value == 300 else "middle"))
-    b.append(text(44, 190, "Tokens · logarithmic scale · each tick ×10", size=14))
-    b.append(text(44, 218, "Author-reported aggregates; not measured savings", size=14))
-    return svg(520, 244, "scale", "".join(b))
+    # One square stands for about 300 tokens: 300 for the packet, and
+    # 40 x 25 squares for the 300,000 of the task.
+    side, pitch, columns, rows = 5, 7, 40, 25
+    left, top = 8, 54
+    w, h = pitch * columns, pitch * rows
+    b = [
+        f'<rect x="{left}" y="13" width="{side}" height="{side}" fill="{CORAL}"/>',
+        label(left + 13, 15.5, "average packet", fill=CORAL),
+        label(left, 41, "median task"),
+        f'<pattern id="scale-square" x="{left}" y="{top}" width="{pitch}" '
+        f'height="{pitch}" patternUnits="userSpaceOnUse">'
+        f'<rect width="{side}" height="{side}" fill="{INK}"/></pattern>',
+        f'<rect x="{left}" y="{top}" width="{w}" height="{h}" fill="url(#scale-square)"/>',
+    ]
+    gap = pitch - side
+    return svg(left + w - gap + 8, top + h - gap + 8, "scale", "".join(b))
 
 
 def econ_gap() -> str:

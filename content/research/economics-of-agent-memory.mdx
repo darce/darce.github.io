@@ -47,15 +47,15 @@ The numbers come from three databases. Each is a `handoff.db` file, in which Wor
 | From a few thousand to hundreds of millions of tokens for one recorded task | The records cover small tasks and also very large jobs, which were split among background workers, assistants that run on their own. |
 | About 99% of solved findings with a written resolution, and no audited project below 97% | A finding is a problem that a reviewer reported. The resolution is the text that says how it was solved. |
 
-The scale below puts the packet and the median task about three steps apart. Each step is ten times as many tokens as the one before. The average packet therefore has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
+The average packet has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`). The drawing shows the two sizes together.
 
 <Diagram
-    src="/images/research/econ-scale.svg?v=3"
+    src="/images/research/econ-scale.svg?v=4"
     layout="wide"
-    width={520}
-    height={244}
-    alt="On a logarithmic ruler, the average packet is around three hundred tokens and the median recorded task around three hundred thousand, about three tenfold steps apart."
-    caption="Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory."
+    width={294}
+    height={235}
+    alt="One small red square stands alone, with the label average packet. Under it is a field of 1,000 black squares of the same size, with the label median task."
+    caption="Each square stands for about 300 tokens. The red square is the average packet, and the field of 1,000 squares is the median recorded task. The drawing shows only these sizes, not what a packet saves or costs in total."
 />
 
 Almost every solved finding has a written resolution, so the assistant has something to look up. A packet saves work only if it brings back advice that still applies. A reader who wants to check these numbers would need a dated extract of the data, with the rows and counts behind each one.
