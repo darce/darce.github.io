@@ -188,7 +188,9 @@ test('full-size evidence opens a fitted modal with an icon close control and key
         // Measure painted pixels, not the larger object-fit element box.
         const paintedWidth = () => image.evaluate((element: HTMLImageElement) => Math.min(element.clientWidth, element.clientHeight * element.naturalWidth / element.naturalHeight))
         const fittedWidth = await paintedWidth()
-        if (page.viewportSize()!.width > 1024) expect(fittedWidth).toBeGreaterThanOrEqual(inlineWidth - 1)
+        // The picture in the article can be taller than a low window. The viewer then uses the full height.
+        const widthAtFullHeight = await image.evaluate((element: HTMLImageElement) => element.clientHeight * element.naturalWidth / element.naturalHeight)
+        if (page.viewportSize()!.width > 1024) expect(fittedWidth).toBeGreaterThanOrEqual(Math.min(inlineWidth, widthAtFullHeight) - 1)
         const viewport = dialog.getByRole('region', { name: 'Image', exact: true })
         expect(await viewport.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1)
         expect(await viewport.evaluate(element => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1)
