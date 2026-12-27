@@ -16,6 +16,11 @@
     :global(.rt-TableCell.rt-r-ta-right) {
         text-align: right;
     }
+
+    // The headings of an article have a large space above them.
+    :global(.rt-Card > .rt-Heading) {
+        margin-top: 0;
+    }
 }
 
 // The green text of Radix is slightly too light on a card in the light theme.
