@@ -3,6 +3,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 const MAX_RECONNECT_DELAY_MS = 30_000
 const BASE_RECONNECT_DELAY_MS = 1_000
 
+function detachHandlers(ws: WebSocket) {
+    ws.onopen = null
+    ws.onmessage = null
+    ws.onerror = null
+    ws.onclose = null
+}
+
 export interface UseWebSocketOptions<T> {
     url: string
     enabled?: boolean
@@ -32,6 +39,7 @@ export function useWebSocket<T>({
     onError
 }: UseWebSocketOptions<T>): UseWebSocketResult<T> {
     const [data, setData] = useState<T | null>(null)
+    const [dataUrl, setDataUrl] = useState(url)
     const [isConnected, setIsConnected] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
@@ -39,6 +47,12 @@ export function useWebSocket<T>({
     const reconnectAttemptRef = useRef(0)
     const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
     const intentionalCloseRef = useRef(false)
+
+    // Reset before rendering a different stream, but retain data across retries.
+    if (dataUrl !== url) {
+        setDataUrl(url)
+        setData(null)
+    }
 
     const clearReconnectTimer = useCallback(() => {
         if (reconnectTimerRef.current) {
@@ -69,7 +83,7 @@ export function useWebSocket<T>({
         intentionalCloseRef.current = false
 
         if (wsRef.current) {
-            wsRef.current.onclose = null
+            detachHandlers(wsRef.current)
             wsRef.current.close()
         }
 
@@ -91,7 +105,9 @@ export function useWebSocket<T>({
         }
 
         ws.onclose = () => {
+            detachHandlers(ws)
             if (wsRef.current === ws) {
+                wsRef.current = null
                 setIsConnected(false)
                 onClose?.()
 
@@ -122,7 +138,7 @@ export function useWebSocket<T>({
         intentionalCloseRef.current = true
         clearReconnectTimer()
         if (wsRef.current) {
-            wsRef.current.onclose = null
+            detachHandlers(wsRef.current)
             wsRef.current.close()
             wsRef.current = null
             setIsConnected(false)

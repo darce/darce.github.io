@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, render, screen } from '@testing-library/react'
+import { act, render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Theme } from '@radix-ui/themes'
+import { useOrderBook } from '../../components/features/OrderBook/useOrderBook'
 import OrderBook from '../../components/features/OrderBook/OrderBook'
 import { OrderBookProvider } from '../../components/features/OrderBook/OrderBookProvider'
 import { BestAsk, BestBid, OrderImbalance, Spread } from '../../components/features/OrderBook/OrderBookMetrics'
@@ -92,6 +93,43 @@ describe('a change of the trading pair', () => {
         expect(cards()).toEqual(BTC)
         expect(container).toHaveTextContent('BTCUSDT · Update ID: 7')
         expect(screen.getByRole('combobox')).toBe(menu)
+    })
+
+    it('waits for fresh prices when returning before the other pair sends a message', () => {
+        const { result } = renderHook(() => useOrderBook())
+        const old = FalseWebSocket.last('xrpusdt')
+        old.send(1, '2', '2.5')
+        expect(result.current.data?.lastUpdateId).toBe(1)
+
+        act(() => result.current.setSymbol('BTCUSDT'))
+        expect(result.current.data).toBeNull()
+        act(() => result.current.setSymbol('XRPUSDT'))
+        expect(result.current.data).toBeNull()
+
+        old.send(2, '2.1', '2.6')
+        expect(result.current.data).toBeNull()
+        FalseWebSocket.last('xrpusdt').send(3, '2.2', '2.7')
+        expect(result.current.data?.lastUpdateId).toBe(3)
+    })
+
+    it('keeps prices while reconnecting to the same pair', () => {
+        vi.useFakeTimers()
+        try {
+            const { result } = renderHook(() => useOrderBook())
+            const old = FalseWebSocket.last('xrpusdt')
+            old.send(1, '2', '2.5')
+            old.fail()
+            old.send(2, '2.1', '2.6')
+            expect(result.current.isConnected).toBe(false)
+            act(() => { vi.advanceTimersByTime(1000) })
+            const retry = FalseWebSocket.last('xrpusdt')
+            expect(retry).not.toBe(old)
+            expect(result.current.data?.lastUpdateId).toBe(1)
+            retry.send(3, '2.2', '2.7')
+            expect(result.current.data?.lastUpdateId).toBe(3)
+        } finally {
+            vi.useRealTimers()
+        }
     })
 
     it('ignores a late message of the old connection', async () => {

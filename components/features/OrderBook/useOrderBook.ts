@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useRef } from 'react'
+import { useState, useMemo } from 'react'
 import { OrderBookData } from '../../../types'
 import { useWebSocket } from './useWebSocket'
 
@@ -70,23 +70,12 @@ export function useOrderBook({
     initialSymbol = 'XRPUSDT',
     enabled = true
 }: UseOrderBookOptions = {}): UseOrderBookResult {
-    const [symbol, setSymbolState] = useState(initialSymbol)
-    const selectedSymbol = useRef(initialSymbol)
-
-    const setSymbol = useCallback((next: string) => {
-        selectedSymbol.current = next
-        setSymbolState(next)
-    }, [])
-
+    const [symbol, setSymbol] = useState(initialSymbol)
     const wsUrl = useMemo(() => buildBinanceWsUrl(symbol), [symbol])
-    // A late message of an old connection must not replace the book of the selected symbol.
-    const parseMessage = useCallback(
-        (event: MessageEvent) => selectedSymbol.current === symbol ? parseBinanceMessage(symbol)(event) : null,
-        [symbol]
-    )
+    const parseMessage = useMemo(() => parseBinanceMessage(symbol), [symbol])
 
     const {
-        data: latestData,
+        data,
         isConnected,
         error,
         reconnect
@@ -95,9 +84,6 @@ export function useOrderBook({
         enabled,
         parseMessage
     })
-
-    // After a change of the symbol, the socket hook keeps the old book until a new message arrives.
-    const data = latestData?.symbol === symbol ? latestData : null
 
     return {
         data,
