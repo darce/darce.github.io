@@ -58,6 +58,11 @@ body {
     }
 }
 
+// Radix sets this factor on each theme element, also around an open menu.
+.radix-themes[data-radius] {
+    --radius-factor: 0;
+}
+
 body[data-theme='light'] {
     background-color: $paper;
 
