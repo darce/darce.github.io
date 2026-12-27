@@ -181,15 +181,17 @@ Organizations use PhotoShelter, a digital asset management system, to store, fin
 
 Some people work with a keyboard in place of a mouse, for example because they cannot see the pointer or cannot hold a mouse steady. In PhotoShelter, they could not move cleanly through the main menus. At the time of this work, the product served more than 80,000 users and hosted over a billion files.
 
+![The library page of PhotoShelter. The menu at the left lists nested folders, with arrows to open them. Two folder cards are at the right.](https://darce.xyz/images/photoshelter-main-menu.png)
+
 The audit checked the product against WCAG 2.1, the international guidelines for accessible web pages, and found two kinds of problem. One was about screen readers, software that reads a page aloud to a person who cannot see it. Some controls lacked labels, and some lacked ARIA attributes, which tell a screen reader what a custom control is and what state it is in. The other was about keyboard focus, the marker that shows which control the keyboard acts on, and how it moved through the interface.
 
 ![The library page of PhotoShelter. In the menu at the left, a gray highlight closes the list of one library and opens another. Then it moves down the new list row by row, and the list scrolls with it.](https://darce.xyz/images/photoshelter-keyboard-navigation-poster.webp)
 
-*The menu under keyboard control. The gray highlight marks the active item. It closes one library, opens another and moves down the list, which scrolls with it.*
+*With the keyboard, the gray highlight follows the active item as the list scrolls.*
 
 ![The library page of PhotoShelter. A mouse pointer moves down the menu at the left, from the tab “Library” to “Trash”. The item under it has a gray highlight.](https://darce.xyz/images/photoshelter-empty-trash-poster.webp)
 
-*The same menu with a mouse. The item under the pointer gets the same gray highlight as with the keyboard, down to “Trash” at the end.*
+*With the mouse, the same gray highlight follows the pointer.*
 
 Existing contracts with institutions depended on proof that the product met the required accessibility standard. Those contracts were associated with $9.2M in annual recurring revenue, the income that continuing contracts bring in each year. The repairs helped reduce the risk to those contracts.
 
@@ -230,11 +232,11 @@ Panels and lists around the player
 
 I proposed to put the content around the player into collapsible panels, which a viewer could open and close. With them a viewer could bring up the comments beside the video, look through the latest coverage, or close everything and watch at full width. The video kept playing through all of these changes.
 
-![MSNBC video interface with a large player, clip details and an Up next row on the left, and a list of latest videos on the right.](https://darce.xyz/images/msnbc-interface.png)
-
-*A screenshot from December 2016, not from the day of the launch. The player, the “Up next” row and the list of the latest videos share one page.*
-
 Two lists led to other videos. An “Up next” row below the player held the next choices, close to the current clip. A second list, beside the player, showed the latest coverage and offered a wider choice. A viewer could browse a little or a lot and stay on the same page.
+
+![The MSNBC player, clip details and Up next row appear on the left. The latest videos appear on the right.](https://darce.xyz/images/msnbc-interface.png)
+
+*This screenshot shows the interface in December 2016. The launch took place on a different day.*
 
 What the prototypes settled
 
@@ -247,8 +249,6 @@ I went through several versions with MSNBC’s internal team, the external vendo
 The video pages were responsive, which means that the layout adapted to the width of the screen. A desktop screen had room for a large player and for horizontal rows of other videos. On narrower screens, those rows of recommendations became vertical lists, and the video stayed prominent. I worked out these arrangements in the prototypes and helped carry them into the production interface.
 
 ![Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player.](https://darce.xyz/images/msnbc-watch-full-mockup.webp)
-
-*A mockup of the video page for three screen widths. The player stays prominent at each width. On the two narrow screens, the rows of videos become vertical lists.*
 
 The finished interface and the launch
 
@@ -263,13 +263,15 @@ WorkBay is software for projects that are built with AI coding assistants, the p
 
 A conversation with an AI coding assistant is called a session. Each new session starts without the last one and does not know what was said there. I move my work between sessions and between different assistants. I noticed a gap in projects such as [AltContext](https://darce.xyz/projects/altcontext/), my tool for image descriptions. A recap could describe a task as nearly finished and leave out a problem that a reviewer had reported, although it still blocked the task. The next session needed that report and its evidence.
 
+![Blue and white rough-edged rectangles spaced across a gray paper background.](https://darce.xyz/images/arp-collage-squares-laws-of-chance-1916.jpg)
+
+*Jean (Hans) Arp, Untitled (Collage with Squares Arranged According to the Laws of Chance), 1916–17. Torn-and-pasted paper on paper. Museum of Modern Art, New York. Public domain.*
+
 WorkBay keeps such information in a database, outside any conversation. Everything that it has stored about one project is the record of that project. A later session can read there what is still unresolved, even when it runs in a different assistant.
 
-The diagram follows one task from the plan to the merge, the step that joins new code to the main code. A session can end between two steps. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
+One task can span several sessions from the plan to the merge, the step that joins new code to the main code. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
-![Five boxes from top to bottom: plan, work, review, gate, merge. Brackets divide them among three sessions. Beside them stands the record as one tall stack. A red line leads from the review to a finding in the record, and from there back to the gate.](https://darce.xyz/images/projects/workbay-journey.svg?v=2)
-
-*One task can run through several sessions, and all of them share one record. A finding from the review, shown in red, comes up again at the gate, the check before the merge.*
+![One session plans and does the work. Another reviews it. A third checks the finding in the shared record at the gate before the merge.](https://darce.xyz/images/projects/workbay-task.svg)
 
 ### What the record contains
 
@@ -308,15 +310,13 @@ A map of the screens for design reviews
 
 Findings can also come from a review of the interface. A review of the code can miss a problem that shows only when you go through the screens of an app in order. For such reviews I make a UX map, which is an inventory of an interface (UX is short for user experience). It lists the screens, the parts of each screen, the states that they can show, such as empty or full, and the steps between them. The interface can be an existing one or a change that I plan.
 
+![Reviewers check ASCII screens, flow diagrams and tables from the UX map by rule ID. Their findings go into the record.](https://darce.xyz/images/projects/workbay-screens.svg)
+
 A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
-
-![From top to bottom: a box named UX map, an arrow named program, and three boxes for ASCII screens, flow diagrams and tables. Brackets join the three, and an arrow leads to the review by rule ID. A red arrow named findings ends at the record.](https://darce.xyz/images/projects/workbay-uxmap.svg?v=2)
-
-*A program turns the UX map, a list of the screens with their parts and states, into drawings and tables. Reviewers check these against Heuristics Canon and cite each rule by its ID. Their findings, shown in red, go into the record.*
 
 One automatic check tests the structure of the map. Another can catch an action that leads to a screen that does not exist. Neither shows that the interface works for the people who use it.
 
-The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public. For an example of drawn screens that explain an app, see the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) for Visual Search Workbench.
+The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public. For an example, see the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) for Visual Search Workbench.
 
 ### Use and open questions
 
@@ -334,6 +334,10 @@ For the launch of the iPhone X in 2017, I built web pages from the designs of Ap
 ### iPhone X launch pages
 
 The design files showed each launch page at fixed sizes, but people open a web page on screens of every width. My code had to hold the same composition at all the widths in between. Pages that adapt in this way are called responsive. I worked from the design team’s specifications, and the pages had to be ready by the launch deadlines.
+
+![Part of the iPhone X launch page. The text at the top is about the first OLED screen of the iPhone. Below it, three phones that overlap show a woman in profile, strawberries and a green bottle.](https://darce.xyz/images/iphonex.png)
+
+*Part of the iPhone X launch page from 2017.*
 
 ### An email animated with CSS
 
@@ -391,6 +395,10 @@ With the photographs recovered and the first rebuild done, I came back and rewro
 
 We chose a minimal, stark design to give Barbara’s photographs room. The navigation and the viewing controls had to lead visitors through the archive without dominating the page. In the carousel, a photograph fills the screen and a visitor can stay with it.
 
+![A page of the rebuilt site. A boy closes one eye and holds a stone to his ear. The menu of the site lies over the left part of the photograph.](https://darce.xyz/images/barbara-beirne.jpg)
+
+*The rebuilt site, with a photograph from the group Children. Photograph by Barbara Beirne.*
+
 ![A page of the rebuilt site. The menu is at the left, and the five buttons of the carousel are below it. The photograph shows six children on a high pile of wood, tires and furniture, some with the Ulster Banner.](https://darce.xyz/images/barbara-beirne-custom-carousel-belfast-8.jpg)
 
 *The rebuilt site, with photograph 8 of 46 from the group Belfast. The buttons below the menu control the carousel. Photograph by Barbara Beirne.*
@@ -416,15 +424,15 @@ Debra McCall wanted a new website for the films. She supplied them. My task was 
 
 I took the design from one of the dances. In the Hoop Dance, white rings form changing geometric patterns around a dancer on a dark stage. Those rings became the basis for the look of the site and for the way that it responds to a visitor.
 
+I placed thin white rings on a background as black as the stage. The rings respond to the visitor with a small movement, which refers back to the performance. I kept that movement subtle, because the films are the main thing to watch.
+
 ![Black-and-white photograph of a dancer in profile on a dark stage. The dancer bends forward and holds five white rings, two around the head and three larger ones around the hips and legs.](https://darce.xyz/images/bauhaus-dances-hoop-dance.jpg)
-
-*The Hoop Dance, the source of the white rings on the site.*
-
-The image at the top of this page shows the result: thin white rings on a background as black as the stage. The rings respond to the visitor with a small movement, which refers back to the performance. I kept that movement subtle, because the films are the main thing to watch.
 
 A custom WordPress theme for the films
 
 The site runs on WordPress, a CMS, which is the software that editors use to write and publish pages. I built a custom theme, the set of files that decides how a WordPress site looks. I began with [Underscores](https://underscores.me/), a bare starter theme. The finished theme combines PHP, the language of WordPress, with JavaScript and with animation in CSS, the language that controls how a page looks. WordPress holds the text and the films, and the theme controls how they appear. McCall can therefore change the content on her own, without a developer.
+
+![A page of the site with the title Pole Dance, Stäbetanz. Four film stills on a black background show poles, dancers in padded costumes, the Hoop Dance and the legs of a dancer. That dancer stands on a lit stage with bright metallic reflections on both sides. Four thin white rings are at the top right.](https://darce.xyz/images/bauhaus-dances.png)
 
 ### Films on the site’s own server
 
@@ -444,17 +452,13 @@ This essay describes [Visual Search Workbench](https://darce.xyz/projects/visual
 
 ## From words to a reference photograph
 
-A query is what you give the app to start a search. You can use words or a photograph.
+A query is what you give the app to start a search. You can use words or a photograph. Both searches look in the same folders.
 
-Words and a reference photograph offer two ways to start a search. The search leads to the candidate photographs A, B, and C.
-
-_Both searches look in the same folders._
+![Words or a photograph lead to a row of results with the closest match first.](https://darce.xyz/images/research/search-start.svg)
 
 Start with “room” and look for a result with the blue you remember. Select that photograph and choose **Find similar** in the panel on the right. Your choice becomes the reference photograph. The app puts the closest matches first.
 
-Select B from the text results. Find similar leads to E, F, and G. Back to text results returns to A, B, and C.
-
-_Photograph B changes from a result to a query._
+![Find similar uses one photograph from the text results as the query for a second search.](https://darce.xyz/images/research/search-similar.svg)
 
 The closest matches might all show rooms. How can you look for that blue across the collection without guessing which other subjects to try?
 
@@ -484,29 +488,9 @@ As the app explains, “Positions are a layout, not a rank.”
 
 To select an area, choose **Select area** and draw a rectangle around a group of dots. The **Matched photos** tray beside or below the map shows the photographs inside the rectangle.
 
-```text
-Similarity
-┌───────────────────────────┐
-│   . .              . .    │
-│  ┌─────────┐              │
-│  │ A  B  C │      . .     │
-│  └─────────┘              │
-│       . .                 │
-└───────────────────────────┘
-       Selected region
-              │
-              ▾
-      Matched photos
-      ┌───────────────────┐
-      │ [A]  [B]  [C]     │
-      │ Inspect these     │
-      │ photographs       │
-      └───────────────────┘
-```
-
-_A sketch of the map and the grid, not a picture of the app. A region on the map holds photographs A, B and C, and the grid shows the same three photographs. The other dots lie outside the region._
-
 An average can hide the color you want. A small blue window in a brown room may leave a brown dot. Look at the photographs themselves to see where the blue appears.
+
+![A rectangle encloses six marks on the map. The Matched photos tray shows the same six photographs.](https://darce.xyz/images/research/search-map.svg)
 
 For another view, open **3D Space** and arrange the cloud of photographs by color. Turn the cloud and draw a shape around a group to select it. You can also arrange the cloud by similarity.
 
@@ -528,10 +512,6 @@ This guide describes [Visual Search Workbench](https://darce.xyz/projects/visual
 
 ## 1. Search for flowers
 
-Words and a reference photograph offer two ways to start a search. The search leads to the candidate photographs A, B, and C.
-
-_Schematic. Each letter stands for one photograph throughout the diagrams._
-
 The search uses an index, a file that records what the app learned about each photograph in the folders you choose.
 
 The sidebar on the left lists the workspaces. The app opens in **Search**.
@@ -540,15 +520,15 @@ A query is what you give the app to start a search. For this query, type “flow
 
 If you already have a photograph to use as a query, choose **Image Search…** or drop the file into the app.
 
+![Words or a photograph lead to a row of results with the closest match first.](https://darce.xyz/images/research/search-start.svg)
+
 ## 2. Make a result the next query
 
 Select a flower photograph with a color you want to follow. The panel on the right shows the photograph and its details. Choose **Find similar** there.
 
 The flower photograph becomes your reference photograph. A heading above the results gives its name. Since you started with words, **Back to text results** takes you back to the first search.
 
-Select B from the text results. Find similar leads to E, F, and G. Back to text results returns to A, B, and C.
-
-_Schematic. Photograph B leads to a new group of matches._
+![Find similar uses one photograph from the text results as the query for a second search.](https://darce.xyz/images/research/search-similar.svg)
 
 ![A flower photograph appears above a map and rows of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
 
@@ -556,19 +536,17 @@ _Schematic. Photograph B leads to a new group of matches._
 
 ## 3. Select an area on the map
 
-![Small photographs with outlines appear in several groups among colored dots.](https://darce.xyz/images/work/sis-layers-umap.png)
-
-*This second example from version 0.2.0 shows matches for a portrait.*
-
 The **Similarity** view shows the collection on a map. Open it from the sidebar. Each dot shows the average color of one photograph. Larger previews with outlines mark the matches.
 
 Look near a match for dots with the color of the flower. Choose **Select area** and draw a rectangle around them. The **Matched photos** tray beside or below the map shows your selection.
 
-The rectangle encloses A, B, and C. The tray shows the same photographs.
-
-_Schematic. Dots outside the rectangle stay out of the selection._
+![A rectangle encloses six marks on the map. The Matched photos tray shows the same six photographs.](https://darce.xyz/images/research/search-map.svg)
 
 Click one photograph to select it. [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) explains what the distances on the map mean.
+
+![Small photographs with outlines appear in several groups among colored dots.](https://darce.xyz/images/work/sis-layers-umap.png)
+
+*This second example from version 0.2.0 shows matches for a portrait.*
 
 ## 4. Check the place and date
 
@@ -588,67 +566,75 @@ The [project page](https://darce.xyz/projects/visual-search-workbench/) gives in
 *How an old decision reaches a new coding session*
 Tags: Agent Workflows, SQLite, Semantic Retrieval, Research
 Summary: An AI coding assistant starts each session without the earlier conversations. I built WorkBay to store the decisions of a project with their reasons, so that the next session can look them up.
-An AI coding assistant is a program that writes and changes code from instructions in plain language. Each session with it is one conversation, and the next session does not know what was said in it. I built WorkBay to store the decisions of a project with their reasons, so that a later session can look them up.
+An AI coding assistant is a program that writes and changes code from instructions in plain language. Each session is one conversation. The next session starts without it. I built WorkBay to store the decisions of a project with their reasons, so that a later session can look them up.
 
-When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw.
+A colleague taking over a project may see an obvious fix that I ruled out three weeks ago. They can read every file, but the reason for my choice may exist only in a conversation they never saw.
 
-![Three parts from top to bottom. Session A holds the lines of its conversation and has an arrow to the record. Two of the five entries in the record are red. A red arrow takes them to session B, which holds only these two entries.](https://darce.xyz/images/research/memory-loop.svg?v=3)
+In [WorkBay](https://darce.xyz/projects/workbay/), session A writes decisions and their reasons into the project record. Each item in the record is an entry. Session B searches the record and first reads a short selection of entries, the context packet.
 
-*Session A writes its decisions and findings, the problems that reviewers reported, into the record as entries. Session B does not see the conversation of session A. It first reads the context packet, a short selection of the entries, shown in red.*
+![Session A writes entries to the record. Session B reads only the two entries in red.](https://darce.xyz/images/research/memory-record.svg)
 
-In [WorkBay](https://darce.xyz/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
-
-The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing, the old session is A and the new one is B.
+The record holds everything WorkBay stores about one project. Each repository, a project folder whose versions the program Git tracks, has its own record. WorkBay uses SQLite to keep the record in a single database file at `.task-state/handoff.db` on my machine.
 
 ## What each entry keeps
 
-Each item in the record is an entry. The entry for a decision keeps the reason for the choice. A finding is a problem that a reviewer reported, and the reviewer can be a person or an AI program. The entry for a finding shows whether the problem is still open, and it can say how the problem was solved. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
+Alongside decisions, WorkBay stores task details, review findings, blockers and test records. A blocker explains what stopped the work.
 
-Tests are small programs that check whether the code does what it should. If someone writes “the tests passed” and nothing else, nobody can tell which version of the code they mean. A test record ties the test command and its result to a task and a commit, which is one saved version of the code. A later reader can then see which version was tested. I follow that trail in [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/).
+A finding describes a problem that a reviewer reported. The reviewer can be a person or an AI program. The entry shows whether the problem remains open and can explain how someone solved it. WorkBay documents [what stays in the record](https://github.com/darce/workbay#what-persists-exactly).
+
+Tests are small programs that check whether the code does what it should. If someone writes “the tests passed” and nothing else, nobody can tell which version of the code they mean. A test record ties the command and result to a task and a commit, one saved version of the code. I follow that trail in [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/).
 
 ## Three ways to search the record
 
-Before a new session can use an old decision, it has to find the entry. This step is called retrieval, and there are three ways to do it. If I know the ID of a task or a finding, I go directly to its entry. If I remember a phrase, I search the text of the entries. The third way is an optional search by meaning, also called semantic search. It helps when a session has a good question but does not know which words the old entry uses.
+Finding an entry is the retrieval step. If I know the ID of a task or finding, I go directly to its entry. If I remember a phrase, I search the text. WorkBay also offers an optional search by meaning, or semantic search, when I do not know the words in the entry.
 
-For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is the marker that shows which button or link the keyboard acts on. The answer could be in an old entry, “Shadow DOM tab trapping,” about a page where the Tab key got stuck in one part. A Shadow DOM is such a part, closed off from the rest of the page. The question and the title share no words, but both are about trouble with the keyboard on a page.
+For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus marks the button or link that the keyboard acts on.
 
-![The question points down through a small model to a row of numbers, and from there to a map. On the map a dashed line joins the red point, the question, to a black point, the old decision. A gray point, an unrelated entry, lies far away.](https://darce.xyz/images/research/memory-vector.svg?v=3)
+An old entry, “Shadow DOM tab trapping,” could describe how the Tab key got stuck in one part of a page. A Shadow DOM isolates that part from the rest of the page. The question and the title share no words.
 
-*The drawing uses another question, about a retry, a second attempt after a failure. A small model, a program trained on many texts, turns the question, shown in red, into a list of numbers, called an embedding. The numbers give the question a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example.*
+A small model, a program that learns from many texts, turns each entry and the question into lists of numbers called embeddings. Each list gives a position on a mathematical map. Texts with similar meanings tend to lie close together. The numbers and positions here are examples.
 
-The search by meaning can connect the question and the old entry because it compares numbers. The small model turns the text of an entry into a list of numbers. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
+![A model maps the keyboard focus question to the numbers 0.12 and 0.36. Its point lies near Shadow DOM tab trapping and far from an unrelated entry.](https://darce.xyz/images/research/memory-search.svg)
 
-What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
+Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
+
+The code may have changed since someone wrote the entry. I check where the Tab key takes me in the current code before I use the old explanation.
+
+I also check the evidence before I approve a merge, which joins new work to the main code. I do the same before I close a finding or mark two findings as duplicates.
 
 ## The index and its limits
 
-WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so I can rebuild the index from them.
+WorkBay keeps embeddings in an index. Each embedding points back to its entry. The index also stores a fingerprint, a short value that WorkBay computes from the text of the entry.
 
-An empty result does not show that nobody had the problem. Perhaps there were no embeddings to search, or no entry was close enough to the question. Perhaps the small model was not available, or the index came from a different model, whose numbers cannot be compared with the new ones. In the last two cases the session can still search the full text. The code for this step, the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py), reports each case separately.
+If I edit an entry, the fingerprint no longer matches. WorkBay needs to calculate that embedding again. I can rebuild the whole index because the record still holds the entries.
+
+An empty result does not show that nobody had the problem. The index might have no embeddings, or no entry might lie close enough to the question.
+
+The session might also lack access to the model, or the index might use numbers from a different model. The session cannot compare numbers from different models. In either case it can still search the full text. The [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py) reports each case separately.
 
 ## What goes into the packet
 
-![At the top is the record with two red entries. Arrows lead to two boxes side by side: search by ID or phrase, and search by meaning, which has a dashed border. An arrow from each box leads to the context packet with the two red entries.](https://darce.xyz/images/research/memory-layers.svg?v=3)
+All three searches draw on the same record and can supply entries for the packet. The assistant’s AI model can take in only a limited amount of text at a time. I keep the packet short to leave room for the task and the code.
 
-*Both searches look through the same record, and both can supply entries, shown in red, for the context packet. The dashed border shows that the search by meaning is optional.*
+In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. Reasons for decisions accounted for most of the rest. I choose one open finding that could change the work before several entries that only sound similar.
 
-Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. The drawing shows both paths from the record to the packet.
-
-In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. The reasons behind decisions accounted for most of the rest. A search by meaning therefore had mostly findings to choose from. When I make a packet, one open finding that could change the present work goes in before several entries that only sound similar.
+![The record feeds two paths into the context packet. One uses an ID or phrase. The optional path searches by meaning.](https://darce.xyz/images/research/memory-index.svg)
 
 ## Where the information goes
 
-![A frame marks my machine and holds the record. Two red arrows lead from the record out of the frame, one to a shared export and one to a hosted model. A black line toward version control stops just inside the edge of the frame.](https://darce.xyz/images/research/memory-boundary.svg?v=3)
+Version control stores versions of the code and shares them with other people. WorkBay keeps the database out of version control by default because entries can contain sensitive project details.
 
-*The record is a file on my machine. Red entries leave the machine in two cases. In one, I share an export, a copy of entries. In the other, I send a packet to a model that a company hosts. By default, nothing goes to version control, the system that stores and shares the versions of the code.*
+Entries leave my machine when I share an export, a copy of entries in a format other programs can read. If I send a packet to a model that a company hosts, the company receives those entries too.
 
-WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet. The drawing shows what stays on my machine and what leaves it.
+![Entries cross the edge of my machine through a shared export or a packet to a hosted model. The path to version control stops inside by default.](https://darce.xyz/images/research/memory-access.svg)
 
-An export also helps when I change to another assistant, which can read it if it supports WorkBay. Each assistant still has its own setup and sign-in, and may offer different functions.
+An assistant that supports WorkBay can read an export when I switch assistants. Each assistant still has its own setup and sign-in and may offer different functions.
 
-## The saving is not measured yet
+## How much work does a packet save?
 
-A packet can save a session from a second investigation of an old decision. It does so only if someone wrote the reason down and the search finds it. I have not measured this yet. For that I need attempts at the same task with and without a packet, judged by the same quality standard. [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) compares the recorded size of packets with the size of whole tasks and describes that trial.
+A packet can spare a session a second investigation of an old decision only if someone recorded the reason and the search finds it. I have not measured the saving yet. I need attempts at the same task with and without a packet and a common standard for quality.
+
+[The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) compares the recorded size of packets with the size of whole tasks and describes that trial.
 
 ### Five Questions for a Cold Log
 *What I ask the project record before I change code*
@@ -656,166 +642,206 @@ Tags: Agent Workflows, Project Memory, Field Notes
 Summary: Five questions that I ask before I change code. The answers come from WorkBay, my tool that stores what earlier sessions with an AI coding assistant decided, tested, fixed and gave up.
 A session is one conversation with an AI coding assistant, a program that writes and changes code from instructions in plain language. A new session starts without the conversations of the earlier ones. I built WorkBay to store what those sessions decided, tested and found, and I use it for my own projects.
 
-Before I change code, I ask the record of the project five questions, because the answers come from sessions that the present one never saw. The record is everything that [WorkBay](https://darce.xyz/projects/workbay/) has stored about one project. It is a file on my machine, so another session can still search it long after the conversation has ended. [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) explains how an entry, one item in the record, reaches a new session.
+Before I change code, I ask five questions of the project record. The record holds everything [WorkBay](https://darce.xyz/projects/workbay/) stores about one project. It lives in a file on my machine, so a session can search it long after an earlier conversation ends.
 
-The question decides which entries I read. If a failure looks familiar, I go to the earlier findings, the problems that reviewers reported. To see whether a task is ready to close, I go directly to its test records. A test is a small program that checks whether the code does what it should, and the test record keeps the command and the result.
+[The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) explains how an entry, one item in the record, reaches a new session.
 
 ## Where does trouble repeat?
 
-![Sixteen rows stand for the whole record. A bracket marks the first two rows as the ones that one session sees, and one of them has a red square. Farther down, five neighboring rows have red squares and the label failed reviews.](https://darce.xyz/images/research/memory-window.svg?v=3)
+In a review, a person or an AI program checks the work on a task. Each problem the reviewer reports is a finding. I read findings across tasks to see whether the same part of the code keeps causing trouble.
 
-*Each row is one entry, and a red square marks a failed review. One session sees only two entries and misses the group of five farther down. The rows are only an example.*
+A session first sees a short selection of entries, the context packet. In this example, the packet contains one failed review and misses a group of five farther down the record.
 
-A review, a check of the work by a person or an AI program, usually tells me how one task went. When I read the reviews of several tasks together, I can see whether one part of the code collects findings again and again. The drawing shows why the first few entries are not enough for this.
+On one small project, about three quarters of the recorded reviews had failed. I stepped back from individual changes to check how the code fit together.
 
-On one small project, about three quarters of the recorded reviews had failed. I stepped back from the individual changes to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. Before I change the design because of them, I need to see that cause in the current code.
+![The packet includes the first two of sixteen entries. Red squares mark one failed review in the packet and five consecutive failures outside it.](https://darce.xyz/images/research/memory-packet.svg)
+
+The mix of tasks and how reviewers checked them could also have influenced that rate. I read the findings for a common cause. Before I change the design, I need to see that cause in the current code.
 
 ## Does a useful fix already exist?
 
-A new report can describe an old problem in different words. WorkBay has an optional search by meaning, which can lead me to an earlier finding that uses none of the words in the report. If that problem was solved, the entry can say what was changed and why.
+A new report can describe an old problem in different words. WorkBay’s optional search by meaning can lead me to an earlier finding even when the two share no words. The entry can explain what someone changed and why.
 
-For example, a report says, “After I close the dialog, Tab starts at the top of the page.” A dialog is a small window that opens on top of the page. The search could find an older entry with the title “Restore focus to opener.” The opener is the button that opened the dialog, and focus means keyboard focus, the marker that shows which control the keyboard acts on. The entry could say that the change moved the focus back to this button, so that the Tab key continues from there. I check whether the finding is still open and press the same keys in the current code before I use the fix again.
+For example, a report says, “After I close the dialog, Tab starts at the top of the page.” A dialog is a small window that opens on top of the page. The search could find an older entry with the title “Restore focus to opener.”
+
+The opener is the button that opened the dialog. Keyboard focus marks the control that the keyboard acts on. The entry could say that the change moved focus back to this button so the Tab key continues from there.
+
+I check whether the finding remains open and press the same keys in the current code before I use the fix again.
 
 ## Why was this approach chosen?
 
-The code shows what someone chose. The entry for the decision shows why, and so it also shows what would have to change before another approach makes sense.
+The code shows what someone chose. The decision entry gives the reason. I use it to see what would have to change for another approach to make sense.
 
-One example is a website whose pages were built as files in advance. The decision could give the reason: the web host, the service that delivers the site to its visitors, could only serve files at that time. If the host can now build a page on request, I have a specific reason to decide again.
+For example, a team could build website pages as files in advance. The web host, the service that delivers the site to visitors, might only have supported files at the time. If the host can now build a page on request, I have a specific reason to reconsider.
 
 ## What supports the completion claim?
 
-By the time I read “the tests passed,” the code may already have changed, and the sentence is true for one version only. WorkBay therefore stores the test command and its result together with the task and the commit, which is one saved version of the code. WorkBay stores the verdict of the review there too. I look up which version each check covered. If the passed test belongs to an older version, I run the command again on the version that I want to release.
+A test is a small program that checks whether the code does what it should. By the time I read “the tests passed,” the code may already have changed.
 
-A second model can also check the work. A model is the AI program that an assistant runs on. I give it the changed code and the exact test records, so it can judge the work without the earlier conversation. If it needs the reasons, a search by meaning can lead it to the earlier decision.
+WorkBay ties the test command, its result and the review verdict to the task and the commit, one saved version of the code. I check which version each result covers. If the test passed on an older version, I run the command again on the version I want to release.
+
+A second model, the AI program behind an assistant, can also check the work. I give it the changed code and the exact test records so it can judge the work without the earlier conversation. If it needs the reasons, a search by meaning can lead it to the earlier decision.
 
 ## What has already failed?
 
-An attempt that was given up is still useful if its entry says why it stopped. Perhaps the change needed a library, a package of ready-made code, and the project could not install it at the time. Such an entry is a blocker, and it tells me what to check first: can the library be installed now? Another attempt may have run and given a wrong result. Its entry tells me which case to test before I try the same approach again.
+When someone abandons an attempt, I look for a blocker, an entry that explains what stopped the work. Perhaps the team could not install a library, a package of ready-made code. I check whether I can install it now.
+
+Another attempt may have run and given a wrong result. Its entry tells me which case to test before I try the same approach again.
 
 ## What is not known yet
 
-When I find the right entry, I have something specific to check in the code. I do not know how often a search finds that entry. I also do not know whether the record saves work when the quality of the result stays the same. [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) proposes a trial for that second question: two attempts at the same task, one of them with entries from the record.
+When I find the right entry, I have something specific to check in the code. I do not know how often a search finds that entry. I also do not know whether the record saves work when the quality of the result stays the same.
+
+[The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/) proposes a trial for that second question. Two sessions will attempt the same task, and one will receive entries from the record.
 
 ### The Cost of Remembering
 *Does a note from an earlier session save work?*
 Tags: Agent Workflows, Evaluation, Token Use, Research
-Summary: It is not known yet whether a note from an earlier session saves an AI coding assistant work. An audit of three databases could not show it, and the trial that could has not been run.
-A new session with an AI coding assistant, a program that writes and changes code, starts without the conversations of the earlier ones. WorkBay, a tool that I built, gives the new session a short note about what the earlier ones decided and found. An audit of three WorkBay databases could not show whether that note saves work, so I planned a trial, which I have not run yet.
+Summary: I checked three WorkBay databases to see whether a note from an earlier session saves an AI coding assistant work. I still do not know.
+An AI coding assistant writes and changes code. Each new session starts without the earlier conversations. I built WorkBay to give the assistant a short note about earlier decisions and findings.
 
-A note about an old fix could save an assistant a second search through the code. Work of this kind is counted in tokens, the short pieces of text that a model, the AI program behind the assistant, reads and writes. In the WorkBay records that I checked, a short note averaged about 300 tokens. In a separate set of records, I looked at the median task, the middle one when all tasks are put in order of size. It took close to 300,000 tokens, so the note comes to roughly a tenth of a percent of that.
-
-The small size does not show that the note saves work. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So I do not know yet whether a note saves work. The trial that I planned will count the tokens for the same task with a note and without one.
+A note about an old fix could save the assistant a second search through the code. Outdated advice could also send it to the wrong file. I measure work in tokens, the short pieces of text that the model behind the assistant reads and writes.
 
 ## What the audit found
 
-The numbers come from three databases. Each is a `handoff.db` file, in which WorkBay stores the record of one project: its decisions, the problems that reviewers reported, and the test results. WorkBay calls the note a context packet, or packet for short. It is a small selection of the entries in the record, and the assistant gets it at the start of a session.
+I checked three WorkBay databases. Each `handoff.db` file holds one project’s record of decisions, findings (problems that reviewers reported) and test results. WorkBay selects a few entries for the note that starts a session. It calls this note a context packet, or packet for short.
 
-| Result | What it describes |
+I compared the average size of a short packet with the size of the median task in a separate set of records. The median task falls in the middle when I sort tasks by total token use.
+
+The approximate token counts give a ratio of roughly a tenth of a percent (`300 / 300,000 = 0.001`). Each square represents the average packet.
+
+![One red square represents the average packet. The median task fills 25 rows of 40 equal squares.](https://darce.xyz/images/research/econ-tokens.svg)
+
+| Measure | What I found |
 | --- | --- |
-| About 300 tokens in the average short packet | The recorded size of the first selection from the record. |
-| Close to three hundred thousand tokens for the median recorded task | The middle value when tasks are put in order of token use. Each total covers the whole task. |
-| From a few thousand to hundreds of millions of tokens for one recorded task | The records cover small tasks and also very large jobs, which were split among background workers, assistants that run on their own. |
-| About 99% of solved findings with a written resolution, and no audited project below 97% | A finding is a problem that a reviewer reported. The resolution is the text that says how it was solved. |
+| Task size | Tasks ranged from a few thousand to hundreds of millions of tokens. Background workers, assistants that run on their own, shared very large jobs. |
+| Resolutions | About 99% of solved findings had a written resolution. The rate reached at least 97% in each project I checked. |
 
-The average packet has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`). The drawing shows the two sizes together.
+A resolution explains how someone solved a finding. The assistant can look up that explanation, but it saves work only if the advice still applies.
 
-![One small red square stands alone, with the label average packet. Under it is a field of 1,000 black squares of the same size, with the label median task.](https://darce.xyz/images/research/econ-scale.svg?v=5)
-
-*Each square stands for about 300 tokens. The red square is the average packet, and the field of 1,000 squares is the median recorded task. The drawing shows only these sizes, not what a packet saves or costs in total.*
-
-Almost every solved finding has a written resolution, so the assistant has something to look up. A packet saves work only if it brings back advice that still applies. A reader who wants to check these numbers would need a dated extract of the data, with the rows and counts behind each one.
+To check these numbers, a reader would need a dated extract with the rows and counts for each result.
 
 ## Why the audit gives no answer
 
-The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side.
+In interactive sessions, a person worked with the assistant. These sessions received packets, but the audit had no token count for the whole task.
 
-![A grid with two columns. The interactive sessions have packets, but their token count is missing. The background workers have a token count, but their packets are missing. The two missing fields are red.](https://darce.xyz/images/research/econ-gap.svg?v=3)
+The background workers had a token count but received no packets. They also did different work. Their totals cannot tell me what a packet changes in an interactive session.
 
-*Each group has one half of what the comparison needs, and red marks the missing half. No group has both, so the audit cannot show what a packet changes.*
+![Interactive sessions lack a whole-task token count. Background workers lack a packet. Red marks the missing field in each group.](https://darce.xyz/images/research/econ-groups.svg)
 
 ## The planned trial
 
-The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order. The last step will be the report on tokens and quality.
+I will give the same task to two fresh sessions and count tokens the same way in both. Each attempt is a run. Two runs of the same task form a pair. A cold run starts without a packet.
 
-![Four numbered steps from top to bottom. Steps 1 to 3 are pairs of boxes: two cold runs, a relevant beside an unrelated packet, and a packet beside a cold run. The third pair is red. Step 4 is one box for tokens and quality.](https://darce.xyz/images/research/econ-design.svg?v=5)
+**Chance.** Two cold runs under identical conditions form an A/A pair. One might find the right file immediately while the other searches a dozen files. This difference will help me judge whether chance could explain a modest saving.
 
-*Two boxes side by side are a pair, two runs of the same task. Step 1 measures chance, step 2 tests the content of the packet, and step 3, in red, is the main comparison. The trial has not run yet.*
+**Content.** One run will get a relevant packet. The other will get an unrelated packet with exactly the same number of tokens. This keeps the amount of text constant while I test what it says.
 
-The first step will show how much two runs differ by chance. Both runs of a pair will start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
+**Main comparison.** I will compare a fixed, relevant packet with a cold run in random order. Both runs will use the same commit, a saved version of the code, and the same instructions, model settings and limits. I will keep the shared record unchanged until both finish so neither can learn from the other.
 
-The second step will show whether the content of a packet matters. One run will get a relevant packet, and the other will get an unrelated one with exactly the same number of tokens. The amount of added text will be the same, so this step will test only the value of what the text says.
-
-The third step will be the main comparison. One run will get a fixed, relevant packet and the other will start cold. Both will start from the same commit, one saved version of the code, with the same instructions, model settings and limits. I will choose the order at random. The shared record will not change until both runs have finished, so neither can learn from the other.
+![Two cold runs measure chance. Equal lengths of relevant and unrelated text test content. The main pair compares a relevant packet with a cold run before the report.](https://darce.xyz/images/research/econ-trial.svg)
 
 ## What counts as cost
 
-The count will cover all tokens of the task, failed attempts included. A run with a packet will also have to pay for the packet. That will include the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It will also include the text of the packet, which the assistant sends to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review will count by the same rules in both runs.
+I will count all tokens for the task, including failed attempts. Both runs will follow the same rules for replies, retries (repeated attempts) and review.
 
-An estimate in dollars will use the price of each kind of token. The prices can differ, for example between text that a service reads again from its short-term store, the cache, and text that the model writes.
+For a run with a packet, I will include the cost of preparing entries, creating embeddings and searching the record. Embeddings are lists of numbers that let the assistant search by meaning. I will count the packet text each time the assistant sends it to the model during the conversation.
 
-## How I will judge the results
+I will estimate the cost in dollars from the price of each kind of token. A service can charge different prices for text it rereads from its short-term store, the cache, and text the model writes.
 
-An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A low count alone therefore says nothing about the result. A reviewer will score both results of a pair with the same guide and will not know which run had the packet. The target is at least **20% fewer tokens**, and any fall in the scores must stay inside a limit that I will set in advance. I will report how often each kind of run fails, together with the scores and the token counts.
+## Report on tokens and quality
 
-I will compare each task with itself, and I will report small fixes separately from much larger jobs. I will give token counts as well as percentages. A saving of 40% on a small fix can be less than a loss of 10% on a job many times its size. From the differences within the pairs I will estimate the saving as a range of plausible values. If that range does not show whether the trial met both the target and the quality limit, I will call the trial inconclusive.
+An assistant that breaks the code and stops can use far fewer tokens than one that finishes the job. A reviewer will score both results with the same guide without knowing which run had the packet.
 
-The first trial will cover the work in one repository, a project folder whose versions the program Git tracks. I will need more runs to see whether the result also holds for other projects, models and teams.
+I will aim for at least **20% fewer tokens**. Any fall in scores must stay within a limit that I will set in advance. I will report scores, token counts and failure rates for each kind of run.
+
+I will compare each task with itself and report small fixes separately from much larger jobs. I will give percentages alongside the counts. A saving of 40% on a small fix can be less than a loss of 10% on a much larger job.
+
+From the differences within pairs I will estimate a range of plausible savings. If the range leaves either the target or the quality limit in doubt, I will call the trial inconclusive.
+
+The first trial will cover one repository, a project folder whose versions the program Git tracks. I will need more runs to see whether the result holds for other projects, models and teams.
 
 ## Rules to write down before the first run
 
-I will write the rules down before the first run, so that the results cannot change them. If the runs with a packet needed more retries, for example, I could leave those retries out afterward and make a costly run look cheap. With written rules, a reader will see what I agreed to count before I knew the results.
+If runs with a packet needed more retries, I could leave those retries out afterward and make a costly run look cheap. I will write the rules before the first run so readers can check what I agreed to count.
 
-The rules will say what I count, how I choose the packet, and how the reviewer scores the work. They will name the largest fall in the scores that I accept and how precise the estimate must be. They will also say how the variation between cold runs sets the number of pairs.
+The rules will cover packet selection, scoring, the largest fall in scores I accept and the precision I require. They will also say how the variation between cold runs sets the number of pairs.
 
 ## Where the trial stands
 
-I have not run the trial or registered its plan with an outside service. For now, I use WorkBay when I come back to a coding task and want to see what the earlier sessions found. [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) describes how WorkBay keeps that record. [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/) shows what I ask it before I change the code.
+I have not run the trial or registered its plan with an outside service. For now, I use WorkBay when I return to a coding task and want to see what earlier sessions found.
+
+[The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) describes how WorkBay keeps that record. [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/) shows what I ask it before I change the code.
 
 ### Against Vague Critique
 *How a vague review comment becomes a claim to check*
 Tags: Design Review, Engineering, Writing, Research
 Summary: Heuristics Canon is a public collection of rules that I maintain for the review of design, code and writing. A rule helps a reviewer to say what is wrong, where, and why.
-Heuristics Canon, or the Canon for short, is a public collection of rules for the review of design, code and writing. I maintain it and use it in my own reviews. A reviewer, a person or an AI program, uses a rule to turn a vague comment into a claim that someone can check.
+I maintain Heuristics Canon, a public collection of rules for reviewing design, code and writing. I use the Canon in my own reviews. A person or an AI program can use a rule to turn a vague comment into a claim someone can check.
 
-“Improve the navigation” can sound decisive when a colleague or an AI program writes it in a review. The designer still has to guess which screen to open. Another reviewer might name a screen where two buttons with the label “Continue” lead to different places. The designer can follow both routes and decide whether someone would get lost.
+“Improve the navigation” can sound decisive when a colleague or an AI program writes it in a review. The designer still has to guess which screen to open.
 
-A rule that says what to look for turns the first kind of comment into the second. With a rule from the Canon, reviewers can show what they saw and why they think that it needs a change. The person who does the work can look at the same place and challenge the suggestion. The rules cover interaction design, accessibility, engineering and writing. A designer and a developer can therefore use the same review to trace a problem from the screen back to the code that produced it.
+Another reviewer might name a screen where two buttons with the label “Continue” lead to different places. The designer can follow both routes and decide whether someone would get lost.
+
+A rule tells reviewers what to look for. They can explain what they saw and why they think it needs a change. The person doing the work can check the same place and challenge the suggestion.
+
+The rules cover interaction design, accessibility, engineering and writing. A designer and a developer can trace a problem from the screen back to the code that produced it.
 
 ## One rule in use
 
-Visual Search Workbench is my Mac app that searches photographs by what they show. Its similarity map can hold thousands of photographs, each drawn as one dot, and its grid shows the photographs themselves in rows. In a review of the app, I select a group of dots on the map and look for the same photographs in the grid. If I lose track of them, I point to the two views and ask for a cue, such as a shared highlight. This check is the rule [VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15). Its source is Munzner’s book *Visualization Analysis and Design*.
+Visual Search Workbench is my Mac app that searches photographs by what they show. Its similarity map can hold thousands of photographs, each as one dot. The grid shows the photographs in rows.
 
-VIZ-15 shows the parts of a rule. The trigger is the thing in the work that makes the rule apply, here a pair of views without a shared cue. The rule suggests a remedy, the highlight. It also gives a question that decides whether there is a problem: can I follow a selection from one view to the other? The short ID lets anyone find the rule again, and the published source lets them read the original argument.
+I select a group of dots on the map and look for the same photographs in the grid. If I lose track of them, I point to both views and ask for a shared highlight.
+
+[VIZ-15 **Coordinate multiple views**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-15) draws on Munzner’s book *Visualization Analysis and Design*.
+
+The trigger tells me when to apply the rule. Here, two views lack a shared cue. Can I follow a selection from one view to the other? The rule suggests a highlight as a remedy.
+
+The short ID lets anyone find the rule again. The source gives the original argument.
 
 ## How strict a rule is
 
-Each rule has a letter that says how strict it is. My examples come from release **v0.25.6**, one numbered and published version of the collection. In it, a **B** stops the work until the problem is solved. An **S** is a strong default, which I can set aside if I can name the exception that fits. A **J** asks the reviewer to decide what fits the situation.
+Each rule has a letter that tells me how strictly to apply it. My examples come from release **v0.25.6**, a published version of the Canon.
 
-With all three letters, I first check whether the trigger is there. If it is, I read the whole rule, together with the related principles and the reasoning notes that refer to it. They help me to understand when the rule applies. All of this is in the [public repository](https://github.com/darce/heuristics-canon), a project folder that anyone can read.
+For all three letters, I first check for the trigger. If I find it, I read the whole rule, the related principles and the reasoning notes. They help me decide when the rule applies. Anyone can read them in the [public repository](https://github.com/darce/heuristics-canon), the project folder.
 
-The Canon marks rules that are provisional and rules that are based on practice alone. I treat a provisional rule as a reason to look more closely. A rule about repeated topics, for example, lets me ask whether the repetition helps the reader of a text. It does not show who or what wrote the text. That claim would need evidence of how the text was written.
+**B** stops the work until someone solves the problem.
+
+**S** sets a strong default. I can set it aside if I can name the exception that fits.
+
+**J** asks the reviewer to decide what fits the situation.
+
+The Canon marks provisional rules and rules that draw on practice alone. I treat a provisional rule as a reason to look more closely. A rule about repeated topics, for example, lets me ask whether the repetition helps the reader of a text. It does not show who or what wrote the text. That claim would need evidence of how the author wrote the text.
 
 ## Distances on the map
 
-A caption could call the widest gap on the similarity map the biggest visual difference in the collection. But the app uses a layout in the style of UMAP, a published method that tries to keep similar items near each other. On a flat map, such a layout can stretch or squeeze the gaps between groups, much as a paper atlas distorts the globe. The widest gap could come from the layout alone, so I ask for a measurement in the data behind the map.
+A caption could call the widest gap on the similarity map the biggest visual difference in the collection. The app uses a layout in the style of UMAP, a published method that tries to keep similar items near each other.
 
-The rule for this case is [VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18). In plain words, a map that keeps neighbors together does not show true distances. The source is the UMAP paper. I can still look for neighbors on the map and check them in the grid. Whether the map helps people to explore a collection is a question for the [Visual Search Workbench design article](https://darce.xyz/research/visual-search-workbench-process/).
+A flat map can stretch or squeeze gaps between groups, much as a paper atlas distorts the globe. The layout alone could explain the widest gap. I ask for a measurement in the data behind the map.
+
+[VIZ-18 **A topology-preserving projection is not a metric map**](https://github.com/darce/heuristics-canon/blob/v0.25.6/lexicons/interaction-ux.md#viz-18) draws on the UMAP paper.
+
+A map that keeps neighbors together does not show true distances. I can still look for neighbors on the map and check them in the grid.
+
+Whether the map helps people explore a collection is a question for the [Visual Search Workbench design article](https://darce.xyz/research/visual-search-workbench-process/).
 
 ## What a finding must contain
 
-A finding is a problem that a reviewer reports. If I find a caption that treats a gap as a measured distance, I report it in the task for the fix. The finding quotes the caption and points to the claim about distance. It also gives the rule by ID and name, the release, and the place where the source can be found. The next reviewer can then read the new caption, check what it says about distance, and record whether the problem is solved.
+A finding is a problem that a reviewer reports. If a caption treats a gap as a measured distance, I report it in the task for the fix. I quote the caption and point to the claim about distance. I include the rule’s ID and name, the release and a reference to the source.
 
-The finding has to explain itself, because the next reviewer may be an AI coding assistant, a program that writes and changes code. A new session, which is a new conversation with the assistant, starts without the earlier ones. I keep findings in [WorkBay](https://darce.xyz/projects/workbay/), my tool that stores the decisions, findings and test results of a project. WorkBay can also lay out the screens of an interface in text or draw the routes between them, which helps me to locate a problem. For details that a drawing leaves out, such as what lights up when I make a selection, I open the running interface.
+The next reviewer can check the new caption and record whether it solves the problem. The finding has to explain itself. An AI coding assistant, a program that writes and changes code, may review the fix. Each new session starts a conversation without the earlier ones.
+
+I keep findings in [WorkBay](https://darce.xyz/projects/workbay/), my tool for storing project decisions, findings and test results. WorkBay can lay out screens in text or draw routes between them to help me locate a problem. I open the running interface to check details such as what lights up when I make a selection.
 
 ## False positives in AI reviews
 
-In one review, an AI program flagged roughly forty places in the code as broken. I checked them by hand against the running code. About a third were false positives, reported problems that turn out not to be problems, and I took them off the list of fixes. Another AI review reported a bug in the live product, but the bug existed only in a setup made for a test.
+In one review, an AI program flagged roughly forty places in the code as broken. I checked them by hand against the running code. About a third were false positives. The program reported problems where none existed. I took them off the list of fixes. Another AI review reported a bug in the live product, but the bug existed only in a test setup.
 
-For that reason I paired this essay with Jasper Johns’s *Ventriloquist*, the artwork at the top of the page. A ventriloquist makes a voice seem to come from somewhere else. A reviewer can borrow the voice of a published source in the same way and sound certain. I still have to see whether the problem is there.
+For that reason I paired this essay with Jasper Johns’s *Ventriloquist*. A ventriloquist makes a voice seem to come from somewhere else. A reviewer can borrow the voice of a published source in the same way and sound certain. I still have to see whether the problem is there.
 
 ## Why the release number matters
 
-A rule can keep its ID while its wording or its source changes. When I come back to an old finding, the release number lets me read the rule as it was when the reviewer used it. I can also check that the files I have are the files of that release. For this I compare checksums, short values computed from the content of each file, because a changed file gives a different value. The steps are in the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
+A rule can keep its ID while its wording or its source changes. When I come back to an old finding, the release number lets me read the rule as it was when the reviewer used it. I can also check that the files I have are the files of that release. I compare checksums, short values that a program calculates from each file’s contents. A changed file gives a different value. The steps are in the [consumer guide](https://github.com/darce/heuristics-canon/blob/v0.25.6/AGENTS.md).
 
 ## What I have not measured
 
@@ -825,41 +851,39 @@ I do not know yet whether the Canon helps a reviewer to find problems that a sho
 *The geometry behind a turning cube on a web page*
 Tags: Linear Algebra, 3D Graphics, TypeScript, DOM Manipulation, CSS Transforms
 Summary: Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
-On this page, eight flat squares look like a turning cube. I built the demo with TypeScript, a programming language for the web, and CSS, which sets the position of each square. The text and the drawings explain the idea, so you can skip every formula.
+I used TypeScript, a programming language for the web, to calculate where each corner of a cube appears. CSS moves eight flat squares to those positions.
 
-Move your mouse to turn the cube. On a phone or a tablet, scroll. You see eight small HTML squares, one for each corner of the cube. Each square is a `div`, a plain box on a web page.
+Move your mouse to turn the cube. On a phone or tablet, scroll. Each square marks one corner of the cube. Each is a `div`, a plain HTML box on a web page.
 
-Browsers have two usual ways to draw a 3D scene. Canvas is an area that code fills with pixels, and WebGL lets code use the graphics chip. This cube uses neither. The TypeScript code calculates where each corner is in space and where you would see it from your seat. CSS then moves the square to that spot on the screen. When all eight squares are in the right places, they look like a solid object that turns.
+Browsers usually draw 3D scenes with Canvas or WebGL. Canvas lets code fill an area with pixels. WebGL lets code use the graphics chip. This cube needs neither.
 
 ## The corners as numbers
 
-Each corner of the cube, which the code calls a vertex, has three coordinates $(x, y, z)$. They say how far it is from the center of the cube: to the side, up or down, and toward you or away from you. Each of these three directions is called an axis.
+Each corner, or vertex, has three coordinates $(x, y, z)$. They give its position relative to the center of the cube. Each coordinate measures distance along one direction, or axis. These directions run sideways, up and down, and toward or away from you.
 
-When the cube turns, each corner needs three new numbers. A matrix, which is a table of numbers, calculates them from the old ones. A matrix that turns points is called a rotation matrix.
+When the cube turns, each corner needs three new coordinates. A rotation matrix is a table of numbers that gives the new coordinates from the old ones.
 
 ## One axis at a time
 
-A sheet of paper that turns around a pin shows what an axis does. The pin is the axis, and the rest of the sheet moves around it. When the cube turns around the $z$-axis, the $z$ coordinate of each corner stays the same, while $x$ and $y$ change. In a turn around $x$, the coordinates $y$ and $z$ change. A turn around a diagonal axis follows the same idea, but the code for this demo does not use one.
+Imagine a sheet of paper turning around a pin. The pin forms the axis. The axes stay in place while the points move.
 
-The axes stay in place while the points move. The code measures angles in radians, a unit in which a quarter turn is $\pi/2$. If you point your right thumb along the positive axis, your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in their textbook [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
+A turn around $z$ takes positive $x$ toward positive $y$. With $y$ pointing up, the turn looks counterclockwise. A browser counts $y$ from the top down. The same turn looks clockwise on the screen.
 
-The two drawings show the same turn around $z$, from positive $x$ toward positive $y$. In the first drawing $y$ points up, so the turn looks counterclockwise. A browser counts $y$ from the top down, as in the second drawing. The numbers change in the same way, but on the screen the turn looks clockwise.
+![Two arrows turn through the same angle θ from x toward y. One points up and right, the other down and right.](https://darce.xyz/images/research/rotation-directions.svg)
 
-![An x-axis points right and a y-axis points up. A red arrow starts where they meet. An arc named θ leads from the x-axis up to the red arrow, counterclockwise.](https://darce.xyz/images/research/rotation-ccw.svg?v=8)
+Point your right thumb along the positive axis. Your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/). The same idea works for a diagonal axis, though this demo uses only the three coordinate axes.
 
-*With y upward, the turn from x toward y looks counterclockwise. The angle of the turn is called θ (theta).*
-
-![An x-axis points right and a y-axis points down. A red arrow starts where they meet. An arc named θ leads from the x-axis down to the red arrow, clockwise.](https://darce.xyz/images/research/rotation-cw.svg?v=8)
-
-*On a screen y points down. The same turn from x toward y now looks clockwise.*
-
-Each axis has its own matrix, and all three matrices follow one pattern. One row copies the coordinate that belongs to the axis, because the turn does not change it. The other two rows calculate the turn. They use the sine and the cosine of the angle $\theta$, two numbers that together give a position on a circle. The function with each formula applies the same table to every corner.
+The code measures the angle $\theta$ (theta) in radians, a unit in which a quarter turn equals $\pi/2$. Each matrix uses the sine and cosine of the angle. Together these two numbers give a position on a circle.
 
 ### Around the x-axis
 
-The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$ and the new $z$.
+The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$ and $z$.
 
-$$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
+$$
+R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}
+$$
+
+`rotationX` takes a list of corners and an angle. It builds the matrix once and passes it to `transformPointsWithMatrix`, which applies it to every corner.
 
 ```typescript
 const rotationX = (
@@ -880,9 +904,13 @@ const rotationX = (
 
 ### Around the y-axis
 
-Here the middle row, $[0, 1, 0]$, copies $y$, while $x$ and $z$ change.
+The middle row, $[0, 1, 0]$, copies $y$. The first and last rows calculate the new $x$ and $z$.
 
-$$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
+$$
+R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}
+$$
+
+`rotationY` puts the sine and cosine in the first and last columns. The middle column keeps $y$ out of the calculations for $x$ and $z$.
 
 ```typescript
 const rotationY = (
@@ -903,9 +931,13 @@ const rotationY = (
 
 ### Around the z-axis
 
-Here the last row, $[0, 0, 1]$, leaves $z$ unchanged. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
+The last row, $[0, 0, 1]$, copies $z$. The first two rows turn the point in the $xy$-plane, where only $x$ and $y$ change.
 
-$$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+$$
+R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+`rotationZ` uses the first two columns for the sine and cosine. The last column keeps the depth of each corner fixed.
 
 ```typescript
 const rotationZ = (
@@ -926,11 +958,13 @@ const rotationZ = (
 
 ## The new position of a corner
 
-To use a matrix, write the three old coordinates under each other as a column. Each row of the matrix then gives one new coordinate. It multiplies the three old coordinates by its own three numbers and adds up the results. In the formula, $R$ is the matrix, and $x'$, $y'$ and $z'$ are the new coordinates.
+Write the old coordinates in a column. Multiply each coordinate by the matching number in the first row of the matrix $R$. Add the three results to get $x'$. Repeat with the next two rows to get $y'$ and $z'$.
 
-In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
+$$
+\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}
+$$
 
-$$\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}$$
+The TypeScript function `matrixMultiplyVertex` works through one corner at a time. For each row, it starts `sum` at zero and adds the three products. It returns the three sums as the new coordinates.
 
 ```typescript
 const matrixMultiplyVertex = (
@@ -949,43 +983,45 @@ const matrixMultiplyVertex = (
 }
 ```
 
-A quarter turn around $z$ is a simple example: $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point starts one step along positive $x$ and ends one step along positive $y$. The superscript $T$ means that the coordinates stand in a column, as in the formula.
+A quarter turn around $z$ takes a point one step along positive $x$ to a point one step along positive $y$. The superscript $T$ puts the coordinates in a column.
 
-The code does this for every corner, so the whole cube turns around its center. The distance between any two corners stays the same, and therefore the shape does too. The drawing shows this with the letter L, before and after a turn by the angle $\theta$.
+$$
+R_z(\pi/2)(1,0,0)^T = (0,1,0)^T
+$$
 
-![A dashed letter L stands on the x-axis. A red L of the same size leans to the left, turned around the point where the axes meet. An arc named θ leads from the dashed L to the red one.](https://darce.xyz/images/research/rotation-apply.svg?v=8)
+Follow the short arm of the letter L. It starts along the $x$-axis. As it turns through the angle $\theta$, the long arm turns through the same angle. The dashed outline marks the starting position and the red outline marks the result.
 
-*The dashed L shows the position before the turn, and the red L shows the position after it. Every corner turns by the same angle θ, so the shape stays the same.*
+The code turns every corner of the cube around its center in the same way. The distance between any two corners stays the same, so the cube keeps its shape.
+
+![A red L leans left from the dashed upright L. Both share a corner where the axes meet.](https://darce.xyz/images/research/rotation-matrix.svg)
 
 ## The order of the turns
 
-Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it by 90 degrees, and then tip it up by 90 degrees. It ends on its long arm, with the short arm in the air. If you tip it up first and then turn it, it stands upright. The first pair of drawings shows one order, and the second pair shows the other. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
+Lay the letter L on the floor with its long arm along $y$. Each turn moves the letter through 90 degrees.
 
-![Three axes on a gray floor: x points right, y points to the back, z points up. A dashed L lies on the floor with its long arm along y. A curved arrow named Rz leads to a red L on the floor with its long arm to the left.](https://darce.xyz/images/research/rotation-combine-1.svg?v=9)
+**Turn, then tip**
 
-*First order, step 1: the L turns around z by 90 degrees and stays on the floor. The dashed L is its position before the turn, and the red L is its position after it. The thick line is the axis of the turn.*
+1. Turn the L around $z$. The long arm points left along the floor.
+2. Tip it around $x$. The short arm points up.
 
-![A dashed L lies on the floor with its long arm to the left. A curved arrow named Rx leads up to a red L that stands on its long arm. Its short arm points up.](https://darce.xyz/images/research/rotation-combine-2.svg?v=9)
+**Tip, then turn**
 
-*First order, step 2: from there, the L tips up around x by 90 degrees. It ends on its long arm, with the short arm in the air.*
+1. Start again and tip the L around $x$. The long arm points up.
+2. Turn it around $z$. The short arm points toward the back.
 
-![A dashed L lies on the floor with its long arm along y. A curved arrow named Rx leads up to a red L that stands upright, like the printed letter.](https://darce.xyz/images/research/rotation-combine-3.svg?v=9)
+The order changes which arm stands upright.
 
-*Second order, step 1: the L starts in the same position on the floor, but it tips up around x first.*
+![Two columns start with the same flat L. The left ends with the long arm on the floor and the right with it upright.](https://darce.xyz/images/research/rotation-turns.svg)
 
-![A dashed L stands upright, like the printed letter. A curved arrow named Rz leads to a red L that is upright too, but its short arm now points to the back.](https://darce.xyz/images/research/rotation-combine-4.svg?v=9)
+In $v' = Mv$, the matrix $M$ acts on the coordinates $v$ to give the new coordinates $v'$. Read a series of turns from right to left. The matrix closest to $v$ acts first.
 
-*Second order, step 2: from there, the L turns around z by 90 degrees. It ends upright, while the first order ends with the L on its long arm.*
+$$
+v' = R_z R_y R_x v
+$$
 
-The code for the cube turns around $x$ first, then around $y$, and then around $z$. Each turn starts with the coordinates from the turn before it. When you move the mouse or scroll, you change the first two angles. The angle for $z$ stays at zero in this demo.
+The function `transformPoints` turns the cube around $x$, then $y$, then $z$. Each turn uses the result of the previous turn. Moving the mouse or scrolling changes the first two angles. The angle for $z$ stays at zero.
 
-The function `transformPoints` is the whole calculation in this order: three turns, then the scale, then the projection.
-
-The scale sets the size of the cube on the page. The projection turns each position in space into a position on the flat screen, and the next section explains how.
-
-A formula writes the three turns the other way around. In the notation $v' = Mv$, the matrix $M$ stands to the left of the coordinates $v$ that it acts on. In one product they are $R_z R_y R_x v$, and you read them from right to left. The turn around $x$ comes first, because it stands next to the coordinates.
-
-$$v' = R_z R_y R_x v$$
+The scale sets the size of the cube on the page. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged. The projection then turns each position in space into a position on the flat screen.
 
 ```typescript
 export const transformPoints = (
@@ -1006,27 +1042,43 @@ export const transformPoints = (
 
 ## From space to the screen
 
-Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
+Hold a pane of glass in front of your eye. Trace a straight line from your eye to a corner of the cube. Where the line crosses the glass, mark the corner. This method is perspective projection.
 
-In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing, the longer line under the tree shows this depth.
+From the side, the near and far edges of the cube have the same height. The line to the far corner crosses the screen lower down. The image of the far edge is shorter.
 
-The line makes two triangles of the same shape, a short one that reaches the screen and a long one that reaches the point. In the drawing, the tree stands behind the screen, so its image on the screen is smaller than the tree itself. The formula says how much smaller. It multiplies the height in space by the eye distance and divides the result by the depth.
+![Lines from the eye to the near and far corners cross the screen at two red marks. The near mark sits higher.](https://darce.xyz/images/research/rotation-perspective.svg)
 
-$$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
+The eye distance $d$ measures the distance from the eye to the screen. Depth measures the distance straight ahead from the eye to a point.
 
-![Seen from the side: an eye, a screen and a tree in a row. A line runs from the eye to the top of the tree. Where it crosses the screen, a short red mark shows the height of the image.](https://darce.xyz/images/research/rotation-perspective.svg?v=18)
+The line to the corner forms two triangles of the same shape. One reaches the screen and the other reaches the corner. Their heights have the same ratio as their depths.
 
-*Seen from the side: a line from the top of the tree to the eye crosses the screen. The crossing is the top of the image, shown in red. The image is as much smaller than the tree as d is shorter than the depth.*
+$$
+\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
+$$
 
-The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the longer line under each tree in the drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the drawing looks smaller than the near tree, although both have the same size.
+The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye, so a point at $z$ has depth $d - z$.
 
-![Two side views, one above the other, each with an eye, a screen and a tree. A line runs from the eye to the top of the tree, A, and crosses the screen at B. The red image is half as high for the far tree as for the near one.](https://darce.xyz/images/research/rotation-f-projection.svg?v=18)
+The same ratio applies to sideways distances. Take a point $A$ at the end of an edge and call its image on the screen $B$. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
 
-*A is the top of each tree, and B is its spot on the screen. Both trees have the same height. The far tree has twice the depth of the near one, so its image, shown in red, is half as high.*
+![A line from the eye to A crosses the screen at B. The distances from the eye to the screen and to A are d and d − z.](https://darce.xyz/images/research/rotation-projection.svg)
 
-In the drawings, the scale on the screen is $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
+Let $A_z$ stand for the depth of $A$ from the eye. Double the depth and the image moves halfway toward the center. Its height also halves.
 
-Here is an example with $d=4$. A point with $x=2$ and $z=0$ lands at $x=0.5$. If the point moves closer to the eye, to $z=2$, it lands farther from the center, at $x=1$. At $z=d$ the point is level with the eye, and the formula would divide by zero. This cube never comes that close. Programs for scenes in which objects can come that close cut them off before the projection.
+$$
+B_x = A_x \cdot d / A_z
+$$
+
+The code drops the factor $d$ from the scale. This changes the size of the whole image but keeps the proportions between near and far edges.
+
+$$
+s = \frac{1}{d - z}
+$$
+
+The function `projectPoints` uses `eyeDistance` for $d$. It calculates the scale for each corner and multiplies $x$ and $y$ by it.
+
+Take $d=4$ and a point with $x=2$. At $z=0$, the point lands at $x=0.5$ on the screen. Move it closer to the eye, to $z=2$, and it lands farther from the center, at $x=1$.
+
+At $z=d$ the formula would divide by zero. The cube never comes that close. Programs that allow objects to come that close cut them off before projection.
 
 ```typescript
 const projectPoints = (
@@ -1051,9 +1103,11 @@ const projectPoints = (
 
 ### The squares on the page
 
-An animation loop writes each new position directly to the squares, so React, the code library behind this page, does not redraw them each time. The listing shows a simpler version, in which React stores the projected corners and sets the CSS position of each square. When the mouse or a scroll changes the angles, every square gets a new position, measured from the center of the demo.
+An animation loop writes each new position directly to the squares. React, the code library behind this page, can skip redrawing them each time.
 
-The CSS function `translate3d` moves each square. If you inspect a square with the developer tools of your browser, you see the coordinates that came out of the calculation.
+In this simpler version, React stores the projected corners and sets each square’s position relative to the center of the demo. The CSS function `translate3d` moves the square. You can inspect its coordinates in your browser’s developer tools.
+
+JSX lets you write HTML inside TypeScript. This example uses `vertices`, `styles` and `center` from the React component.
 
 ```typescript
 {vertices.map((vertex, index) => (
@@ -1076,7 +1130,7 @@ The CSS function `translate3d` moves each square. If you inspect a square with t
 
 ## The complete code
 
-These two listings bring all the functions together. The first turns the points, and the second puts them on the screen. They follow `lib/matrixTransformations.ts`, the file with the calculation for the cube, but their multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The second listing ends with JSX, a way to write HTML inside TypeScript. This part uses `vertices`, `styles` and `center` from the simpler version of the React component, which the section “The squares on the page” describes.
+The first listing turns the corners and the second puts them on the screen. Both follow `lib/matrixTransformations.ts`, but the multiplication here works only for three coordinates.
 
 ```typescript
 interface Vertex {
@@ -1221,35 +1275,35 @@ export const transformPoints = (
 *Live offers to buy and sell, and what they mean*
 Tags: React, TypeScript, WebSocket, Binance API, Data Visualization, Market Microstructure, Cryptocurrency
 Summary: An order book lists the waiting offers to buy and sell at an exchange. This page shows a live one from Binance and explains its numbers to readers who have never traded.
-I built this page on the public data of Binance, an exchange, which is a company that runs a market for digital currencies. It shows the live numbers of an order book and explains them to a reader who has never traded.
+I built this live order book with public data from Binance, an exchange that runs a market for digital currencies.
 
 ## The live order book
 
-The display below shows live offers to buy and sell a digital currency. The menu at its top selects a pair, which names what people trade and what they pay with. In BTC/USDT, for example, they trade bitcoin (BTC) and pay with Tether (USDT), a digital coin that is meant to stay at one US dollar. A price then says how many USDT one bitcoin costs. The display writes `$` as a short sign for USDT.
+An order book groups offers to buy and sell by price. Each price and its waiting orders form a price level. Green marks buyers and red marks sellers. **Size** gives the amount waiting at that price.
 
-Buyers wait at the prices that they are willing to pay, and sellers wait at the prices that they are willing to accept. The order book is the list of all these waiting orders, grouped by price. Each price with its orders is a price level. The book shows how close the two sides are to a deal, and how much waits on each side. The display marks the buyers in green and the sellers in red, and Size in the tables is the amount that waits at a price.
+Choose a pair from the menu. In BTC/USDT, people trade bitcoin (BTC) and pay with Tether (USDT), a digital coin that aims to stay at one US dollar. The price gives the cost of one bitcoin in USDT. The display uses `$` for USDT.
 
-Binance sends up to 20 price levels for each side and starts with the ones closest to a deal. The page requests an update every 100 ms, which is ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). A WebSocket is a connection that stays open, so new data can arrive at any time. The four cards use all the levels that arrive. For each side, the table and the chart show up to 15 levels, and the table writes each amount in full. While the connection is open, a row grows, shrinks or disappears when orders arrive, trade or are canceled.
+A WebSocket keeps a connection open so new data can arrive at any time. The page requests an update every 100 ms, or ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams).
+
+Binance sends up to 20 price levels per side, starting with those closest to a deal. The four cards use all the levels that arrive. The chart and table show up to 15 levels per side. The table gives each amount in full. Rows grow, shrink or disappear as people place, trade or cancel orders.
 
 ## Bids and asks
 
 ### Bids from buyers
 
-A bid is an offer to buy. It says how much someone wants to buy, and what price that person is willing to pay.
+A bid states how much someone wants to buy and what price they will pay.
 
 > "Buy 0.5 BTC at 93,000 USDT"
 
-The best bid is the highest price that a buyer offers. With JavaScript on, the card above shows the current one for the pair in the menu. A person who wants to sell at once gets this price first, up to the amount that waits there.
+The best bid is the highest price a buyer offers. An immediate sale starts at this price, up to the amount waiting there. With JavaScript on, the card shows the current best bid for the selected pair.
 
 ### Asks from sellers
 
-An ask is an offer to sell. It says how much someone wants to sell, and what price that person will accept.
+An ask states how much someone wants to sell and what price they will accept.
 
 > "Sell 0.3 BTC at 93,050 USDT"
 
-The best ask is the lowest price that a seller accepts. The best bid and the best ask together are called the top of the book.
-
----
+The best ask is the lowest price a seller accepts. The best bid and best ask together form the top of the book.
 
 ## Spread and depth
 
@@ -1259,21 +1313,25 @@ The spread is the gap between the best ask and the best bid.
 
 > Spread = Best Ask − Best Bid
 
-With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT for each bitcoin. A person who buys at 93,050 and at once sells again at 93,000 loses those 50 USDT. With a narrow spread, this loss is smaller. How much can trade at either price depends on the amount that waits there.
-
 ### Market depth
 
-Market depth is the amount that waits at each price. In the chart, one bar adds up all the orders at one price. A long bar marks a price at which a large amount waits at this moment. If that price is just below the best bid, a large sale can find buyers there after it has used up the best bid.
+With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. Buy at 93,050 and immediately sell at 93,000 and you lose those 50 USDT. A narrower spread reduces that loss.
+
+Market depth tells you how much can trade at each price. Each bar adds up the orders at one price. A long bar just below the best bid means a large sale can still find buyers after it exhausts the best bid.
+
+![Bars show the amount at each price. The longest bid bar sits just below the best bid. A red bracket marks the spread.](https://darce.xyz/images/research/order-book-levels.svg)
 
 ## The balance between the two sides
 
 ### Order imbalance
 
-The order imbalance says which side of the book has more waiting, and how much more. It is the difference between the two sides as a share of the total, and it includes all the price levels that arrive. The number describes one moment. Someone can cancel a large order before the next trade takes place.
+Order imbalance tells you which side has more waiting and by how much. It includes all the price levels that arrive. It describes one moment because someone can cancel a large order before the next trade.
 
 #### Where the amounts come from
 
-This small example uses a made-up asset with the name BASE. Each inner bracket holds two numbers, a price in USDT and the amount of BASE that waits at that price.
+Each inner pair of brackets holds a price in USDT and an amount of BASE, a made-up asset. At the first bid level, buyers want 1,500 units of BASE at 2.35 USDT each. At the first ask level, sellers offer 1,200 units at 2.36 USDT each.
+
+Binance calls the asset people trade (BASE) the base asset. It calls the asset they pay with (USDT) the quote asset. Binance uses both names in its [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade).
 
 ```json
 {
@@ -1282,14 +1340,10 @@ This small example uses a made-up asset with the name BASE. Each inner bracket h
 }
 ```
 
-The first bid level has buyers for 1,500 units of BASE at 2.35 USDT each. At the first ask level, sellers offer 1,200 units at 2.36 USDT each. What is traded, here BASE, is called the base asset. What it is priced in, here USDT, is called the quote asset. Binance uses both names in its [new-order documentation](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints#new-order-trade).
+The page adds up the amounts on each side to get the bid volume and ask volume.
 
-The sum of the amounts on each side shows how much BASE waits there.
-
-- 2,300 BASE on the bid side (1,500 + 800)
-- 1,800 BASE on the ask side (1,200 + 600)
-
-The page adds up the live amounts in the same way.
+- Buyers want 2,300 BASE (1,500 + 800).
+- Sellers offer 1,800 BASE (1,200 + 600).
 
 ```typescript
 const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
@@ -1298,15 +1352,15 @@ const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
 
 #### From the amounts to a ratio
 
-The formula calls the two sums bid volume and ask volume. It divides the difference between them by the total.
+Subtract the ask volume from the bid volume. Divide the difference by the total volume.
 
 > **Order Imbalance** = (Bid Volume − Ask Volume) ÷ (Bid Volume + Ask Volume)
+
+The ratio runs from -1 to +1. When both sides are empty, the calculation would divide by zero. The cards then show a dash.
 
 ```typescript
 const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
 ```
-
-The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, and +1 when all of it is on the buy side. If both sides are empty, the calculation would divide by zero, so the cards then show a dash.
 
 | Result | What It Means |
 |--------|---------------|
@@ -1318,26 +1372,24 @@ The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, 
 
 #### What the ratio tells you
 
-In the example, buyers wait for 2,300 BASE and sellers offer 1,800. The last number below is rounded to two decimal places.
+The example gives a positive result because buyers want more BASE than sellers offer. The calculation rounds the result to two decimal places. The card would show **12.20%** because it uses the ratio before rounding.
 
-$$\frac{2300 - 1800}{2300 + 1800} = \frac{500}{4100} = 0.12$$
-
-The card would show **12.20%**, because it uses the ratio before that rounding. The number is positive, so across the prices in this example buyers want more BASE than sellers offer.
+$$
+\frac{2300 - 1800}{2300 + 1800} = \frac{500}{4100} = 0.12
+$$
 
 ## How waiting orders turn into trades
 
-A market order trades at once, at the best prices in the book. If the lowest ask is 93,050 USDT, a market buy starts with the sellers at that price. If their orders cover only part of the amount, the trade can continue at the next higher price. A market sell starts with the highest bid and can work its way down.
+A market order trades at once at the best prices in the book. If the lowest ask is 93,050 USDT, a market buy starts with the sellers at that price. If they offer only part of the amount, the trade can continue at the next higher price. A market sell starts with the highest bid and can work its way down.
 
-A limit order sets a limit on the price. With a limit buy at 93,000 USDT, the buyer pays that price or less. The order can trade if a seller asks 93,000 or less. While the lowest ask is still 93,050, the order can wait in the book, if its instructions allow that.
+A limit order sets a price limit. With a limit buy at 93,000 USDT, the buyer can trade if a seller asks 93,000 or less. While the lowest ask stays at 93,050, the order can wait in the book if its instructions allow that.
 
-A partial fill is an order of which only a part has traded. The instructions that came with the order say what happens to the rest.
+A partial fill means that only part of an order has traded. The order instructions determine what happens to the rest.
+
+Binance defines these [order instructions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce) in its documentation.
 
 - A good-till-canceled order can leave the rest in the book, where it waits.
 - An immediate-or-cancel order takes what is available now and drops the rest.
 - A fill-or-kill order trades the full amount at once, or it expires.
-
-Binance defines these [order instructions](https://developers.binance.com/docs/binance-spot-api-docs/enums#time-in-force-timeinforce) in its documentation.
-
----
 
 *The live data comes from the [public WebSocket API of Binance](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams), an interface for other programs.*
