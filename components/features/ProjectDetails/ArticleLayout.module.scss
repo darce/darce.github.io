@@ -179,6 +179,23 @@
     :global(.theme--dark) & img.dark { display: block; }
 }
 
+.source blockquote {
+    margin-inline: 0;
+    > * { margin: 0; }
+}
+
+.source > table, .source section > table {
+    border-collapse: collapse;
+    // Keep each word of a narrow column on one line.
+    overflow-wrap: break-word;
+
+    :is(th, td) {
+        padding: $s-small $s-large $s-small 0;
+        text-align: start;
+        vertical-align: top;
+    }
+}
+
 .source :global(.math-display) {
     overflow-x: auto;
 
