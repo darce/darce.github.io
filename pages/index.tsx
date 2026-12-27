@@ -26,10 +26,10 @@ const FEATURED_TITLES: Record<string, string> = {
 }
 
 const FEATURED_LABELS: Record<string, string> = {
-    photoshelter: 'Accessibility & Prototyping',
-    msnbc: 'Live Video & Web Interface',
-    'visual-search-workbench': 'Mac App · Photograph Search',
-    altcontext: 'WordPress · In Development',
+    photoshelter: 'Accessibility and prototyping',
+    msnbc: 'Live video and web interface',
+    'visual-search-workbench': 'Photograph search for Mac',
+    altcontext: 'WordPress tool in development',
 }
 
 const isStillImage = (src: string): boolean => !/\.gif$/i.test(src)
@@ -62,7 +62,7 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
                 />
             </Head>
-            <div className={styles.landing}>
+            <div className="contentCards">
                 <section className={styles.hero}>
                     <div className={styles.heroInner}>
                         <figure className={styles.headshot}>

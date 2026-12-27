@@ -30,7 +30,11 @@ async function openOrderBook(page: Page) {
     let lastUpdateId = 0
     return async (book: Book) => {
         socket!.send(JSON.stringify({ lastUpdateId: ++lastUpdateId, ...book }))
-        await expect(page.getByText(`Update ID: ${lastUpdateId}`, { exact: false })).toBeVisible()
+        const firstSize = Number(book.bids[0][1]).toLocaleString('en-US', {
+            minimumFractionDigits: 4, maximumFractionDigits: 20,
+        })
+        await expect(page.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Size' }) })
+            .first().getByRole('row').nth(1).getByRole('cell').last()).toHaveText(firstSize)
     }
 }
 

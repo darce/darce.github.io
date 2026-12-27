@@ -3,8 +3,6 @@
 .footer {
     @include themeComponent($themes) {
         background-color: t('masthead');
-        // 2px decorative stroke, the same rule the nav underline uses at rest
-        border-top: 2px solid t('link');
     }
 }
 
@@ -20,45 +18,29 @@
         margin: 0;
     }
 
-    // Footer links sit outside #main-content, so the global link colour never
-    // reaches them. Restate it here rather than widening the global selector.
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $s-small $s-medium;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
     a {
-        // Inline boxes use glyph height; an inline-block includes the line height
-        // and padding in the actual pressable area.
-        display: inline-block;
-        // Coral is a stroke everywhere else on the site, never ink: on the
-        // footer band it reaches 3.27:1 light / 3.92:1 dark, short of AA for
-        // 0.85rem. The accent is a stroke here too.
-        //
-        // The stroke is drawn at rest, not only on hover. Link ink against
-        // footer body text is 2.12:1 light / 1.43:1 dark, so colour alone
-        // cannot mark these as links (1.4.1). The width is $s-line, the rule
-        // every other interactive border on the site follows.
-        padding-block: $s;
-        border-bottom: $s-line solid;
+        display: flex;
+        align-items: center;
+        min-height: $s-large;
+        white-space: nowrap;
+        text-decoration: underline;
 
         @include themeComponent($themes) {
             color: t('link');
-            border-bottom-color: t('link');
         }
 
-        // Keyboard gets the same two-signal change the pointer gets.
+        &:hover,
         &:focus-visible {
-            font-variation-settings: 'wght' 600;
-
-            @include themeComponent($themes) {
-                border-bottom-color: t('border');
-            }
-        }
-
-        @media (hover: hover) {
-            &:hover {
-                font-variation-settings: 'wght' 600;
-
-                @include themeComponent($themes) {
-                    border-bottom-color: t('border');
-                }
-            }
+            text-decoration-thickness: $s;
         }
     }
 

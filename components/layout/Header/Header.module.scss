@@ -32,7 +32,6 @@
         .title {
             font-family: 'Roboto Flex', Arial, Helvetica, sans-serif;
             font-size: 3.2rem;
-            text-transform: uppercase;
             margin: $s-large 0 0 0;
 
             @include themeComponent($themes) {

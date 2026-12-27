@@ -41,7 +41,7 @@ const SectionCards: React.FC<SectionCardsProps> = ({ section, items, className, 
                         >
                             <article className={styles.cardInner}>
                                 <div className={styles.imageWrapper}>
-                                    {thumb ? (
+                                    {thumb && (
                                         <ResponsiveImage
                                             src={thumb.src}
                                             alt={thumb.alt}
@@ -58,21 +58,9 @@ const SectionCards: React.FC<SectionCardsProps> = ({ section, items, className, 
                                                 } : {}),
                                             }}
                                         />
-                                    ) : (
-                                        <div className={styles.placeholder} aria-hidden="true" />
                                     )}
                                 </div>
                                 <div className={styles.cardBody}>
-                                    {section !== 'research' && item.metaData.type && (
-                                        <p className={styles.cardBadges}>
-                                            <span className={styles.badge}>{item.metaData.type}</span>
-                                            {item.metaData.status && (
-                                                <span className={`${styles.badge} ${styles.badgeStatus}`}>
-                                                    {item.metaData.status}
-                                                </span>
-                                            )}
-                                        </p>
-                                    )}
                                     <CardHeading className={styles.cardTitle}>{item.metaData.title}</CardHeading>
                                     <p className={styles.cardSubtitle}>{item.metaData.subtitle}</p>
                                     {thumb?.credit && <p className={styles.cardCredit}>{thumb.credit}</p>}

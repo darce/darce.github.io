@@ -63,23 +63,20 @@
     box-sizing: border-box;
 }
 
-// The solid line at the center keeps a bar of 1px visible.
 .bidBar {
     right: 0;
-    background: linear-gradient(to left, var(--green-a4), var(--green-a2));
-    border-right: $s-line solid var(--green-9);
+    background-color: var(--green-a4);
 }
 
 .askBar {
     left: 0;
-    background: linear-gradient(to right, var(--red-a4), var(--red-a2));
-    border-left: $s-line solid var(--red-9);
+    background-color: var(--red-a4);
 }
 
 .priceColumn {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    column-gap: math.div($s-small, 2);
+    grid-template-columns: 1fr 1fr;
+    column-gap: $s-medium;
     align-items: center;
     font-weight: 500;
     white-space: nowrap;
@@ -90,12 +87,8 @@
     text-align: right;
 }
 
-.priceDivider {
-    grid-column: 2;
-}
-
 .askPrice {
-    grid-column: 3;
+    grid-column: 2;
 }
 
 .sizeText {
@@ -120,7 +113,7 @@
     padding: $s-medium;
     background: var(--red-a3);
     border: 1px solid var(--red-a6);
-    border-radius: var(--radius-2);
+    border-radius: 0;
     color: var(--red-11);
 }
 
@@ -135,9 +128,5 @@
     .askPrice {
         grid-column: 1;
         text-align: center;
-    }
-
-    .priceDivider {
-        display: none;
     }
 }
