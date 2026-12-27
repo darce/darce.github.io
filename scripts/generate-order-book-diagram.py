@@ -1,26 +1,34 @@
 #!/usr/bin/env python3
-"""Example sizes at descending price levels, using the essay's best prices."""
+"""Show market depth at each price and the spread between the best offers."""
 
-from diagrams import Drawing
+from diagrams.isometric import Figure, at
 
 
 def levels():
-    drawing = Drawing(216)
-    for side, y, price, sizes in [
-        ("Asks", 12, 93125, [104, 168, 72, 120]),
-        ("Bids", 132, 93000, [88, 184, 120, 64]),
+    f = Figure()
+    step, side = 34, 16
+    f.line(at(0, side), at(8 * step + side, side), thin=True)
+    for name, price, sizes in [
+        ("Asks", 93125, [104, 168, 72, 120]),
+        ("Bids", 93000, [88, 184, 120, 64]),
     ]:
-        drawing.label(0, y + 4, side)
         for i, size in enumerate(sizes):
-            center = y + 24 * i
-            drawing.label(104, center + 4, f"{price - 25 * i:,}", anchor="end")
-            drawing.polygon([
-                (120, center - 7), (120 + size, center - 7),
-                (120 + size, center + 7), (120, center + 7),
-            ], surface=True)
-    drawing.path("M248,84 H256 V132 H248", accent=True)
-    drawing.label(264, 112, "Spread 50", accent=True)
-    drawing.write("order-book-levels", card="order-book-card")
+            level = price - 25 * i
+            depth = (level - 92925) // 25 * step
+            height = size * 0.68
+            f.box(depth, 0, 0, (side, side, height))
+            x, y = at(depth + side / 2, side)
+            f.lead((x, y), (x + 16, y + 13), f"{level:,}")
+            if i == 1:
+                x, y = at(depth, 0, height)
+                f.lead((x, y), (x - 24, y - 18), name)
+
+    f.line(at(3 * step + side, side), at(5 * step, side), accent=True)
+    for depth in (3 * step, 5 * step):
+        f.line(at(depth + side / 2, 82), at(depth + side / 2, 119), thin=True, accent=True)
+    f.dimension(at(3 * step + side / 2, 113), at(5 * step + side / 2, 113), "50", accent=True)
+    f.label(at(4 * step + side / 2, 147), "Spread", accent=True)
+    f.write("order-book-levels", card="order-book-card")
 
 
 if __name__ == "__main__":

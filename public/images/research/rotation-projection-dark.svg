@@ -1,21 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 200" width="336" height="200" role="img">
-<text x="16" y="120" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">eye</text>
-<path d="M2,144 Q16,128 30,144 Q16,160 2,144 Z" fill="none" stroke="#e4e7ef" stroke-width="2"/>
-<rect x="12" y="140" width="8" height="8" fill="#e4e7ef"/>
-<text x="104" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">screen</text>
-<path d="M104.0,24.0 104.0,144.0" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<path d="M30.0,144.0 280.0,144.0" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<path d="M16.0,144.0 280.0,24.0" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<path d="M280.0,144.0 280.0,24.0" fill="none" stroke="#e4e7ef" stroke-width="2"/>
-<rect x="276" y="20" width="8" height="8" fill="#e4e7ef"/>
-<text x="292" y="28" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">A</text>
-<path d="M104.0,144.0 104.0,104.0" fill="none" stroke="#ff5270" stroke-width="2"/>
-<rect x="100" y="100.0" width="8" height="8" fill="#ff5270"/>
-<text x="92" y="100.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="end">B</text>
-<text x="112" y="128" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">B<tspan dy="3" font-size="10">x</tspan></text>
-<text x="288" y="88" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">A<tspan dy="3" font-size="10">x</tspan></text>
-<path d="M16,156v8 M16,160H48.0 M72.0,160H104 M104,156v8" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<text x="60.0" y="164" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">d</text>
-<path d="M16,184v8 M16,188H120.0 M176.0,188H280 M280,184v8" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<text x="148.0" y="192" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">d − z</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 266" width="336" height="266" role="img">
+<path d="M15.0,200.0L205.5,90.0" fill="none" stroke="#e4e7ef" stroke-width="0.75" stroke-dasharray="8 3 2 3"/>
+<path d="M205.5,90.0L274.8,130.0 274.8,60.0 205.5,20.0Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M118.9,144.0L274.8,60.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M91.2,128.0L205.5,20.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M118.9,172.0L274.8,130.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M65.2,167.0L144.9,213.0 144.9,109.0 65.2,63.0Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25" fill-opacity="0.82"/>
+<path d="M144.9,213.0L148.4,211.0 148.4,107.0 144.9,109.0Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M65.2,63.0L144.9,109.0 148.4,107.0 68.7,61.0Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M91.2,156.0L118.9,172.0 118.9,144.0 91.2,128.0Z" fill="none" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M15.0,200.0L118.9,144.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M15.0,200.0L91.2,128.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M15.0,200.0L118.9,172.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M2.0,200.0Q15.0,185.0 28.0,200.0Q15.0,215.0 2.0,200.0Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M11.0,200.0Q11.0,196.0 15.0,196.0Q19.0,196.0 19.0,200.0Q19.0,204.0 15.0,204.0Q11.0,204.0 11.0,200.0Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M271.3,126.5L278.3,126.5 278.3,133.5 271.3,133.5Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M115.4,168.5L122.4,168.5 122.4,175.5 115.4,175.5Z" fill="#ff5270" stroke="#ff5270" stroke-width="0.75"/>
+<text x="283.8" y="133.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">A</text>
+<text x="116.9" y="191.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">B</text>
+<path d="M228.0,19.0L212.5,10.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M205.5,6.0L214.0,7.4 211.0,12.6Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M252.3,33.0L267.9,42.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M274.8,46.0L266.4,44.6 269.4,39.4Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="240.2" y="30.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">A<tspan dy="3" font-size="10">x</tspan></text>
+<path d="M205.5,16.0L205.5,1.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M274.8,56.0L274.8,41.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M30.6,209.0L100.7,249.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M150.1,190.0L176.9,205.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M125.9,230.0L103.3,243.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M96.4,247.0L101.8,240.4 104.8,245.6Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M143.2,220.0L165.7,207.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M172.6,203.0L167.2,209.6 164.2,204.4Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="134.5" y="229.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">d</text>
+<path d="M30.6,209.0L126.7,264.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M285.2,136.0L317.2,154.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M195.1,220.0L129.3,258.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M122.4,262.0L127.8,255.4 130.8,260.6Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M240.2,194.0L306.0,156.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M312.9,152.0L307.5,158.6 304.5,153.4Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="217.6" y="211.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">d − z</text>
+<path d="M79.1,71.0C67.1,71.0 67.1,49.0 55.1,49.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="51.1" y="53.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="end">Screen</text>
+<text x="1.0" y="180.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Eye</text>
 </svg>

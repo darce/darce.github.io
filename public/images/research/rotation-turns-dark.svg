@@ -1,16 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 264" width="336" height="264" role="img">
-<text x="80" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Turn, then tip</text>
-<polygon points="1.6,64.0 125.0,64.0 155.4,33.6 32.0,33.6" fill="none" stroke="#e4e7ef" stroke-width="1" stroke-opacity="0.3"/>
-<polygon points="74.0,64.0 114.8,64.0 122.5,56.3 100.1,56.3 120.6,35.7 102.3,35.7" fill="#e4e7ef" fill-opacity="0.1" stroke="#e4e7ef" stroke-width="2"/>
-<polygon points="1.6,160.0 125.0,160.0 155.4,129.6 32.0,129.6" fill="none" stroke="#e4e7ef" stroke-width="1" stroke-opacity="0.3"/>
-<polygon points="74.0,160.0 91.1,142.9 72.8,142.9 63.4,152.3 14.4,152.3 6.7,160.0" fill="#e4e7ef" fill-opacity="0.1" stroke="#e4e7ef" stroke-width="2"/>
-<polygon points="1.6,256.0 125.0,256.0 155.4,225.6 32.0,225.6" fill="none" stroke="#e4e7ef" stroke-width="1" stroke-opacity="0.3"/>
-<polygon points="74.0,256.0 74.0,215.2 55.6,215.2 55.6,237.6 6.7,237.6 6.7,256.0" fill="#ff5270" fill-opacity="0.18" stroke="#ff5270" stroke-width="2"/>
-<text x="256" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Tip, then turn</text>
-<polygon points="177.6,64.0 301.0,64.0 331.4,33.6 208.0,33.6" fill="none" stroke="#e4e7ef" stroke-width="1" stroke-opacity="0.3"/>
-<polygon points="250.0,64.0 290.8,64.0 298.5,56.3 276.1,56.3 296.6,35.7 278.3,35.7" fill="#e4e7ef" fill-opacity="0.1" stroke="#e4e7ef" stroke-width="2"/>
-<polygon points="177.6,160.0 301.0,160.0 331.4,129.6 208.0,129.6" fill="none" stroke="#e4e7ef" stroke-width="1" stroke-opacity="0.3"/>
-<polygon points="250.0,160.0 290.8,160.0 290.8,141.6 268.4,141.6 268.4,92.7 250.0,92.7" fill="#e4e7ef" fill-opacity="0.1" stroke="#e4e7ef" stroke-width="2"/>
-<polygon points="177.6,256.0 301.0,256.0 331.4,225.6 208.0,225.6" fill="none" stroke="#e4e7ef" stroke-width="1" stroke-opacity="0.3"/>
-<polygon points="250.0,256.0 267.1,238.9 267.1,220.5 257.7,229.9 257.7,181.0 250.0,188.7" fill="#ff5270" fill-opacity="0.18" stroke="#ff5270" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 284" width="336" height="284" role="img">
+<text x="68.5" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Turn, then tip</text>
+<path d="M1.0,59.4L68.5,98.4 136.1,59.4 68.5,20.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M17.9,69.2L85.4,30.1" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M17.9,49.6L85.4,88.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M34.8,78.9L102.3,39.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M34.8,39.9L102.3,78.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M51.7,88.7L119.2,49.6" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M51.7,30.1L119.2,69.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M59.9,72.4L82.1,85.2 82.1,81.2 59.9,68.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M82.1,85.2L92.0,79.4 92.0,75.4 82.1,81.2Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M79.8,72.4L106.4,57.0 106.4,53.0 79.8,68.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M59.9,68.4L82.1,81.2 92.0,75.4 79.8,68.4 106.4,53.0 96.5,47.3Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M1.0,151.4L68.5,190.4 136.1,151.4 68.5,112.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M17.9,161.2L85.4,122.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M17.9,141.7L85.4,180.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M34.8,170.9L102.3,131.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M34.8,131.9L102.3,170.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M51.7,180.7L119.2,141.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M51.7,122.2L119.2,161.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M23.3,143.3L59.9,164.4 59.9,160.4 23.3,139.3Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M59.9,164.4L82.1,151.6 82.1,147.6 59.9,160.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M59.9,160.4L82.1,147.6 72.1,141.8 59.9,148.9 33.3,133.5 23.3,139.3Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M1.0,243.4L68.5,282.4 136.1,243.4 68.5,204.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M17.9,253.2L85.4,214.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M17.9,233.7L85.4,272.6" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M34.8,262.9L102.3,223.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M34.8,223.9L102.3,262.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M51.7,272.6L119.2,233.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M51.7,214.2L119.2,253.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M59.9,256.4L59.9,230.8 56.4,232.8 56.4,258.4Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M59.9,230.8L49.9,225.0 46.4,227.0 56.4,232.8Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M49.9,239.1L23.3,223.8 19.8,225.8 46.4,241.1Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M56.4,258.4L56.4,232.8 46.4,227.0 46.4,241.1 19.8,225.8 19.8,237.3Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<text x="246.5" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Tip, then turn</text>
+<path d="M179.0,59.4L246.5,98.4 314.1,59.4 246.5,20.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M195.9,69.2L263.4,30.1" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M195.9,49.6L263.4,88.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M212.8,78.9L280.3,39.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M212.8,39.9L280.3,78.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M229.7,88.7L297.2,49.6" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M229.7,30.1L297.2,69.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M237.9,72.4L260.1,85.2 260.1,81.2 237.9,68.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M260.1,85.2L270.0,79.4 270.0,75.4 260.1,81.2Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M257.8,72.4L284.4,57.0 284.4,53.0 257.8,68.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M237.9,68.4L260.1,81.2 270.0,75.4 257.8,68.4 284.4,53.0 274.5,47.3Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M179.0,151.4L246.5,190.4 314.1,151.4 246.5,112.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M195.9,161.2L263.4,122.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M195.9,141.7L263.4,180.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M212.8,170.9L280.3,131.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M212.8,131.9L280.3,170.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M229.7,180.7L297.2,141.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M229.7,122.2L297.2,161.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M260.1,177.2L260.1,165.7 256.6,167.7 256.6,179.2Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M260.1,165.7L247.9,158.6 244.4,160.6 256.6,167.7Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M247.9,158.6L247.9,127.9 244.4,129.9 244.4,160.6Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M247.9,127.9L237.9,122.2 234.4,124.2 244.4,129.9Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M234.4,166.4L256.6,179.2 256.6,167.7 244.4,160.6 244.4,129.9 234.4,124.2Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M179.0,243.4L246.5,282.4 314.1,243.4 246.5,204.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M195.9,253.2L263.4,214.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M195.9,233.7L263.4,272.6" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M212.8,262.9L280.3,223.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M212.8,223.9L280.3,262.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M229.7,272.6L297.2,233.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M229.7,214.2L297.2,253.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M237.9,214.2L237.9,256.4 241.4,258.4 241.4,216.2Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M260.1,232.1L247.9,239.1 251.3,241.1 263.5,234.1Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M247.9,208.4L237.9,214.2 241.4,216.2 251.3,210.4Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M241.4,258.4L263.5,245.6 263.5,234.1 251.3,241.1 251.3,210.4 241.4,216.2Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
 </svg>

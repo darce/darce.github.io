@@ -13,7 +13,7 @@ links:
   label: Binance WebSocket Streams
 thumbnail:
   src: research/order-book-card.svg
-  alt: Four asks sit above four bids. A bracket marks the spread of 50 between 93,050 and 93,000.
+  alt: A gap between four bids and four asks marks the spread of 50 between 93,000 and 93,050.
   position: top
 tags:
 - React
@@ -111,11 +111,11 @@ The spread is the gap between the best ask and the best bid.
 
 With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. Buy at 93,050 and immediately sell at 93,000 and you lose those 50 USDT. A narrower spread reduces that loss.
 
-Market depth tells you how much can trade at each price. Each bar adds up the orders at one price. A long bar just below the best bid means a large sale can still find buyers after it exhausts the best bid.
+Market depth tells you how much can trade at each price. Each bar adds up the orders at one price. A tall bar just below the best bid means a large sale can still find buyers after it exhausts the best bid.
 
 <Side>
 
-<Drawing name="order-book-levels" height={216} alt="Bars show the amount at each price. The longest bid bar sits just below the best bid. A red bracket marks the spread." />
+<Drawing name="order-book-levels" height={284} alt="The tallest bid bar stands at 92,975. The gap between the best bid at 93,000 and the best ask at 93,050 shows the spread of 50." />
 
 </Side>
 

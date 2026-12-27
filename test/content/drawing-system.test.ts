@@ -5,8 +5,8 @@ const images = path.join(process.cwd(), 'public/images')
 const read = (file: string) => fs.readFileSync(path.join(images, file), 'utf8')
 const parse = (svg: string) => new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement
 const pairs = ['projects', 'research'].flatMap(folder => fs.readdirSync(path.join(images, folder))
-    .filter(file => file.endsWith('-dark.svg'))
-    .map(file => path.join(folder, file.slice(0, -'-dark.svg'.length))))
+    .filter(file => file.endsWith('.svg') && !file.endsWith('-card.svg') && !file.endsWith('-dark.svg'))
+    .map(file => path.join(folder, file.slice(0, -'.svg'.length))))
 
 it('includes the rotation and order book drawings', () => {
     const names = ['directions', 'matrix', 'perspective', 'projection', 'turns'].map(name => 'rotation-' + name)
@@ -32,27 +32,48 @@ function bounds(label: Element) {
     return { words, left, right: left + length, top: baseline - 0.8 * size, bottom }
 }
 
+const lightPalette = ['#171920', '#b91c34', '#e7eaef']
+const darkPalette = ['#e4e7ef', '#ff5270', '#13151a']
+
+function luminance(hex: string) {
+    const [r, g, b] = [1, 3, 5].map(i => {
+        const value = parseInt(hex.slice(i, i + 2), 16) / 255
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
 describe.each(pairs)('%s', name => {
     const light = read(name + '.svg')
     const dark = read(name + '-dark.svg')
     const root = parse(light)
     const height = Number(root.getAttribute('height'))
 
-    it('changes only ink and accent between themes', () => {
+    it('changes only ink, accent and paper between themes', () => {
         expect(root.tagName).toBe('svg')
         expect(root.getAttribute('width')).toBe('336')
-        expect(height).toBeGreaterThan(0)
+        expect(height).toBeGreaterThanOrEqual(120)
+        expect(height).toBeLessThanOrEqual(290)
         expect(root.getAttribute('viewBox')).toBe(`0 0 336 ${height}`)
-        expect(dark).toBe(light.replaceAll('#171920', '#e4e7ef').replaceAll('#d9253f', '#ff5270'))
-        expect(root.querySelector('style, [style], [font-weight]')).toBeNull()
+        expect(dark).toBe(lightPalette.reduce((svg, color, i) => svg.replaceAll(color, darkPalette[i]), light))
+        expect(root.querySelector('style, [style], [font-weight], linearGradient, radialGradient, filter, [filter]')).toBeNull()
         for (const node of [root, ...root.querySelectorAll('*')]) {
             for (const property of ['fill', 'stroke', 'color']) {
-                expect([null, 'none', '#171920', '#d9253f']).toContain(node.getAttribute(property))
+                expect([null, 'none', ...lightPalette]).toContain(node.getAttribute(property))
             }
         }
-        for (const rect of root.querySelectorAll('rect')) {
-            expect(rect.getAttribute('width')).toBe('8')
-            expect(rect.getAttribute('height')).toBe('8')
+    })
+
+    it('keeps label contrast at least 4.5 to 1 in both themes', () => {
+        for (const [svg, palette] of [[root, lightPalette], [parse(dark), darkPalette]] as const) {
+            const background = luminance(palette[2])
+            for (const label of svg.querySelectorAll('text, tspan')) {
+                const fill = label.closest('[fill]')?.getAttribute('fill')
+                expect(palette).toContain(fill)
+                const ink = luminance(fill!)
+                const ratio = (Math.max(ink, background) + 0.05) / (Math.min(ink, background) + 0.05)
+                expect(ratio, label.textContent ?? '').toBeGreaterThanOrEqual(4.5)
+            }
         }
     })
 
@@ -72,28 +93,37 @@ it('projects both orders of right-handed quarter turns onto the same floor', () 
     type Point = [number, number, number]
     const aroundZ = ([x, y, z]: Point): Point => [-y, x, z]
     const aroundX = ([x, y, z]: Point): Point => [x, -z, y]
-    const start: Point[] = [[0, 0, 0], [0.8, 0, 0], [0.8, 0.36, 0], [0.36, 0.36, 0], [0.36, 1.32, 0], [0, 1.32, 0]]
-    const floor: Point[] = [[-1.42, 0, 0], [1, 0, 0], [1, 1.42, 0], [-1.42, 1.42, 0]]
+    // Rotate the exposed face, four units above the floor, about the same pivot.
+    const outline = [[0, 0], [0.8, 0], [0.8, 0.36], [0.36, 0.36], [0.36, 1.32], [0, 1.32]]
+    const start = outline.map(([x, y]): Point => [32 * x, 32 * y, 4])
+    const floor: Point[] = [[-39, -39, 0], [39, -39, 0], [39, 39, 0], [-39, 39, 0]]
     const turned = start.map(aroundZ)
     const tipped = start.map(aroundX)
     const root = parse(read('research/rotation-turns.svg'))
-    const polygons = root.querySelectorAll('polygon')
-    expect(polygons).toHaveLength(12)
+    const faces = Array.from(root.querySelectorAll('path[d$="Z"]'), face => ({
+        stroke: face.getAttribute('stroke'),
+        points: face.getAttribute('d')!.slice(1, -1).split(/[L ]/).map(pair => pair.split(',').map(Number)),
+        thin: face.getAttribute('stroke-width') === '0.75',
+    }))
+    const floors = faces.filter(face => face.thin)
+    const plates = faces.filter(face => face.points.length === 6)
+    expect(floors).toHaveLength(6)
+    expect(plates).toHaveLength(6)
     for (const [column, poses] of [
         [start, turned, turned.map(aroundX)],
         [start, tipped, tipped.map(aroundZ)],
     ].entries()) {
         for (const [row, pose] of poses.entries()) {
-            for (const [layer, shape] of [floor, pose].entries()) {
-                const polygon = polygons[column * 6 + row * 2 + layer]
-                expect(polygon.getAttribute('stroke')).toBe(row === 2 && layer === 1 ? '#d9253f' : '#171920')
-                const points = polygon.getAttribute('points')!.split(' ').map(pair => pair.split(',').map(Number))
-                expect(points).toHaveLength(shape.length)
+            const index = column * 3 + row
+            const placed = pose.map(([x, y, z]): Point => [x + 8, y - 18, z])
+            for (const [face, shape] of [[floors[index], floor], [plates[index], placed]] as const) {
+                expect(face.stroke).toBe(row === 2 && !face.thin ? '#b91c34' : '#171920')
+                expect(face.points).toHaveLength(shape.length)
                 shape.forEach(([x, y, z], i) => {
-                    const u = 74 + column * 176 + 51 * (x + 0.42 * y)
-                    const v = 64 + row * 96 - 51 * (z + 0.42 * y)
-                    expect(Math.abs(points[i][0] - u)).toBeLessThanOrEqual(0.06)
-                    expect(Math.abs(points[i][1] - v)).toBeLessThanOrEqual(0.06)
+                    const u = 1 + column * 178 + (78 + x + y) * Math.sqrt(3) / 2
+                    const v = 59.4 + row * 92 + (x - y) / 2 - z
+                    expect(Math.abs(face.points[i][0] - u)).toBeLessThanOrEqual(0.06)
+                    expect(Math.abs(face.points[i][1] - v)).toBeLessThanOrEqual(0.06)
                 })
             }
         }

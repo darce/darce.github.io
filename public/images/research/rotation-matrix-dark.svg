@@ -1,14 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 196" width="336" height="196" role="img">
-<path d="M0.0,184.0 152.0,184.0" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<path d="M248.0,184.0 304.0,184.0" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<polygon points="312.0,184.0 304.0,188.0 304.0,180.0" fill="#e4e7ef"/>
-<path d="M152.0,25.6 152.0,12.0" fill="none" stroke="#e4e7ef" stroke-width="1"/>
-<polygon points="152.0,4.0 156.0,12.0 148.0,12.0" fill="#e4e7ef"/>
-<text x="320" y="188" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">x</text>
-<text x="136" y="12" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">y</text>
-<polygon points="152.0,184.0 248.0,184.0 248.0,140.8 195.2,140.8 195.2,25.6 152.0,25.6" fill="none" stroke="#e4e7ef" stroke-width="2" stroke-dasharray="5 4"/>
-<polygon points="152.0,184.0 213.7,110.5 180.6,82.7 146.7,123.1 58.4,49.1 30.7,82.2" fill="#ff5270" fill-opacity="0.18" stroke="#ff5270" stroke-width="2"/>
-<path d="M272.0,184.0 271.9,179.7 271.7,175.5 271.3,171.2 270.8,167.0 270.1,162.7 269.3,158.5 268.3,154.4 267.2,150.3 265.9,146.2 264.5,142.1 262.9,138.2 261.2,134.2 259.4,130.4 257.4,126.6 255.3,122.9 253.0,119.2 250.6,115.7 248.2,112.2 245.5,108.8 242.8,105.5 239.9,102.4 237.0,99.3 236.6,98.9" fill="none" stroke="#e4e7ef" stroke-width="2"/>
-<polygon points="230.7,93.4 239.3,96.0 233.8,101.8" fill="#e4e7ef"/>
-<text x="274" y="132" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">θ</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 206" width="336" height="206" role="img">
+<path d="M1.0,197.4L307.0,197.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M143.0,197.4L143.0,17.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="315.0" y="201.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">x</text>
+<text x="139.0" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">y</text>
+<path d="M143.0,197.4L239.0,197.4 239.0,154.2 186.2,154.2 186.2,39.0 143.0,39.0Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25" stroke-dasharray="4 3"/>
+<path d="M143.0,197.4L204.7,123.9 171.6,96.1 137.7,136.5 49.4,62.5 21.7,95.6Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M202.4,126.7L172.8,97.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M199.8,129.7L169.1,99.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M197.2,132.8L166.5,102.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M194.6,135.9L164.0,105.2" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M192.0,139.0L161.4,108.3" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M189.5,142.0L158.8,111.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M186.9,145.1L156.2,114.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M184.3,148.2L153.6,117.5" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M181.7,151.3L151.1,120.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M179.1,154.3L148.5,123.7" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M176.6,157.4L145.9,126.7" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M174.0,160.5L143.3,129.8" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M171.4,163.6L140.7,132.9" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M168.8,166.6L138.1,136.0" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M166.2,169.7L135.6,139.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M163.6,172.8L133.0,142.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M161.1,175.9L130.4,145.2" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M158.5,178.9L127.8,148.3" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M155.9,182.0L125.2,151.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M153.3,185.1L122.7,154.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M150.7,188.2L120.1,157.5" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M148.2,191.2L117.5,160.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M145.6,194.3L114.9,163.7" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M135.6,139.1L108.9,112.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M133.0,142.1L73.8,82.9" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M130.4,145.2L48.6,63.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M127.8,148.3L46.1,66.5" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M125.2,151.4L43.5,69.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M122.7,154.4L40.9,72.7" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M120.1,157.5L38.3,75.7" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M117.5,160.6L35.7,78.8" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M114.9,163.7L33.1,81.9" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M112.3,166.7L30.6,85.0" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M28.0,88.0L107.8,167.9" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M25.4,91.1L72.7,138.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M22.8,94.2L37.5,108.9" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M263.0,197.4L262.9,193.0 262.7,188.7 262.3,184.3 261.7,180.0 261.0,175.7 260.2,171.4 259.1,167.2 258.0,163.0 256.6,158.8 255.2,154.7 253.5,150.7 251.8,146.7 249.8,142.8 247.8,138.9 245.6,135.1 243.3,131.5 240.8,127.9 238.2,124.3 235.5,120.9" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M235.5,120.9L225.8,111.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M220.1,105.5L227.9,109.0 223.6,113.3Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="265.4" y="144.3" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">θ</text>
 </svg>

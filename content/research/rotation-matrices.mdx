@@ -7,7 +7,7 @@ subtitle: The geometry behind a turning cube on a web page
 type: note
 status: closed
 description: Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
-details: I used TypeScript, a programming language for the web, to calculate where each corner of a cube appears. CSS moves eight flat squares to those positions.
+details: I used TypeScript, a programming language for the web, to calculate where each corner of a cube appears. CSS, the language that controls how a page looks, moves eight flat squares to those positions.
 links:
 - url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/
   label: Modern Robotics on rotation matrices
@@ -59,7 +59,7 @@ A turn around $z$ takes positive $x$ toward positive $y$. With $y$ pointing up, 
 
 <Side>
 
-<Drawing name="rotation-directions" height={120} alt="Two arrows turn through the same angle θ from x toward y. One points up and right, the other down and right." />
+<Drawing name="rotation-directions" height={126} alt="The same turn from x toward y looks counterclockwise when y points up and clockwise when y points down." />
 
 </Side>
 
@@ -267,7 +267,7 @@ The code turns every corner of the cube around its center in the same way. The d
 
 <Side>
 
-<Drawing name="rotation-matrix" height={196} alt="A red L leans left from the dashed upright L. Both share a corner where the axes meet." />
+<Drawing name="rotation-matrix" height={206} alt="The hatched L turns through angle θ around the corner where the axes meet. Dashes show its starting position." />
 
 </Side>
 
@@ -297,7 +297,7 @@ The order changes which arm stands upright.
 
 <Side>
 
-<Drawing name="rotation-turns" height={264} alt="Two columns start with the same flat L. The left ends with the long arm on the floor and the right with it upright." />
+<Drawing name="rotation-turns" height={284} alt="Two identical L plates start flat on square grids. Turning first leaves the short arm upright, while tipping first leaves the long arm upright." />
 
 </Side>
 
@@ -356,11 +356,11 @@ export const transformPoints = (
 
 Hold a pane of glass in front of your eye. Trace a straight line from your eye to a corner of the cube. Where the line crosses the glass, mark the corner. This method is perspective projection.
 
-From the side, the near and far edges of the cube have the same height. The line to the far corner crosses the screen lower down. The image of the far edge is shorter.
+The near and far edges of the cube have the same height. The line to the far corner crosses the screen lower down. The image of the far edge is shorter.
 
 <Side>
 
-<Drawing name="rotation-perspective" height={184} alt="Lines from the eye to the near and far corners cross the screen at two red marks. The near mark sits higher." />
+<Drawing name="rotation-perspective" height={287} alt="Lines from the eye to the cube trace a smaller image on the screen. The far edge appears shorter than the near edge." />
 
 </Side>
 
@@ -384,13 +384,13 @@ $$
 
 <Row>
 
-The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye, so a point at $z$ has depth $d - z$.
+The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye.
 
-The same ratio applies to sideways distances. Take a point $A$ at the end of an edge and call its image on the screen $B$. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
+The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
 
 <Side>
 
-<Drawing name="rotation-projection" height={200} alt="A line from the eye to A crosses the screen at B. The distances from the eye to the screen and to A are d and d − z." />
+<Drawing name="rotation-projection" height={266} alt="The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z." />
 
 </Side>
 
@@ -398,12 +398,12 @@ The same ratio applies to sideways distances. Take a point $A$ at the end of an 
 
 <Row>
 
-Let $A_z$ stand for the depth of $A$ from the eye. Double the depth and the image moves halfway toward the center. Its height also halves.
+Write $d - z$ for the depth of $A$ from the eye. Double that depth and the image moves halfway toward the center. Its height also halves.
 
 <Side>
 
 $$
-B_x = A_x \cdot d / A_z
+B_x = A_x \cdot d / (d - z)
 $$
 
 </Side>

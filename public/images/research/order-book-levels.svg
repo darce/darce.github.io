@@ -1,22 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 216" width="336" height="216" role="img">
-<text x="0" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Asks</text>
-<text x="104" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">93,125</text>
-<polygon points="120.0,5.0 224.0,5.0 224.0,19.0 120.0,19.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<text x="104" y="40" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">93,100</text>
-<polygon points="120.0,29.0 288.0,29.0 288.0,43.0 120.0,43.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<text x="104" y="64" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">93,075</text>
-<polygon points="120.0,53.0 192.0,53.0 192.0,67.0 120.0,67.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<text x="104" y="88" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">93,050</text>
-<polygon points="120.0,77.0 240.0,77.0 240.0,91.0 120.0,91.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<text x="0" y="136" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Bids</text>
-<text x="104" y="136" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">93,000</text>
-<polygon points="120.0,125.0 208.0,125.0 208.0,139.0 120.0,139.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<text x="104" y="160" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">92,975</text>
-<polygon points="120.0,149.0 304.0,149.0 304.0,163.0 120.0,163.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<text x="104" y="184" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">92,950</text>
-<polygon points="120.0,173.0 240.0,173.0 240.0,187.0 120.0,187.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<text x="104" y="208" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">92,925</text>
-<polygon points="120.0,197.0 184.0,197.0 184.0,211.0 120.0,211.0" fill="#171920" fill-opacity="0.1" stroke="#171920" stroke-width="2"/>
-<path d="M248,84 H256 V132 H248" fill="none" stroke="#d9253f" stroke-width="2"/>
-<text x="264" y="112" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#d9253f" text-anchor="start">Spread 50</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 284" width="336" height="284" role="img">
+<path d="M15.7,266.6L265.1,122.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M237.4,51.9L251.2,43.9 265.1,51.9 251.2,59.9Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M237.4,122.6L251.2,130.6 251.2,59.9 237.4,51.9Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M251.2,130.6L265.1,122.6 265.1,51.9 251.2,59.9Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M258.2,126.6C266.2,126.6 266.2,139.6 274.2,139.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="278.2" y="143.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">93,125</text>
+<path d="M207.9,25.4L221.8,17.4 235.7,25.4 221.8,33.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M207.9,139.6L221.8,147.6 221.8,33.4 207.9,25.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M221.8,147.6L235.7,139.6 235.7,25.4 221.8,33.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M228.7,143.6C236.7,143.6 236.7,156.6 244.7,156.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="248.7" y="160.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">93,100</text>
+<path d="M207.9,25.4C195.9,25.4 195.9,7.4 183.9,7.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="179.9" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">Asks</text>
+<path d="M178.5,107.7L192.4,99.7 206.2,107.7 192.4,115.7Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M178.5,156.6L192.4,164.6 192.4,115.7 178.5,107.7Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M192.4,164.6L206.2,156.6 206.2,107.7 192.4,115.7Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M199.3,160.6C207.3,160.6 207.3,173.6 215.3,173.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="219.3" y="177.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">93,075</text>
+<path d="M149.1,92.0L162.9,84.0 176.8,92.0 162.9,100.0Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M149.1,173.6L162.9,181.6 162.9,100.0 149.1,92.0Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M162.9,181.6L176.8,173.6 176.8,92.0 162.9,100.0Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M169.8,177.6C177.8,177.6 177.8,190.6 185.8,190.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="189.8" y="194.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">93,050</text>
+<path d="M90.2,147.8L104.0,139.8 117.9,147.8 104.0,155.8Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M90.2,207.6L104.0,215.6 104.0,155.8 90.2,147.8Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M104.0,215.6L117.9,207.6 117.9,147.8 104.0,155.8Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M110.9,211.6C118.9,211.6 118.9,224.6 126.9,224.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="130.9" y="228.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">93,000</text>
+<path d="M60.7,99.5L74.6,91.5 88.4,99.5 74.6,107.5Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M60.7,224.6L74.6,232.6 74.6,107.5 60.7,99.5Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M74.6,232.6L88.4,224.6 88.4,99.5 74.6,107.5Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M81.5,228.6C89.5,228.6 89.5,241.6 97.5,241.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="101.5" y="245.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">92,975</text>
+<path d="M60.7,99.5C48.7,99.5 48.7,81.5 36.7,81.5" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="32.7" y="85.5" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">Bids</text>
+<path d="M31.3,160.0L45.1,152.0 59.0,160.0 45.1,168.0Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M31.3,241.6L45.1,249.6 45.1,168.0 31.3,160.0Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M45.1,249.6L59.0,241.6 59.0,160.0 45.1,168.0Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M52.1,245.6C60.1,245.6 60.1,258.6 68.1,258.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="72.1" y="262.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">92,950</text>
+<path d="M1.8,215.1L15.7,207.1 29.5,215.1 15.7,223.1Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M1.8,258.6L15.7,266.6 15.7,223.1 1.8,215.1Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M15.7,266.6L29.5,258.6 29.5,215.1 15.7,223.1Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M22.6,262.6C30.6,262.6 30.6,275.6 38.6,275.6" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="42.6" y="279.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">92,925</text>
+<path d="M117.9,207.6L162.9,181.6" fill="none" stroke="#b91c34" stroke-width="1.25"/>
+<path d="M168.1,244.6L200.2,263.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M227.0,210.6L259.0,229.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M212.3,250.1L201.9,256.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M195.0,260.1L200.4,253.5 203.4,258.7Z" fill="#b91c34" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M236.5,236.1L246.9,230.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M253.8,226.1L248.4,232.7 245.4,227.5Z" fill="#b91c34" stroke="#b91c34" stroke-width="0.75"/>
+<text x="224.4" y="247.1" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#b91c34" text-anchor="middle">50</text>
+<text x="253.8" y="260.1" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#b91c34" text-anchor="start">Spread</text>
 </svg>
