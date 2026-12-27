@@ -27,7 +27,7 @@ describe('image metadata through the real MDX pipeline', () => {
 
     const parseFixture = async (fields: Record<string, unknown>): Promise<MarkdownData> => {
         const file = path.join(fixtureRoot, 'content', 'projects', 'fixture.mdx')
-        fs.writeFileSync(file, matter.stringify('A rendered paragraph.', { title, subtitle, ...fields }))
+        fs.writeFileSync(file, matter.stringify('A rendered paragraph.', { title, subtitle, articleLayout: 'study', ...fields }))
         const { metaData, mdxSource } = await parseMarkdownFile(file)
         if (!mdxSource) throw new Error('Fixture serialization missing')
         return { slug: path.basename(file, '.mdx'), metaData, mdxSource }
@@ -38,7 +38,7 @@ describe('image metadata through the real MDX pipeline', () => {
         expect(figures).toHaveLength(expected.length)
         expected.forEach((image, index) => {
             expect(within(figures[index]).getByRole('img')).toHaveAttribute('alt', image.alt.trim())
-            expect(figures[index].querySelector('figcaption')?.textContent).toBe((image.caption ?? image.alt).trim())
+            expect(figures[index].querySelector('figcaption')?.textContent).toBe(image.caption?.trim())
         })
         return container
     }
@@ -54,7 +54,7 @@ describe('image metadata through the real MDX pipeline', () => {
         expect(project.metaData.images?.[0].scale).toBe(gallery.scale)
         expectFigures(project, [masthead, gallery])
     })
-    it('keeps legacy caption fallback when no caption was supplied', async () => {
+    it('does not repeat alternative text as a caption', async () => {
         const legacyMasthead = { src: masthead.src, alt: masthead.alt }
         const legacyGallery = { src: gallery.src, alt: gallery.alt }
         expectFigures(await parseFixture({ masthead: legacyMasthead, images: [legacyGallery] }), [legacyMasthead, legacyGallery])
@@ -66,7 +66,7 @@ describe('image metadata through the real MDX pipeline', () => {
         const project = await parseFixture(fields)
         expect(project.metaData.masthead).not.toHaveProperty('caption')
         expect(project.metaData.images?.[0]).not.toHaveProperty('caption')
-        expect(contentItemSchema.safeParse({ title, subtitle, ...fields }).success).toBe(false)
+        expect(contentItemSchema.safeParse({ title, subtitle, articleLayout: 'study', ...fields }).success).toBe(false)
         expectFigures(project, [legacyMasthead, legacyGallery])
     })
     it('renders image-free projects and their supplied action without requiring a gallery', async () => {
@@ -79,8 +79,8 @@ describe('image metadata through the real MDX pipeline', () => {
 
 // Real MDX serialization catches highlight spans, JSX escaping, and renderer
 // registration failures that a test of a string-length helper would miss.
-describe('article code preserves literal evidence and chooses width by content', () => {
-    it('keeps short blocks intrinsic and near-80-column blocks wide in source order', async () => {
+describe('article code preserves literal evidence', () => {
+    it('keeps blocks focusable and in source order', async () => {
         const root = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-code-'))
         try {
             fs.mkdirSync(path.join(root, 'content', 'research'), { recursive: true })
@@ -90,15 +90,13 @@ describe('article code preserves literal evidence and chooses width by content',
                 'x'.repeat(81), 'x'.repeat(92), '\t' + 'x'.repeat(65),
             ]
             const file = path.join(root, 'content', 'research', 'fixture.mdx')
-            fs.writeFileSync(file, matter.stringify(samples.map(code => '```typescript\n' + code + '\n```\n\nFollowing copy.').join('\n\n'), { title, subtitle, articleLayout: 'flow' }))
+            fs.writeFileSync(file, matter.stringify(samples.map(code => '```typescript\n' + code + '\n```\n\nFollowing copy.').join('\n\n'), { title, subtitle, articleLayout: 'steps' }))
             const { metaData, mdxSource } = await parseMarkdownFile(file)
             if (!mdxSource) throw new Error('Missing serialized code')
             const { container } = render(<ProjectDetails project={{ slug: 'fixture', metaData, mdxSource }} />)
             const blocks = Array.from(container.querySelectorAll('pre'))
             expect(blocks).toHaveLength(samples.length)
             expect(blocks.map(block => block.textContent)).toEqual(samples.map(code => code + '\n'))
-            expect(blocks.map(block => block.getAttribute('data-code-layout'))).toEqual(['intrinsic', 'intrinsic', 'wide', 'wide', 'wide', 'wide', 'wide'])
-            expect(blocks.map(block => block.getAttribute('data-code-columns'))).toEqual(['27', '67', '71', '79', '81', '92', '69'])
             for (const block of blocks) {
                 expect(block).toHaveAttribute('tabindex', '0')
                 expect(block.nextElementSibling?.textContent).toBe('Following copy.')
@@ -118,7 +116,7 @@ describe('the seven research articles compile through the production renderer', 
         const fences = [...source.matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)].map(match => match[1])
         const container = document.createElement('div')
         container.innerHTML = renderToStaticMarkup(<ProjectDetails project={{ slug, metaData, mdxSource }} />)
-        expect(['flow', 'steps', 'study']).toContain(metaData.articleLayout)
+        expect(['steps', 'study']).toContain(metaData.articleLayout)
         expect(container.querySelector('[data-article-body]')).toHaveAttribute('data-article-layout', metaData.articleLayout)
         if (['rotation-matrices', 'order-book', 'heuristics-canon'].includes(slug)) {
             expect(metaData.articleLayout).toBe('steps')
@@ -145,19 +143,6 @@ describe('the seven research articles compile through the production renderer', 
                 expect(image).toHaveAttribute('height', root.getAttribute('height'))
                 expect(image?.closest('figure')?.querySelector('figcaption')?.textContent).toBe(caption)
             }
-        }
-        const diagrams = [...source.matchAll(/<Diagram\b[^>]*\balt="([^"]*)"[^>]*\bcaption="([^"]*)"/g)]
-        for (const [, alt, caption] of diagrams) {
-            const image = within(container).getByRole('img', { name: alt })
-            expect(image.closest('figure')?.querySelector('figcaption')?.textContent).toBe(caption)
-            const localSource = image.getAttribute('src')!.split('?')[0]
-            const svg = fs.readFileSync(path.join(process.cwd(), 'public', localSource), 'utf8')
-            const root = svg.match(/<svg\b[^>]*>/)![0]
-            expect(image).toHaveAttribute('width', root.match(/\bwidth="([\d.]+)"/)![1])
-            expect(image).toHaveAttribute('height', root.match(/\bheight="([\d.]+)"/)![1])
-        }
-        for (const [, alternative] of source.matchAll(/<SearchWorkflow\b[^>]*\blabel="([^"]*)"/g)) {
-            expect(within(container).getByRole('img', { name: alternative })).toHaveAttribute('aria-label', alternative)
         }
     })
 })

@@ -9,7 +9,7 @@ const levels = (length: number, start: number, step: number) => Array.from({ len
 
 const show = (bids: OrderBookEntry[], asks: OrderBookEntry[]) => render(
     <OrderBookView
-        data={{ symbol: 'XRPUSDT', lastUpdateId: 1, bids, asks }}
+        data={{ symbol: 'XRPUSDT', bids, asks }}
         symbol="XRPUSDT"
         loading={false}
         isConnected

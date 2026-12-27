@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 240" width="336" height="240" role="img">
 <path d="M1,9h2v2h-2Z" fill="none" stroke="#ff5270" stroke-width="2"/>
-<text x="16" y="14" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">average packet</text>
-<text x="0" y="32" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">median task</text>
+<text x="12" y="14" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Average packet</text>
+<text x="0" y="32" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Median task</text>
 <path d="M1,41h2v2h-2Z" fill="none" stroke="#e4e7ef" stroke-width="2"/>
 <path d="M9,41h2v2h-2Z" fill="none" stroke="#e4e7ef" stroke-width="2"/>
 <path d="M17,41h2v2h-2Z" fill="none" stroke="#e4e7ef" stroke-width="2"/>

@@ -5,25 +5,22 @@ import { MDXRemote } from 'next-mdx-remote'
 import ResponsiveImage from '../../common/ResponsiveImage/ResponsiveImage'
 import ArticleFigure from './ArticleFigure'
 import ArticleVideo from './ArticleVideo'
-import SearchWorkflow from './SearchWorkflow'
-import ArticleCode, { CodeIsIllustration } from './ArticleCode'
+import ArticleCode from './ArticleCode'
 import { OrderBookProvider } from '../OrderBook/OrderBookProvider'
 import Cube from '../../common/Cube/Cube'
 
-import 'highlight.js/styles/github.css'
 // A dynamic import would bring these styles after an article that opens by a link.
 import 'katex/dist/katex.min.css'
 
 import cubeStyles from '../../common/Cube/Cube.module.scss'
 import { formatResearchMeta } from '../../../lib/researchEvidenceLabels'
-import styles from './ProjectDetails.module.scss'
-import layoutStyles from './ArticleLayout.module.scss'
+import article from './ArticleLayout.module.scss'
 import { Row, Side, Band, MoreCode, Drawing, ArticleDiv } from './ArticleLayout'
 
 // Dynamic imports for MDX components — render noscript fallback when JS is unavailable
 const NoScriptFallback = () => (
     <noscript>
-        <p className={styles.noScript}>This interactive component requires JavaScript to run.</p>
+        <p className={article.noScript}>This interactive component requires JavaScript to run.</p>
     </noscript>
 )
 
@@ -42,54 +39,6 @@ const MDXCube = () => (
     </div>
 )
 
-// A drawing up to this width, in px, leaves room for its caption at its side.
-const NARROW_DRAWING = 340
-
-// Custom components available in MDX content
-const Diagram = ({
-    src,
-    alt,
-    caption,
-    layout = 'wide',
-    width,
-    height,
-}: {
-    src: string
-    alt: string
-    caption?: string
-    layout?: 'inset' | 'wide'
-    width?: number
-    height?: number
-}) => (
-    <ArticleFigure
-        src={src.replace(/^\/images\//, '')}
-        alt={alt}
-        caption={caption}
-        layout={layout}
-        width={width}
-        height={height}
-        className={width && width <= NARROW_DRAWING ? `${styles.diagram} ${styles.narrowDiagram}` : styles.diagram}
-    />
-)
-
-const DiagramPair = ({ children }: { children: React.ReactNode }) => (
-    <div className={styles.diagramPair} data-diagram-pair>{children}</div>
-)
-
-const PullQuote = ({ children }: { children: React.ReactNode }) => (
-    <blockquote className={styles.pullQuote}>{children}</blockquote>
-)
-
-// ASCII wireframes read as noise character-by-character; expose them as a
-// single labelled image and hide the box-drawing from assistive tech
-const AsciiScreen = ({ label, children }: { label: string; children: React.ReactNode }) => (
-    <figure role="img" aria-label={label} className={styles.asciiScreen}>
-        <CodeIsIllustration.Provider value={true}>
-            <div aria-hidden="true">{children}</div>
-        </CodeIsIllustration.Provider>
-    </figure>
-)
-
 const mdxComponents = {
     OrderBook,
     OrderBookProvider,
@@ -98,22 +47,12 @@ const mdxComponents = {
     Spread,
     OrderImbalance,
     Cube: MDXCube,
-    Diagram,
-    DiagramPair,
-    PullQuote,
-    AsciiScreen,
-    SearchWorkflow,
     Figure: ArticleFigure,
     Video: ArticleVideo,
     pre: ArticleCode,
     hr: () => null,
-}
-
-const columnComponents = {
-    ...mdxComponents,
     Row, Side, Band, MoreCode, Drawing,
     div: ArticleDiv,
-    Figure: (props: React.ComponentProps<typeof ArticleFigure>) => <ArticleFigure {...props} columnLayout />,
 }
 
 interface ProjectDetailsProps {
@@ -134,16 +73,11 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
 
     const editorialMeta = formatResearchMeta(project.metaData.type, project.metaData.status)
     const { subtitle, details, articleLayout, masthead } = project.metaData
-    const columns = articleLayout === 'steps' || articleLayout === 'study'
-    const article = columns ? layoutStyles : styles
-    const credit = masthead?.caption ?? (columns ? undefined : masthead?.alt)
 
     return (
-        <article className={`${article.projectDetails} ${className || ''} `}>
+        <article className={`${article.projectDetails} ${className || ''}`}>
             <h2>{project.metaData.title}</h2>
-            {editorialMeta && <p className={article.editorialMeta}>{columns
-                ? editorialMeta.split(' · ').map(label => <span key={label}>{label}</span>)
-                : editorialMeta}</p>}
+            {editorialMeta && <p className={article.editorialMeta}>{editorialMeta}</p>}
             <div className={article.lede}>
                 <div className={article.metadata}>
                     {project.metaData.links && (
@@ -161,19 +95,18 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                                 src={masthead.src}
                                 alt={masthead.alt}
                                 priority
-                                sizes={columns ? "100vw" : "(max-width: 1024px) 100vw, 680px"}
-                                style={columns ? undefined : { width: 'auto', height: 'auto' }}
+                                sizes="100vw"
                             />
                         </div>
-                        {credit && <figcaption>{credit}</figcaption>}
+                        {masthead.caption && <figcaption>{masthead.caption}</figcaption>}
                     </figure>
                 )}
             </div>
 
             <div
-                className={`${article.post} ${project.metaData.articleLayout === 'flow' ? styles.flowPost : ''}`}
+                className={article.post}
                 data-article-body
-                data-article-layout={project.metaData.articleLayout}
+                data-article-layout={articleLayout}
             >
                 {project.metaData.images &&
                     project.metaData.images.map((image, index) => {
@@ -181,21 +114,18 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                         return (
                             <ArticleFigure
                                 key={index}
-                                columnLayout={columns}
                                 src={image.src}
                                 alt={image.alt}
                                 caption={image.caption}
-                                side={index % 2 === 0 ? 'right' : 'left'}
                                 onError={() => handleImageError(index)}
                             />
                         )
                     })}
-                <div className={article.source} data-figure-start={(project.metaData.images?.length ?? 0) % 2 === 0 ? 'right' : 'left'}>
-                    <MDXRemote {...project.mdxSource} components={columns ? columnComponents : mdxComponents} />
+                <div className={article.source}>
+                    <MDXRemote {...project.mdxSource} components={mdxComponents} />
                 </div>
             </div>
-            {!columns && <hr className={styles.divider} />}
-        </article >
+        </article>
     )
 }
 export default ProjectDetails

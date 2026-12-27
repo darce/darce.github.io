@@ -28,7 +28,7 @@ export interface MetaData {
     tags?: string[]
     type?: 'experiment' | 'method' | 'note'
     status?: 'registered' | 'running' | 'measured' | 'rerun' | 'closed'
-    articleLayout?: 'flow' | 'steps' | 'study'
+    articleLayout?: 'steps' | 'study'
 }
 
 export interface ContentIndexData {
@@ -48,7 +48,6 @@ export interface OrderBookEntry {
 
 export interface OrderBookData {
     symbol: string
-    lastUpdateId: number
     asks: OrderBookEntry[]
     bids: OrderBookEntry[]
 }

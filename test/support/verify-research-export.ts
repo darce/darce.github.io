@@ -12,16 +12,13 @@ for (const slug of slugs) {
     const { content: source, data } = matter(fs.readFileSync(path.join(root, 'content/research', slug + '.mdx'), 'utf8'))
     const document = new JSDOM(fs.readFileSync(path.join(root, 'out/research', slug, 'index.html'), 'utf8')).window.document
     const article = document.querySelector('[data-article-body]')
-    assert.ok(['flow', 'steps', 'study'].includes(data.articleLayout), slug)
+    assert.ok(['steps', 'study'].includes(data.articleLayout), slug)
     assert.equal(article?.getAttribute('data-article-layout'), data.articleLayout, slug)
     assert.ok(article)
     const code = [...source.matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)].map(match => match[1])
     assert.deepEqual([...article.querySelectorAll('pre')].map(block => block.textContent), code, slug + ' code bytes/order')
-    for (const [, alternative] of source.matchAll(/<(?:Diagram|Figure|Drawing)\b[^>]*\balt="([^"]*)"/g)) {
+    for (const [, alternative] of source.matchAll(/<(?:Figure|Drawing)\b[^>]*\balt="([^"]*)"/g)) {
         assert.ok([...article.querySelectorAll('img')].some(image => image.alt === alternative), slug + ' image alternative')
-    }
-    for (const [, alternative] of source.matchAll(/<SearchWorkflow\b[^>]*\blabel="([^"]*)"/g)) {
-        assert.ok([...article.querySelectorAll('[data-workflow]')].some(figure => figure.getAttribute('aria-label') === alternative), slug + ' workflow alternative')
     }
     console.log('PASS', slug, code.length + ' complete code/UI blocks')
 }

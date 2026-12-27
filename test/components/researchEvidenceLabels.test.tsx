@@ -42,6 +42,7 @@ describe('research evidence labels', () => {
         const credit = 'On Kawara, DEC. 29, 1977'
         const caption = 'Acrylic on canvas. Solomon R. Guggenheim Museum, New York.'
         const metaData = contentItemSchema.parse({
+            articleLayout: 'steps',
             title: 'Project Memory Outside the Conversation',
             subtitle: 'The record and retrieval layer behind WorkBay',
             type: 'method',
@@ -65,6 +66,7 @@ describe('research evidence labels', () => {
         const project = {
             slug: 'agent-memory',
             metaData: {
+                articleLayout: 'steps',
                 title: 'Project Memory Outside the Conversation',
                 type: 'method',
                 status: 'running',

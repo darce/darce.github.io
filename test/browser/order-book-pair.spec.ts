@@ -6,18 +6,18 @@ const MAX_SHIFT = 2
 const CARDS = ['Best Bid', 'Best Ask', 'Spread', 'Order Imbalance']
 
 type Level = [price: string, size: string]
-type Pair = { stream: string; label: string; lastUpdateId: number; bids: Level[]; asks: Level[]; cards: string[] }
+type Pair = { stream: string; label: string; bids: Level[]; asks: Level[]; cards: string[] }
 
 const levels = (best: number, step: number, decimals: number, size: string): Level[] =>
     Array.from({ length: LEVELS }, (_, index) => [(best + index * step).toFixed(decimals), size])
 
 const xrp: Pair = {
-    stream: 'xrpusdt', label: 'XRP/USDT', lastUpdateId: 101,
+    stream: 'xrpusdt', label: 'XRP/USDT',
     bids: levels(2.35, -0.0001, 4, '1500'), asks: levels(2.36, 0.0001, 4, '500'),
     cards: ['$2.3500', '$2.3600', '$0.0100', '50.00%'],
 }
 const bitcoin: Pair = {
-    stream: 'btcusdt', label: 'BTC/USDT', lastUpdateId: 202,
+    stream: 'btcusdt', label: 'BTC/USDT',
     bids: levels(93_000, -1, 2, '0.5'), asks: levels(93_050, 1, 2, '1.5'),
     cards: ['$93,000.00', '$93,050.00', '$50.0000', '-50.00%'],
 }
@@ -37,7 +37,7 @@ async function openOrderBook(page: Page) {
         requests,
         connected: (pair: Pair) => expect.poll(() => sockets.at(-1)?.url(), `the connection for ${pair.label}`)
             .toBe(`wss://stream.binance.com:9443/ws/${pair.stream}@depth20@100ms`),
-        send: ({ lastUpdateId, bids, asks }: Pair) => sockets.at(-1)!.send(JSON.stringify({ lastUpdateId, bids, asks })),
+        send: ({ bids, asks }: Pair) => sockets.at(-1)!.send(JSON.stringify({ bids, asks })),
     }
 }
 
@@ -50,7 +50,6 @@ async function expectCards(page: Page, values: string[]) {
 }
 
 async function expectBook(page: Page, pair: Pair) {
-    await expect(page.getByText(`Update ID: ${pair.lastUpdateId}`)).toBeVisible()
     await expectCards(page, pair.cards)
     const tables = page.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Size' }) })
     await expect(tables).toHaveCount(2)

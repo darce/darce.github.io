@@ -11,36 +11,22 @@ function stripMdxComponents(content) {
         // image alternative, caption, and any prose wrapped beside it. A Video
         // names its files without an ending, and its poster is the image.
         .replace(/<\/?(?:Row|Side|Band|MoreCode)\b(?:[^"'>]|"[^"]*"|'[^']*')*>/g, '')
-        .replace(/<(Figure|Diagram|Video|Drawing)\b((?:[^"'>]|"[^"]*"|'[^']*')*)>/g, (_match, component, attributes) => {
+        .replace(/<(Figure|Video|Drawing)\b((?:[^"'>]|"[^"]*"|'[^']*')*)>/g, (_match, component, attributes) => {
             const props = Object.fromEntries(Array.from(
                 attributes.matchAll(/\s([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g),
                 ([, key, double, single]) => [key, double ?? single],
             ))
             const { alt, caption, folder = 'research', name } = props
             const src = component === 'Drawing' && name ? `${folder}/${name}.svg` : props.src
-            const imagePath = component === 'Diagram' ? src : `/images/${src}${component === 'Video' ? '-poster.webp' : ''}`
+            const imagePath = `/images/${src}${component === 'Video' ? '-poster.webp' : ''}`
             return [src && alt ? `![${alt}](${imagePath})` : '', caption ? `*${caption}*` : ''].filter(Boolean).join('\n\n')
         })
-        .replace(/<\/Figure>|<\/?DiagramPair\b[^>]*>/g, '')
+        .replace(/<\/Figure>/g, '')
         // The provider supplies runtime state, but its children are the actual
         // explanation. Preserve them in the text export.
         .replace(/<\/?OrderBookProvider\b[^>]*>/g, '')
-        // Vector workflows need a textual explanation in the export too.
-        .replace(
-            /<SearchWorkflow\b[^>]*\blabel="([^"]*)"[^>]*>\s*([\s\S]*?)\s*<\/SearchWorkflow>/g,
-            (_match, label, caption) => `${label}\n\n_${caption}_`)
         // Remove JSX component tags like <OrderBook />, <Cube />, etc.
         .replace(/<[A-Z][A-Za-z]*\b[^>]*\/>/g, '')
-        // AsciiScreen is unwrapped, not dropped. The prose points straight at
-        // these drawings ("This is the screen the render exposed:"), so removing
-        // them with the other components leaves sentences aimed at nothing, and
-        // a machine reader is told a defect is visible in a picture it cannot
-        // see. Keep the fence, and keep the label after it as the caption — on
-        // the page that label is the figure's accessible name, and here it is
-        // the only text saying what the box-drawing depicts.
-        .replace(
-            /<AsciiScreen\s+label="([^"]*)"\s*>\s*([\s\S]*?)\s*<\/AsciiScreen>/g,
-            (_match, label, body) => `${body}\n\n_${label}_`)
         // The About page is authored as cards. Intro and CardGrid are layout
         // wrappers; an AboutCard is a titled section of the bio. Unwrap them
         // so the prose survives instead of being dropped with the tags.

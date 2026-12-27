@@ -43,7 +43,7 @@ describe('generated text exports reflect the current source inventory', () => {
     it('absolutizes local links and images while preserving code and other URLs', () => {
         const source = [
             '[PhotoShelter](/projects/photoshelter/ "Portfolio")',
-            '![Diagram](/images/research/memory-loop.svg?v=2)',
+            '![Diagram](/images/research/memory-index.svg?v=2)',
             '[Places](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time)',
             '[External](https://example.com/path)',
             '[Protocol relative](//example.com/path)',
@@ -53,7 +53,7 @@ describe('generated text exports reflect the current source inventory', () => {
         ].join('\n')
         expect(absolutizeLocalLinks(source, 'https://darce.xyz/')).toBe([
             '[PhotoShelter](https://darce.xyz/projects/photoshelter/ "Portfolio")',
-            '![Diagram](https://darce.xyz/images/research/memory-loop.svg?v=2)',
+            '![Diagram](https://darce.xyz/images/research/memory-index.svg?v=2)',
             '[Places](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time)',
             '[External](https://example.com/path)',
             '[Protocol relative](//example.com/path)',
@@ -68,7 +68,7 @@ describe('generated text exports reflect the current source inventory', () => {
     })
     it('unwraps nested layout containers and preserves literal HTML examples', () => {
         const example = '```html\n<div>Example markup</div>\n```'
-        const source = '<section>\n<div data-flow-row="query">\n<div>Inspect the photograph.</div>\nFollow the diagram.\n</div>\n</section>\n\n' + example
+        const source = '<section>\n<div>\n<div>Inspect the photograph.</div>\nFollow the diagram.\n</div>\n</section>\n\n' + example
         const text = stripMdxComponents(source)
         expect(text).toContain('Inspect the photograph.')
         expect(text).toContain('Follow the diagram.')
@@ -79,20 +79,13 @@ describe('generated text exports reflect the current source inventory', () => {
         const images = [...full.matchAll(/!\[([^\]\n]+)\]\(https:\/\/darce\.xyz\/images\/projects\/(workbay-[a-z]+)\.svg\)/g)]
         expect(images.map(match => match[2])).toEqual(['workbay-task', 'workbay-screens'])
     })
-    it('preserves workflow meaning and captions for readers of the text export', () => {
-        const source = '<SearchWorkflow kind="similar" label="Open a photograph, choose Find similar, and return with Back to text results.">Schematic: the chosen photograph remains the reference.</SearchWorkflow>'
-        const text = stripMdxComponents(source)
-        expect(text).toContain('Open a photograph, choose Find similar, and return with Back to text results.')
-        expect(text).toContain('Schematic: the chosen photograph remains the reference.')
-        expect(text).not.toMatch(/SearchWorkflow|kind=|label=/)
-    })
-    it('keeps inset figure evidence and its explanation in the text alternative', () => {
-        const source = '<Figure src="menu.gif" alt="Focus moving through a menu" caption="Keyboard navigation." width={640} height={446} inspectable>\n\nFocus must cross component boundaries.\n\n</Figure>'
+    it('keeps figure evidence and its explanation in the text alternative', () => {
+        const source = '<Figure src="menu.gif" alt="Focus moving through a menu" caption="Keyboard navigation." width={640} height={446}>\n\nFocus must cross component boundaries.\n\n</Figure>'
         const text = stripMdxComponents(source)
         expect(text).toContain('![Focus moving through a menu](/images/menu.gif)')
         expect(text).toContain('*Keyboard navigation.*')
         expect(text).toContain('Focus must cross component boundaries.')
-        expect(text).not.toMatch(/<\/?Figure\b|width=|inspectable/)
+        expect(text).not.toMatch(/<\/?Figure\b|width=/)
     })
     it('keeps the poster, the alternative, and the caption of a clip', () => {
         const source = 'Before.\n\n<Video\n  src="menu-clip"\n  alt="A highlight moves through a menu"\n  caption="The menu under keyboard control."\n  width={640}\n  height={446}\n/>\n\nAfter.'
@@ -134,19 +127,14 @@ describe('generated text exports reflect the current source inventory', () => {
         const about = allContentFiles.find(file => path.basename(path.dirname(file)) === 'about')!
         const { content } = matter(fs.readFileSync(about, 'utf8'))
         expect(full).toContain(absolutizeLocalLinks(stripMdxComponents(content), 'https://darce.xyz').trim())
-        expect(full).not.toMatch(/<\/?(?:AsciiScreen|Intro|AboutCard|PullQuote)\b/)
+        expect(full).not.toMatch(/<\/?(?:Intro|AboutCard)\b/)
     })
 })
 
-it('preserves existing diagram alternatives, paired diagrams, and their captions', () => {
-    const source = '<DiagramPair>\n<Diagram src="/images/research/rotation-ccw.svg?v=7" alt="Positive turn with y up" caption="A geometric convention, not a measurement." />\n<Diagram src="/images/research/rotation-cw.svg?v=7" alt="Same turn with screen y down" />\n</DiagramPair>'
-    const text = stripMdxComponents(source)
-    expect(text).toContain('![Positive turn with y up](/images/research/rotation-ccw.svg?v=7)')
-    expect(text).toContain('*A geometric convention, not a measurement.*')
-    expect(text).toContain('![Same turn with screen y down](/images/research/rotation-cw.svg?v=7)')
-    expect(text).not.toMatch(/DiagramPair|<Diagram/)
+it('unwraps article rows, sides, bands and code disclosures while preserving drawings', () => {
+    const source = '<Row>Text.<Side><Drawing name="memory-index" alt="Index" height={184} caption="Lookup." /></Side></Row>\n<Band><MoreCode label="Show code">Example.</MoreCode></Band>'
+    expect(stripMdxComponents(source)).toBe('Text.![Index](/images/research/memory-index.svg)\n\n*Lookup.*\nExample.')
 })
-
 
 it('escapes brackets in a title and writes only the link without a description', () => {
     withGeneratedSite({

@@ -22,10 +22,10 @@ class FalseWebSocket {
         if (!socket) throw new Error(`no connection for ${pair}`)
         return socket
     }
-    send(lastUpdateId: number, bid: string, ask: string) {
+    send(bid: string, ask: string) {
         act(() => {
             this.onopen?.()
-            this.onmessage?.({ data: JSON.stringify({ lastUpdateId, bids: [[bid, '3']], asks: [[ask, '1']] }) })
+            this.onmessage?.({ data: JSON.stringify({ bids: [[bid, '3']], asks: [[ask, '1']] }) })
         })
     }
     fail() {
@@ -81,35 +81,35 @@ describe('a change of the trading pair', () => {
 
     it('hides the prices of the old pair until the first message of the new pair', async () => {
         const { container } = showArticle()
-        FalseWebSocket.last('xrpusdt').send(1, '2', '2.5')
+        FalseWebSocket.last('xrpusdt').send('2', '2.5')
         expect(cards()).toEqual(XRP)
-        expect(container).toHaveTextContent('XRPUSDT · Update ID: 1')
+        expect(screen.getByRole('cell', { name: '$2.0000' })).toBeVisible()
 
         const menu = await selectBitcoin()
         expect(cards()).toEqual(EMPTY)
         expectNoOldPair(menu, container)
 
-        FalseWebSocket.last('btcusdt').send(7, '60000', '60010')
+        FalseWebSocket.last('btcusdt').send('60000', '60010')
         expect(cards()).toEqual(BTC)
-        expect(container).toHaveTextContent('BTCUSDT · Update ID: 7')
+        expect(screen.getByRole('cell', { name: '$60,000.00' })).toBeVisible()
         expect(screen.getByRole('combobox')).toBe(menu)
     })
 
     it('waits for fresh prices when returning before the other pair sends a message', () => {
         const { result } = renderHook(() => useOrderBook())
         const old = FalseWebSocket.last('xrpusdt')
-        old.send(1, '2', '2.5')
-        expect(result.current.data?.lastUpdateId).toBe(1)
+        old.send('2', '2.5')
+        expect(result.current.data?.bids[0].price).toBe(2)
 
         act(() => result.current.setSymbol('BTCUSDT'))
         expect(result.current.data).toBeNull()
         act(() => result.current.setSymbol('XRPUSDT'))
         expect(result.current.data).toBeNull()
 
-        old.send(2, '2.1', '2.6')
+        old.send('2.1', '2.6')
         expect(result.current.data).toBeNull()
-        FalseWebSocket.last('xrpusdt').send(3, '2.2', '2.7')
-        expect(result.current.data?.lastUpdateId).toBe(3)
+        FalseWebSocket.last('xrpusdt').send('2.2', '2.7')
+        expect(result.current.data?.bids[0].price).toBe(2.2)
     })
 
     it('keeps prices while reconnecting to the same pair', () => {
@@ -117,16 +117,16 @@ describe('a change of the trading pair', () => {
         try {
             const { result } = renderHook(() => useOrderBook())
             const old = FalseWebSocket.last('xrpusdt')
-            old.send(1, '2', '2.5')
+            old.send('2', '2.5')
             old.fail()
-            old.send(2, '2.1', '2.6')
+            old.send('2.1', '2.6')
             expect(result.current.isConnected).toBe(false)
             act(() => { vi.advanceTimersByTime(1000) })
             const retry = FalseWebSocket.last('xrpusdt')
             expect(retry).not.toBe(old)
-            expect(result.current.data?.lastUpdateId).toBe(1)
-            retry.send(3, '2.2', '2.7')
-            expect(result.current.data?.lastUpdateId).toBe(3)
+            expect(result.current.data?.bids[0].price).toBe(2)
+            retry.send('2.2', '2.7')
+            expect(result.current.data?.bids[0].price).toBe(2.2)
         } finally {
             vi.useRealTimers()
         }
@@ -135,17 +135,17 @@ describe('a change of the trading pair', () => {
     it('ignores a late message of the old connection', async () => {
         const { container } = showArticle()
         const old = FalseWebSocket.last('xrpusdt')
-        old.send(1, '2', '2.5')
+        old.send('2', '2.5')
         const menu = await selectBitcoin()
 
-        old.send(2, '2.1', '2.6')
+        old.send('2.1', '2.6')
         expect(cards()).toEqual(EMPTY)
         expectNoOldPair(menu, container)
 
-        FalseWebSocket.last('btcusdt').send(7, '60000', '60010')
-        old.send(3, '2.2', '2.7')
+        FalseWebSocket.last('btcusdt').send('60000', '60010')
+        old.send('2.2', '2.7')
         expect(cards()).toEqual(BTC)
-        expect(container).toHaveTextContent('BTCUSDT · Update ID: 7')
+        expect(screen.getByRole('cell', { name: '$60,000.00' })).toBeVisible()
     })
 
     it.each<[string, () => ReturnType<typeof render>, number]>([
@@ -153,7 +153,7 @@ describe('a change of the trading pair', () => {
         ['without a provider', () => render(<OrderBook />, { wrapper: Theme }), 1],
     ])('keeps the menu and shows no old price if the new connection fails %s', async (_, show, count) => {
         const { container } = show()
-        FalseWebSocket.last('xrpusdt').send(1, '2', '2.5')
+        FalseWebSocket.last('xrpusdt').send('2', '2.5')
         const menu = await selectBitcoin()
 
         FalseWebSocket.last('btcusdt').fail()

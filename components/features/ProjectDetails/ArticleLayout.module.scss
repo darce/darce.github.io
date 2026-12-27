@@ -41,9 +41,6 @@
 }
 
 .editorialMeta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $s-medium;
     margin: 0 0 $s-medium;
 }
 
@@ -62,6 +59,17 @@
 .links { display: flex; }
 .deck { font-size: 1.15rem; }
 .masthead, .mastheadPlate, .figure { width: 100%; }
+
+.figure { max-width: var(--figure-native-width, 100%); }
+
+.noScript {
+    padding: $s-medium;
+    border: $s-line solid;
+
+    @include themeComponent($themes) {
+        border-color: t('text');
+    }
+}
 
 .post {
     container: article-body / inline-size;
@@ -187,7 +195,6 @@
     @include themeComponent($themes) {
         .more summary { color: t('link'); }
 
-        // Outrank even GitHub's compound selectors for highlighted titles.
         .source pre {
             color: t('text');
             background: t('surface');

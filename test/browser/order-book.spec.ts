@@ -27,9 +27,8 @@ async function openOrderBook(page: Page) {
     await page.routeWebSocket(/binance/, route => { socket = route })
     await page.goto('/research/order-book/')
     await expect.poll(() => socket?.url()).toBe('wss://stream.binance.com:9443/ws/xrpusdt@depth20@100ms')
-    let lastUpdateId = 0
     return async (book: Book) => {
-        socket!.send(JSON.stringify({ lastUpdateId: ++lastUpdateId, ...book }))
+        socket!.send(JSON.stringify(book))
         const firstSize = Number(book.bids[0][1]).toLocaleString('en-US', {
             minimumFractionDigits: 4, maximumFractionDigits: 20,
         })

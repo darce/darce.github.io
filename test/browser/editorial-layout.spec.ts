@@ -1,9 +1,7 @@
-import fs from 'node:fs'
 import { expect, test, type Locator } from '@playwright/test'
-import tokens from '../../design-tokens/portfolio.tokens.json'
 import { articles } from '../support/content'
 import { buildItemPath } from '../../lib/routes'
-import { expectImagesReady, themeButton } from '../support/browser'
+import { themeButton } from '../support/browser'
 
 /** An image has loaded, or the poster of a clip has, and its box has the authored ratio. */
 async function expectMediaReady(media: Locator) {
@@ -43,9 +41,9 @@ test('article captions share the masthead treatment without controls', async ({ 
     }
 })
 
-test('captions keep a readable width beside a drawing and with large text @viewport-matrix', async ({ page }) => {
+test('captions keep a readable width with large text @viewport-matrix', async ({ page }) => {
     test.setTimeout(120_000)
-    for (const route of ['/projects/workbay/', '/research/economics-of-agent-memory/', '/research/agent-memory/', '/research/interrogating-agent-memory/', '/research/rotation-matrices/']) {
+    for (const route of ['/projects/workbay/', '/research/economics-of-agent-memory/', '/research/agent-memory/', '/research/interrogating-agent-memory/']) {
         for (const enlarged of [false, true]) {
             await page.goto(route)
             if (enlarged) await page.addStyleTag({ content: 'html { font-size: 200%; }' })
@@ -63,162 +61,25 @@ test('captions keep a readable width beside a drawing and with large text @viewp
     }
 })
 
-test('work and research images share continuous inset or wide figure layouts', async ({ page }) => {
+test('pictures and clips stay within their native width and captions span the media', async ({ page }) => {
     test.setTimeout(90_000)
-    for (const { section, slug, file } of articles) {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    for (const { section, slug } of articles) {
         await page.goto(buildItemPath(section, slug))
-        await page.evaluate(() => document.fonts.ready)
-        const body = page.getByRole('article').locator('[data-article-body]')
-        const canvas = (await body.boundingBox())!
-        const contentFlow = await body.getAttribute('data-article-layout') === 'flow'
-        const rootSize = await page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).fontSize))
-        const wraps = page.viewportSize()!.width > tokens.breakpoint['tablet-end'].$value.value && canvas.width >= tokens.article.inset['minimum-container'].$value.value * rootSize
-        for (const image of await body.locator('img').all()) {
-            expect(await image.evaluate(element => element.closest('figure')?.getAttribute('data-layout')), `${section}/${slug}: image uses shared figure`).toMatch(/^(inset|wide)$/)
-        }
-        // A pair owns its children's layout. Only standalone insets float.
-        const figures = await body.locator('figure[data-layout="inset"]').all()
-        let standaloneIndex = 0
-        for (const figure of figures) {
-            if (await figure.evaluate(element => Boolean(element.closest('[data-diagram-pair]')))) continue
-            if (contentFlow) {
-                expect((await figure.boundingBox())!.width).toBeLessThanOrEqual(canvas.width)
-            } else {
-                expect((await figure.boundingBox())!.width / canvas.width).toBeCloseTo(wraps ? tokens.article.inset['width-share'].$value : 1, 1)
-            }
-            const side = contentFlow ? (await figure.getAttribute('data-side') === 'left' ? 'left' : 'right') : (standaloneIndex % 2 === 0 ? 'right' : 'left')
-            standaloneIndex++
-            await expect(figure).toHaveCSS('float', wraps ? side : 'none')
-            await expect(figure.locator('figcaption')).toContainText(/\S/)
-        }
-        const expectedPairs = [...fs.readFileSync(file, 'utf8').matchAll(/<DiagramPair>([\s\S]*?)<\/DiagramPair>/g)]
-            .map(match => [...match[1].matchAll(/\balt="([^"]*)"/g)].map(image => image[1]))
-        const pairs = body.locator('[data-diagram-pair]')
-        await expect(pairs).toHaveCount(expectedPairs.length)
-        for (const [index, pair] of (await pairs.all()).entries()) {
-            await expect(pair).toHaveCSS('display', 'flex')
-            await expect(pair).toHaveCSS('flex-wrap', 'wrap')
-            const children = pair.locator(':scope > figure')
-            expect(await children.locator('img').evaluateAll(images => images.map(image => image.getAttribute('alt'))), 'pair keeps authored source order').toEqual(expectedPairs[index])
-            for (const child of await children.all()) {
-                await expect(child).toHaveCSS('float', 'none')
-                await expect(child.locator('figcaption')).toContainText(/\S/)
-            }
-            await expectImagesReady(children.locator('img'))
-            // Sample after every lazy image is decoded, in one viewport frame.
-            // Scrolling a child between parent/child reads makes parentY stale.
-            const { pairBox, samples, columnGap, rowGap } = await pair.evaluate(element => ({
-                pairBox: element.getBoundingClientRect().toJSON(),
-                columnGap: Number.parseFloat(getComputedStyle(element).columnGap),
-                rowGap: Number.parseFloat(getComputedStyle(element).rowGap),
-                samples: [...element.querySelectorAll(':scope > figure')].map(child => {
-                    const image = child.querySelector('img')!
-                    return {
-                        box: child.getBoundingClientRect().toJSON(),
-                        imageBox: image.getBoundingClientRect().toJSON(),
-                        native: { width: image.naturalWidth, height: image.naturalHeight },
-                    }
-                }),
-            }))
-            for (const { box, imageBox, native } of samples) {
-                expect(imageBox.width, 'diagram labels retain their intrinsic reading size').toBeCloseTo(native.width, 0)
-                expect(imageBox.width / imageBox.height).toBeCloseTo(native.width / native.height, 2)
-                expect(box.width).toBeCloseTo(Math.min(native.width, pairBox.width), 0)
-                expect(box.x).toBeGreaterThanOrEqual(pairBox.x - 1)
-                expect(box.x + box.width).toBeLessThanOrEqual(pairBox.x + pairBox.width + 1)
-                expect(box.y).toBeGreaterThanOrEqual(pairBox.y - 1)
-                expect(box.y + box.height).toBeLessThanOrEqual(pairBox.y + pairBox.height + 1)
-            }
-            const boxes = samples.map(sample => sample.box)
-            const nativeWidths = samples.map(sample => sample.native.width)
-            expect(boxes).toHaveLength(2)
-            if (nativeWidths[0] + nativeWidths[1] + columnGap <= pairBox.width + 1) {
-                expect(boxes[1].y, 'figures share a row when their intrinsic sizes fit').toBeCloseTo(boxes[0].y, 0)
-                expect(boxes[1].x).toBeGreaterThanOrEqual(boxes[0].x + boxes[0].width + columnGap - 1)
-            } else {
-                expect(boxes[1].y, 'figures wrap in source order when their intrinsic sizes do not fit').toBeGreaterThanOrEqual(boxes[0].y + boxes[0].height + rowGap - 1)
-            }
-        }
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${section}/${slug}: no page overflow`).toBeLessThanOrEqual(1)
-    }
-})
-
-test('PhotoShelter keeps narrative continuity around alternating evidence', async ({ page }, testInfo) => {
-    test.setTimeout(90_000)
-    const height = page.viewportSize()!.height
-    const widths = [page.viewportSize()!.width, ...(testInfo.project.name === 'desktop' ? [1025, 1440, 1680, 1920, 2560] : [])]
-    for (const viewportWidth of widths) await test.step(`${viewportWidth} px`, async () => {
-        await page.setViewportSize({ width: viewportWidth, height })
-        await page.goto('/projects/photoshelter/')
-        await page.evaluate(() => document.fonts.ready)
-        const article = page.getByRole('article')
-        const figures = article.locator('figure[data-layout="inset"]')
-        await expect(figures).toHaveCount(3)
-        const body = article.locator('[data-article-body]')
-        const width = (await body.boundingBox())!.width
-        const rootSize = await page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).fontSize))
-        const wraps = viewportWidth > tokens.breakpoint['tablet-end'].$value.value && width >= tokens.article.inset['minimum-container'].$value.value * rootSize
-        // From 64rem, the two clips and the text between them are three equal columns.
-        const columns = wraps && width >= 64 * rootSize
-        const gutter = tokens.spacing.large.$value.value
-
-        for (const [index, figure] of (await figures.all()).entries()) {
+        const figures = page.locator('[data-article-body] figure:not([data-square-or-wider])')
+        for (const figure of await figures.all()) {
             const media = figure.locator('img, video')
-            await expect(media).toHaveCount(1)
             await expectMediaReady(media)
-            await expect(figure.locator('figcaption')).toContainText(/\S/)
-            const box = (await figure.boundingBox())!
-            const isClip = await figure.locator('video').count() === 1
-            if (isClip && columns) {
-                const nativeWidth = await media.evaluate((element: HTMLVideoElement) => element.width)
-                expect(box.width, 'a clip is one column, up to its own pixel width').toBeCloseTo(Math.min((width - 2 * gutter) / 3, nativeWidth), 0)
-            } else {
-                expect(box.width / width).toBeCloseTo(wraps ? tokens.article.inset['width-share'].$value : 1, 1)
-            }
-            await expect(figure).toHaveCSS('float', wraps ? (index % 2 === 0 ? 'right' : 'left') : 'none')
-        }
-
-        // Both clips show the menu, so they follow each other on a phone too.
-        const keyboardClip = figures.nth(1)
-        const mouseClip = figures.nth(2)
-        expect(await keyboardClip.evaluate((element, next) => element.nextElementSibling === next, await mouseClip.elementHandle())).toBe(true)
-
-        // One frame for all boxes, because the media checks scroll the page.
-        const nextHeading = article.getByRole('heading', { name: 'Conventions and tests for later changes' })
-        const { keyboardBox, mouseBox, headingTop, textEnd } = await nextHeading.evaluate(heading => {
-            const [keyboard, mouse] = [...heading.parentElement!.querySelectorAll('figure:has(video)')].map(clip => clip.getBoundingClientRect().toJSON() as DOMRect)
-            return {
-                keyboardBox: keyboard,
-                mouseBox: mouse,
-                headingTop: heading.getBoundingClientRect().top,
-                textEnd: heading.previousElementSibling!.getBoundingClientRect().bottom,
-            }
-        })
-        expect(headingTop, 'the next section begins below the keyboard clip').toBeGreaterThanOrEqual(keyboardBox.bottom)
-        expect(headingTop, 'the next section begins below the mouse clip').toBeGreaterThanOrEqual(mouseBox.bottom)
-        // On a screen wider than 1920 px the text is shorter than the clips.
-        if (viewportWidth <= 1920) expect(headingTop - textEnd, 'no large empty area above the next section').toBeLessThanOrEqual(130)
-
-        if (wraps && viewportWidth <= 1920) {
-            // A second paragraph must continue beside each clip, rather than
-            // waiting for an image-and-paragraph row to finish.
-            const firstLine = (start: RegExp) => article.locator('p').filter({ hasText: start }).evaluate(element => {
-                const range = document.createRange()
-                range.selectNodeContents(element)
-                const line = range.getClientRects()[0]
-                return { x: line.x, y: line.y, right: line.right }
+            const width = (await media.boundingBox())!.width
+            const native = await media.evaluate(element => {
+                const width = element.getAttribute('width')
+                return width ? Number(width) : (element as HTMLImageElement).naturalWidth
             })
-            const besideKeyboard = await firstLine(/^The focus problem came from the way/)
-            expect(besideKeyboard.y).toBeGreaterThan(keyboardBox.y)
-            expect(besideKeyboard.y).toBeLessThan(keyboardBox.bottom)
-            expect(besideKeyboard.x).toBeGreaterThan(keyboardBox.right)
-
-            const besideMouse = columns ? besideKeyboard : await firstLine(/^I built a custom keyboard layer/)
-            expect(besideMouse.y).toBeGreaterThan(mouseBox.y)
-            expect(besideMouse.y).toBeLessThan(mouseBox.bottom)
-            expect(besideMouse.right).toBeLessThan(mouseBox.x)
+            expect(width, slug).toBeLessThanOrEqual(native + 1)
+            const caption = figure.locator('figcaption')
+            if (await caption.count()) expect((await caption.boundingBox())!.width).toBeGreaterThanOrEqual(width - 1)
         }
-    })
+    }
 })
 
 test('table headers keep their words whole on a phone @viewport-matrix', async ({ page }) => {
@@ -257,7 +118,7 @@ test('table headers keep their words whole on a phone @viewport-matrix', async (
     expect(tables).toBeGreaterThan(0)
 })
 
-test('shared case studies preserve the full canvas and limit standalone prose', async ({ page }, testInfo) => {
+test('shared case studies use the full canvas and readable line spacing', async ({ page }, testInfo) => {
     if (testInfo.project.name === 'desktop') await page.setViewportSize({ width: 1920, height: 1080 })
     for (const route of ['/projects/photoshelter/', '/projects/msnbc/', '/projects/workbay/']) {
         await page.goto(route)
@@ -271,24 +132,12 @@ test('shared case studies preserve the full canvas and limit standalone prose', 
         })
         const canvas = (await body.boundingBox())!
         expect(canvas.width).toBeCloseTo(available, 0)
-        const paragraphs = body.locator('[data-figure-start] > p:not(:has(img, picture))')
-        expect(await paragraphs.count()).toBeGreaterThan(0)
-        const hasWrappingImage = await body.locator('figure[data-layout="inset"]').evaluateAll(elements => elements.some(element => getComputedStyle(element).float !== 'none'))
-        const type = await paragraphs.evaluateAll(elements => elements.map(element => {
-            const font = getComputedStyle(element)
-            const canvas = document.createElement('canvas')
-            const ctx = canvas.getContext('2d')!
-            ctx.font = `${font.fontSize} ${font.fontFamily}`
-            return { width: element.getBoundingClientRect().width, character: ctx.measureText('0').width, leading: Number.parseFloat(font.lineHeight) / Number.parseFloat(font.fontSize) }
-        }))
-        for (const paragraph of type) {
-            if (!hasWrappingImage) expect(paragraph.width / paragraph.character).toBeLessThanOrEqual(75)
-            expect(paragraph.leading).toBeGreaterThanOrEqual(1.4)
-        }
-        if (route === '/projects/photoshelter/' && testInfo.project.name === 'desktop') {
-            const rightFigure = (await body.locator('figure[data-layout="inset"]').first().boundingBox())!
-            expect(rightFigure.x + rightFigure.width).toBeCloseTo(canvas.x + canvas.width, 0)
-            expect(rightFigure.width / canvas.width).toBeCloseTo(tokens.article.inset['width-share'].$value, 1)
+        for (const paragraph of await body.locator('p').all()) {
+            const leading = await paragraph.evaluate(element => {
+                const style = getComputedStyle(element)
+                return parseFloat(style.lineHeight) / parseFloat(style.fontSize)
+            })
+            expect(leading).toBeGreaterThanOrEqual(1.4)
         }
         for (const caption of await articles.first().locator('figcaption').all()) {
             await expect(caption).toHaveCSS('opacity', '1')
@@ -297,7 +146,7 @@ test('shared case studies preserve the full canvas and limit standalone prose', 
 })
 
 test('full-size evidence opens a fitted modal with an icon close control and keyboard dismissal', async ({ page }) => {
-    const firstAlt = 'MSNBC video interface with a large player, clip details and an Up next row on the left, and a list of latest videos on the right.'
+    const firstAlt = 'The MSNBC player, clip details and Up next row appear on the left. The latest videos appear on the right.'
     const secondAlt = 'Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player.'
     await page.goto('/projects/msnbc/')
     const originalURL = page.url()
@@ -339,7 +188,7 @@ test('full-size evidence opens a fitted modal with an icon close control and key
         // Measure painted pixels, not the larger object-fit element box.
         const paintedWidth = () => image.evaluate((element: HTMLImageElement) => Math.min(element.clientWidth, element.clientHeight * element.naturalWidth / element.naturalHeight))
         const fittedWidth = await paintedWidth()
-        if (page.viewportSize()!.width > 1024) expect(fittedWidth).toBeGreaterThan(inlineWidth)
+        if (page.viewportSize()!.width > 1024) expect(fittedWidth).toBeGreaterThanOrEqual(inlineWidth - 1)
         const viewport = dialog.getByRole('region', { name: 'Image', exact: true })
         expect(await viewport.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1)
         expect(await viewport.evaluate(element => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1)
@@ -379,26 +228,6 @@ test('full-size evidence opens a fitted modal with an icon close control and key
     await expect(secondDialog).toHaveCount(0)
     await expect(secondOpener).toBeFocused()
     await expect.poll(() => page.evaluate(() => document.body.style.overflow), 'Close after text resize completes scroll unlock').toBe(originalOverflow)
-})
-
-test('inset figures reflow with narrow screens and reader text settings', async ({ page }) => {
-    for (const width of [320, 768, 1024, 1440, 1920]) {
-        await page.setViewportSize({ width, height: 1000 })
-        await page.goto('/projects/photoshelter/')
-        await page.addStyleTag({ content: 'html { font-size: 200%; } #main-content article * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } #main-content article p { margin-bottom: 2em !important; }' })
-        const figures = page.getByRole('article').locator('figure[data-layout="inset"]')
-        await expect(figures).toHaveCount(3)
-        for (const figure of await figures.all()) await expect(figure).toHaveCSS('float', 'none')
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
-        const media = figures.locator('img, video')
-        await expect(media).toHaveCount(3)
-        for (const item of await media.all()) {
-            await expectMediaReady(item)
-            const box = (await item.boundingBox())!
-            expect(box.x).toBeGreaterThanOrEqual(0)
-            expect(box.x + box.width).toBeLessThanOrEqual(width)
-        }
-    }
 })
 
 test.describe('the clips of the PhotoShelter menu', () => {

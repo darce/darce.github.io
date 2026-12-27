@@ -12,8 +12,8 @@ def tokens():
         drawing.path(f"M{x+1},{y+1}h2v2h-2Z", accent=accent)
 
     square(0, 8, accent=True)
-    drawing.label(16, 14, "average packet")
-    drawing.label(0, 32, "median task")
+    drawing.label(12, 14, "Average packet")
+    drawing.label(0, 32, "Median task")
     for row in range(25):
         for column in range(40):
             square(column * 8, 40 + row * 8)
@@ -37,15 +37,13 @@ def trial():
     drawing = Drawing(208)
     for y, step, left, right in [
         (16, "Chance", "Cold run", "Cold run"),
-        (72, "Content", "Relevant packet", "Unrelated packet"),
-        (128, "Main comparison", "Relevant packet", "Cold run"),
+        (72, "Content", "Relevant text", "Unrelated text"),
+        (128, "Main comparison", "Relevant text", "Cold run"),
     ]:
         main = step == "Main comparison"
         drawing.label(0, y, step, accent=main)
-        for x, run in [(0, left), (176, right)]:
-            drawing.mark(x + 4, y + 20, accent=main)
-            drawing.label(x + 16, y + 24, run)
-        drawing.arrow([(160, y + 24), (160, y + 48)], thin=True)
+        for x, label in [(56, left), (168, "and"), (280, right)]:
+            drawing.label(x, y + 24, label, anchor="middle", accent=main)
     drawing.label(0, 200, "Report on tokens and quality")
     drawing.write("econ-trial")
 

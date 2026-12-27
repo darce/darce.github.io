@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import figureStyles from './ProjectDetails.module.scss'
+import figureStyles from './ArticleLayout.module.scss'
 import styles from './ArticleVideo.module.scss'
 
 interface ArticleVideoProps {
@@ -54,13 +54,8 @@ const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, h
 
     return (
         <figure
-            className={`${figureStyles.articleFigure} ${figureStyles.insetFigure} ${figureStyles.clip} ${styles.figure}`}
-            data-layout="inset"
-            data-side="auto"
-            style={{
-                '--figure-native-width': `${width}px`,
-                '--figure-aspect-ratio': width / height,
-            } as React.CSSProperties}
+            className={`${figureStyles.figure} ${styles.figure}`}
+            style={{ '--figure-native-width': `${width}px` } as React.CSSProperties}
         >
             <video
                 ref={video}

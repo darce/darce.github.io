@@ -9,12 +9,11 @@ const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws'
  *
  * Binance sends depth updates in this format:
  * {
- *   "lastUpdateId": 160,
  *   "bids": [["0.0024", "10"], ["0.0023", "5"]],
  *   "asks": [["0.0025", "8"], ["0.0026", "12"]]
  * }
  *
- * We transform to: { symbol, lastUpdateId, bids: [{price, size}], asks: [{price, size}] }
+ * We transform to: { symbol, bids: [{price, size}], asks: [{price, size}] }
  *
  * Binance uses "b"/"a" shorthand in some stream types and "bids"/"asks" in others.
  */
@@ -23,7 +22,6 @@ const parseBinanceMessage = (symbol: string) => (event: MessageEvent): OrderBook
         const wsData = JSON.parse(event.data)
         return {
             symbol,
-            lastUpdateId: wsData.lastUpdateId || wsData.u,
             bids: (wsData.bids || wsData.b || []).map((b: string[]) => ({
                 price: parseFloat(b[0]),
                 size: parseFloat(b[1])

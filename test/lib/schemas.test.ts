@@ -10,6 +10,7 @@ import {
 describe('contentItemSchema', () => {
     it('accepts valid project metadata', () => {
         const result = contentItemSchema.safeParse({
+            articleLayout: 'study',
             title: 'My Project',
             subtitle: 'A subtitle',
             index: 10,
@@ -17,8 +18,13 @@ describe('contentItemSchema', () => {
         expect(result.success).toBe(true)
     })
 
+    it.each([undefined, 'flow'])('rejects article layout %s', articleLayout => {
+        expect(contentItemSchema.safeParse({ title: 'Project', subtitle: 'Sub', articleLayout }).success).toBe(false)
+    })
+
     it('rejects missing title', () => {
         const result = contentItemSchema.safeParse({
+            articleLayout: 'study',
             subtitle: 'A subtitle',
         })
         expect(result.success).toBe(false)
@@ -26,6 +32,7 @@ describe('contentItemSchema', () => {
 
     it('rejects missing subtitle', () => {
         const result = contentItemSchema.safeParse({
+            articleLayout: 'study',
             title: 'A title',
         })
         expect(result.success).toBe(false)
@@ -33,6 +40,7 @@ describe('contentItemSchema', () => {
 
     it('rejects empty title', () => {
         const result = contentItemSchema.safeParse({
+            articleLayout: 'study',
             title: '   ',
             subtitle: 'A subtitle',
         })
@@ -41,6 +49,7 @@ describe('contentItemSchema', () => {
 
     it('accepts optional fields', () => {
         const result = contentItemSchema.safeParse({
+            articleLayout: 'study',
             title: 'Project',
             subtitle: 'Sub',
             description: 'Description',
@@ -57,6 +66,7 @@ describe('contentItemSchema', () => {
 
     it('rejects invalid link (missing url)', () => {
         const result = contentItemSchema.safeParse({
+            articleLayout: 'study',
             title: 'Project',
             subtitle: 'Sub',
             links: [{ url: '', label: 'Example' }],

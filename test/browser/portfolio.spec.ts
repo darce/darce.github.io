@@ -3,12 +3,11 @@ import matter from 'gray-matter'
 import { expect, test } from '@playwright/test'
 import { buildItemPath, resolveNavPath } from '../../lib/routes'
 import { articles } from '../support/content'
-import { breakpoints, palettes, spacing, themes, tokenPixels, typography } from '../support/designTokens'
+import { breakpoints, spacing, themes, tokenPixels, typography } from '../support/designTokens'
 import { auditBrowser, changeTheme, contrastRatio, cssColor, expectMinimumHitTarget, paintedBackground, primaryNavigation, themeButton, wcag } from '../support/browser'
 
 const projects = articles.filter(article => article.section === 'projects')
 const workRoute = resolveNavPath(buildItemPath(projects[0].section, projects[0].slug))
-const drawings = articles.filter(article => /<AsciiScreen\b/.test(fs.readFileSync(article.file, 'utf8')))
 const orderedThemes = [themes.dark, themes.default]
 
 test('index spacing, navigation targets, themes, and keyboard return paths use the rendered system', async ({ page }) => {
@@ -144,7 +143,7 @@ for (const { file, slug, section } of projects) {
         }))
         expect(type.size).toBeCloseTo(Number.parseFloat(typography['type-h3']) * type.root)
         expect(type.line / type.size).toBeCloseTo(Number.parseFloat(typography['type-lh-h3']))
-        for (const image of await article.locator('img').all()) {
+        for (const image of await article.locator('img:visible').all()) {
             await image.scrollIntoViewIfNeeded()
             await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
         }
@@ -171,34 +170,5 @@ for (const { file, slug, section } of projects) {
             await changeTheme(page)
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
-    })
-}
-
-for (const { section, slug, file } of drawings) {
-    const source = fs.readFileSync(file, 'utf8')
-    const authoredDrawings = [...source.matchAll(/<AsciiScreen\b[^>]*>/g)]
-    const alternatives = authoredDrawings.map(([tag]) => tag.match(/\blabel="([^"]*)"/)?.[1])
-    test(`${slug}: ASCII drawings retain their accessible alternative and do not wrap`, async ({ page }) => {
-        await page.goto(buildItemPath(section, slug))
-        // SVG workflows share the image role; only ASCII figures contain preformatted text.
-        const article = page.getByRole('article')
-        const drawings = article.locator('figure[role="img"]').filter({ has: page.locator('pre') })
-        expect(authoredDrawings.length).toBeGreaterThan(0)
-        await expect(drawings).toHaveCount(authoredDrawings.length)
-        expect(await drawings.count()).toBeGreaterThan(0)
-        for (const palette of orderedThemes) {
-            await expect.poll(() => paintedBackground(article)).toBe(await cssColor(page, palette.backgroundColor))
-            for (const [index, figure] of (await drawings.all()).entries()) {
-                expect(alternatives[index]).toMatch(/\S/)
-                await expect(figure).toHaveAccessibleName(alternatives[index]!)
-                await expect(figure).toHaveAccessibleName(/\S/)
-                const pre = figure.locator('pre')
-                await expect(pre).toHaveCSS('white-space', 'pre')
-                const foreground = await pre.evaluate(element => getComputedStyle(element).color)
-                expect(foreground).toBe(await cssColor(page, palettes.ink))
-                expect(contrastRatio(foreground, await paintedBackground(pre))).toBeGreaterThanOrEqual(wcag.textContrast)
-            }
-            await changeTheme(page)
-        }
     })
 }

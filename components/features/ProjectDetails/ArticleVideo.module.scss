@@ -3,17 +3,11 @@
 
 .figure {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: $s-medium;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-
-    figcaption {
-        grid-area: 2 / 1;
-    }
 }
 
 .video {
-    grid-column: 1 / -1;
     display: block;
     width: 100%;
     height: auto;
@@ -21,7 +15,8 @@
 
 .button {
     box-sizing: border-box;
-    grid-area: 2 / 2;
+    grid-area: 3 / 1;
+    justify-self: start;
     // One width for "Play" and "Pause", so that the caption does not move.
     min-inline-size: calc(6ch + #{$s-small * 2} + #{$s-line * 2});
     min-block-size: 24px;

@@ -2,12 +2,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { describe, expect, it } from 'vitest'
-import { articles } from '../support/content'
+import { articles, allContentFiles } from '../support/content'
 
 const studies = [
     ...articles.filter(article => article.section === 'projects').map(article => article.file),
-    'content/research/visual-search-workbench-process.mdx',
-    'content/research/visual-search-workbench-screen-reference.mdx',
+    path.resolve('content/research/visual-search-workbench-process.mdx'),
+    path.resolve('content/research/visual-search-workbench-screen-reference.mdx'),
 ]
 
 describe.each(studies)('%s', file => {
@@ -15,13 +15,16 @@ describe.each(studies)('%s', file => {
 
     it('uses the study layout without legacy components or wrappers', () => {
         expect(data.articleLayout).toBe('study')
-        expect(content).not.toMatch(/<\/?(?:DiagramPair|Diagram|SearchWorkflow|AsciiScreen)\b|data-(?:flow|essay)-|\?v=/)
+        expect(content).not.toMatch(/<\/?(?:DiagramPair|Diagram|SearchWorkflow|AsciiScreen)\b|data-(?:flow|essay)-|maxWidth:|\?v=/)
         for (const [, row] of content.matchAll(/<Row>([\s\S]*?)<\/Row>/g)) {
             expect(row.match(/<Side>/g)).toHaveLength(1)
         }
     })
+})
 
-    it('uses each drawing once and reserves its height in both themes', () => {
+describe.each(allContentFiles)('%s', file => {
+    const { content } = matter(fs.readFileSync(file, 'utf8'))
+    it('reserves each drawing’s height in both themes', () => {
         const seen = new Set<string>()
         for (const [tag] of content.matchAll(/<Drawing\b[^>]*>/g)) {
             const name = tag.match(/\bname="([^"]+)"/)?.[1]
@@ -31,7 +34,7 @@ describe.each(studies)('%s', file => {
             expect(name).toBeDefined()
             expect(height).toBeDefined()
             const base = path.join('public/images', folder, name!)
-            expect(seen.has(base)).toBe(false)
+            if (studies.includes(file)) expect(seen.has(base)).toBe(false)
             seen.add(base)
             for (const suffix of ['.svg', '-dark.svg']) {
                 const svg = fs.readFileSync(base + suffix, 'utf8')

@@ -5,7 +5,7 @@ import styles from './ArticleLayout.module.scss'
 type Content = { children: React.ReactNode }
 
 export const Side = ({ children }: Content) => (
-    <div className={styles.side}>{children}</div>
+    <div className={styles.side} data-article-side>{children}</div>
 )
 
 export function Row({ children }: Content) {
@@ -16,7 +16,7 @@ export function Row({ children }: Content) {
         else text.push(child)
     })
     return (
-        <div className={styles.row}>
+        <div className={styles.row} data-article-row>
             <div className={styles.text}>{text}</div>
             {side}
         </div>

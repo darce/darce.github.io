@@ -24,10 +24,9 @@ describe('research text exports preserve technical evidence', () => {
         expect(output).not.toMatch(/<\/?(?:Drawing|Row|Side|Band)\b|Schematic/)
     })
 
-    it('retains labelled ASCII figures and About layout content', () => {
-        const output = stripMdxComponents('<Intro><AboutCard title="Section">Text.</AboutCard></Intro>\n\n<AsciiScreen label="Two linked views">\n\n```text\n[A] -> [B]\n```\n\n</AsciiScreen>')
+    it('retains About layout content', () => {
+        const output = stripMdxComponents('<Intro><AboutCard title="Section">Text.</AboutCard></Intro>')
         expect(output).toContain('### Section\n\nText.')
-        expect(output).toContain('```text\n[A] -> [B]\n```\n\n_Two linked views_')
-        expect(output).not.toMatch(/<\/?(?:Intro|AboutCard|AsciiScreen)/)
+        expect(output).not.toMatch(/<\/?(?:Intro|AboutCard)/)
     })
 })

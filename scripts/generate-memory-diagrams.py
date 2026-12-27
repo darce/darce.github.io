@@ -40,7 +40,7 @@ def index():
     drawing.label(160, 16, "Record", anchor="middle")
     drawing.path("M80,48V40H240V48", thin=True)
     drawing.line((160, 24), (160, 40), thin=True)
-    drawing.label(0, 88, "By ID or phrase")
+    drawing.label(80, 88, "By ID or phrase", anchor="middle")
     drawing.label(240, 88, "By meaning", anchor="middle")
     drawing.label(240, 104, "(optional)", anchor="middle")
     for x in (80, 240):

@@ -79,7 +79,6 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
 
       <ConnectionStatus
         symbol={symbol}
-        lastUpdateId={data?.lastUpdateId}
         isConnected={isConnected}
         showConnectionStatus={showConnectionStatus}
       />
