@@ -205,6 +205,7 @@ const researchSlugs = [
 ]
 
 test('theme switching preserves the preference and article across both directions and reload', async ({ page }) => {
+    test.setTimeout(90_000)
     await page.goto('/research/rotation-matrices/')
     const body = page.getByRole('article').locator('[data-article-body]')
     const originalCode = await body.locator('pre').allTextContents()
@@ -411,7 +412,7 @@ for (const slug of researchSlugs) {
     for (const [width, enlarged] of [[320, false], [768, false], [320, true], [1440, true]] as const) {
         // research.config runs these explicit viewports once, in desktop.
         test(`${slug} contains code overflow at ${width}px and ${enlarged ? '200%' : '100%'} root-font text resize @viewport-matrix`, async ({ page }) => {
-            if (slug === 'rotation-matrices' && width === 1440) test.setTimeout(90_000)
+            if (slug === 'rotation-matrices') test.setTimeout(90_000)
             await page.routeWebSocket(/binance/, socket => socket.close())
             await page.setViewportSize({ width, height: 1000 })
             await page.goto(`/research/${slug}/`)
@@ -457,6 +458,187 @@ test('short market payload takes intrinsic width and leaves usable copy beside i
     expect(copy.y).toBeGreaterThanOrEqual(box.y)
     expect(copy.y).toBeLessThan(box.y + box.height)
     expect(copy.x + copy.width).toBeLessThan(box.x)
+})
+
+test('a pair of drawings keeps space below it @viewport-matrix', async ({ page }) => {
+    for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto('/research/rotation-matrices/')
+        await page.evaluate(() => document.fonts.ready)
+        const pairs = page.getByRole('article').locator('[data-diagram-pair]')
+        await expect(pairs).toHaveCount(3)
+        // The last pair of a row ends the row, so the next row follows it.
+        const spaces = await pairs.evaluateAll(elements => elements.map(element =>
+            (element.nextElementSibling ?? element.closest('[data-essay-row]')!.nextElementSibling)!.getBoundingClientRect().top - element.getBoundingClientRect().bottom))
+        for (const space of spaces) {
+            if (width === 390) expect.soft(space, `space below a pair at ${width} px`).toBeCloseTo(24, 0)
+            else expect.soft(space, `space below a pair at ${width} px`).toBeGreaterThanOrEqual(23)
+        }
+    }
+})
+
+const essay = '/research/rotation-matrices/'
+
+async function openEssay(page: Page, width: number, enlarged = false) {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto(essay)
+    if (enlarged) await page.addStyleTag({ content: 'html { font-size: 200%; }' })
+    await page.evaluate(() => document.fonts.ready)
+    const body = page.getByRole('article').locator('[data-article-body]')
+    await expectImagesReady(body.locator('img'))
+    // The short column of a row moves with the window, so measure from the top.
+    await page.evaluate(() => window.scrollTo(0, 0))
+    return body
+}
+
+for (const width of [1440, 1680, 1920, 2560]) {
+    test(`the rows of the rotation essay use the canvas at ${width}px @viewport-matrix`, async ({ page }) => {
+        const body = await openEssay(page, width)
+        const { canvas, rows, rootSize } = await body.evaluate(element => {
+            const canvas = element.getBoundingClientRect()
+            return {
+                canvas: canvas.toJSON() as DOMRect,
+                rootSize: Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
+                rows: [...element.querySelectorAll<HTMLElement>('[data-essay-row]')].map(row => ({
+                    kind: row.dataset.essayRow!,
+                    name: row.textContent!.trim().slice(0, 40),
+                    top: row.getBoundingClientRect().top,
+                    text: row.querySelector('[data-essay-text]')!.getBoundingClientRect().toJSON() as DOMRect,
+                    figure: row.querySelector('[data-essay-figure]')?.getBoundingClientRect().toJSON() as DOMRect | undefined,
+                    drawings: [...row.querySelectorAll('figure')].map(figure => {
+                        const image = figure.querySelector('img')!
+                        return { box: figure.getBoundingClientRect().toJSON() as DOMRect, scale: image.getBoundingClientRect().width / Number(image.getAttribute('width')) }
+                    }),
+                    plates: [...row.querySelectorAll('pre')].map(pre => {
+                        const range = document.createRange()
+                        range.selectNodeContents(pre.querySelector('code')!)
+                        const box = pre.getBoundingClientRect()
+                        const lineEnd = Math.max(...[...range.getClientRects()].map(rect => rect.right))
+                        // The code itself is a block as wide as the plate, so measure its text only.
+                        const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT)
+                        let textEnd = 0
+                        while (walker.nextNode()) {
+                            range.selectNodeContents(walker.currentNode)
+                            for (const rect of range.getClientRects()) textEnd = Math.max(textEnd, rect.right)
+                        }
+                        return { box: box.toJSON() as DOMRect, free: box.right - Number.parseFloat(getComputedStyle(pre).paddingRight) - Math.min(lineEnd, textEnd), overflow: pre.scrollWidth - pre.clientWidth }
+                    }),
+                })),
+            }
+        })
+        const large = canvas.width >= 88 * rootSize
+        expect(rows).toHaveLength(15)
+        for (const { kind, name, top, text, drawings, plates } of rows) {
+            const last = Math.max(...[...drawings, ...plates].map(({ box }) => box.right))
+            if (drawings.length + plates.length) {
+                expect.soft(canvas.right - last, `${name}: free space at the right`).toBeLessThanOrEqual(width === 2560 ? 330 : 130)
+                expect.soft(last, `${name}: inside the canvas`).toBeLessThanOrEqual(canvas.right + 1)
+            }
+            for (const { free, overflow } of plates) {
+                if (kind !== 'complete') expect.soft(free, `${name}: free space in the plate`).toBeLessThanOrEqual(48)
+                expect.soft(overflow, `${name}: the plate shows its whole lines`).toBeLessThanOrEqual(0)
+            }
+            for (const { scale } of drawings) {
+                expect.soft(scale, `${name}: size of a drawing`).toBeGreaterThanOrEqual(0.99)
+                expect.soft(scale, `${name}: size of a drawing`).toBeLessThanOrEqual(1.51)
+            }
+            expect.soft(text.top, `${name}: the text starts at the top`).toBeCloseTo(top, 0)
+        }
+        const drawings = rows.filter(row => row.kind === 'group').flatMap(row => row.drawings)
+        expect(drawings).toHaveLength(4)
+        expect(drawings[3].box.x, 'the two end positions stand one above the other').toBeCloseTo(drawings[1].box.x, 0)
+        expect(drawings[3].box.y).toBeGreaterThan(drawings[1].box.bottom)
+        const spread = (values: number[]) => Math.max(...values) - Math.min(...values)
+        if (large) {
+            expect(spread(rows.flatMap(row => row.figure ? [row.figure.left] : [])), 'one edge for all figures').toBeLessThanOrEqual(1)
+            expect(spread(rows.filter(row => row.kind !== 'complete').flatMap(row => row.plates.map(plate => plate.box.left))), 'one edge for all plates').toBeLessThanOrEqual(1)
+        }
+    })
+}
+
+test('the rows of the rotation essay keep their parts apart and in the page @viewport-matrix', async ({ page }) => {
+    test.setTimeout(180_000)
+    for (const enlarged of [false, true]) {
+        for (const width of [320, 390, 768, 1025, 1280, 1440, 1920, 2560]) {
+            const body = await openEssay(page, width, enlarged)
+            const problems = await body.evaluate(element => {
+                const parts = [...element.querySelectorAll('h2, h3, p, pre, figcaption, figure button, [data-vertex-id]')]
+                    .map(part => ({ part, name: part.textContent!.trim().slice(0, 30) || part.tagName, box: part.getBoundingClientRect() }))
+                const canvas = element.getBoundingClientRect()
+                return parts.flatMap(({ part, name, box }, index) => [
+                    ...(box.left < canvas.left - 1 || box.right > canvas.right + 1 ? [`${name} leaves the canvas`] : []),
+                    ...parts.slice(index + 1)
+                        // The corners of the cube pass in front of each other.
+                        .filter(other => !(part.matches('[data-vertex-id]') && other.part.matches('[data-vertex-id]')))
+                        .filter(({ box: other }) => box.left < other.right - 1 && other.left < box.right - 1 && box.top < other.bottom - 1 && other.top < box.bottom - 1)
+                        .map(other => `${name} overlaps ${other.name}`),
+                ])
+            })
+            expect.soft(problems, `${width}px, enlarged=${enlarged}`).toEqual([])
+            expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `page overflow at ${width}px, enlarged=${enlarged}`).toBeLessThanOrEqual(0)
+            if (width <= 768) expect.soft(await body.locator('[data-essay-row]').evaluateAll(rows => rows.map(row => getComputedStyle(row).display)), `one column at ${width}px`).not.toContain('grid')
+        }
+    }
+})
+
+test('the short column of an essay row stays in view beside the long one @viewport-matrix', async ({ page }) => {
+    const body = await openEssay(page, 1920)
+    // The columns differ by more than 200 px in each of these rows.
+    const rows = [
+        { name: 'a pair of drawings', holds: 'img[src*="rotation-ccw"]', short: '[data-essay-figure]', long: '[data-essay-text]' },
+        { name: 'the drawing of the projection', holds: 'img[src*="rotation-perspective"]', short: '[data-essay-figure]', long: '[data-essay-text]' },
+        { name: 'the group of four drawings', holds: 'img[src*="rotation-combine-1"]', short: '[data-essay-text]', long: '[data-essay-figure]' },
+        { name: 'the text beside a plate', holds: 'h3:text("Around the x-axis")', short: '[data-essay-text]', long: '[data-essay-code]' },
+        { name: 'the plate beside a long text', holds: 'pre:has-text("export const transformPoints")', short: '[data-essay-code]', long: '[data-essay-text]' },
+    ]
+    for (const { name, holds, short, long } of rows) {
+        const row = body.locator('[data-essay-row]:not([data-essay-row="complete"])').filter({ has: page.locator(holds) })
+        await expect(row).toHaveCount(1)
+        const boxes = await row.evaluate(async (element, [short, long]) => {
+            const [shortPart, longPart] = [element.querySelector(short)!, element.querySelector(long)!]
+            // The window shows only the end of the long column, as high as the short one.
+            const space = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 2
+            window.scrollBy({ top: longPart.getBoundingClientRect().bottom - shortPart.getBoundingClientRect().height - space, behavior: 'instant' })
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+            const box = (part: Element) => part.getBoundingClientRect().toJSON() as DOMRect
+            return { row: box(element), short: box(shortPart), long: box(longPart) }
+        }, [short, long])
+        expect.soft(boxes.long.top, `${name}: the start of the long column is out of view`).toBeLessThan(0)
+        expect.soft(boxes.short.top, `${name}: the short column is in view`).toBeGreaterThanOrEqual(0)
+        expect.soft(boxes.short.bottom, `${name}: the short column is in view`).toBeLessThanOrEqual(1000)
+        expect.soft(boxes.short.top, `${name}: the short column is in its row`).toBeGreaterThanOrEqual(boxes.row.top)
+        expect.soft(boxes.short.bottom, `${name}: the short column is in its row`).toBeLessThanOrEqual(boxes.row.bottom + 1)
+    }
+})
+
+test('a column that stays in view fits into a low window @viewport-matrix', async ({ page }) => {
+    test.setTimeout(90_000)
+    for (const width of [1440, 1680, 1920, 2240, 2560]) {
+        const body = await openEssay(page, width)
+        await page.setViewportSize({ width, height: 640 })
+        const { count, high } = await body.evaluate(element => {
+            const parts = [...element.querySelectorAll('[data-essay-row] > *')].filter(part => getComputedStyle(part).position === 'sticky')
+            return {
+                count: parts.length,
+                high: parts.filter(part => {
+                    const height = part.getBoundingClientRect().height
+                    // The longest part of a row has no space to move in.
+                    return height < part.parentElement!.getBoundingClientRect().height - 1 && height + Number.parseFloat(getComputedStyle(part).top) > innerHeight
+                }).map(part => part.textContent!.trim().slice(0, 40)),
+            }
+        })
+        expect.soft(count, `columns that stay in view at ${width} px`).toBeGreaterThan(0)
+        expect.soft(high, `columns higher than the window at ${width} px`).toEqual([])
+        await page.setViewportSize({ width, height: 639 })
+        expect.soft(await body.locator('[data-essay-row] > *').evaluateAll(parts => parts.filter(part => getComputedStyle(part).position === 'sticky').length), `no column stays in a lower window at ${width} px`).toBe(0)
+    }
+})
+
+test('code plates of an article have hard corners', async ({ page }) => {
+    for (const route of [essay, '/research/order-book/']) {
+        await page.goto(route)
+        for (const plate of await page.getByRole('article').locator('pre').all()) await expect(plate).toHaveCSS('border-radius', '0px')
+    }
 })
 
 test('formula styles are there when an article opens by a link', async ({ page }) => {

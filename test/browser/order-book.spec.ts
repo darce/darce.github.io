@@ -1,11 +1,11 @@
-import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
+import { expect, test, type Locator, type Page, type WebSocketRoute } from '@playwright/test'
 import { changeTheme, contrastRatio, wcag } from '../support/browser'
 
 type Level = [price: string, size: string]
 type Book = { bids: Level[]; asks: Level[] }
 
 const LEVELS = 20
-const CHART_LEVELS = 15
+const SHOWN_LEVELS = 15
 
 /** Prices of bitcoin, the widest in the menu. One order is a million times larger than the others. */
 function hugeOrderBook(size: number, asks = LEVELS): Book {
@@ -18,6 +18,7 @@ const books: Record<string, Book> = {
     'one huge order': hugeOrderBook(1.234567),
     'long small amounts': hugeOrderBook(0.001234),
     'fewer asks than bids': hugeOrderBook(1.234567, 4),
+    'many digits': hugeOrderBook(12345.12345678),
 }
 
 /** The page talks to this fixed book. Without connectToServer, nothing reaches Binance. */
@@ -54,13 +55,16 @@ const measure = (page: Page) => depthChart(page).evaluate(chart => [...chart.chi
     return { amounts, prices }
 }))
 
-/** The lowest contrast of the amounts against each pixel that is painted behind them. */
-async function lowestAmountContrast(page: Page) {
-    const chart = depthChart(page)
-    await chart.scrollIntoViewIfNeeded()
-    const amounts = await chart.evaluate(element => {
+const AMOUNT = '^[\\d.,]+[KMBT]?$'
+const PRICE = '^\\$[\\d.,]+$'
+
+/** The lowest contrast of the matching texts against each pixel that is painted behind them. */
+async function lowestContrast(area: Locator, pattern: string) {
+    const page = area.page()
+    await area.scrollIntoViewIfNeeded()
+    const texts = await area.evaluate((element, pattern) => {
         const origin = element.getBoundingClientRect()
-        return [...element.querySelectorAll('*')].filter(node => !node.children.length && /^[\d.,]+[KMBT]?$/.test(node.textContent!)).map(node => {
+        return [...element.querySelectorAll('*')].filter(node => !node.children.length && new RegExp(pattern).test(node.textContent!)).map(node => {
             const range = document.createRange()
             range.selectNodeContents(node)
             const box = range.getBoundingClientRect()
@@ -68,34 +72,35 @@ async function lowestAmountContrast(page: Page) {
             for (let parent: Element | null = node; parent; parent = parent.parentElement) opacity *= Number(getComputedStyle(parent).opacity)
             return { color: getComputedStyle(node).color, opacity, x: box.x - origin.x, y: box.y - origin.y, width: box.width, height: box.height }
         })
-    })
+    }, pattern)
+    expect(texts.length, `texts that match ${pattern}`).toBeGreaterThan(0)
     const hidden = await page.addStyleTag({ content: '* { color: transparent !important; -webkit-text-fill-color: transparent !important; }' })
-    const image = (await chart.screenshot({ animations: 'disabled', scale: 'css' })).toString('base64')
+    const image = (await area.screenshot({ animations: 'disabled', scale: 'css' })).toString('base64')
     await hidden.evaluate(element => (element as HTMLStyleElement).remove())
-    const pairs = await page.evaluate(async ({ image, amounts }) => {
+    const pairs = await page.evaluate(async ({ image, texts }) => {
         const bytes = Uint8Array.from(atob(image), character => character.charCodeAt(0))
         const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }))
         const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
         const context = canvas.getContext('2d')!
         context.drawImage(bitmap, 0, 0)
         const pairs = new Map<string, [string, string]>()
-        for (const { color, opacity, x, y, width, height } of amounts) {
-            const [red, green, blue] = color.match(/[\d.]+/g)!.map(Number)
+        for (const { color, opacity, x, y, width, height } of texts) {
+            const [red, green, blue, alpha = 1] = color.match(/[\d.]+/g)!.map(Number)
+            const cover = alpha * opacity
             // Only the part of the text that is in the picture has pixels behind it.
             const left = Math.max(0, Math.round(x)), top = Math.max(0, Math.round(y))
             const { data } = context.getImageData(left, top, Math.max(1, Math.round(width)), Math.max(1, Math.round(height)))
             for (let index = 0; index < data.length; index += 4) {
                 if (data[index + 3] === 0) continue
                 const behind = [data[index], data[index + 1], data[index + 2]]
-                const front = [red, green, blue].map((channel, position) => channel * opacity + behind[position] * (1 - opacity))
+                const front = [red, green, blue].map((channel, position) => channel * cover + behind[position] * (1 - cover))
                 const pair: [string, string] = [`rgb(${front.join(', ')})`, `rgb(${behind.join(', ')})`]
                 pairs.set(pair.join(), pair)
             }
         }
         return [...pairs.values()]
-    }, { image, amounts })
-    expect(pairs.length, 'the picture shows a bar and the background').toBeGreaterThan(1)
-    return Math.min(...pairs.map(([front, behind]) => contrastRatio(front, behind)))
+    }, { image, texts })
+    return { colors: pairs.length, lowest: Math.min(...pairs.map(([front, behind]) => contrastRatio(front, behind))) }
 }
 
 for (const width of [320, 390, 1440]) {
@@ -110,8 +115,8 @@ for (const width of [320, 390, 1440]) {
             for (const [name, book] of Object.entries(books)) {
                 await send(book)
                 const chartRows = await measure(page)
-                expect(chartRows).toHaveLength(CHART_LEVELS)
-                expect(chartRows.flatMap(row => row.amounts)).toHaveLength(CHART_LEVELS + Math.min(CHART_LEVELS, book.asks.length))
+                expect(chartRows).toHaveLength(SHOWN_LEVELS)
+                expect(chartRows.flatMap(row => row.amounts)).toHaveLength(SHOWN_LEVELS + Math.min(SHOWN_LEVELS, book.asks.length))
                 const edges = new Set<number>()
                 for (const { amounts, prices } of chartRows) {
                     for (const { text, lines, box, cell } of amounts) {
@@ -134,9 +139,35 @@ for (const width of [320, 390, 1440]) {
                 expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${name}: no horizontal overflow`).toBeLessThanOrEqual(0)
             }
 
-            const contrast = await lowestAmountContrast(page)
-            testInfo.annotations.push({ type: 'lowest contrast', description: contrast.toFixed(2) })
-            expect(contrast).toBeGreaterThanOrEqual(wcag.textContrast)
+            await expect.soft(depthChart(page).locator('.undefined'), 'each class of the chart is in the style sheet').toHaveCount(0)
+
+            const tables = page.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Size' }) })
+            await expect(tables).toHaveCount(2)
+            for (const table of await tables.all()) {
+                await expect.soft(table.getByRole('row')).toHaveCount(SHOWN_LEVELS + 1)
+                expect.soft(await table.evaluate(element => element.scrollWidth - element.closest('.rt-TableRoot')!.clientWidth), 'the table fits in its card').toBeLessThanOrEqual(0)
+            }
+            const splitPrices = await tables.getByText(/^\$[\d.,]+$/).evaluateAll(prices => prices.filter(price => {
+                const range = document.createRange()
+                range.selectNodeContents(price)
+                return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size > 1
+            }).length)
+            expect.soft(splitPrices, 'prices of the table on more than one line').toBe(0)
+            const bestBids = page.getByText('Best Bid', { exact: true }).locator('..')
+            await expect(bestBids, 'one card in the display and one in the text').toHaveCount(2)
+            const contrasts = {
+                'best bid in the display': await lowestContrast(bestBids.first(), PRICE),
+                'best bid in the text': await lowestContrast(bestBids.last(), PRICE),
+                'chart amounts': await lowestContrast(depthChart(page), AMOUNT),
+                'chart prices': await lowestContrast(depthChart(page), PRICE),
+                'bid prices in the table': await lowestContrast(tables.first(), PRICE),
+                'ask prices in the table': await lowestContrast(tables.last(), PRICE),
+            }
+            expect(contrasts['chart amounts'].colors, 'the picture shows a bar and the background').toBeGreaterThan(1)
+            for (const [name, { lowest }] of Object.entries(contrasts)) {
+                testInfo.annotations.push({ type: 'lowest contrast', description: `${name}: ${lowest.toFixed(3)}` })
+                expect.soft(lowest, name).toBeGreaterThanOrEqual(wcag.textContrast)
+            }
         })
     }
 }

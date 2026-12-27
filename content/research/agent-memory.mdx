@@ -30,18 +30,20 @@ tags:
 
 <section>
 
-When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw. In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
-
-The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing below, the old session is A and the new one is B.
+When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw.
 
 <Diagram
-    src="/images/research/memory-loop.svg?v=2"
-    layout="wide"
-    width={520}
-    height={310}
-    alt="Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet."
-    caption="The next session gets a selection from the project record. The earlier transcript can stay where it is."
+    src="/images/research/memory-loop.svg?v=3"
+    layout="inset"
+    width={312}
+    height={260}
+    alt="Three parts from top to bottom. Session A holds the lines of its conversation and has an arrow to the record. Two of the five entries in the record are red. A red arrow takes them to session B, which holds only these two entries."
+    caption="Session A writes its decisions and findings, the problems that reviewers reported, into the record as entries. Session B does not see the conversation of session A. It first reads the context packet, a short selection of the entries, shown in red."
 />
+
+In [WorkBay](/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
+
+The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing, the old session is A and the new one is B.
 
 </section>
 
@@ -63,16 +65,16 @@ Before a new session can use an old decision, it has to find the entry. This ste
 
 For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is the marker that shows which button or link the keyboard acts on. The answer could be in an old entry, “Shadow DOM tab trapping,” about a page where the Tab key got stuck in one part. A Shadow DOM is such a part, closed off from the rest of the page. The question and the title share no words, but both are about trouble with the keyboard on a page.
 
-The search by meaning can connect the two because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084). The drawing shows the steps for another question, about a retry, which is a second attempt after a failure.
-
 <Diagram
-    src="/images/research/memory-vector.svg?v=2"
-    layout="wide"
-    width={420}
-    height={382}
-    alt="A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note."
-    caption="Here the question is about an earlier retry decision. A nearby rationale gives the session something to read and check."
+    src="/images/research/memory-vector.svg?v=3"
+    layout="inset"
+    width={312}
+    height={256}
+    alt="The question points down through a small model to a row of numbers, and from there to a map. On the map a dashed line joins the red point, the question, to a black point, the old decision. A gray point, an unrelated entry, lies far away."
+    caption="The drawing uses another question, about a retry, a second attempt after a failure. A small model turns the question, shown in red, into a list of numbers, called an embedding. The numbers give the question a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example."
 />
+
+The search by meaning can connect the question and the old entry because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
 What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
 
@@ -82,7 +84,7 @@ What I get from the search is an entry to read, and the code may have changed si
 
 ## The index and its limits
 
-WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so the index can always be rebuilt from them.
+WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so I can rebuild the index from them.
 
 An empty result does not show that nobody had the problem. Perhaps there were no embeddings to search, or no entry was close enough to the question. Perhaps the small model was not available, or the index came from a different model, whose numbers cannot be compared with the new ones. In the last two cases the session can still search the full text. The code for this step, the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py), reports each case separately.
 
@@ -92,16 +94,16 @@ An empty result does not show that nobody had the problem. Perhaps there were no
 
 ## What goes into the packet
 
-Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. In the drawing, the search by ID or phrase is one path to the packet and the search by meaning is the other.
-
 <Diagram
-    src="/images/research/memory-layers.svg?v=2"
-    layout="wide"
-    width={520}
-    height={378}
-    alt="The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows."
-    caption="Either search path can supply a context packet with entries from the same record. The semantic index is optional."
+    src="/images/research/memory-layers.svg?v=3"
+    layout="inset"
+    width={312}
+    height={236}
+    alt="At the top is the record with two red entries. Arrows lead to two boxes side by side: search by ID or phrase, and search by meaning, which has a dashed border. An arrow from each box leads to the context packet with the two red entries."
+    caption="Both searches look through the same record, and both can supply entries, shown in red, for the context packet. The dashed border shows that the search by meaning is optional."
 />
+
+Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. The drawing shows both paths from the record to the packet.
 
 In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. The reasons behind decisions accounted for most of the rest. A search by meaning therefore had mostly findings to choose from. When I make a packet, one open finding that could change the present work goes in before several entries that only sound similar.
 
@@ -111,16 +113,16 @@ In one snapshot across my repositories, review findings made up roughly four fif
 
 ## Where the information goes
 
-WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet.
-
 <Diagram
-    src="/images/research/memory-boundary.svg?v=2"
-    layout="wide"
-    width={520}
-    height={300}
-    alt="A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model."
-    caption="The database stays local by default. A shared export or a packet sent to a hosted model carries selected records out."
+    src="/images/research/memory-boundary.svg?v=3"
+    layout="inset"
+    width={312}
+    height={230}
+    alt="A frame marks my machine and holds the record. Two red arrows lead from the record out of the frame, one to a shared export and one to a hosted model. A black line toward version control stops just inside the edge of the frame."
+    caption="The record is a file on my machine. Red entries leave the machine in two cases. In one, I share an export, a copy of entries. In the other, I send a packet to a model that a company hosts. By default, nothing goes to version control, the system that stores and shares the versions of the code."
 />
+
+WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet. The drawing shows what stays on my machine and what leaves it.
 
 An export also helps when I change to another assistant, which can read it if it supports WorkBay. Each assistant still has its own setup and sign-in, and may offer different functions.
 

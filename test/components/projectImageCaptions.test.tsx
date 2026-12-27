@@ -136,41 +136,67 @@ describe('the seven research articles compile through the production renderer', 
     })
 })
 
-it('projection evidence matches independent near and far physical-plane calculations', () => {
-    const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research/rotation-f-projection.svg'), 'utf8')
-    const plate = new DOMParser().parseFromString(svg, 'image/svg+xml')
-    // This is the plate's specified scene, evaluated without the generator or
-    // demo projection module: eye world z=d, screen z=0, depth=d-worldZ.
-    const d = 1.38
-    const toPlate = (height: number, lateral: number, depth: number) => [
-        70 + 142 * (0.88 * depth + 0.52 * lateral),
-        250 + 142 * (-0.92 * height - 0.38 * depth + 0.30 * lateral),
-    ]
-    for (const { worldZ, lateral, radius } of [
-        { worldZ: -0.92, lateral: 0.56, radius: '3.0' },
-        { worldZ: -2.05, lateral: -0.60, radius: '2.8' },
-    ]) {
-        const depth = d - worldZ
-        const physicalScale = d / depth
-        const top = toPlate(0.78 * physicalScale, lateral * physicalScale, d)
-        const bottom = toPlate(0, lateral * physicalScale, d)
-        const dots = Array.from(plate.querySelectorAll(`circle[r="${radius}"]`))
-        expect(dots).toHaveLength(2)
-        for (const [index, expected] of [top, bottom].entries()) {
-            expect(Math.abs(Number(dots[index].getAttribute('cx')) - expected[0])).toBeLessThanOrEqual(0.051)
-            expect(Math.abs(Number(dots[index].getAttribute('cy')) - expected[1])).toBeLessThanOrEqual(0.051)
+// The formula of the text, checked on the finished drawings without their script:
+// height on screen = height in space * d / depth.
+describe('projection evidence matches the formula of the text', () => {
+    const TOLERANCE = 0.06 // px, the drawings round to 0.1
+    const readView = (name: string, prefix = '') => {
+        const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research', `${name}.svg`), 'utf8')
+        const plate = new DOMParser().parseFromString(svg, 'image/svg+xml')
+        const part = (id: string) => {
+            const element = plate.getElementById(prefix + id)
+            if (!element) throw new Error(`${name}.svg has no part "${prefix + id}"`)
+            return element
         }
-        expect(Math.abs(Number(dots[1].getAttribute('cy')) - Number(dots[0].getAttribute('cy')) - 142 * 0.92 * 0.78 * physicalScale)).toBeLessThanOrEqual(0.101)
-        expect((0.78 * physicalScale) / d).toBeCloseTo(0.78 / depth, 12)
+        const points = (id: string, attribute: string) => [...part(id).getAttribute(attribute)!.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)]
+            .map(([, x, y]) => ({ x: Number(x), y: Number(y) }))
+            .sort((a, b) => a.y - b.y)
+        const eye = { x: Number(part('eye').getAttribute('cx')), y: Number(part('eye').getAttribute('cy')) }
+        const outline = points('tree', 'points')
+        const [treeTop] = outline
+        const treeFoot = outline[outline.length - 1]
+        const [screenTop, screenBottom] = points('screen', 'd')
+        const [imageTop, imageFoot] = points('image', 'd')
+        const [rayTop, rayStart] = points('ray', 'd')
+        return {
+            eye, treeTop, treeFoot, screenTop, screenBottom, imageTop, imageFoot, rayTop, rayStart,
+            distance: screenTop.x - eye.x,
+            depth: treeTop.x - eye.x,
+            treeHeight: treeFoot.y - treeTop.y,
+            imageHeight: imageFoot.y - imageTop.y,
+        }
     }
-    const depthBrace = Array.from(plate.querySelectorAll('line[stroke="#464c5c"][stroke-width="1.8"]'))
-        .map(line => ({
-            dx: Number(line.getAttribute('x2')) - Number(line.getAttribute('x1')),
-            dy: Number(line.getAttribute('y2')) - Number(line.getAttribute('y1')),
-        })).sort((a, b) => Math.hypot(b.dx, b.dy) - Math.hypot(a.dx, a.dy))[0]
-    // The whole eye-to-near-object depth is 2.30, not the 0.92 gap.
-    expect(Math.abs(depthBrace.dx - 142 * 0.88 * 2.30)).toBeLessThanOrEqual(0.101)
-    expect(Math.abs(depthBrace.dy + 142 * 0.38 * 2.30)).toBeLessThanOrEqual(0.101)
-    expect(plate.documentElement.textContent?.replace(/\s+/g, ' ')).toContain('screen-plane scale = d / (d − z)')
-    expect(plate.documentElement.textContent).toContain('depth')
+    const expectClose = (actual: number, expected: number) => expect(Math.abs(actual - expected)).toBeLessThanOrEqual(TOLERANCE)
+
+    it.each([
+        ['rotation-perspective', ''],
+        ['rotation-f-projection', 'near-'],
+        ['rotation-f-projection', 'far-'],
+    ])('%s %s', (name, prefix) => {
+        const view = readView(name, prefix)
+        expect(view.distance).toBeGreaterThan(0)
+        expect(view.depth).toBeGreaterThan(view.distance)
+        expect(view.treeHeight).toBeGreaterThan(0)
+        expectClose(view.imageHeight, view.treeHeight * view.distance / view.depth)
+
+        // The image stands on the screen, and the tree and the image stand at the height of the eye.
+        expect(view.screenBottom.x).toBe(view.screenTop.x)
+        expect([view.imageTop.x, view.imageFoot.x]).toEqual([view.screenTop.x, view.screenTop.x])
+        expect([view.treeFoot.y, view.imageFoot.y]).toEqual([view.eye.y, view.eye.y])
+
+        // The ray runs from the eye to the top of the tree, through the top of the image.
+        expect(view.rayStart).toEqual(view.eye)
+        expect(view.rayTop).toEqual(view.treeTop)
+        const slope = (view.rayTop.y - view.rayStart.y) / (view.rayTop.x - view.rayStart.x)
+        expectClose(view.imageTop.y, view.rayStart.y + slope * (view.imageTop.x - view.rayStart.x))
+    })
+
+    it('halves the image of the same tree at twice the depth', () => {
+        const near = readView('rotation-f-projection', 'near-')
+        const far = readView('rotation-f-projection', 'far-')
+        expectClose(far.treeHeight, near.treeHeight)
+        expectClose(far.distance, near.distance)
+        expectClose(far.depth, 2 * near.depth)
+        expectClose(far.imageHeight, near.imageHeight / 2)
+    })
 })

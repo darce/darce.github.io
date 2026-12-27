@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useCallback, useMemo, useRef } from 'react'
 import { OrderBookData } from '../../../types'
 import { useWebSocket } from './useWebSocket'
 
@@ -51,7 +51,9 @@ export interface UseOrderBookOptions {
 }
 
 export interface UseOrderBookResult {
+    /** The book of the selected symbol, or null until its first message arrives */
     data: OrderBookData | null
+    /** True while there is no book for the selected symbol */
     loading: boolean
     error: string | null
     isConnected: boolean
@@ -68,14 +70,23 @@ export function useOrderBook({
     initialSymbol = 'XRPUSDT',
     enabled = true
 }: UseOrderBookOptions = {}): UseOrderBookResult {
-    const [symbol, setSymbol] = useState(initialSymbol)
-    const [loading, setLoading] = useState(true)
+    const [symbol, setSymbolState] = useState(initialSymbol)
+    const selectedSymbol = useRef(initialSymbol)
+
+    const setSymbol = useCallback((next: string) => {
+        selectedSymbol.current = next
+        setSymbolState(next)
+    }, [])
 
     const wsUrl = useMemo(() => buildBinanceWsUrl(symbol), [symbol])
-    const parseMessage = useMemo(() => parseBinanceMessage(symbol), [symbol])
+    // A late message of an old connection must not replace the book of the selected symbol.
+    const parseMessage = useCallback(
+        (event: MessageEvent) => selectedSymbol.current === symbol ? parseBinanceMessage(symbol)(event) : null,
+        [symbol]
+    )
 
     const {
-        data,
+        data: latestData,
         isConnected,
         error,
         reconnect
@@ -85,20 +96,12 @@ export function useOrderBook({
         parseMessage
     })
 
-    useEffect(() => {
-        if (data) {
-            setLoading(false)
-        }
-    }, [data])
-
-    // Reset loading state when symbol changes
-    useEffect(() => {
-        setLoading(true)
-    }, [symbol])
+    // After a change of the symbol, the socket hook keeps the old book until a new message arrives.
+    const data = latestData?.symbol === symbol ? latestData : null
 
     return {
         data,
-        loading,
+        loading: !data,
         error,
         isConnected,
         symbol,

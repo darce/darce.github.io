@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { Box } from '@radix-ui/themes'
-import { OrderBookData, OrderBookMetrics } from '../../../types'
+import { OrderBookData, OrderBookEntry } from '../../../types'
 import {
   SymbolSelector,
   MetricsCards,
@@ -8,53 +8,24 @@ import {
   OrderTables,
   ConnectionStatus
 } from './components'
+import { calculateMetrics } from './metrics'
 import styles from './OrderBook.module.scss'
 
 // Re-export SYMBOLS for backward compatibility
 export { SYMBOLS } from './components'
 
-const SIGNIFICANT_SIZE_THRESHOLD = 1
+const NO_LEVELS: OrderBookEntry[] = []
 
 export interface OrderBookViewProps {
   className?: string
-  data: OrderBookData
+  /** The book of the selected symbol, or null until it arrives */
+  data: OrderBookData | null
   symbol: string
   loading: boolean
   isConnected: boolean
   showConnectionStatus?: boolean
   onSymbolChange: (symbol: string) => void
   onRefresh: () => void
-}
-
-/**
- * Calculate order book metrics from raw data
- */
-const calculateMetrics = (data: OrderBookData): OrderBookMetrics => {
-  const bids = data.bids || []
-  const asks = data.asks || []
-
-  const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
-  const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
-
-  const bestBid = bids.length > 0 ? bids[0].price : 0
-  const bestAsk = asks.length > 0 ? asks[0].price : 0
-
-  const spread = bestAsk - bestBid
-  const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
-
-  const significantBids = bids.filter(entry => entry.size > SIGNIFICANT_SIZE_THRESHOLD)
-  const significantAsks = asks.filter(entry => entry.size > SIGNIFICANT_SIZE_THRESHOLD)
-
-  return {
-    spread,
-    orderImbalance,
-    significantBids,
-    significantAsks,
-    bestBid,
-    bestAsk,
-    totalBidVolume,
-    totalAskVolume,
-  }
 }
 
 /**
@@ -72,13 +43,23 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
   onRefresh
 }) => {
   const metrics = useMemo(() => calculateMetrics(data), [data])
+  const bids = data?.bids ?? NO_LEVELS
+  const asks = data?.asks ?? NO_LEVELS
+
+  // While the new book loads, the empty chart and tables keep the height of the old ones.
+  const levelsRef = useRef<HTMLDivElement>(null)
+  const [reservedHeight, setReservedHeight] = useState(0)
+  const changeSymbol = (next: string) => {
+    setReservedHeight(levelsRef.current?.offsetHeight ?? 0)
+    onSymbolChange(next)
+  }
 
   return (
     <Box className={`${styles.orderBook} ${className || ''}`}>
       <SymbolSelector
         symbol={symbol}
         loading={loading}
-        onSymbolChange={onSymbolChange}
+        onSymbolChange={changeSymbol}
         onRefresh={onRefresh}
       />
 
@@ -89,13 +70,16 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
         orderImbalance={metrics.orderImbalance}
       />
 
-      <DepthChart bids={data.bids} asks={data.asks} />
+      {/* flow-root counts the outer margins in the measured height. */}
+      <div ref={levelsRef} style={{ display: 'flow-root', minHeight: data ? undefined : reservedHeight }}>
+        <DepthChart bids={bids} asks={asks} />
 
-      <OrderTables bids={data.bids} asks={data.asks} />
+        <OrderTables bids={bids} asks={asks} />
+      </div>
 
       <ConnectionStatus
-        symbol={data.symbol}
-        lastUpdateId={data.lastUpdateId}
+        symbol={symbol}
+        lastUpdateId={data?.lastUpdateId}
         isConnected={isConnected}
         showConnectionStatus={showConnectionStatus}
       />

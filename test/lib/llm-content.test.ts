@@ -90,6 +90,11 @@ describe('generated text exports reflect the current source inventory', () => {
         expect(text).toContain('Focus must cross component boundaries.')
         expect(text).not.toMatch(/<\/?Figure\b|width=|inspectable/)
     })
+    it('keeps the poster, the alternative, and the caption of a clip', () => {
+        const source = 'Before.\n\n<Video\n  src="menu-clip"\n  alt="A highlight moves through a menu"\n  caption="The menu under keyboard control."\n  width={640}\n  height={446}\n/>\n\nAfter.'
+        const text = stripMdxComponents(source)
+        expect(text).toBe('Before.\n\n![A highlight moves through a menu](/images/menu-clip-poster.webp)\n\n*The menu under keyboard control.*\n\nAfter.')
+    })
     it.each(articles)('$section/$slug retains its metadata, body, technical examples, and diagram alternatives', ({ file, section, slug }) => {
         const { data, content } = matter(fs.readFileSync(file, 'utf8'))
         expect(index).toContain(`https://darce.xyz${buildItemPath(section, slug)}/`)

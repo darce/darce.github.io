@@ -4,6 +4,7 @@ import { MarkdownData } from '../../../types'
 import { MDXRemote } from 'next-mdx-remote'
 import ResponsiveImage from '../../common/ResponsiveImage/ResponsiveImage'
 import ArticleFigure from './ArticleFigure'
+import ArticleVideo from './ArticleVideo'
 import SearchWorkflow from './SearchWorkflow'
 import ArticleCode, { CodeIsIllustration } from './ArticleCode'
 import { OrderBookProvider } from '../OrderBook/OrderBookProvider'
@@ -39,6 +40,9 @@ const MDXCube = () => (
     </div>
 )
 
+// A drawing up to this width, in px, leaves room for its caption at its side.
+const NARROW_DRAWING = 340
+
 // Custom components available in MDX content
 const Diagram = ({
     src,
@@ -62,7 +66,7 @@ const Diagram = ({
         layout={layout}
         width={width}
         height={height}
-        className={styles.diagram}
+        className={width && width <= NARROW_DRAWING ? `${styles.diagram} ${styles.narrowDiagram}` : styles.diagram}
     />
 )
 
@@ -98,6 +102,7 @@ const mdxComponents = {
     AsciiScreen,
     SearchWorkflow,
     Figure: ArticleFigure,
+    Video: ArticleVideo,
     pre: ArticleCode,
     hr: () => null,
 }

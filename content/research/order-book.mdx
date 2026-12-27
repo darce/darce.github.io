@@ -13,8 +13,8 @@ links:
   label: Binance WebSocket Streams
 thumbnail:
   src: research/order-book-depth.svg
-  alt: Schematic order-book depth. Ultramarine bid bars grow left of a center spread line; coral ask bars grow right. One larger wall on each side.
-  position: center
+  alt: Two columns of bars grow from a line in the middle. Blue bars on the left show the amounts that buyers want, and red bars on the right show the amounts that sellers offer.
+  position: top
 tags:
 - React
 - TypeScript
@@ -35,7 +35,7 @@ The display below shows live offers to buy and sell a digital currency. The menu
 
 Buyers wait at the prices that they are willing to pay, and sellers wait at the prices that they are willing to accept. The order book is the list of all these waiting orders, grouped by price. Each price with its orders is a price level. The book shows how close the two sides are to a deal, and how much waits on each side. The display marks the buyers in green and the sellers in red, and Size in the tables is the amount that waits at a price.
 
-Binance sends up to 20 price levels for each side and starts with the ones closest to a deal. The page requests an update every 100 ms, which is ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). A WebSocket is a connection that stays open, so new data can arrive at any time. The four cards use all the levels that arrive. For each side, the table shows up to 10 levels and the chart shows up to 15. While the connection is open, a row grows, shrinks or disappears when orders arrive, trade or are canceled.
+Binance sends up to 20 price levels for each side and starts with the ones closest to a deal. The page requests an update every 100 ms, which is ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). A WebSocket is a connection that stays open, so new data can arrive at any time. The four cards use all the levels that arrive. For each side, the table and the chart show up to 15 levels, and the table writes each amount in full. While the connection is open, a row grows, shrinks or disappears when orders arrive, trade or are canceled.
 
 <OrderBook />
 
@@ -128,7 +128,7 @@ The formula calls the two sums bid volume and ask volume. It divides the differe
 const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
 ```
 
-The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, and +1 when all of it is on the buy side. If both sides are empty, the calculation would divide by zero, so the card in this section then shows zero as a placeholder.
+The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, and +1 when all of it is on the buy side. If both sides are empty, the calculation would divide by zero, so the cards then show a dash.
 
 | Result | What It Means |
 |--------|---------------|

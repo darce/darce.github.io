@@ -4,6 +4,10 @@
 Same contract as generate-memory-diagrams.py: site tokens, hard-edge SVG,
 labels only (captions live in the MDX Diagram components). No absolute
 counts in labels; the record's numbers change daily, the shapes do not.
+
+One unit is one pixel on every screen, and a plate is at most 312 wide, the
+content width of a 360px phone. A label needs up to 8 units per character in
+the widest fallback font. test/content/drawings.test.ts checks these rules.
 """
 
 from __future__ import annotations
@@ -35,10 +39,24 @@ def svg(w: float, h: float, prefix: str, body: str) -> str:
     )
 
 
-def text(x, y, s, *, size=13, fill=INK, anchor="start") -> str:
+# Every label has one size. Lines of a label stand 16 apart.
+SIZE = 13
+LEADING = 16
+
+
+def text(x, y, s, *, fill=INK, anchor="start") -> str:
     return (
-        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" '
+        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{SIZE}" '
         f'fill="{fill}" text-anchor="{anchor}">{s}</text>'
+    )
+
+
+def label(x, middle, *lines, fill=INK, anchor="start") -> str:
+    """One or more lines of text, centered on the height `middle`."""
+    first = middle + 4.5 - LEADING * (len(lines) - 1) / 2
+    return "".join(
+        text(x, first + LEADING * i, s, fill=fill, anchor=anchor)
+        for i, s in enumerate(lines)
     )
 
 
@@ -51,96 +69,94 @@ def line(x1, y1, x2, y2, *, stroke=INK, width=1.5, end=None, dash=None) -> str:
     )
 
 
-def box(x, y, w, h, *, stroke=INK, width=1.5, dash=None) -> str:
+def arrow(x, top, bottom, prefix, *, stroke=INK) -> str:
+    """An arrow down from the edge `top`; its tip touches the edge `bottom`."""
+    end = f"{prefix}-coral" if stroke == CORAL else f"{prefix}-ink"
+    return line(x, top, x, bottom - 1.5, stroke=stroke, end=end)
+
+
+def box(x, y, w, h, *, stroke=INK, width=1.5, dash=None, fill="none") -> str:
     extra = f' stroke-dasharray="{dash}"' if dash else ""
     return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" '
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
         f'stroke="{stroke}" stroke-width="{width}"{extra}/>'
     )
 
 
-def sq(x, y, side, fill) -> str:
-    return f'<rect x="{x}" y="{y}" width="{side}" height="{side}" fill="{fill}"/>'
-
-
 def econ_scale() -> str:
-    # Absolute log10 axis. Only the two reported aggregates are plotted;
-    # unverified task-range endpoints are not invented as coordinates.
-    from math import log10
-
-    def at(tokens: float) -> float:
-        return 44 + 62 * (log10(tokens) - 2)
-
-    b = [line(at(100), 124, at(1_000_000_000), 124)]
-    for exponent in range(2, 10):
-        x = at(10 ** exponent)
-        b.append(line(x, 118, x, 130, width=1))
-    for value, label in [(100, "100"), (10_000, "10k"),
-                         (1_000_000, "1M"), (100_000_000, "100M")]:
-        b.append(text(at(value), 154, label, size=14, anchor="middle"))
-    for value, label, color in [(300, "mean packet ≈300", CORAL),
-                                (300_000, "median task ≈300k", INK)]:
-        x = at(value)
-        b.append(sq(x - 5, 104, 10, color))
-        label_y = 56 if value == 300 else 82
-        b.append(line(x, 104, x, label_y + 8, stroke=color, width=1))
-        b.append(text(x, label_y, label, size=14, fill=color,
-                      anchor="start" if value == 300 else "middle"))
-    b.append(text(44, 190, "Tokens · logarithmic scale · each tick ×10", size=14))
-    b.append(text(44, 218, "Author-reported aggregates; not measured savings", size=14))
-    return svg(520, 244, "scale", "".join(b))
+    # One square stands for about 300 tokens: 300 for the packet, and
+    # 40 x 25 squares for the 300,000 of the task.
+    side, pitch, columns, rows = 5, 7, 40, 25
+    left, top = 8, 54
+    gap = pitch - side
+    w, h = pitch * columns - gap, pitch * rows - gap
+    field = "".join(
+        f"M{left} {top + side / 2 + pitch * row}h{w}" for row in range(rows)
+    )
+    b = [
+        f'<rect x="{left}" y="13" width="{side}" height="{side}" fill="{CORAL}"/>',
+        label(left + 13, 15.5, "average packet", fill=CORAL),
+        label(left, 41, "median task"),
+        # A line of dashes for each row. Safari rounds the tile of a <pattern>
+        # to whole pixels, and then the field shows part of a 26th row.
+        f'<path d="{field}" fill="none" stroke="{INK}" '
+        f'stroke-width="{side}" stroke-dasharray="{side} {gap}"/>',
+    ]
+    return svg(left + w + 8, top + h + 8, "scale", "".join(b))
 
 
 def econ_gap() -> str:
     b = []
-    panels = [
-        (34, "interactive sessions", "packet: supplied", "no audited task meter", True),
-        (304, "orchestrated lanes", "meter: audited", "packet: not supplied", False),
-    ]
-    for px, title, ink_note, coral_note, packet_side in panels:
-        cx = px + 91
-        b.append(text(cx, 42, title, anchor="middle"))
-        b.append(box(px, 54, 182, 158))
-        for i in range(8):
-            y = 64 + 18 * i
-            b.append(box(px + 16, y, 150, 12, width=1))
-            if packet_side:
-                b.append(sq(px + 22, y + 2, 8, CORAL))
-            else:
-                b.append(sq(px + 152, y + 2, 8, INK))
-        b.append(text(cx, 238, ink_note, size=12, fill=INK2, anchor="middle"))
-        b.append(text(cx, 256, coral_note, size=12, fill=CORAL, anchor="middle"))
-    # the join that returns nothing
-    b.append(line(216, 133, 304, 133, width=1, dash="4 4"))
-    b.append(line(254, 127, 266, 139, stroke=CORAL, width=2))
-    b.append(line(254, 139, 266, 127, stroke=CORAL, width=2))
-    b.append(text(260, 115, "no overlap", size=12, fill=CORAL, anchor="middle"))
-    b.append(sq(34, 278, 8, CORAL))
-    b.append(text(50, 286, "packet injected", size=12, fill=INK2))
-    b.append(sq(304, 278, 8, INK))
-    b.append(text(320, 286, "tokens metered", size=12, fill=INK2))
-    return svg(520, 300, "gap", "".join(b))
+    w, h = 112, 36
+    rows = [(46, ("packet",)), (92, ("token", "count"))]
+    for y, words in rows:
+        b.append(label(8, y + h / 2, *words))
+    for x, words, present in [
+        (68, ("interactive", "sessions"), 0),
+        (192, ("background", "workers"), 1),
+    ]:
+        b.append(label(x + w / 2, 23, *words, anchor="middle"))
+        for i, (y, _) in enumerate(rows):
+            there = i == present
+            b.append(
+                box(x, y, w, h, fill=INK)
+                if there
+                else box(x, y, w, h, stroke=CORAL, dash="4 3")
+            )
+            b.append(
+                label(
+                    x + w / 2,
+                    y + h / 2,
+                    "yes" if there else "missing",
+                    fill=PAPER if there else CORAL,
+                    anchor="middle",
+                )
+            )
+    return svg(312, 136, "gap", "".join(b))
 
 
 def econ_design() -> str:
-    stages = [
-        (20, 30, "A/A pairs", ["two cold runs", "estimate variation"], INK),
-        (230, 30, "content probe", ["relevant vs", "unrelated packet"], INK),
-        (230, 218, "paired trial", ["memory vs cold", "randomized order"], CORAL),
-        (20, 218, "readout", ["token effect", "+ blinded quality"], INK),
-    ]
     b = []
-    for i, (x, y, title, sub, stroke) in enumerate(stages):
-        cx = x + 85
-        b.append(box(x, y, 170, 104, stroke=stroke, width=2 if stroke == CORAL else 1.5))
-        b.append(text(cx, y + 30, f"{i + 1}. {title}", size=15, fill=stroke, anchor="middle"))
-        for j, label in enumerate(sub):
-            b.append(text(cx, y + 58 + 22 * j, label, size=14, fill=INK2, anchor="middle"))
-    b.append(line(190, 82, 226, 82, end="des-ink"))
-    b.append(line(315, 134, 315, 214, end="des-ink"))
-    b.append(line(230, 270, 194, 270, end="des-ink"))
-    b.append(text(210, 366, "proposed sequence; no trial result yet", size=14, fill=INK2, anchor="middle"))
-    return svg(420, 390, "des", "".join(b))
+    left, w, h, gap, step = 24, 136, 32, 8, 48
+    steps = [
+        (("cold run", "cold run"), INK),
+        (("relevant packet", "unrelated packet"), INK),
+        (("with packet", "cold run"), CORAL),
+        (("tokens and quality",), INK),
+    ]
+    for i, (words, color) in enumerate(steps):
+        y = 8 + step * i
+        b.append(label(12, y + h / 2, str(i + 1), anchor="middle"))
+        # one box alone is as wide as a pair
+        each = w if len(words) == 2 else 2 * w + gap
+        for j, word in enumerate(words):
+            x = left + (w + gap) * j
+            b.append(box(x, y, each, h, stroke=color))
+            b.append(label(x + each / 2, y + h / 2, word, fill=color, anchor="middle"))
+        if i:
+            # from number to number, 5 away from both
+            b.append(arrow(12, y - step + h / 2 + 10, y + h / 2 - 10, "des"))
+    return svg(312, 8 + step * 3 + h + 8, "des", "".join(b))
 
 
 PLATES = {

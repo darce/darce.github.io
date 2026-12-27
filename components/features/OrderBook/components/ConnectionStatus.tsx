@@ -3,7 +3,8 @@ import { Flex, Text, Badge } from '@radix-ui/themes'
 
 export interface ConnectionStatusProps {
   symbol: string
-  lastUpdateId: number
+  /** Missing until the first book of the symbol arrives */
+  lastUpdateId?: number
   isConnected: boolean
   showConnectionStatus?: boolean
 }
@@ -17,7 +18,7 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
   return (
     <Flex align="center" gap="2">
       <Text size="1" color="gray">
-        {symbol} · Update ID: {lastUpdateId}
+        {symbol}{lastUpdateId !== undefined && ` · Update ID: ${lastUpdateId}`}
       </Text>
       {showConnectionStatus && (
         <Badge

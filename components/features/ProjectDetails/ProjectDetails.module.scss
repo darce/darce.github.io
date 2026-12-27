@@ -2,6 +2,14 @@
 @import '../../../styles/vars.scss';
 @import '../../../styles/mixins.scss';
 
+// The rows of a long essay: the container sizes with two and three columns,
+// and the widths of a drawing at its own size, alone and in a pair.
+$essay-medium: 61rem;
+$essay-large: 88rem;
+$essay-huge: 120rem;
+$essay-figure: 312px;
+$essay-pair: 240px;
+
 .projectDetails {
     position: relative;
     min-width: 0;
@@ -191,6 +199,24 @@
                 max-inline-size: none;
             }
         }
+
+        // On a wide canvas, half of the width makes a clip taller than the text
+        // beside it. Two clips and the text between them are three equal columns.
+        @container article-body (min-width: 64rem) {
+            .clip {
+                width: calc((100% - #{tokens.$article-inset-gutter * 2}) / 3);
+                max-inline-size: var(--figure-native-width);
+            }
+
+            .clip + .clip {
+                clear: none;
+            }
+
+            // On a very wide canvas, the text can still end above the clips.
+            .clip ~ h3 {
+                clear: both;
+            }
+        }
     }
 
     .divider {
@@ -290,7 +316,7 @@
                 inline-size: fit-content;
                 max-inline-size: 100%;
 
-                &:has(> table, > pre[data-code-layout='wide'], > figure[data-layout='wide'], > .insetFigure.diagram) {
+                &:has(> table, > pre[data-code-layout='wide'], > figure[data-layout='wide']) {
                     inline-size: 100%;
                 }
 
@@ -423,43 +449,11 @@
             margin: 0 0 $s-large;
         }
 
-        // Vector plates have small, explanatory labels. Keep their authored
-        // scale. Prose can flow below a float when its measure is too narrow,
-        // and the plate itself scrolls only when the canvas is too narrow.
-        .source .diagram {
-            inline-size: min(var(--figure-native-width, 100%), 100%);
-            max-inline-size: 100%;
-
-            .imageTrigger {
-                overflow-x: auto;
-
-                :global(.theme--dark) & {
-                    // Frame the plate without taking space from its viewport.
-                    box-shadow: 0 0 0 $s-line $terminal-sunk;
-
-                    img {
-                        border: 0;
-                    }
-                }
-            }
-
-            img {
-                inline-size: var(--figure-native-width, 100%);
-                min-inline-size: var(--figure-native-width, 0);
-                max-inline-size: none;
-                max-block-size: none;
-                block-size: auto;
-            }
-
-            &[data-layout='wide'] {
-                float: none;
-                clear: both;
-                margin: $s-large 0;
-
-                figcaption {
-                    contain: inline-size;
-                }
-            }
+        // A percentage inside min() counts as nothing while the browser
+        // measures a fit-content section. A definite width lets the section
+        // enclose prose and drawing together, as it does for a photograph.
+        .source > section > .insetFigure.diagram {
+            inline-size: var(--figure-native-width, 100%);
         }
 
         .source .diagramPair {
@@ -473,6 +467,306 @@
                 clear: none;
                 margin: 0;
                 flex: 0 1 auto;
+            }
+        }
+
+        // Text, drawing, formula and code that belong together share one row.
+        // The rows own their layout, so the float rules above do not act here.
+        // Below the first container size they are one column, in source order.
+        .source > section:has(> [data-essay-row]) {
+            inline-size: 100%;
+        }
+
+        .source [data-essay-row] {
+            // The widest plate has 64 columns, plus its padding. A column is
+            // 0.62em in the widest font of the list.
+            --essay-code: calc(#{0.875rem * 0.62 * 64} + #{$s-medium * 2});
+            --essay-gap: #{$s-large};
+
+            p {
+                display: flow-root;
+                max-inline-size: $type-measure;
+            }
+
+            pre {
+                inline-size: max-content;
+                max-inline-size: 100%;
+                margin: 0 0 $s-large;
+            }
+        }
+
+        @media (min-width: #{$tabletMax + 1}) {
+            @container article-body (min-width: #{$essay-medium}) {
+                .source [data-essay-row] {
+                    display: grid;
+                    grid-template-columns: minmax(0, $type-measure) max-content;
+                    grid-template-rows: auto 1fr;
+                    justify-content: space-between;
+                    align-items: start;
+                    gap: $s-large var(--essay-gap);
+                    // The space between two sections: a heading margin and the
+                    // margin of the paragraph above it.
+                    margin-block-start: calc(#{$s-x-large} + 1em);
+
+                    > * {
+                        min-inline-size: 0;
+                    }
+
+                    > * > :first-child,
+                    > * > :first-child > :first-child {
+                        margin-block-start: 0;
+                    }
+
+                    > * > :last-child {
+                        margin-block-end: 0;
+                    }
+
+                    > [data-essay-text] {
+                        grid-area: 1 / 1;
+                    }
+
+                    > [data-essay-figure] {
+                        grid-area: 2 / 1;
+                    }
+
+                    > [data-essay-code] {
+                        grid-area: 1 / 2 / span 2;
+                    }
+
+                    .diagramPair {
+                        gap: $s-large var(--essay-gap);
+                        margin: 0;
+
+                        > .diagram {
+                            flex: 0 0 100%;
+                        }
+                    }
+
+                    // A drawing grows with its column, up to 1.5 times its size.
+                    .diagram[data-layout] {
+                        display: block;
+                        inline-size: 100%;
+                        max-inline-size: 100%;
+                        margin: 0;
+
+                        .imageTrigger {
+                            inline-size: min(100%, var(--figure-native-width) * 1.5);
+                        }
+
+                        img {
+                            inline-size: 100%;
+                            min-inline-size: 0;
+                            max-inline-size: 100%;
+                        }
+
+                        figcaption {
+                            margin-top: $s-small;
+                        }
+                    }
+                }
+
+                .source > section > [data-essay-row]:first-child {
+                    margin-block-start: 0;
+                }
+
+                .source > section:not(:first-child) > [data-essay-row]:first-child {
+                    margin-block-start: calc(#{$s-x-large} + 1em);
+                }
+
+                // Without a figure there is no second line, and no gap above it.
+                .source [data-essay-row='text'],
+                .source [data-essay-row='listing'] {
+                    grid-template-rows: auto;
+
+                    > [data-essay-code] {
+                        grid-row: 1;
+                    }
+                }
+
+                .source [data-essay-row='drawing'],
+                .source [data-essay-row='cube'] {
+                    grid-template-columns: minmax(0, $type-measure) clamp(#{$essay-figure}, 38cqi, #{$essay-figure * 1.5});
+                    grid-template-rows: auto;
+
+                    > [data-essay-figure] {
+                        grid-area: 1 / 2;
+                    }
+
+                    // Two drawings one above the other fill the height of the text.
+                    &:has(.diagramPair) {
+                        grid-template-columns: minmax(0, $type-measure) $essay-pair * 1.5;
+                    }
+                }
+
+                // The cube turns in the middle of a field as high as the text.
+                .source [data-essay-row='cube'] > [data-essay-figure] {
+                    align-self: stretch;
+                }
+
+                .source [data-essay-row='group'] {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-template-rows: auto;
+
+                    > [data-essay-figure] {
+                        display: grid;
+                        gap: $s-large;
+                    }
+
+                    .diagramPair > .diagram {
+                        flex-basis: calc((100% - var(--essay-gap)) / 2);
+                    }
+                }
+
+                // The short column of a row stays in view beside the long one.
+                // Two drawings one above the other are too high for that.
+                @media (min-height: 40rem) {
+                    .source [data-essay-row='drawing'] > [data-essay-text],
+                    .source [data-essay-row='drawing'] > [data-essay-figure]:not(:has(.diagramPair)),
+                    .source [data-essay-row='code'] > [data-essay-code] {
+                        position: sticky;
+                        inset-block-start: $s-large;
+                    }
+                }
+
+                // The text stays in view beside the two long plates.
+                .source [data-essay-row='complete'] {
+                    > [data-essay-code] {
+                        grid-area: auto / 2;
+                    }
+
+                    > [data-essay-text] {
+                        grid-row: 1 / span 2;
+                    }
+
+                    pre {
+                        inline-size: var(--essay-code);
+                    }
+
+                    @media (min-height: 40rem) {
+                        > [data-essay-text] {
+                            position: sticky;
+                            inset-block-start: $s-large;
+                        }
+                    }
+                }
+            }
+
+            @container article-body (min-width: #{$essay-large}) {
+                // The text reaches its measure first. Then the drawings grow.
+                .source [data-essay-row] {
+                    --essay-figure: clamp(#{$essay-figure}, 100cqi - var(--essay-code) - var(--essay-gap) * 2 - #{$type-measure}, #{$essay-figure * 1.5});
+
+                    grid-template-columns: minmax(0, $type-measure) var(--essay-figure) var(--essay-code);
+                    grid-template-rows: auto;
+                    justify-content: start;
+
+                    > [data-essay-figure] {
+                        grid-area: 1 / 2;
+                    }
+
+                    > [data-essay-code] {
+                        grid-area: 1 / 3;
+
+                        // A short plate still reaches the last part of its column.
+                        pre {
+                            min-inline-size: calc(var(--essay-code) - #{$s-x-large * 2 + $s-large + $s-small});
+                        }
+                    }
+                }
+
+                .source [data-essay-row='drawing'],
+                .source [data-essay-row='group'],
+                .source [data-essay-row='cube'] {
+                    &,
+                    &:has(.diagramPair) {
+                        grid-template-columns: minmax(0, $type-measure) var(--essay-figure) var(--essay-code);
+                    }
+
+                    > [data-essay-figure] {
+                        grid-area: 1 / 2 / auto / span 2;
+                    }
+
+                    .diagramPair > .diagram {
+                        flex-basis: calc((100% - var(--essay-gap)) / 2);
+                    }
+
+                    // The caption stands in the code column, at the lower edge.
+                    > [data-essay-figure] > .diagram[data-layout] {
+                        display: grid;
+                        grid-template-columns: var(--essay-figure) var(--essay-code);
+                        column-gap: var(--essay-gap);
+                        align-items: end;
+
+                        figcaption {
+                            margin-top: 0;
+                        }
+                    }
+                }
+
+                // Here a pair stands side by side and fits into the window. The
+                // group is the long column, and its text stays in view.
+                @media (min-height: 40rem) {
+                    .source [data-essay-row='drawing'] > [data-essay-figure]:has(.diagramPair),
+                    .source [data-essay-row='group'] > [data-essay-text],
+                    .source [data-essay-row='code'] > [data-essay-text],
+                    .source [data-essay-row='code'] > [data-essay-figure] {
+                        position: sticky;
+                        inset-block-start: $s-large;
+                    }
+                }
+
+                .source [data-essay-row='text'] > [data-essay-text],
+                .source [data-essay-row='listing'] > [data-essay-text] {
+                    grid-column: 1 / span 2;
+                }
+
+                .source [data-essay-row='complete'] {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                    > [data-essay-text] {
+                        position: static;
+                        grid-area: 1 / 1 / auto / span 2;
+                    }
+
+                    > [data-essay-code] {
+                        grid-area: 2 / 1;
+                    }
+
+                    > [data-essay-code] + [data-essay-code] {
+                        grid-area: 2 / 2;
+                    }
+
+                    pre {
+                        inline-size: 100%;
+                    }
+                }
+            }
+
+            @container article-body (min-width: #{$essay-huge}) {
+                .source [data-essay-row] {
+                    --essay-gap: #{$s-x-large * 2};
+                }
+
+                // Here both long plates fit beside the text at their own width.
+                .source [data-essay-row='complete'] {
+                    grid-template-columns: minmax(0, $type-measure) repeat(2, var(--essay-code));
+
+                    > [data-essay-text] {
+                        grid-area: 1 / 1;
+
+                        @media (min-height: 40rem) {
+                            position: sticky;
+                        }
+                    }
+
+                    > [data-essay-code] {
+                        grid-area: 1 / 2;
+                    }
+
+                    > [data-essay-code] + [data-essay-code] {
+                        grid-area: 1 / 3;
+                    }
+                }
             }
         }
     }
@@ -536,9 +830,6 @@
 
             img {
                 display: block;
-                width: 100%;
-                height: auto;
-                object-fit: contain;
                 border: $s-line solid;
 
                 @include themeComponent($themes) {
@@ -550,16 +841,20 @@
         }
 
         .diagramPair {
-            @media (min-width: #{$tabletMax + 1}) {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: $s-medium;
-                align-items: start;
-                margin: $s-large 0;
+            margin-bottom: $s-large;
 
-                .diagram,
-                :global(figure.diagram) {
-                    margin: 0;
+            @media (min-width: #{$tabletMax + 1}) {
+                @container article-body (min-width: #{$type-inset-min}) {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: $s-medium;
+                    align-items: start;
+                    margin: $s-large 0;
+
+                    .diagram,
+                    :global(figure.diagram) {
+                        margin: 0;
+                    }
                 }
             }
         }
@@ -609,6 +904,11 @@
             }
         }
 
+        // A column is at least as wide as the longest word of its header.
+        th {
+            overflow-wrap: normal;
+        }
+
         thead th {
             border-bottom-width: 2px;
             font-weight: 600;
@@ -630,7 +930,7 @@
         pre {
             max-width: 100%;
             padding: $s-medium;
-            border-radius: 4px;
+            border-radius: 0;
             font-size: 0.875rem;
             line-height: 1.5;
             white-space: pre-wrap;
@@ -685,6 +985,67 @@
 
             h2 {
                 font-size: $type-h2-mobile;
+            }
+        }
+    }
+
+    // Vector plates have small, explanatory labels. Keep their authored
+    // scale. Prose can flow below a float when its measure is too narrow,
+    // and the plate itself scrolls only when the canvas is too narrow.
+    // It holds on both kinds of page. It follows the rules above, because some
+    // of them have the same weight.
+    .post .source .diagram {
+        inline-size: min(var(--figure-native-width, 100%), 100%);
+        max-inline-size: 100%;
+
+        .imageTrigger {
+            overflow-x: auto;
+
+            :global(.theme--dark) & {
+                // Frame the plate without taking space from its viewport.
+                box-shadow: 0 0 0 $s-line $terminal-sunk;
+
+                img {
+                    border: 0;
+                }
+            }
+        }
+
+        img {
+            inline-size: var(--figure-native-width, 100%);
+            min-inline-size: var(--figure-native-width, 0);
+            max-inline-size: none;
+            max-block-size: none;
+            block-size: auto;
+        }
+
+        &[data-layout='wide'] {
+            float: none;
+            clear: both;
+            margin: $s-large 0;
+
+            figcaption {
+                contain: inline-size;
+            }
+        }
+    }
+
+    // A narrow drawing alone in its row has its caption at its side, at the
+    // lower edge. Together they are as wide as a paragraph. With enlarged text
+    // the column has no space for both, and the caption stands below.
+    @media (min-width: #{$tabletMax + 1}) {
+        @container article-body (min-width: #{$type-inset-min}) {
+            .post .source .narrowDiagram[data-layout='wide']:not(.diagramPair > *) {
+                display: grid;
+                grid-template-columns: var(--figure-native-width) minmax(0, 1fr);
+                column-gap: $s-large;
+                align-items: end;
+                inline-size: 100%;
+                max-inline-size: $type-measure;
+
+                figcaption {
+                    margin-top: 0;
+                }
             }
         }
     }

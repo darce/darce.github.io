@@ -19,16 +19,12 @@ const formatPrice = (price: number): string => {
   return price.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 })
 }
 
-/** The full amount. It keeps every decimal, so a tiny amount does not read as 0. */
-const formatFullSize = (size: number): string => {
-  return size.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 20 })
-}
-
 /** Below this amount, a decimal number has too many zeros for the chart. */
 const SMALLEST_DECIMAL_SIZE = 1e-6
 
 /**
- * Format size/volume in a short form with up to four significant digits
+ * Format size/volume in a short form with up to four significant digits.
+ * The tables show the same levels with the full amounts.
  */
 const formatShortSize = (size: number): string => {
   return size.toLocaleString('en-US', {
@@ -41,13 +37,13 @@ interface DepthSideProps {
   entry?: OrderBookEntry
   maxSize: number
   barClassName: string
-  className: string
+  className?: string
 }
 
 /**
  * One side of a row. The bar lies behind the number, so its width cannot move the number.
  */
-const DepthSide: React.FC<DepthSideProps> = ({ entry, maxSize, barClassName, className }) => (
+const DepthSide: React.FC<DepthSideProps> = ({ entry, maxSize, barClassName, className = '' }) => (
   <div className={`${styles.depthSide} ${className}`}>
     {entry && entry.size > 0 && (
       <div
@@ -56,7 +52,7 @@ const DepthSide: React.FC<DepthSideProps> = ({ entry, maxSize, barClassName, cla
       />
     )}
     {entry && (
-      <Text size="1" className={styles.sizeText} title={formatFullSize(entry.size)}>
+      <Text size="1" className={styles.sizeText}>
         {formatShortSize(entry.size)}
       </Text>
     )}
@@ -91,7 +87,7 @@ const DepthChart: React.FC<DepthChartProps> = ({
                 {bid && ask && <Text size="1" color="gray" className={styles.priceDivider}>|</Text>}
                 {ask && <Text size="1" color="red" className={styles.askPrice}>${formatPrice(ask.price)}</Text>}
               </div>
-              <DepthSide entry={ask} maxSize={maxSize} className={styles.askSide} barClassName={styles.askBar} />
+              <DepthSide entry={ask} maxSize={maxSize} barClassName={styles.askBar} />
             </div>
           )
         })}

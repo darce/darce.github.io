@@ -115,7 +115,7 @@ const AppShell = ({ Component, pageProps }: AppPropsWithLayout) => {
                     />
                     <link
                         rel="preload"
-                        href="/fonts/RobotoFlex[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght].woff2"
+                        href="/fonts/RobotoFlex-title.woff2"
                         as="font"
                         type="font/woff2"
                         crossOrigin="anonymous"

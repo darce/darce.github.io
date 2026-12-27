@@ -30,7 +30,7 @@ tags:
 
 A note about an old fix could save an assistant a second search through the code. Work of this kind is counted in tokens, the short pieces of text that a model, the AI program behind the assistant, reads and writes. In the WorkBay records that I checked, a short note averaged about 300 tokens. In a separate set of records, I looked at the median task, the middle one when all tasks are put in order of size. It took close to 300,000 tokens, so the note comes to roughly a tenth of a percent of that.
 
-The small size does not show that the note saves work. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So it is not known yet whether a note saves work. The trial that I planned will count the tokens for the same task with a note and without one.
+The small size does not show that the note saves work. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So I do not know yet whether a note saves work. The trial that I planned will count the tokens for the same task with a note and without one.
 
 </section>
 
@@ -47,15 +47,15 @@ The numbers come from three databases. Each is a `handoff.db` file, in which Wor
 | From a few thousand to hundreds of millions of tokens for one recorded task | The records cover small tasks and also very large jobs, which were split among background workers, assistants that run on their own. |
 | About 99% of solved findings with a written resolution, and no audited project below 97% | A finding is a problem that a reviewer reported. The resolution is the text that says how it was solved. |
 
-The scale below puts the packet and the median task about three steps apart. Each step is ten times as many tokens as the one before. The average packet therefore has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
+The average packet has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`). The drawing shows the two sizes together.
 
 <Diagram
-    src="/images/research/econ-scale.svg?v=3"
+    src="/images/research/econ-scale.svg?v=5"
     layout="wide"
-    width={520}
-    height={244}
-    alt="On a logarithmic ruler, the average packet is around three hundred tokens and the median recorded task around three hundred thousand, about three tenfold steps apart."
-    caption="Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory."
+    width={294}
+    height={235}
+    alt="One small red square stands alone, with the label average packet. Under it is a field of 1,000 black squares of the same size, with the label median task."
+    caption="Each square stands for about 300 tokens. The red square is the average packet, and the field of 1,000 squares is the median recorded task. The drawing shows only these sizes, not what a packet saves or costs in total."
 />
 
 Almost every solved finding has a written resolution, so the assistant has something to look up. A packet saves work only if it brings back advice that still applies. A reader who wants to check these numbers would need a dated extract of the data, with the rows and counts behind each one.
@@ -66,15 +66,15 @@ Almost every solved finding has a written resolution, so the assistant has somet
 
 ## Why the audit gives no answer
 
-The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side and calls the background workers orchestrated lanes.
+The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side.
 
 <Diagram
-    src="/images/research/econ-gap.svg?v=2"
+    src="/images/research/econ-gap.svg?v=3"
     layout="wide"
-    width={520}
-    height={300}
-    alt="Interactive sessions have packet marks but no audited token meter. Orchestrated lanes have meter marks but no packets. A crossed-out connection shows the missing overlap."
-    caption="In this audit, one group received the intervention and the other supplied the measurement. Neither group supplies both sides needed to estimate the effect."
+    width={312}
+    height={136}
+    alt="A grid with two columns. The interactive sessions have packets, but their token count is missing. The background workers have a token count, but their packets are missing. The two missing fields are red."
+    caption="Each group has one half of what the comparison needs, and red marks the missing half. No group has both, so the audit cannot show what a packet changes."
 />
 
 </section>
@@ -83,15 +83,15 @@ The packets and the token counts belong to different groups of sessions. The int
 
 ## The planned trial
 
-The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order and uses the word memory for a run with a packet. The last step will be the report on tokens and quality.
+The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order. The last step will be the report on tokens and quality.
 
 <Diagram
-    src="/images/research/econ-design.svg?v=4"
-    layout="wide"
-    width={420}
-    height={390}
-    alt="Four stages: calibrate variation with A/A pairs, compare relevant and unrelated packets, run matched memory-versus-cold pairs, then report token effects alongside blinded quality."
-    caption="The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality."
+    src="/images/research/econ-design.svg?v=5"
+    layout="inset"
+    width={312}
+    height={192}
+    alt="Four numbered steps from top to bottom. Steps 1 to 3 are pairs of boxes: two cold runs, a relevant beside an unrelated packet, and a packet beside a cold run. The third pair is red. Step 4 is one box for tokens and quality."
+    caption="Two boxes side by side are a pair, two runs of the same task. Step 1 measures chance, step 2 tests the content of the packet, and step 3, in red, is the main comparison. The trial has not run yet."
 />
 
 The first step will show how much two runs differ by chance. Both runs of a pair will start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
@@ -106,7 +106,7 @@ The third step will be the main comparison. One run will get a fixed, relevant p
 
 ## What counts as cost
 
-The count will cover all tokens of the task, failed attempts included. A run with a packet will also have to pay for the packet. That will include the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It will also include the text of the packet, which is sent to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review will count by the same rules in both runs.
+The count will cover all tokens of the task, failed attempts included. A run with a packet will also have to pay for the packet. That will include the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It will also include the text of the packet, which the assistant sends to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review will count by the same rules in both runs.
 
 An estimate in dollars will use the price of each kind of token. The prices can differ, for example between text that a service reads again from its short-term store, the cache, and text that the model writes.
 
@@ -126,11 +126,11 @@ The first trial will cover the work in one repository, a project folder whose ve
 
 <section>
 
-## Rules to fix before the first run
+## Rules to write down before the first run
 
 I will write the rules down before the first run, so that the results cannot change them. If the runs with a packet needed more retries, for example, I could leave those retries out afterward and make a costly run look cheap. With written rules, a reader will see what I agreed to count before I knew the results.
 
-The rules will say what is counted, how I choose the packet, and how the reviewer scores the work. They will name the largest fall in the scores that I accept and how precise the estimate must be. They will also say how the variation between cold runs sets the number of pairs.
+The rules will say what I count, how I choose the packet, and how the reviewer scores the work. They will name the largest fall in the scores that I accept and how precise the estimate must be. They will also say how the variation between cold runs sets the number of pairs.
 
 </section>
 

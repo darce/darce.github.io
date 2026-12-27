@@ -1,0 +1,53 @@
+@import '../../../styles/vars.scss';
+@import '../../../styles/mixins.scss';
+
+.video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $s-medium;
+
+    figcaption {
+        min-width: 0;
+    }
+}
+
+.button {
+    box-sizing: border-box;
+    flex: none;
+    // One width for "Play" and "Pause", so that the caption does not move.
+    min-inline-size: calc(6ch + #{$s-small * 2} + #{$s-line * 2});
+    min-block-size: 24px;
+    margin: $s-small 0 0;
+    padding: 0 $s-small;
+    border: $s-line solid;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: $type-caption;
+    line-height: $type-lh-caption;
+    cursor: pointer;
+
+    @include themeComponent($themes) {
+        border-color: t('text');
+
+        &:hover {
+            border-color: t('border');
+        }
+
+        $outline-color: t('castShadow');
+        @include isFocused($outline-color);
+    }
+}
+
+// Without JavaScript the button does nothing, but it keeps its place.
+.waiting {
+    visibility: hidden;
+}

@@ -8,15 +8,17 @@ I build interfaces for newsrooms, photographers and archives. I want software to
 
 ### Software for working with photographs
 
-Organizations keep large collections of photographs in [PhotoShelter](https://darce.xyz/projects/photoshelter/), but its menus did not work properly for a person without a mouse. I led an audit against WCAG 2.1, the international guidelines for accessible web pages, and then the repairs. As part of the repairs, I rebuilt the keyboard navigation of the menus, which were custom page elements (Polymer, Web Components, Shadow DOM). I also mentored four developers on accessibility. With the Chief Architect, I built a React prototype that automated a workflow. It exposed problems between parts of the system and helped shape Smart Galleries, a later feature.
+Organizations keep large collections of photographs in [PhotoShelter](https://darce.xyz/projects/photoshelter/), but its menus did not work properly for a person without a mouse. I led an audit against WCAG 2.1, the international guidelines for accessible web pages, and then the repairs. As part of the repairs, I rebuilt the keyboard navigation of the menus, which were custom page elements (Polymer, Web Components, Shadow DOM). I also mentored four developers on accessibility.
 
-[AltContext](https://darce.xyz/projects/altcontext/) is a tool for WordPress editors, and I am still developing it. It drafts alternative text (alt text), the description of an image that software reads aloud to blind and low-vision users. A draft combines the photograph, the page text and names from the roster, a list of people that the editors maintain. Before anything is saved to WordPress, an editor checks the names and the wording. I use React and TypeScript for the interface, PHP for WordPress, and Python for the services that write the drafts.
+With the Chief Architect, I built a prototype that automated a workflow. I wrote it in React, a JavaScript library for interfaces. The prototype exposed problems between parts of the system and helped shape Smart Galleries, a later feature.
 
-[Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) is a Mac app that searches your own folders of photographs. Its similarity map draws each photograph as a dot, with similar photographs near each other. When you select a region of the map, its photographs appear in a grid, and you can choose one to find others like it. I built the app in SwiftUI, and it processes the photographs on the Mac itself. I tested it on a Mac with Apple Silicon and 8 GB of memory.
+[AltContext](https://darce.xyz/projects/altcontext/) is a tool for WordPress editors, and I am still developing it. It drafts alternative text (alt text), the description of an image that software reads aloud to blind and low-vision users. A draft combines the photograph, the page text and names from the roster, a list of people that the editors maintain. Before anything is saved to WordPress, an editor checks the names and the wording. I use React and TypeScript, a form of JavaScript with type checks, for the interface. I use PHP for WordPress and Python for the services that write the drafts.
+
+[Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) is a Mac app that searches your own folders of photographs. Its similarity map draws each photograph as a dot, with similar photographs near each other. When you select a region of the map, its photographs appear in a grid, and you can choose one to find others like it. I built the app in SwiftUI, Apple’s toolkit for app interfaces. The app processes the photographs on the Mac itself. I tested it on a Mac with 8 GB of memory and one of Apple’s own processors (Apple Silicon).
 
 ### Web interfaces for MSNBC, Apple and Catch
 
-On the video pages of [MSNBC](https://darce.xyz/projects/msnbc/), the American news channel, viewers needed to open other coverage or comments while the live program kept playing. As Senior Design Technologist and Front-End Developer, I proposed and prototyped panels around the player that open and close. I then helped deliver the AngularJS interface with internal teams and outside vendors, in the six months before the launch.
+On the video pages of [MSNBC](https://darce.xyz/projects/msnbc/), the American news channel, viewers needed to open other coverage or comments while the live program kept playing. As Senior Design Technologist and Front-End Developer, I proposed and prototyped panels around the player that open and close. In the six months before the launch, I helped deliver the interface with internal teams and outside vendors. The interface used AngularJS, a framework for web apps.
 
 My contract at [Apple](https://darce.xyz/projects/apple/) was for six to nine months, through an agency that worked inside the company. I turned supplied designs for the iPhone X launch into responsive pages, which adapt to the screen width. I also automated the steps that build and preview an email campaign.
 
@@ -87,7 +89,7 @@ Explore has two more views, **Places** and **Timeline**, and your selection stay
 
 The app needs time to read the dates and locations of a whole collection. Before release 0.2.6, the whole view had to wait for them. Now the map and the timeline appear right away and fill in as the information arrives. The time slider, which sets the period, needed a correction as well. While you drag it, the app works on one period after another, and an older one can finish late. The selection and the results now always end on the period that you chose last.
 
-The [release notes](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6) also describe smaller repairs, such as a crash of the preview on data from some cameras. Folders with the same name now show where they are stored. Counts have correct plurals, both on the screen and in VoiceOver, the screen reader that reads the Mac’s screen aloud.
+The [release notes](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6) also describe smaller repairs, such as a crash of the preview on data from some cameras. Folders with the same name now show where they are stored. One count now has the right singular and plural, both on the screen and in VoiceOver, the screen reader that reads the Mac’s screen aloud.
 
 ### An experiment with cutouts
 
@@ -132,7 +134,7 @@ I am building AltContext so that the image descriptions on WordPress sites can g
 
 The photograph shows what is visible, such as a microphone or clothing. An image model, a program that writes text about images, can describe such details. It does not have to know who the person is.
 
-The roster supplies the names. The faces are sorted into groups, each meant to show one person. In WordPress, an editor says who that person is and corrects groups that are wrong. The photographs of that person then serve as the reference, so the software can compare a new face with them and suggest a name. The publisher, the organization that runs the site, decides with a setting whether a name may appear in the draft at all.
+The roster supplies the names. The software sorts the faces into groups, and each group should show one person. In WordPress, an editor says who that person is and corrects groups that are wrong. The photographs of that person then serve as the reference, so the software can compare a new face with them and suggest a name. The publisher, the organization that runs the site, decides with a setting whether a name may appear in the draft at all.
 
 The page tells why the photograph is there. Its caption or a nearby paragraph can show which details matter to the publisher. A report about an event may need the name of the performer, while an article about a garment may need more about the clothing. The [image guidance](https://www.w3.org/WAI/tutorials/images/) of the W3C, the organization that publishes the standards of the web, says that purpose and context shape an image’s alt text.
 
@@ -152,7 +154,7 @@ Each photograph in the guide comes with two suggested names. For each one, you d
 
 ### My part in the project
 
-I design the interface and write the code behind it. The screens where the editor works use React and TypeScript, two common tools for interfaces in a browser. For the plug-in, the part that runs inside WordPress, I use PHP, the language of WordPress itself. The services that compare faces and write drafts are programs on a server, written in Python with FastAPI. I work on all of these parts, so I can follow an editor’s action from the screen to the stored record that it changes.
+I design the interface and write the code behind it. The screens where the editor works use React and TypeScript, two common tools for interfaces in a browser. For the plug-in, the part that runs inside WordPress, I use PHP, the language of WordPress itself. The services that compare faces and write drafts are programs on a server, written in Python with FastAPI, a framework for web services. I work on all of these parts, so I can follow an editor’s action from the screen to the stored record that it changes.
 
 For each change, a task brief says what must be done and acceptance tests show whether it is done. Code review is part of the delivery process. I also review the interface itself with a UX map (UX is short for user experience), a method from [WorkBay](https://darce.xyz/projects/workbay/#review-the-interface-as-well-as-the-code), another of my projects. The map lists the screens and the steps between them, as they are or as I plan them. People and AI programs can review it, and their findings can be checked on the real screens after the change.
 
@@ -181,19 +183,19 @@ Some people work with a keyboard in place of a mouse, for example because they c
 
 The audit checked the product against WCAG 2.1, the international guidelines for accessible web pages, and found two kinds of problem. One was about screen readers, software that reads a page aloud to a person who cannot see it. Some controls lacked labels, and some lacked ARIA attributes, which tell a screen reader what a custom control is and what state it is in. The other was about keyboard focus, the marker that shows which control the keyboard acts on, and how it moved through the interface.
 
+![The library page of PhotoShelter. In the menu at the left, a gray highlight closes the list of one library and opens another. Then it moves down the new list row by row, and the list scrolls with it.](https://darce.xyz/images/photoshelter-keyboard-navigation-poster.webp)
+
+*The menu under keyboard control. The gray highlight marks the active item. It closes one library, opens another and moves down the list, which scrolls with it.*
+
+![The library page of PhotoShelter. A mouse pointer moves down the menu at the left, from the tab “Library” to “Trash”. The item under it has a gray highlight.](https://darce.xyz/images/photoshelter-empty-trash-poster.webp)
+
+*The same menu with a mouse. The item under the pointer gets the same gray highlight as with the keyboard, down to “Trash” at the end.*
+
 Existing contracts with institutions depended on proof that the product met the required accessibility standard. Those contracts were associated with $9.2M in annual recurring revenue, the income that continuing contracts bring in each year. The repairs helped reduce the risk to those contracts.
 
 The focus problem came from the way that the menus were built. They were made of Web Components, which are custom page elements that a browser treats like its built-in ones. They used Polymer, a code library for such elements. Each component kept its inner parts in a Shadow DOM, where the rest of the page cannot reach them.
 
-![Keyboard navigation for the main menu](https://darce.xyz/images/photoshelter-keyboard-navigation.gif)
-
-*Keyboard navigation for PhotoShelter’s main menu.*
-
 The Shadow DOM kept the code in order, but it also split one menu into several separate places for the keyboard. Keyboard focus did not pass cleanly from one component to the next, and neither did key presses.
-
-![The main menu goes from mouse to keyboard control](https://darce.xyz/images/photoshelter-empty-trash.gif)
-
-*Moving from mouse to keyboard control without a mode switch.*
 
 I built a custom keyboard layer, code that passed focus and key presses between the components. Menu items stayed reachable as a person moved from one component to the next. People could also change from the mouse to the keyboard and back, because there was no separate keyboard mode to turn on. Changes to single controls would not have solved the problem on their own, so I wrote this behavior across the whole interface.
 
@@ -203,7 +205,9 @@ The audit led to repairs in the existing product, but new code had to follow the
 
 ### A prototype that helped shape Smart Galleries
 
-Alongside the repairs, I explored new workflows with the Chief Architect and the user experience (UX) team. I built a prototype that automated one of them. It was written in React, a JavaScript library for interfaces, and it let us try the proposed behavior before we committed to a production version. It also brought out integration problems, the places where new code does not fit the system around it. The prototype informed [Smart Galleries](https://support.photoshelterbrands.com/hc/en-us/articles/10657698741655-Smart-Galleries), a PhotoShelter feature. An internal estimate put the reduction in the later implementation work at roughly 30%. The estimate is about that later work, and my part was the prototype that informed it.
+Alongside the repairs, I explored new workflows with the Chief Architect and the user experience (UX) team. I built a prototype that automated one of them. It was written in React, a JavaScript library for interfaces, and it let us try the proposed behavior before we committed to a production version. It also brought out integration problems, the places where new code does not fit the system around it.
+
+The prototype informed [Smart Galleries](https://support.photoshelterbrands.com/hc/en-us/articles/10657698741655-Smart-Galleries), a PhotoShelter feature. An internal estimate put the reduction in the later implementation work at roughly 30%. The estimate is about that later work, and my part was the prototype that informed it.
 
 ### A blur comparison in the browser
 
@@ -263,9 +267,9 @@ WorkBay keeps such information in a database, outside any conversation. Everythi
 
 The diagram follows one task from the plan to the merge, the step that joins new code to the main code. A session can end between two steps. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
-![Plan, task, work, review, gate, and merge share one durable record. Sessions can end between stages; review findings persist into the gate.](https://darce.xyz/images/projects/workbay-journey.svg)
+![Five boxes from top to bottom: plan, work, review, gate, merge. Brackets divide them among three sessions. Beside them stands the record as one tall stack. A red line leads from the review to a finding in the record, and from there back to the gate.](https://darce.xyz/images/projects/workbay-journey.svg?v=2)
 
-*The task record carries decisions, findings, and evidence through the development workflow.*
+*One task can run through several sessions, and all of them share one record. A finding from the review, shown in red, comes up again at the gate, the check before the merge.*
 
 ### What the record contains
 
@@ -306,9 +310,9 @@ Findings can also come from a review of the interface. A review of the code can 
 
 A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
 
-![An inventory of jobs, screens, states, and flows feeds a renderer. It produces ASCII wireframes, Mermaid flows, and Markdown tables for critique by canon rule ID.](https://darce.xyz/images/projects/workbay-uxmap.svg)
+![From top to bottom: a box named UX map, an arrow named program, and three boxes for ASCII screens, flow diagrams and tables. Brackets join the three, and an arrow leads to the review by rule ID. A red arrow named findings ends at the record.](https://darce.xyz/images/projects/workbay-uxmap.svg?v=2)
 
-*The UX-map workflow makes the inventory and review material inspectable before implementation.*
+*A program turns the UX map, a list of the screens with their parts and states, into drawings and tables. Reviewers check these against Heuristics Canon and cite each rule by its ID. Their findings, shown in red, go into the record.*
 
 One automatic check tests the structure of the map. Another can catch an action that leads to a screen that does not exist. Neither shows that the interface works for the people who use it.
 
@@ -385,7 +389,7 @@ With the photographs recovered and the first rebuild done, I came back and rewro
 
 ### The photographs on the page
 
-We chose a minimal, stark design to give Barbara’s photographs room. The navigation and the viewing controls had to lead visitors through the archive, but they could not dominate the page. In the carousel, a photograph fills the screen and a visitor can stay with it.
+We chose a minimal, stark design to give Barbara’s photographs room. The navigation and the viewing controls had to lead visitors through the archive without dominating the page. In the carousel, a photograph fills the screen and a visitor can stay with it.
 
 ![A page of the rebuilt site. The menu is at the left, and the five buttons of the carousel are below it. The photograph shows six children on a high pile of wood, tires and furniture, some with the Ulster Banner.](https://darce.xyz/images/barbara-beirne-custom-carousel-belfast-8.jpg)
 
@@ -408,7 +412,7 @@ Oskar Schlemmer created the Bauhaus Dances in the 1920s, when he ran the stage w
 
 ### Rings from the Hoop Dance
 
-Debra McCall wanted a new website for the films. She supplied them, and she wanted a site that she could manage on her own. My task was to design how the films would appear on the web and to build that site.
+Debra McCall wanted a new website for the films. She supplied them. My task was to design how the films would appear on the web and to build a site that she could manage on her own.
 
 I took the design from one of the dances. In the Hoop Dance, white rings form changing geometric patterns around a dancer on a dark stage. Those rings became the basis for the look of the site and for the way that it responds to a visitor.
 
@@ -424,7 +428,7 @@ The site runs on WordPress, a CMS, which is the software that editors use to wri
 
 ### Films on the site’s own server
 
-The films are self-hosted, which means that they play from the site’s own server and need no outside video service. Video makes a site heavy to deliver, so I also added caching: the server keeps finished copies of the pages. The films can be watched at [bauhausdances.org](http://bauhausdances.org).
+The films are self-hosted, which means that they play from the site’s own server and need no outside video service. Video makes a site heavy to deliver, so I also added caching. The server keeps finished copies of the pages, so they load faster. The films can be watched at [bauhausdances.org](http://bauhausdances.org).
 
 ## Research
 
@@ -472,15 +476,17 @@ A ranked list puts the closest matches at the top, so it always needs a query. T
 
 Before the app can draw the map, it has to compare the photographs. For this it uses a model, software that has learned from many images to recognize patterns. The model describes each photograph with a list of numbers, called an embedding, and photographs that look alike get similar lists. You can read such a list as the coordinates of a point. A point on paper needs two coordinates, and these points have many more. To find similar photographs, the app looks for points that lie near each other.
 
-The map has to show all these points on a flat surface. UMAP is a published method for this problem, and its authors explain the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html). The app does not contain the UMAP software. It has a shorter method in the same style. First it finds the 15 nearest neighbors of each photograph and puts all the dots into a simple flat arrangement. Then it moves the dots in small steps. Neighbors pull each other closer, and photographs that the app picks at random push each other a little apart.
+The map has to show all these points on a flat surface. UMAP is a published method for this problem, and its authors explain the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
+
+The app does not contain the UMAP software. It has a shorter method in the same style. First it finds the 15 nearest neighbors of each photograph and puts all the dots into a simple flat arrangement. Then it moves the dots in small steps. Neighbors pull each other closer, and photographs that the app picks at random push each other a little apart.
 
 The result keeps many neighbors together, but not all of them. A cartographer who flattens a globe onto paper has the same difficulty: neighbors can stay side by side, but the space between distant places stretches.
 
 ### What the distances mean
 
-Dots that lie close together give you a place to start. The gaps between groups tell you much less. The method can pack one group tighter than another, and it can even show one group as two. So the size of a gap does not measure how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
+Dots that lie close together give you a place to start. The gaps between groups tell you much less. Such a method can pack one group tighter than another, and it can even show one group as two. So the size of a gap does not measure how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
 
-The same photographs can also give different maps. Two settings of UMAP help to explain why, although the app has no controls for them. The neighborhood size sets how many neighbors the method considers around each photograph. A small neighborhood brings out local detail, and a large one takes more of the collection into account. The minimum distance sets how tightly the dots can pack on the finished map. The [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) shows how both settings change the same data.
+The same photographs can also give different maps. Two settings of UMAP help to explain why, although the app has no controls for them. The neighborhood size sets how many neighbors UMAP considers around each photograph, and the app always takes 15. A small neighborhood brings out local detail, and a large one takes more of the collection into account. The minimum distance sets how tightly the dots can pack on the finished map. The [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) shows how both settings change the same data.
 
 ## From the map to the grid
 
@@ -576,7 +582,7 @@ Select a region, a part of the map, and its photographs fill the grid. There you
 
 ## 4. Examine the selection by place or time
 
-One group on the map may share the same late afternoon light. Select it in **Similarity**, then switch to **Places** to see where the photographs were taken, from the locations that are stored in the files. **Timeline** shows whether they come from one afternoon or from several visits. You can widen or narrow the period that it covers.
+One group on the map may share the same late afternoon light. Select it in **Similarity**, then switch to **Places**. That view shows where you took the photographs. It reads the locations that are stored in the files. **Timeline** shows whether they come from one afternoon or from several visits. You can widen or narrow the period that it covers.
 
 The selection stays the same in every view, so you can ask both questions about the same photographs. Each view also keeps its position and its zoom while you are in another one. A new selection in **Places** can include photographs that the text search did not find. The grid shows them too, but they have no rank in the search results.
 
@@ -598,13 +604,15 @@ Tags: Agent Workflows, SQLite, Semantic Retrieval, Research
 Summary: An AI coding assistant starts each session without the earlier conversations. I built WorkBay to store the decisions of a project with their reasons, so that the next session can look them up.
 An AI coding assistant is a program that writes and changes code from instructions in plain language. Each session with it is one conversation, and the next session does not know what was said in it. I built WorkBay to store the decisions of a project with their reasons, so that a later session can look them up.
 
-When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw. In [WorkBay](https://darce.xyz/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
+When a capable colleague takes over a project, they may see an obvious fix that I ruled out three weeks ago. They can read every file, but no file says why I ruled it out. An assistant in a new session is in the same position, because the reason is in a conversation that it never saw.
 
-The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing below, the old session is A and the new one is B.
+![Three parts from top to bottom. Session A holds the lines of its conversation and has an arrow to the record. Two of the five entries in the record are red. A red arrow takes them to session B, which holds only these two entries.](https://darce.xyz/images/research/memory-loop.svg?v=3)
 
-![Session A writes decisions, findings, and results into handoff.db. Its conversation is outside session B’s view, but selected records reach session B as a small context packet.](https://darce.xyz/images/research/memory-loop.svg?v=2)
+*Session A writes its decisions and findings, the problems that reviewers reported, into the record as entries. Session B does not see the conversation of session A. It first reads the context packet, a short selection of the entries, shown in red.*
 
-*The next session gets a selection from the project record. The earlier transcript can stay where it is.*
+In [WorkBay](https://darce.xyz/projects/workbay/), the old session writes the decision and its reason into a record. The new session searches that record and first reads a short selection from it, the context packet.
+
+The record is everything that WorkBay has stored about one project. Each repository, a project folder whose versions the program Git tracks, has a record of its own. WorkBay keeps it in SQLite, a database that is a single file, on my machine at `.task-state/handoff.db`. It holds task details, decisions, review findings, blockers (things that stopped the work) and test records. In the drawing, the old session is A and the new one is B.
 
 ## What each entry keeps
 
@@ -618,37 +626,37 @@ Before a new session can use an old decision, it has to find the entry. This ste
 
 For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is the marker that shows which button or link the keyboard acts on. The answer could be in an old entry, “Shadow DOM tab trapping,” about a page where the Tab key got stuck in one part. A Shadow DOM is such a part, closed off from the rest of the page. The question and the title share no words, but both are about trouble with the keyboard on a page.
 
-The search by meaning can connect the two because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084). The drawing shows the steps for another question, about a retry, which is a second attempt after a failure.
+![The question points down through a small model to a row of numbers, and from there to a map. On the map a dashed line joins the red point, the question, to a black point, the old decision. A gray point, an unrelated entry, lies far away.](https://darce.xyz/images/research/memory-vector.svg?v=3)
 
-![A question becomes a numerical vector. In a schematic two-dimensional view, it sits near an earlier rationale and farther from an unrelated note.](https://darce.xyz/images/research/memory-vector.svg?v=2)
+*The drawing uses another question, about a retry, a second attempt after a failure. A small model turns the question, shown in red, into a list of numbers, called an embedding. The numbers give the question a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example.*
 
-*Here the question is about an earlier retry decision. A nearby rationale gives the session something to read and check.*
+The search by meaning can connect the question and the old entry because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
 What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
 
 ## The index and its limits
 
-WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so the index can always be rebuilt from them.
+WorkBay keeps the embeddings in an index, and each embedding points back to the entry that it was made from. The index also stores a fingerprint of that entry, a short value computed from its text. If I edit the entry, the fingerprint no longer matches, which shows that the embedding must be calculated again. The entries themselves stay in the record, so I can rebuild the index from them.
 
 An empty result does not show that nobody had the problem. Perhaps there were no embeddings to search, or no entry was close enough to the question. Perhaps the small model was not available, or the index came from a different model, whose numbers cannot be compared with the new ones. In the last two cases the session can still search the full text. The code for this step, the [related prior work search](https://github.com/darce/workbay/blob/main/packages/mcp-workbay-handoff/src/workbay_handoff_mcp/embeddings/related_prior_work.py), reports each case separately.
 
 ## What goes into the packet
 
-Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. In the drawing, the search by ID or phrase is one path to the packet and the search by meaning is the other.
+![At the top is the record with two red entries. Arrows lead to two boxes side by side: search by ID or phrase, and search by meaning, which has a dashed border. An arrow from each box leads to the context packet with the two red entries.](https://darce.xyz/images/research/memory-layers.svg?v=3)
 
-![The stored record feeds two alternative retrieval paths: exact lookup and full-text search, or optional semantic search. Both lead to a selected context packet; the semantic index links back to its source rows.](https://darce.xyz/images/research/memory-layers.svg?v=2)
+*Both searches look through the same record, and both can supply entries, shown in red, for the context packet. The dashed border shows that the search by meaning is optional.*
 
-*Either search path can supply a context packet with entries from the same record. The semantic index is optional.*
+Every kind of search can supply entries for the packet. The AI model that the assistant runs on can take in only a limited amount of text at a time. It needs that space for the task and the code too, so I keep the packet short. The drawing shows both paths from the record to the packet.
 
 In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. The reasons behind decisions accounted for most of the rest. A search by meaning therefore had mostly findings to choose from. When I make a packet, one open finding that could change the present work goes in before several entries that only sound similar.
 
 ## Where the information goes
 
-WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet.
+![A frame marks my machine and holds the record. Two red arrows lead from the record out of the frame, one to a shared export and one to a hosted model. A black line toward version control stops just inside the edge of the frame.](https://darce.xyz/images/research/memory-boundary.svg?v=3)
 
-![A local database stays out of version control by default. Selected rows can cross the machine boundary through an export or a packet sent to a hosted model.](https://darce.xyz/images/research/memory-boundary.svg?v=2)
+*The record is a file on my machine. Red entries leave the machine in two cases. In one, I share an export, a copy of entries. In the other, I send a packet to a model that a company hosts. By default, nothing goes to version control, the system that stores and shares the versions of the code.*
 
-*The database stays local by default. A shared export or a packet sent to a hosted model carries selected records out.*
+WorkBay keeps the database on my machine and out of version control by default, because the entries can contain sensitive project details. Version control is the system that stores the versions of the code and shares them with other people. Two actions send entries out. If I share an export, a copy of entries as structured data that other programs can read, those entries leave my machine. If I send a packet to a model that a company hosts, that company receives the entries in the packet. The drawing shows what stays on my machine and what leaves it.
 
 An export also helps when I change to another assistant, which can read it if it supports WorkBay. Each assistant still has its own setup and sign-in, and may offer different functions.
 
@@ -668,11 +676,11 @@ The question decides which entries I read. If a failure looks familiar, I go to 
 
 ## Where does trouble repeat?
 
-A review, a check of the work by a person or an AI program, usually tells me how one task went. When I read the reviews of several tasks together, I can see whether one part of the code collects findings again and again. In the drawing, each row is one entry. A session that sees only the first two rows misses the group of failed reviews farther down.
+![Sixteen rows stand for the whole record. A bracket marks the first two rows as the ones that one session sees, and one of them has a red square. Farther down, five neighboring rows have red squares and the label failed reviews.](https://darce.xyz/images/research/memory-window.svg?v=3)
 
-![A column of records marks failed reviews in coral. One session sees only two rows, while a cluster of failures appears farther down the complete record.](https://darce.xyz/images/research/memory-window.svg?v=2)
+*Each row is one entry, and a red square marks a failed review. One session sees only two entries and misses the group of five farther down. The rows are only an example.*
 
-*These schematic rows show how a small slice of the log can miss a cluster of failures across tasks.*
+A review, a check of the work by a person or an AI program, usually tells me how one task went. When I read the reviews of several tasks together, I can see whether one part of the code collects findings again and again. The drawing shows why the first few entries are not enough for this.
 
 On one small project, about three quarters of the recorded reviews had failed. I stepped back from the individual changes to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. Before I change the design because of them, I need to see that cause in the current code.
 
@@ -684,13 +692,13 @@ For example, a report says, “After I close the dialog, Tab starts at the top o
 
 ## Why was this approach chosen?
 
-The code shows what was chosen. The entry for the decision shows why, and so it also shows what would have to change before another approach makes sense.
+The code shows what someone chose. The entry for the decision shows why, and so it also shows what would have to change before another approach makes sense.
 
 One example is a website whose pages were built as files in advance. The decision could give the reason: the web host, the service that delivers the site to its visitors, could only serve files at that time. If the host can now build a page on request, I have a specific reason to decide again.
 
 ## What supports the completion claim?
 
-By the time I read “the tests passed,” the code may already have changed, and the sentence is true for one version only. WorkBay therefore stores the test command and its result together with the task and the commit, which is one saved version of the code. The verdict of the review is stored there too. I look up which version each check covered. If the passed test belongs to an older version, I run the command again on the version that I want to release.
+By the time I read “the tests passed,” the code may already have changed, and the sentence is true for one version only. WorkBay therefore stores the test command and its result together with the task and the commit, which is one saved version of the code. WorkBay stores the verdict of the review there too. I look up which version each check covered. If the passed test belongs to an older version, I run the command again on the version that I want to release.
 
 A second model can also check the work. A model is the AI program that an assistant runs on. I give it the changed code and the exact test records, so it can judge the work without the earlier conversation. If it needs the reasons, a search by meaning can lead it to the earlier decision.
 
@@ -710,7 +718,7 @@ A new session with an AI coding assistant, a program that writes and changes cod
 
 A note about an old fix could save an assistant a second search through the code. Work of this kind is counted in tokens, the short pieces of text that a model, the AI program behind the assistant, reads and writes. In the WorkBay records that I checked, a short note averaged about 300 tokens. In a separate set of records, I looked at the median task, the middle one when all tasks are put in order of size. It took close to 300,000 tokens, so the note comes to roughly a tenth of a percent of that.
 
-The small size does not show that the note saves work. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So it is not known yet whether a note saves work. The trial that I planned will count the tokens for the same task with a note and without one.
+The small size does not show that the note saves work. A short note can still cost work if its old advice sends the assistant to the wrong place. The sessions that received a note also had no token count for the whole task, and that is the number that I need. So I do not know yet whether a note saves work. The trial that I planned will count the tokens for the same task with a note and without one.
 
 ## What the audit found
 
@@ -723,29 +731,29 @@ The numbers come from three databases. Each is a `handoff.db` file, in which Wor
 | From a few thousand to hundreds of millions of tokens for one recorded task | The records cover small tasks and also very large jobs, which were split among background workers, assistants that run on their own. |
 | About 99% of solved findings with a written resolution, and no audited project below 97% | A finding is a problem that a reviewer reported. The resolution is the text that says how it was solved. |
 
-The scale below puts the packet and the median task about three steps apart. Each step is ten times as many tokens as the one before. The average packet therefore has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`).
+The average packet has about one thousandth as many tokens as the median recorded task (`300 / 300,000 = 0.001`). The drawing shows the two sizes together.
 
-![On a logarithmic ruler, the average packet is around three hundred tokens and the median recorded task around three hundred thousand, about three tenfold steps apart.](https://darce.xyz/images/research/econ-scale.svg?v=3)
+![One small red square stands alone, with the label average packet. Under it is a field of 1,000 black squares of the same size, with the label median task.](https://darce.xyz/images/research/econ-scale.svg?v=5)
 
-*Each step is ten times the tokens. The markers compare two audit aggregates; they do not measure savings or the full cost of memory.*
+*Each square stands for about 300 tokens. The red square is the average packet, and the field of 1,000 squares is the median recorded task. The drawing shows only these sizes, not what a packet saves or costs in total.*
 
 Almost every solved finding has a written resolution, so the assistant has something to look up. A packet saves work only if it brings back advice that still applies. A reader who wants to check these numbers would need a dated extract of the data, with the rows and counts behind each one.
 
 ## Why the audit gives no answer
 
-The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side and calls the background workers orchestrated lanes.
+The packets and the token counts belong to different groups of sessions. The interactive sessions, in which a person works with the assistant, received packets but had no audited token count for the whole task. The background workers had the count but received no packets. They also did other work, so their totals cannot show what a packet changes in an interactive session. The drawing puts the two groups side by side.
 
-![Interactive sessions have packet marks but no audited token meter. Orchestrated lanes have meter marks but no packets. A crossed-out connection shows the missing overlap.](https://darce.xyz/images/research/econ-gap.svg?v=2)
+![A grid with two columns. The interactive sessions have packets, but their token count is missing. The background workers have a token count, but their packets are missing. The two missing fields are red.](https://darce.xyz/images/research/econ-gap.svg?v=3)
 
-*In this audit, one group received the intervention and the other supplied the measurement. Neither group supplies both sides needed to estimate the effect.*
+*Each group has one half of what the comparison needs, and red marks the missing half. No group has both, so the audit cannot show what a packet changes.*
 
 ## The planned trial
 
-The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order and uses the word memory for a run with a packet. The last step will be the report on tokens and quality.
+The trial is a plan: it will give the same task to two fresh sessions and count the tokens of both in the same way. Each attempt at a task is a run, and two runs of the same task are a pair. A run that starts without a packet is a cold run. The drawing shows the steps in order. The last step will be the report on tokens and quality.
 
-![Four stages: calibrate variation with A/A pairs, compare relevant and unrelated packets, run matched memory-versus-cold pairs, then report token effects alongside blinded quality.](https://darce.xyz/images/research/econ-design.svg?v=4)
+![Four numbered steps from top to bottom. Steps 1 to 3 are pairs of boxes: two cold runs, a relevant beside an unrelated packet, and a packet beside a cold run. The third pair is red. Step 4 is one box for tokens and quality.](https://darce.xyz/images/research/econ-design.svg?v=5)
 
-*The proposed sequence separates normal run-to-run variation, the relevance of the content, and the effect of supplying it. The readout must include quality.*
+*Two boxes side by side are a pair, two runs of the same task. Step 1 measures chance, step 2 tests the content of the packet, and step 3, in red, is the main comparison. The trial has not run yet.*
 
 The first step will show how much two runs differ by chance. Both runs of a pair will start cold, under identical conditions, and such a pair is called an A/A pair. One run might find the right file on its first try while the other searches a dozen files. If two cold runs can differ that much, a modest saving in the main comparison could be ordinary luck.
 
@@ -755,7 +763,7 @@ The third step will be the main comparison. One run will get a fixed, relevant p
 
 ## What counts as cost
 
-The count will cover all tokens of the task, failed attempts included. A run with a packet will also have to pay for the packet. That will include the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It will also include the text of the packet, which is sent to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review will count by the same rules in both runs.
+The count will cover all tokens of the task, failed attempts included. A run with a packet will also have to pay for the packet. That will include the preparation of the entries, the embeddings (lists of numbers for a search by meaning), and the search. It will also include the text of the packet, which the assistant sends to the model again on later turns of the conversation. Replies, retries (repeated attempts) and review will count by the same rules in both runs.
 
 An estimate in dollars will use the price of each kind of token. The prices can differ, for example between text that a service reads again from its short-term store, the cache, and text that the model writes.
 
@@ -767,11 +775,11 @@ I will compare each task with itself, and I will report small fixes separately f
 
 The first trial will cover the work in one repository, a project folder whose versions the program Git tracks. I will need more runs to see whether the result also holds for other projects, models and teams.
 
-## Rules to fix before the first run
+## Rules to write down before the first run
 
 I will write the rules down before the first run, so that the results cannot change them. If the runs with a packet needed more retries, for example, I could leave those retries out afterward and make a costly run look cheap. With written rules, a reader will see what I agreed to count before I knew the results.
 
-The rules will say what is counted, how I choose the packet, and how the reviewer scores the work. They will name the largest fall in the scores that I accept and how precise the estimate must be. They will also say how the variation between cold runs sets the number of pairs.
+The rules will say what I count, how I choose the packet, and how the reviewer scores the work. They will name the largest fall in the scores that I accept and how precise the estimate must be. They will also say how the variation between cold runs sets the number of pairs.
 
 ## Where the trial stands
 
@@ -851,15 +859,15 @@ The axes stay in place while the points move. The code measures angles in radian
 
 The two drawings show the same turn around $z$, from positive $x$ toward positive $y$. In the first drawing $y$ points up, so the turn looks counterclockwise. A browser counts $y$ from the top down, as in the second drawing. The numbers change in the same way, but on the screen the turn looks clockwise.
 
-![A coral arrow starting on the x-axis and turning left by an angle theta, with y pointing up.](https://darce.xyz/images/research/rotation-ccw.svg?v=7)
+![An x-axis points right and a y-axis points up. A red arrow starts where they meet. An arc named θ leads from the x-axis up to the red arrow, counterclockwise.](https://darce.xyz/images/research/rotation-ccw.svg?v=8)
 
-*θ measured left from +x. This is the usual math picture, with y pointing up.*
+*With y upward, the turn from x toward y looks counterclockwise. The angle of the turn is called θ (theta).*
 
-![A coral arrow starting on the x-axis and turning right by an angle theta, with y pointing down.](https://darce.xyz/images/research/rotation-cw.svg?v=7)
+![An x-axis points right and a y-axis points down. A red arrow starts where they meet. An arc named θ leads from the x-axis down to the red arrow, clockwise.](https://darce.xyz/images/research/rotation-cw.svg?v=8)
 
-*θ measured right from +x. Screens number y downward, so the same matrix looks clockwise.*
+*On a screen y points down. The same turn from x toward y now looks clockwise.*
 
-Each axis has its own matrix, and all three matrices follow one pattern. One row copies the coordinate that belongs to the axis, because the turn does not change it. The other two rows calculate the turn. They use the sine and the cosine of the angle $\theta$ (theta), two numbers that together give a position on a circle. The function below each formula applies the same table to every corner.
+Each axis has its own matrix, and all three matrices follow one pattern. One row copies the coordinate that belongs to the axis, because the turn does not change it. The other two rows calculate the turn. They use the sine and the cosine of the angle $\theta$, two numbers that together give a position on a circle. The function with each formula applies the same table to every corner.
 
 ### Around the x-axis
 
@@ -868,13 +876,19 @@ The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$
 $$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
 
 ```typescript
-const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationX = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [1, 0, 0],
         [0, Math.cos(angle), -Math.sin(angle)],
         [0, Math.sin(angle), Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 ```
 
@@ -883,31 +897,44 @@ const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
 Here the middle row, $[0, 1, 0]$, copies $y$, while $x$ and $z$ change.
 
 $$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
+
 ```typescript
-const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationY = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), 0, Math.sin(angle)],
         [0, 1, 0],
         [-Math.sin(angle), 0, Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 ```
 
 ### Around the z-axis
 
-Here the last row, $[0, 0, 1]$, copies $z$. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
+Here the last row, $[0, 0, 1]$, leaves $z$ unchanged. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
 
 $$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
 
 ```typescript
-const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationZ = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), -Math.sin(angle), 0],
         [Math.sin(angle), Math.cos(angle), 0],
         [0, 0, 1]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 ```
 
@@ -915,19 +942,15 @@ const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
 
 To use a matrix, write the three old coordinates under each other as a column. Each row of the matrix then gives one new coordinate. It multiplies the three old coordinates by its own three numbers and adds up the results. In the formula, $R$ is the matrix, and $x'$, $y'$ and $z'$ are the new coordinates.
 
+In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
+
 $$\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}$$
 
-A quarter turn around $z$ is a simple example: $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point starts one step along positive $x$ and ends one step along positive $y$. The superscript $T$ means that the coordinates stand in a column, as in the formula above.
-
-The code does this for every corner, so the whole cube turns around its center. The distance between any two corners stays the same, and therefore the shape does too. The drawing shows this with the letter L, before and after a turn by the angle $\theta$.
-
-![A flat x-y plane. A dashed L sits on the x-axis; a coral L is the same figure turned by theta. The turn arc has an arrow.](https://darce.xyz/images/research/rotation-apply.svg?v=7)
-
-*Apply R to every corner. Same L, turned by θ. Ghost is before, coral is after.*
-
-In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
 ```typescript
-const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
+const matrixMultiplyVertex = (
+    matrix: number[][],
+    vertex: Vertex
+): Vertex => {
     const result: number[][] = []
     for (let i = 0; i < matrix.length; i++) {
         let sum = 0
@@ -940,33 +963,43 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
 }
 ```
 
+A quarter turn around $z$ is a simple example: $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point starts one step along positive $x$ and ends one step along positive $y$. The superscript $T$ means that the coordinates stand in a column, as in the formula.
+
+The code does this for every corner, so the whole cube turns around its center. The distance between any two corners stays the same, and therefore the shape does too. The drawing shows this with the letter L, before and after a turn by the angle $\theta$.
+
+![A dashed letter L stands on the x-axis. A red L of the same size leans to the left, turned around the point where the axes meet. An arc named θ leads from the dashed L to the red one.](https://darce.xyz/images/research/rotation-apply.svg?v=8)
+
+*The dashed L shows the position before the turn, and the red L shows the position after it. Every corner turns by the same angle θ, so the shape stays the same.*
+
 ## The order of the turns
 
-Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it, and then tip it up. If you tip it up first and then turn it, it ends in a different position. The drawings follow both orders. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
+Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it by 90 degrees, and then tip it up by 90 degrees. It ends on its long arm, with the short arm in the air. If you tip it up first and then turn it, it stands upright. The first pair of drawings shows one order, and the second pair shows the other. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
 
-![Step 1. An L lies on the xy plane. Axes x, y, and z meet at the origin.](https://darce.xyz/images/research/rotation-combine-1.svg?v=7)
+![Three axes on a gray floor: x points right, y points to the back, z points up. A dashed L lies on the floor with its long arm along y. A curved arrow named Rz leads to a red L on the floor with its long arm to the left.](https://darce.xyz/images/research/rotation-combine-1.svg?v=9)
 
-*1 · Start. The L sits on the xy plane.*
-![Step 2. The L has turned around z. Ghost shows the start pose. The L is still on the floor.](https://darce.xyz/images/research/rotation-combine-2.svg?v=7)
+*First order, step 1: the L turns around z by 90 degrees and stays on the floor. The dashed L is its position before the turn, and the red L is its position after it. The thick line is the axis of the turn.*
 
-*2 · Apply Rz. It turns around z and stays on the floor.*
+![A dashed L lies on the floor with its long arm to the left. A curved arrow named Rx leads up to a red L that stands on its long arm. Its short arm points up.](https://darce.xyz/images/research/rotation-combine-2.svg?v=9)
 
-![Step 3. The L from step 2 has now tipped around x. Ghost is the after-Rz pose.](https://darce.xyz/images/research/rotation-combine-3.svg?v=7)
+*First order, step 2: from there, the L tips up around x by 90 degrees. It ends on its long arm, with the short arm in the air.*
 
-*3 · Then Rx. That pose tips around x.*
-![Step 4. Other order: the L first tipped around x, then turned around z. A coral arrow marks the last turn. The pose does not match step 3.](https://darce.xyz/images/research/rotation-combine-4.svg?v=7)
+![A dashed L lies on the floor with its long arm along y. A curved arrow named Rx leads up to a red L that stands upright, like the printed letter.](https://darce.xyz/images/research/rotation-combine-3.svg?v=9)
 
-*4 · Other order: Rx first, then Rz. Same two turns, different pose.*
+*Second order, step 1: the L starts in the same position on the floor, but it tips up around x first.*
 
-![Two coral L poses side by side. Left is Rz then Rx. Right is Rx then Rz. A not-equals sign sits between them.](https://darce.xyz/images/research/rotation-combine-5.svg?v=7)
+![A dashed L stands upright, like the printed letter. A curved arrow named Rz leads to a red L that is upright too, but its short arm now points to the back.](https://darce.xyz/images/research/rotation-combine-4.svg?v=9)
 
-*5 · The two finals. Same turns, opposite order — not the same pose.*
+*Second order, step 2: from there, the L turns around z by 90 degrees. It ends upright, while the first order ends with the L on its long arm.*
 
 The code for the cube turns around $x$ first, then around $y$, and then around $z$. Each turn starts with the coordinates from the turn before it. When you move the mouse or scroll, you change the first two angles. The angle for $z$ stays at zero in this demo.
 
-A formula writes this order the other way around. In the notation $v' = Mv$, the matrix $M$ stands to the left of the coordinates $v$ that it acts on. The three turns in one product are $R_z R_y R_x v$, and you read them from right to left. The turn around $x$ comes first, because it stands next to the coordinates.
-
 The function `transformPoints` is the whole calculation in this order: three turns, then the scale, then the projection.
+
+The scale sets the size of the cube on the page. The projection turns each position in space into a position on the flat screen, and the next section explains how.
+
+A formula writes the three turns the other way around. In the notation $v' = Mv$, the matrix $M$ stands to the left of the coordinates $v$ that it acts on. In one product they are $R_z R_y R_x v$, and you read them from right to left. The turn around $x$ comes first, because it stands next to the coordinates.
+
+$$v' = R_z R_y R_x v$$
 
 ```typescript
 export const transformPoints = (
@@ -985,32 +1018,35 @@ export const transformPoints = (
 }
 ```
 
-The scale sets the size of the cube on the page. The projection turns each position in space into a position on the flat screen, and the next section explains how.
-
 ## From space to the screen
 
-Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube, and mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
+Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
 
-In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing below, the arrow marked $z$ starts at the eye and shows this depth.
+In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing, the longer line under the tree shows this depth.
 
 The line makes two triangles of the same shape, a short one that reaches the screen and a long one that reaches the point. In the drawing, the tree stands behind the screen, so its image on the screen is smaller than the tree itself. The formula says how much smaller. It multiplies the height in space by the eye distance and divides the result by the depth.
 
 $$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
 
-![An eye in front of a screen. A coral tree in space spans height in space; its projection on the screen spans height on screen. A ray through both tops. Braces mark d and depth. The equation height on screen = height in space times d over depth sits at the top left.](https://darce.xyz/images/research/rotation-perspective.svg?v=17)
+![Seen from the side: an eye, a screen and a tree in a row. A line runs from the eye to the top of the tree. Where it crosses the screen, a short red mark shows the height of the image.](https://darce.xyz/images/research/rotation-perspective.svg?v=18)
 
-*Height on screen is a shrink of height in space. Same colors as the braces.*
+*Seen from the side: a line from the top of the tree to the eye crosses the screen. The crossing is the top of the image, shown in red. The image is as much smaller than the tree as d is shorter than the depth.*
 
-The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the long brace in the next drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the drawing looks smaller than the near tree, although both have the same size.
+The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the longer line under each tree in the drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the drawing looks smaller than the near tree, although both have the same size.
 
-![An eye at world z = d, a screen at world z = 0, and two same-size coral trees behind it at negative world z. The depth axis points away from the eye. Green rays intersect the physical screen: solid rays show the larger near image, dashed rays the smaller far image. A short brace marks eye-to-screen distance d; a long brace marks the whole eye-to-near-object depth d minus z. The equation is screen-plane scale = d/(d − z). Divide screen coordinates by d for the demo’s normalized scale.](https://darce.xyz/images/research/rotation-f-projection.svg?v=17)
+![Two side views, one above the other, each with an eye, a screen and a tree. A line runs from the eye to the top of the tree, A, and crosses the screen at B. The red image is half as high for the far tree as for the near one.](https://darce.xyz/images/research/rotation-f-projection.svg?v=18)
 
-*Physical screen-plane scale = d/(d − z). Solid rays = near, dashed = far. Farther away → smaller on the screen, closer to the middle. Divide screen coordinates by d to get the demo’s normalized projection.*
+*A is the top of each tree, and B is its spot on the screen. Both trees have the same height. The far tree has twice the depth of the near one, so its image, shown in red, is half as high.*
 
-The drawing shows the scale on the screen, $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
+In the drawings, the scale on the screen is $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
+
+Here is an example with $d=4$. A point with $x=2$ and $z=0$ lands at $x=0.5$. If the point moves closer to the eye, to $z=2$, it lands farther from the center, at $x=1$. At $z=d$ the point is level with the eye, and the formula would divide by zero. This cube never comes that close. Programs for scenes in which objects can come that close cut them off before the projection.
 
 ```typescript
-const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
+const projectPoints = (
+    vertexArray: Vertex[],
+    eyeDistance: number
+): Vertex[] => {
     const result: Vertex[] = []
     vertexArray.forEach(vertex => {
         const perspectiveScale = 1 / (eyeDistance - vertex.z)
@@ -1019,16 +1055,19 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
             [0, perspectiveScale, 0],
             [0, 0, 1]
         ]
-        result.push(matrixMultiplyVertex(projectionMatrix, vertex))
+        result.push(
+            matrixMultiplyVertex(projectionMatrix, vertex)
+        )
     })
     return result
 }
 ```
-Here is an example with $d=4$. A point with $x=2$ and $z=0$ lands at $x=0.5$. If the point moves closer to the eye, to $z=2$, it lands farther from the center, at $x=1$. At $z=d$ the point is level with the eye, and the formula would divide by zero. This cube never comes that close. Programs for scenes in which objects can come that close cut them off before the projection.
 
 ### The squares on the page
 
 An animation loop writes each new position directly to the squares, so React, the code library behind this page, does not redraw them each time. The listing shows a simpler version, in which React stores the projected corners and sets the CSS position of each square. When the mouse or a scroll changes the angles, every square gets a new position, measured from the center of the demo.
+
+The CSS function `translate3d` moves each square. If you inspect a square with the developer tools of your browser, you see the coordinates that came out of the calculation.
 
 ```typescript
 {vertices.map((vertex, index) => (
@@ -1036,8 +1075,9 @@ An animation loop writes each new position directly to the squares, so React, th
         key={index}
         className={styles.vertex}
         style={{
-            // Template literal: backticks allow embedded expressions ${...}
-            // to inject computed coordinates directly into the CSS string
+            // Template literal: backticks allow embedded
+            // expressions ${...} to inject computed coordinates
+            // directly into the CSS string
             transform: `translate3d(
                 ${vertex.x + center.x}px,
                 ${vertex.y + center.y}px,
@@ -1048,11 +1088,9 @@ An animation loop writes each new position directly to the squares, so React, th
 ))}
 ```
 
-The CSS function `translate3d` moves each square. If you inspect a square with the developer tools of your browser, you see the coordinates that came out of the calculation.
-
 ## The complete code
 
-This listing brings all the functions together. It follows `lib/matrixTransformations.ts`, the file with the calculation for the cube, but its multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The last part is JSX, a way to write HTML inside TypeScript. It uses `vertices`, `styles` and `center` from the simpler version of the React component, which the section above describes.
+These two listings bring all the functions together. The first turns the points, and the second puts them on the screen. They follow `lib/matrixTransformations.ts`, the file with the calculation for the cube, but their multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The second listing ends with JSX, a way to write HTML inside TypeScript. This part uses `vertices`, `styles` and `center` from the simpler version of the React component, which the section “The squares on the page” describes.
 
 ```typescript
 interface Vertex {
@@ -1061,38 +1099,64 @@ interface Vertex {
     z: number
 }
 
-const rotationX = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationX = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [1, 0, 0],
         [0, Math.cos(angle), -Math.sin(angle)],
         [0, Math.sin(angle), Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 
-const rotationY = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationY = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), 0, Math.sin(angle)],
         [0, 1, 0],
         [-Math.sin(angle), 0, Math.cos(angle)]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 
-const rotationZ = (vertexArray: Vertex[], angle: number): Vertex[] => {
+const rotationZ = (
+    vertexArray: Vertex[],
+    angle: number
+): Vertex[] => {
     const rotationMatrix = [
         [Math.cos(angle), -Math.sin(angle), 0],
         [Math.sin(angle), Math.cos(angle), 0],
         [0, 0, 1]
     ]
-    return transformPointsWithMatrix(vertexArray, rotationMatrix)
+    return transformPointsWithMatrix(
+        vertexArray,
+        rotationMatrix
+    )
 }
 
-const transformPointsWithMatrix = (vertexArray: Vertex[], matrix: number[][]): Vertex[] => {
-    return vertexArray.map(vertex => matrixMultiplyVertex(matrix, vertex))
+const transformPointsWithMatrix = (
+    vertexArray: Vertex[],
+    matrix: number[][]
+): Vertex[] => {
+    return vertexArray.map(vertex =>
+        matrixMultiplyVertex(matrix, vertex)
+    )
 }
 
-const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
+const matrixMultiplyVertex = (
+    matrix: number[][],
+    vertex: Vertex
+): Vertex => {
     const result: number[][] = []
     for (let i = 0; i < matrix.length; i++) {
         let sum = 0
@@ -1103,8 +1167,13 @@ const matrixMultiplyVertex = (matrix: number[][], vertex: Vertex): Vertex => {
     }
     return { x: result[0][0], y: result[1][0], z: result[2][0] }
 }
+```
 
-const scaleXYZ = (vertexArray: Vertex[], scale: number): Vertex[] => {
+```typescript
+const scaleXYZ = (
+    vertexArray: Vertex[],
+    scale: number
+): Vertex[] => {
     const scaleMatrix = [
         [scale, 0, 0],
         [0, scale, 0],
@@ -1113,7 +1182,10 @@ const scaleXYZ = (vertexArray: Vertex[], scale: number): Vertex[] => {
     return transformPointsWithMatrix(vertexArray, scaleMatrix)
 }
 
-const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => {
+const projectPoints = (
+    vertexArray: Vertex[],
+    eyeDistance: number
+): Vertex[] => {
     const result: Vertex[] = []
     vertexArray.forEach(vertex => {
         const perspectiveScale = 1 / (eyeDistance - vertex.z)
@@ -1122,7 +1194,9 @@ const projectPoints = (vertexArray: Vertex[], eyeDistance: number): Vertex[] => 
             [0, perspectiveScale, 0],
             [0, 0, 1]
         ]
-        result.push(matrixMultiplyVertex(projectionMatrix, vertex))
+        result.push(
+            matrixMultiplyVertex(projectionMatrix, vertex)
+        )
     })
     return result
 }
@@ -1156,7 +1230,6 @@ export const transformPoints = (
     />
 ))}
 ```
----
 
 ### Live Order Book: Real-Time Market Visualization
 *Live offers to buy and sell, and what they mean*
@@ -1170,7 +1243,7 @@ The display below shows live offers to buy and sell a digital currency. The menu
 
 Buyers wait at the prices that they are willing to pay, and sellers wait at the prices that they are willing to accept. The order book is the list of all these waiting orders, grouped by price. Each price with its orders is a price level. The book shows how close the two sides are to a deal, and how much waits on each side. The display marks the buyers in green and the sellers in red, and Size in the tables is the amount that waits at a price.
 
-Binance sends up to 20 price levels for each side and starts with the ones closest to a deal. The page requests an update every 100 ms, which is ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). A WebSocket is a connection that stays open, so new data can arrive at any time. The four cards use all the levels that arrive. For each side, the table shows up to 10 levels and the chart shows up to 15. While the connection is open, a row grows, shrinks or disappears when orders arrive, trade or are canceled.
+Binance sends up to 20 price levels for each side and starts with the ones closest to a deal. The page requests an update every 100 ms, which is ten times a second, from a [partial-depth WebSocket stream](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams#partial-book-depth-streams). A WebSocket is a connection that stays open, so new data can arrive at any time. The four cards use all the levels that arrive. For each side, the table and the chart show up to 15 levels, and the table writes each amount in full. While the connection is open, a row grows, shrinks or disappears when orders arrive, trade or are canceled.
 
 ## Bids and asks
 
@@ -1247,7 +1320,7 @@ The formula calls the two sums bid volume and ask volume. It divides the differe
 const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
 ```
 
-The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, and +1 when all of it is on the buy side. If both sides are empty, the calculation would divide by zero, so the card in this section then shows zero as a placeholder.
+The ratio runs from -1 to +1. It is -1 when all the volume is on the sell side, and +1 when all of it is on the buy side. If both sides are empty, the calculation would divide by zero, so the cards then show a dash.
 
 | Result | What It Means |
 |--------|---------------|

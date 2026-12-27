@@ -8,12 +8,13 @@ function stripMdxComponents(content) {
     )
     return protectedContent
         // A Figure carries editorial evidence, not runtime-only UI. Keep its
-        // image alternative, caption, and any prose wrapped beside it.
-        .replace(/<(Figure|Diagram)\b([^>]*)>/g, (_match, component, attributes) => {
+        // image alternative, caption, and any prose wrapped beside it. A Video
+        // names its files without an ending, and its poster is the image.
+        .replace(/<(Figure|Diagram|Video)\b([^>]*)>/g, (_match, component, attributes) => {
             const src = attributes.match(/\bsrc="([^"]*)"/)?.[1]
             const alt = attributes.match(/\balt="([^"]*)"/)?.[1]
             const caption = attributes.match(/\bcaption="([^"]*)"/)?.[1]
-            const imagePath = component === 'Diagram' ? src : `/images/${src}`
+            const imagePath = component === 'Diagram' ? src : `/images/${src}${component === 'Video' ? '-poster.webp' : ''}`
             return [src && alt ? `![${alt}](${imagePath})` : '', caption ? `*${caption}*` : ''].filter(Boolean).join('\n\n')
         })
         .replace(/<\/Figure>|<\/?DiagramPair\b[^>]*>/g, '')

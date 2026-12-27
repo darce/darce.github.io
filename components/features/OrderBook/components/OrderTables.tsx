@@ -1,6 +1,7 @@
 import React from 'react'
 import { Card, Grid, Heading, Table, Text } from '@radix-ui/themes'
 import { OrderBookEntry } from '../../../../types'
+import styles from '../OrderBook.module.scss'
 
 export interface OrderTablesProps {
   bids: OrderBookEntry[]
@@ -19,16 +20,16 @@ const formatPrice = (price: number): string => {
 }
 
 /**
- * Format size/volume
+ * Format size/volume in full. It keeps every decimal, so a tiny amount does not read as 0.
  */
 const formatSize = (size: number): string => {
-  return size.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 })
+  return size.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 20 })
 }
 
 const OrderTables: React.FC<OrderTablesProps> = ({
   bids,
   asks,
-  maxRows = 10
+  maxRows = 15
 }) => {
   return (
     <Grid columns={{ initial: '1', md: '2' }} gap="4" mb="4">
@@ -45,7 +46,7 @@ const OrderTables: React.FC<OrderTablesProps> = ({
             {bids.slice(0, maxRows).map((bid, index) => (
               <Table.Row key={index}>
                 <Table.Cell>
-                  <Text color="green">${formatPrice(bid.price)}</Text>
+                  <Text color="green" className={styles.tablePrice}>${formatPrice(bid.price)}</Text>
                 </Table.Cell>
                 <Table.Cell justify="end">{formatSize(bid.size)}</Table.Cell>
               </Table.Row>
@@ -67,7 +68,7 @@ const OrderTables: React.FC<OrderTablesProps> = ({
             {asks.slice(0, maxRows).map((ask, index) => (
               <Table.Row key={index}>
                 <Table.Cell>
-                  <Text color="red">${formatPrice(ask.price)}</Text>
+                  <Text color="red" className={styles.tablePrice}>${formatPrice(ask.price)}</Text>
                 </Table.Cell>
                 <Table.Cell justify="end">{formatSize(ask.size)}</Table.Cell>
               </Table.Row>

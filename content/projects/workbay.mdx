@@ -46,9 +46,12 @@ WorkBay keeps such information in a database, outside any conversation. Everythi
 The diagram follows one task from the plan to the merge, the step that joins new code to the main code. A session can end between two steps. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
 <Diagram
-    src="/images/projects/workbay-journey.svg"
-    alt="Plan, task, work, review, gate, and merge share one durable record. Sessions can end between stages; review findings persist into the gate."
-    caption="The task record carries decisions, findings, and evidence through the development workflow."
+    src="/images/projects/workbay-journey.svg?v=2"
+    layout="wide"
+    width={312}
+    height={306}
+    alt="Five boxes from top to bottom: plan, work, review, gate, merge. Brackets divide them among three sessions. Beside them stands the record as one tall stack. A red line leads from the review to a finding in the record, and from there back to the gate."
+    caption="One task can run through several sessions, and all of them share one record. A finding from the review, shown in red, comes up again at the gate, the check before the merge."
 />
 
 ### What the record contains
@@ -91,9 +94,12 @@ Findings can also come from a review of the interface. A review of the code can 
 A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
 
 <Diagram
-    src="/images/projects/workbay-uxmap.svg"
-    alt="An inventory of jobs, screens, states, and flows feeds a renderer. It produces ASCII wireframes, Mermaid flows, and Markdown tables for critique by canon rule ID."
-    caption="The UX-map workflow makes the inventory and review material inspectable before implementation."
+    src="/images/projects/workbay-uxmap.svg?v=2"
+    layout="wide"
+    width={312}
+    height={304}
+    alt="From top to bottom: a box named UX map, an arrow named program, and three boxes for ASCII screens, flow diagrams and tables. Brackets join the three, and an arrow leads to the review by rule ID. A red arrow named findings ends at the record."
+    caption="A program turns the UX map, a list of the screens with their parts and states, into drawings and tables. Reviewers check these against Heuristics Canon and cite each rule by its ID. Their findings, shown in red, go into the record."
 />
 
 One automatic check tests the structure of the map. Another can catch an action that leads to a screen that does not exist. Neither shows that the interface works for the people who use it.
