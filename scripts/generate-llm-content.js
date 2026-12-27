@@ -2,7 +2,7 @@ const fs = require('fs')
 const path = require('path')
 const { execSync } = require('child_process')
 const matter = require('gray-matter')
-const { stripMdxComponents } = require('./lib/strip-mdx-components')
+const { formatFigure, stripMdxComponents } = require('./lib/strip-mdx-components')
 
 const SITE_URL = 'https://darce.xyz'
 const SITE_NAME = 'Daniel Arcé'
@@ -142,6 +142,9 @@ function generateLlmsFullTxt(projects, research, about) {
         if (r.data.description) sections.push(`Summary: ${r.data.description}`)
         if (r.data.details) sections.push(r.data.details)
         sections.push('')
+        if (r.data.masthead) {
+            sections.push(absolutizeLocalLinks(formatFigure(r.data.masthead)), '')
+        }
         sections.push(absolutizeLocalLinks(stripMdxComponents(r.content), SITE_URL))
         sections.push('')
     }

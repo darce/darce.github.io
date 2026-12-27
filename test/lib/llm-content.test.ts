@@ -165,3 +165,15 @@ it('test-only generation updates text exports idempotently without touching the 
         expect(read('public/sitemap.xml')).toContain('/research/example/')
     })
 })
+
+it.each(['Artist credit', 'A red canvas'])('exports the masthead once with caption "%s"', caption => {
+    const masthead = { src: 'research/art.jpg', alt: 'A red canvas', caption }
+    withGeneratedSite({
+        'content/research/art.mdx': matter.stringify('Article text.', { title: 'Art', masthead }),
+    }, ({ generate, read }) => {
+        generate('--skip-sitemap')
+        const article = read('public/llms-full.txt').split('### Art\n')[1].trim()
+        const image = '![A red canvas](https://darce.xyz/images/research/art.jpg)'
+        expect(article).toBe([image, caption === masthead.alt ? '' : `*${caption}*`, 'Article text.'].filter(Boolean).join('\n\n'))
+    })
+})

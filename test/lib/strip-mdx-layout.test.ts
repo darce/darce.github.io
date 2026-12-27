@@ -38,3 +38,10 @@ it('exports the light drawing and only an explicit caption', () => {
 <Drawing folder='projects' name='line' alt='Line' caption='b > c' />`))
         .toBe('![a > b](/images/research/angle.svg)\n\n![Line](/images/projects/line.svg)\n\n*b > c*')
 })
+
+it.each([1, 2, 3, 4, 5, 6])('preserves the level of h%i outside code', level => {
+    const heading = `<h${level} id="example">An <em>example</em></h${level}>`
+    const code = '```html\n' + heading + '\n```'
+    expect(stripMdxComponents(`<section>${heading}Body.</section>\n\n${code}`))
+        .toBe(`${'#'.repeat(level)} An example\n\nBody.\n\n${code}`)
+})

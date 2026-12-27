@@ -1,3 +1,9 @@
+function formatFigure({ src, alt, caption }) {
+    const image = src && alt ? `![${alt}](/images/${src})` : ''
+    const credit = caption && caption !== alt ? `*${caption}*` : ''
+    return [image, credit].filter(Boolean).join('\n\n')
+}
+
 function stripMdxComponents(content) {
     // Protect literal code before interpreting JSX/HTML. Components shown in a
     // code example are evidence, not layout wrappers to remove.
@@ -18,8 +24,7 @@ function stripMdxComponents(content) {
             ))
             const { alt, caption, folder = 'research', name } = props
             const src = component === 'Drawing' && name ? `${folder}/${name}.svg` : props.src
-            const imagePath = `/images/${src}${component === 'Video' ? '-poster.webp' : ''}`
-            return [src && alt ? `![${alt}](${imagePath})` : '', caption ? `*${caption}*` : ''].filter(Boolean).join('\n\n')
+            return formatFigure({ src: component === 'Video' && src ? `${src}-poster.webp` : src, alt, caption })
         })
         .replace(/<\/Figure>/g, '')
         // The provider supplies runtime state, but its children are the actual
@@ -38,7 +43,9 @@ function stripMdxComponents(content) {
         .replace(/<[A-Z][A-Za-z]*\b[^>]*>[\s\S]*?<\/[A-Z][A-Za-z]*>/g, '')
         // Remove import statements
         .replace(/^import\s+.*$/gm, '')
-        // Remove HTML tags like <h2>, <a>, etc. but keep text content
+        .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g,
+            (_match, level, title) => `\n\n${'#'.repeat(Number(level))} ${title.trim()}\n\n`)
+        // Remove remaining HTML tags but keep text content
         .replace(/<([a-z][a-z0-9]*)\b[^>]*>([\s\S]*?)<\/\1>/g, '$2')
         .replace(/<\/?([a-z][a-z0-9]*)\b[^>]*\/?>/g, '')
         // Collapse multiple blank lines
@@ -48,4 +55,4 @@ function stripMdxComponents(content) {
             (_match, index) => codeBlocks[Number(index)])
 }
 
-module.exports = { stripMdxComponents }
+module.exports = { formatFigure, stripMdxComponents }
