@@ -13,6 +13,7 @@
     border: $s-line solid;
     border-radius: 0;
     font: inherit;
+    font-family: system-ui, sans-serif;
 
     @include themeComponent($themes) {
         color: t('text');
