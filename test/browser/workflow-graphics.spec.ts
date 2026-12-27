@@ -7,7 +7,7 @@ test('workflow graphics communicate choices, state changes and linked selections
     const graphics = body.locator('figure[data-workflow]')
     await expect(graphics).toHaveCount(3)
     await expect(body.locator('pre')).toHaveCount(0)
-    await expect(graphics.nth(0)).toHaveAccessibleName(/words.*reference image.*candidate photographs/i)
+    await expect(graphics.nth(0)).toHaveAccessibleName(/words.*reference photograph.*candidate photographs/i)
     await expect(graphics.nth(1)).toHaveAccessibleName(/Find similar.*Back to text results/)
     await expect(graphics.nth(2)).toHaveAccessibleName(/A, B, and C.*same photographs/i)
 
