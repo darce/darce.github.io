@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import ResponsiveImage from '../ResponsiveImage/ResponsiveImage'
+import { getImageEntry } from '../../../lib/imageManifest'
 import styles from './ImageViewer.module.scss'
 
 interface ImageViewerProps {
@@ -15,6 +16,10 @@ const ImageViewer: React.FC<ImageViewerProps> = ({ src, alt, width, height, onCl
     const dialogRef = useRef<HTMLDialogElement>(null)
     const closeRef = useRef<HTMLButtonElement>(null)
     const titleId = useId()
+    const native = getImageEntry(src) ?? { width, height }
+    const limits = /\.svg(?:[?#]|$)/i.test(src) ? undefined : {
+        maxWidth: native.width, maxHeight: native.height,
+    }
 
     useEffect(() => {
         const dialog = dialogRef.current!
@@ -72,7 +77,7 @@ const ImageViewer: React.FC<ImageViewerProps> = ({ src, alt, width, height, onCl
                     </button>
                 </div>
                 <div className={styles.viewport} role="region" aria-label="Image" tabIndex={0}>
-                    <ResponsiveImage src={src} alt={alt} width={width} height={height} sizes="100vw" priority className={styles.image} />
+                    <ResponsiveImage src={src} alt={alt} width={width} height={height} sizes="100vw" priority className={styles.image} style={limits} />
                 </div>
             </div>
         </dialog>,

@@ -39,6 +39,8 @@ it('groups prose before Side and keeps unpaired prose in a single cell', async (
 
 ## Heading
 
+<span id="old-heading"></span>
+
 <Side>
 
 $$
@@ -57,12 +59,35 @@ By itself.
 
 </Row>`)
     const [row, single] = body.firstElementChild!.children
-    expect(row.children).toHaveLength(2)
+    expect(row.children).toHaveLength(3)
     expect(row.children[0].querySelector('h2')).toHaveTextContent('Heading')
-    expect(row.children[0].querySelector('p')).toHaveTextContent('After the formula.')
-    expect(row.children[1].querySelector('.math-display')).toHaveAttribute('tabindex', '0')
+    expect(row.children[0].querySelector('h2 + span')).toHaveAttribute('id', 'old-heading')
+    expect(row.children[0].querySelector('p')).toBeNull()
+    expect(row.children[1].querySelector('p')).toHaveTextContent('After the formula.')
+    expect(row.children[2].querySelector('.math-display')).toHaveAttribute('tabindex', '0')
     expect(single.children).toHaveLength(1)
     expect(single.querySelector('p')).toHaveTextContent('By itself.')
+})
+
+it('starts a heading-free row with its paragraph and keeps later headings there', async () => {
+    const body = await renderArticle(`<Row>
+
+Opening paragraph.
+
+### Later heading
+
+<Side>
+
+Beside the opening.
+
+</Side>
+
+</Row>`)
+    const row = body.querySelector('[data-article-row]')!
+    expect(row.children).toHaveLength(2)
+    expect(row.children[0].firstElementChild).toHaveTextContent('Opening paragraph.')
+    expect(row.children[0].querySelector('h3')).toHaveTextContent('Later heading')
+    expect(row.children[1]).toHaveAttribute('data-article-side')
 })
 
 it('reserves both theme variants and opens the active drawing in the viewer', async () => {
@@ -81,6 +106,10 @@ it('reserves both theme variants and opens the active drawing in the viewer', as
     expect(css).toMatch(/\.drawing img\.dark\s*\{\s*display: none/)
     expect(css).toMatch(/:global\(\.theme--dark\) \.drawing img\.light\s*\{\s*display: none/)
     expect(css).toMatch(/:global\(\.theme--dark\) \.drawing img\.dark\s*\{\s*display: block/)
+    const print = css.split('@media print').at(-1)!
+    expect(print).toMatch(/\.projectDetails \.drawing img\.light\s*\{\s*display: block/)
+    expect(print).toMatch(/\.projectDetails \.drawing img\.dark\s*\{\s*display: none/)
+    expect(print).toMatch(/\.projectDetails pre\s*\{\s*white-space: pre-wrap;\s*overflow-wrap: anywhere/)
     for (const image of images) {
         expect(image).toHaveAttribute('loading', 'lazy')
         expect(image).toHaveAttribute('width', '336')

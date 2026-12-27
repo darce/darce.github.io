@@ -11,11 +11,9 @@
 }
 
 /** Type scale — article body headings */
-$type-measure: tokens.$article-measure-characters * 1ch;
 $type-lh-body: tokens.$typography-body-line-height;
 $type-lh-caption: tokens.$typography-caption-line-height;
 $type-caption: tokens.$typography-caption-size;
-$type-inset-min: tokens.$article-inset-minimum-container;
 $type-h2: tokens.$typography-h2-size;
 $type-h2-mobile: tokens.$typography-h2-mobile-size;
 $type-h3: tokens.$typography-h3-size;

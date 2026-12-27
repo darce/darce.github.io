@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { transformPoints } from '../../../lib/matrixTransformations'
+import tokens from '../../../design-tokens/portfolio.tokens.json'
 import styles from './Cube.module.scss'
 
 interface CubeProps {
@@ -36,14 +37,29 @@ const turned = (turnsX: number, turnsY: number): Angles => ({
 /** A pose returns after each full turn, so it is never more than half a turn away. */
 const shortWay = (difference: number) => difference - Math.round(difference / FULL_TURN) * FULL_TURN
 
-// Two decimals: Node and a browser can differ in the last digits of Math.sin,
+// Round CSS coordinates: Node and a browser can differ in the last digits of Math.sin,
 // and React would then report that the static HTML does not match.
 const px = (value: number) => `${value.toFixed(2)}px`
 
-const pose = ({ x, y }: Angles) => transformPoints(CORNERS, x, y, 0, 500, 10)
-    .map(corner => `translate3d(${px(corner.x)}, ${px(corner.y)}, ${px(corner.z)})`)
+const project = ({ x, y }: Angles) => transformPoints(CORNERS, x, y, 0, 500, 10)
+const initialX = project(START).map(point => point.x)
+const scale = (240 - tokens.spacing.small.$value.value) / (Math.max(...initialX) - Math.min(...initialX))
 
-const START_POSE = pose(START)
+// Each coordinate is at most the corner radius, even after rotation.
+// The closest possible point gives an upper bound on perspective magnification.
+const radius = Math.sqrt(3) / 2
+const field = Math.ceil(2 * radius * 500 / (10 - radius) * scale)
+const fieldLength = (distance: number) => `${(distance * scale / field * 100).toFixed(4)}cqw`
+
+function pose(angles: Angles, decorative: boolean) {
+    const points = project(angles)
+    if (decorative) return points.map(({ x, y, z }) => `translate3d(${px(x)}, ${px(y)}, ${px(z)})`)
+
+    const left = Math.min(...points.map(point => point.x))
+    const top = Math.min(...points.map(point => point.y))
+    return points.map(({ x, y, z }) =>
+        `translate3d(${fieldLength(x - left)}, ${fieldLength(y - top)}, ${px(z)})`)
+}
 
 const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
     const cubeRef = useRef<HTMLDivElement>(null)
@@ -66,7 +82,7 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
 
         const place = (angles: Angles) => {
             current = angles
-            pose(angles).forEach((transform, index) => { squares[index].style.transform = transform })
+            pose(angles, decorative).forEach((transform, index) => { squares[index].style.transform = transform })
         }
 
         const step = (now: number, previous = now - 16) => {
@@ -139,8 +155,8 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
     }, [decorative])
 
     return (
-        <div className={`${styles.cube} ${className || ''}`} ref={cubeRef}>
-            {START_POSE.map((transform, index) => (
+        <div className={`${styles.cube} ${className || ''}`} ref={cubeRef} style={decorative ? undefined : { maxWidth: field }}>
+            {pose(START, decorative).map((transform, index) => (
                 <div key={index} className={styles.vertex} style={{ transform }} data-vertex-id={index}></div>
             ))}
         </div>

@@ -32,7 +32,7 @@ const BestAsk = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod =
 const Spread = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.Spread), { ssr: false })
 const OrderImbalance = dynamic(() => import('../OrderBook/OrderBookMetrics').then(mod => mod.OrderImbalance), { ssr: false })
 
-// Wrapped Cube for MDX content with constrained height
+// Wrapped Cube for MDX content with a reserved field for every pose
 const MDXCube = () => (
     <div className={cubeStyles.cubeContainer}>
         <Cube />
@@ -95,7 +95,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                     <p>{details}</p>
                 </div>
                 {masthead && (
-                    <figure className={article.masthead} data-article-masthead {...figureSize(masthead.src)}>
+                    <figure className={article.masthead} {...figureSize(masthead.src)}>
                         <ResponsiveImage
                             src={masthead.src}
                             alt={masthead.alt}

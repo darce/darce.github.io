@@ -2,9 +2,19 @@
 
 .cubeContainer {
     position: relative;
-    height: 280px;
     width: 100%;
-    overflow: visible;
+    padding: 0 $s-small $s-small 0;
+
+    .cube {
+        container-type: inline-size;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .vertex {
+        top: 0;
+        left: 0;
+    }
 }
 
 .cube {

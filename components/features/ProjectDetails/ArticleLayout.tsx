@@ -9,14 +9,21 @@ export const Side = ({ children }: Content) => (
 )
 
 export function Row({ children }: Content) {
+    const heading: React.ReactNode[] = []
     const text: React.ReactNode[] = []
     const side: React.ReactNode[] = []
     Children.toArray(children).forEach(child => {
+        if (typeof child === 'string' && !child.trim()) return
         if (isValidElement(child) && child.type === Side) side.push(child)
+        else if (!text.length && isValidElement<{ children?: React.ReactNode }>(child) && (
+            child.type === 'h2' || child.type === 'h3' || child.type === 'h4' ||
+            (heading.length && child.type === 'span' && !Children.count(child.props.children))
+        )) heading.push(child)
         else text.push(child)
     })
     return (
         <div className={styles.row} data-article-row>
+            {heading.length > 0 && <div className={styles.heading}>{heading}</div>}
             <div className={styles.text}>{text}</div>
             {side}
         </div>

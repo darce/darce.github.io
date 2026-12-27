@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -34,6 +35,14 @@ function watchVisibility() {
 describe('ArticleVideo', () => {
     beforeEach(() => { vi.unstubAllGlobals() })
 
+    it('keeps the clip, button and caption in document order in the grid', () => {
+        const sass = createRequire(import.meta.url)('sass') as typeof import('sass')
+        const { css } = sass.compile('components/features/ProjectDetails/ArticleVideo.module.scss', {
+            logger: sass.Logger.silent,
+        })
+        expect(css).not.toMatch(/\b(?:grid-area|grid-row|order)\s*:/)
+    })
+
     it('is a complete figure with the controls of the browser before JavaScript runs', () => {
         const holder = document.createElement('div')
         holder.innerHTML = renderToStaticMarkup(clip)
@@ -48,6 +57,8 @@ describe('ArticleVideo', () => {
             ['/images/menu-clip.mp4', 'video/mp4'],
         ])
         const caption = holder.querySelector('figure > figcaption')
+        expect(element.nextElementSibling).toBe(holder.querySelector('button'))
+        expect(caption?.previousElementSibling).toBe(holder.querySelector('button'))
         expect(caption).toBe(holder.querySelector('figure')?.lastElementChild)
         expect(caption?.textContent).toBe('The menu under keyboard control.')
         expect(holder.querySelector('button')?.className).toMatch(/waiting/)

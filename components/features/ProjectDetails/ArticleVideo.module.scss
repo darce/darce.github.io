@@ -15,7 +15,6 @@
 
 .button {
     box-sizing: border-box;
-    grid-area: 3 / 1;
     justify-self: start;
     // One width for "Play" and "Pause", so that the caption does not move.
     min-inline-size: calc(6ch + #{$s-small * 2} + #{$s-line * 2});

@@ -12,7 +12,6 @@ interface ArticleFigureProps {
     width?: number
     height?: number
     onError?: () => void
-    children?: React.ReactNode
 }
 
 /** The styles limit a picture to its own width, and a portrait one beside text to a height. */
@@ -29,7 +28,7 @@ export function figureSize(src: string, width?: number, height?: number) {
 }
 
 const ArticleFigure: React.FC<ArticleFigureProps> = ({
-    src, alt, caption, width, height, onError, children,
+    src, alt, caption, width, height, onError,
 }) => {
     const [viewing, setViewing] = useState(false)
     const size = figureSize(src, width, height)
@@ -50,7 +49,6 @@ const ArticleFigure: React.FC<ArticleFigureProps> = ({
 
     return <>
         {figure}
-        {children}
         {viewing && <ImageViewer src={src} alt={alt} width={width} height={height} onClose={() => setViewing(false)} />}
     </>
 }

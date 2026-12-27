@@ -22,16 +22,7 @@
     }
   },
   "article": {
-    "measure-characters": { "$type": "number", "$value": 72, "$description": "Standalone monospaced prose measure, not article or media width; the web consumer multiplies by 1ch." },
-    "inset": {
-      "minimum-container": { "$type": "dimension", "$value": { "value": 42, "unit": "rem" }, "$description": "Only wrap prose when the actual full article canvas has this much space." },
-      "width-share": { "$type": "number", "$value": 0.5, "$description": "Fraction of the full article canvas used by a desktop inset figure." },
-      "gutter": { "$type": "dimension", "$value": "{spacing.large}" }
-    },
     "flow": {
-      "minimum-prose-characters": { "$type": "number", "$value": 40, "$description": "Minimum readable prose space beside intrinsic evidence; the web consumer multiplies by 1ch." },
-      "short-prose-characters": { "$type": "number", "$value": 24, "$description": "Minimum space for a brief explanation beside two related evidence items; the web consumer multiplies by 1ch." },
-      "dual-evidence-minimum-container": { "$type": "dimension", "$value": { "value": 60, "unit": "rem" }, "$description": "Allow brief copy to widen line by line around two figures when the article has enough space." },
       "maximum-image-height": { "$type": "dimension", "$value": { "value": 24, "unit": "rem" }, "$description": "Reading-size ceiling for inline screenshots; their aspect ratios determine the width, with full-size inspection available." }
     },
     "viewer": {
@@ -52,8 +43,7 @@
       "size": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
       "mobile-size": { "$type": "dimension", "$value": { "value": 1.2, "unit": "rem" } },
       "line-height": { "$type": "number", "$value": 1.25 },
-      "mobile-line-height": { "$type": "number", "$value": 1.3 },
-      "measure-ems": { "$type": "number", "$value": 24 }
+      "mobile-line-height": { "$type": "number", "$value": 1.3 }
     },
     "h2": {
       "size": { "$type": "dimension", "$value": { "value": 1.4, "unit": "rem" } },

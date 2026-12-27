@@ -92,7 +92,7 @@
 }
 
 // An article can group its blocks in sections. They follow the same spacing.
-.source, .source section, .text, .side {
+.source, .source section, .heading, .text, .side {
     > * { margin: 0; }
     > * + * { margin-top: $s-medium; }
     > * + :is(h2, h3) { margin-top: $s-x-large; }
@@ -105,10 +105,11 @@
     > * + :is(.row, .band, .orderBook, table),
     > :is(.row, .band, .orderBook, table) + * { margin-top: $s-large; }
 
-    > * + :is(section, h2, h3, .row:has(> .text > :is(h2, h3):first-child)) {
+    > * + :is(section, h2, h3, .row:has(> .heading > :is(h2, h3):first-child)) {
         margin-top: $s-x-large;
     }
 
+    > * + .row:has(> .heading > h4:first-child) { margin-top: $s-medium; }
     > :is(h2, h3, h4) + .row { margin-top: $s-small; }
 }
 
@@ -137,14 +138,64 @@
     gap: $s-medium;
 }
 
-@container article-body (min-width: calc(53.5rem + #{$s-x-large})) {
-    .row:has(> .side), .lede:has(> .masthead) {
-        grid-template-columns: minmax(0, 1fr) 33.5rem;
-        gap: $s-x-large;
+.heading, .text {
+    grid-column: 1;
+}
 
-        @media (min-width: 120rem) {
-            grid-template-columns: minmax(0, 1fr) min(40rem, 100% - 20rem - #{$s-x-large});
+.heading {
+    margin-bottom: $s-small;
+}
+
+.row {
+    row-gap: 0;
+    > .side:not(:empty) { margin-top: $s-medium; }
+}
+
+.side {
+    min-width: 0;
+    &:empty { display: none; }
+
+    // Pull the scroll area with the glyphs so the first stroke stays visible.
+    :global(.math-display) {
+        margin-inline-start: -0.05em;
+
+        &:has(:global(.base):first-child > :global(.strut) + :global(.mopen)) {
+            margin-inline-start: -0.15em;
         }
+    }
+}
+
+@mixin align-capitals($direction: 1) {
+    margin-top: calc((1lh - 1cap) / 2 * #{$direction});
+    @supports not ((height: 1lh) and (height: 1cap)) {
+        margin-top: 7px * $direction;
+    }
+}
+
+@container article-body (min-width: 53.75rem) {
+    .row:has(> .side:not(:empty)), .lede:has(> .masthead) {
+        grid-template-columns: minmax(22rem, 1fr) clamp(24rem, 45%, 33.5rem);
+        column-gap: $s-x-large;
+    }
+
+    .row > .side:not(:empty), .lede > .masthead {
+        @include align-capitals;
+    }
+
+    .lede:has(.deck:first-child) > .masthead {
+        // Only the offset follows the larger opening line.
+        margin-top: calc((1lh - 1cap) / 2 * 1.15);
+    }
+
+    .side > pre:first-child {
+        @include align-capitals(-1);
+    }
+
+    // Match KaTeX's display font for the measurement. A matrix fills its box.
+    .side > :global(.math-display):first-child:not(:has(:global(.mtable))) {
+        font: 1.21em/1.2 KaTeX_Main, serif;
+        :global(.katex) { font-size: inherit; }
+        @include align-capitals(-1);
     }
 
     .band:has(> :nth-child(2)) {
@@ -234,6 +285,8 @@
         }
     }
 
+    .side pre { padding: 0; }
+
     @include themeComponent($themes) {
         .more summary { color: t('link'); }
 
@@ -252,6 +305,8 @@
                 color: t('link');
             }
         }
+
+        .source .side pre { background: transparent; }
 
         :is(.imageTrigger, summary, pre, :global(.math-display)):focus-visible {
             outline: $s solid t('castShadow');
@@ -273,7 +328,18 @@
 }
 
 @media print {
-    .more summary { display: none; }
-    .more::details-content { content-visibility: visible; }
-    .more > pre { white-space: pre-wrap; }
+    .projectDetails .drawing {
+        img.light { display: block; }
+        img.dark { display: none; }
+    }
+
+    .projectDetails pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    @supports selector(::details-content) {
+        .more summary { display: none; }
+        .more::details-content { content-visibility: visible; }
+    }
 }
