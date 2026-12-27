@@ -10,13 +10,14 @@ import remarkMath from 'remark-math'
 import remarkGfm from 'remark-gfm'
 import rehypeKatex from 'rehype-katex'
 import rehypeHighlight from 'rehype-highlight'
+import { rehypeFormulaPunctuation } from './rehypeFormulaPunctuation'
 
 // Unified plugin typing is noisy across remark/rehype plugin packages.
 // The pipeline is build-time only and validated by Next build/typecheck.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const remarkPlugins: any[] = [remarkMath, remarkGfm]
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const rehypePlugins: any[] = [rehypeKatex, rehypeHighlight]
+const rehypePlugins: any[] = [rehypeKatex, rehypeFormulaPunctuation, rehypeHighlight]
 
 interface ParseMarkdownOptions {
     includeSource?: boolean

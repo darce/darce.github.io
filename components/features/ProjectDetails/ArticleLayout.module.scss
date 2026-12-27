@@ -199,11 +199,16 @@
 .source :global(.math-display) {
     overflow-x: auto;
 
+    @media (max-width: $mobileMax) { font-size: 0.875em; }
+
     :global(.katex-display) {
         margin: 0;
         > :global(.katex) { text-align: left; }
     }
 }
+
+// An inline formula and the punctuation after it stay on one line.
+.source :global(.math-inline) { white-space: nowrap; }
 
 .more summary {
     cursor: pointer;
