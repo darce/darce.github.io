@@ -1,65 +1,85 @@
 #!/usr/bin/env python3
-"""Draw a search, a follow-up query and a map selection."""
+"""Draw the two ways to search, a new reference and a map selection."""
 
-from diagrams import Drawing
+from math import cos, radians, sin
+
+from diagrams.isometric import Figure, at
 
 
-def photo(drawing, x, y, *, width=32, accent=False):
-    height = width * 3 // 4
-    drawing.path(f"M{x} {y}h{width}v{height}h-{width}Z", surface=True, accent=accent)
+def photo(f, depth, width, scene, *, accent=False):
+    """An upright print with a mountain skyline and a sun."""
+    def point(x, y):
+        return at(depth, width + x, y)
+
+    f.box(depth, width, 0, (2, 46, 38), accent=accent)
+    f.face(point(4, 7), point(42, 7), point(42, 34), point(4, 34), thin=True, accent=accent)
+    peak, sun, high = scene
+    f.line(point(4, 12), point(peak, high), point(peak + 7, high - 8),
+           point(peak + 13, high - 4), point(42, 13), thin=True, accent=accent)
+    f.face(*(point(sun + 3.5 * cos(radians(a)), 26 + 3.5 * sin(radians(a)))
+             for a in range(0, 360, 15)), thin=True, accent=accent)
+
+
+RIDGE = (15, 34, 27)
+SCENES = [(16, 33, 26), (23, 10, 27), (11, 28, 19), (19, 35, 23), RIDGE, (24, 12, 22)]
 
 
 def start():
-    drawing = Drawing(104)
-    drawing.label(0, 16, "Words")
-    photo(drawing, 1, 56)
-    drawing.label(0, 96, "Photograph")
-    drawing.path("M48 12H88V68H40", thin=True)
-    drawing.label(128, 32, "Search", anchor="middle")
-    drawing.arrow([(88, 40), (168, 40)])
-    for i, width in enumerate([32, 28, 24, 20]):
-        photo(drawing, 200 + 40 * i - width // 2, 40 - width * 3 // 8, width=width, accent=i == 0)
-    drawing.label(260, 80, "Closest first", anchor="middle")
-    drawing.write("search-start")
+    f = Figure()
+    f.box(120, 0, 0, (22, 76, 2))
+    for start, end in ((7, 24), (29, 54), (59, 69)):
+        f.line(at(131, start, 2), at(131, end, 2))
+    photo(f, 120, 100, RIDGE)
+    f.lead(at(142, 5, 2), (94, -95), "Words")
+    f.lead(at(122, 120, 38), (239, -65), "Photograph")
+    f.arrow(at(111, 36), at(52, 36), thin=True)
+    f.arrow(at(111, 142), at(52, 142), thin=True)
+    for i, scene in enumerate(SCENES[:4]):
+        photo(f, 0, i * 60, scene, accent=i == 0)
+    f.lead(at(0, 16), (40, 99), "Closest match", accent=True)
+    f.write("search-start")
 
 
 def similar():
-    drawing = Drawing(136)
-    drawing.label(0, 24, "Text results")
-    for i in range(4):
-        photo(drawing, 176 + 40 * i, 8, accent=i == 1)
-        photo(drawing, 176 + 40 * i, 88)
-    drawing.arrow([(232, 40), (232, 56), (16, 56), (16, 80)], accent=True)
-    photo(drawing, 1, 88, accent=True)
-    drawing.label(104, 92, "Find similar", anchor="middle")
-    drawing.arrow([(48, 104), (168, 104)])
-    drawing.label(0, 128, "New query")
-    drawing.write("search-similar")
+    f = Figure()
+    for i, scene in enumerate([SCENES[1], RIDGE, SCENES[2], SCENES[5]]):
+        photo(f, 106, 60 * i, scene, accent=i == 1)
+    f.lead(at(106, 0, 22), (73, -92), "Results")
+    f.lead(at(108, 78, 38), (191, -83), "Find similar", accent=True)
+    for i, scene in enumerate([RIDGE, SCENES[0], SCENES[3], SCENES[2]]):
+        photo(f, 0, 54 + 60 * i, scene, accent=i == 0)
+    f.arrow(at(96, 82), at(13, 76, 38), accent=True, thin=True)
+    f.lead(at(0, 54, 14), (13, 43), "Query", accent=True)
+    f.lead(at(0, 208), (145, 132), "Similar photos")
+    f.write("search-similar")
 
 
 def selection():
-    drawing = Drawing(160)
-    # Group nearby photographs, leaving empty space between clusters.
-    groups = [
-        [(4, 24), (16, 16), (32, 8), (48, 8), (32, 24), (48, 24), (16, 32), (4, 48), (24, 48), (16, 64), (32, 64), (64, 16)],
-        [(88, 16), (104, 8), (120, 16), (136, 8), (104, 24), (136, 24), (152, 16),
-         (120, 32), (152, 32), (136, 40), (160, 48), (144, 56), (112, 48), (120, 64)],
-        [(4, 88), (16, 80), (16, 96), (32, 104), (4, 112), (16, 120), (32, 120),
-         (48, 112), (48, 128), (64, 120), (80, 112), (80, 128), (96, 128)],
-        [(128, 80), (144, 72), (160, 80), (144, 88), (120, 96), (136, 104),
-         (152, 104), (104, 112), (120, 112), (144, 120), (160, 120), (112, 128), (128, 128)],
-    ]
-    for group in groups:
-        for point in group:
-            drawing.mark(*point)
-    drawing.path("M40 40H104V96H40Z", accent=True)
-    for i, point in enumerate([(56, 56), (72, 64), (88, 56), (56, 72), (72, 80), (88, 72)]):
-        drawing.mark(*point, accent=True)
-        photo(drawing, 216 + i % 3 * 40, 40 + i // 3 * 32, accent=True)
-    drawing.arrow([(176, 68), (208, 68)])
-    drawing.label(0, 152, "Map")
-    drawing.label(272, 152, "Matched photos", anchor="middle")
-    drawing.write("search-map")
+    f = Figure()
+    # The slab sits behind the tray. Each pin stands on the grid.
+    f.box(88, -40, -7, (108, 180, 7))
+    for d in range(115, 196, 27):
+        f.line(at(d, -40), at(d, 140), thin=True)
+    for w in range(-10, 140, 30):
+        f.line(at(88, w), at(196, w), thin=True)
+    f.face(at(115, -10), at(169, -10), at(169, 110), at(115, 110), fill="none", accent=True)
+    selected = [(150, 7), (149, 40), (151, 96), (123, 9), (124, 66), (122, 100)]
+    others = [(177, -22), (177, 35), (148, 127), (122, -23), (96, 39), (96, 97)]
+    for points, accent in ((others, False), (selected, True)):
+        for d, w in points:
+            f.line(at(d, w), at(d, w, 7), thin=True, accent=accent)
+            f.mark(at(d, w, 7), accent=accent)
+    f.lead(at(169, 72), (241, -76), "Selection", accent=True)
+
+    f.box(-1, -9, -4, (24, 334, 4))
+    f.box(19, -9, 0, (4, 334, 10))
+    f.box(3, -9, 0, (16, 4, 10))
+    for i, scene in enumerate(SCENES):
+        photo(f, 9, i * 54, scene)
+    f.box(3, 321, 0, (16, 4, 10))
+    f.box(-1, -9, 0, (4, 334, 10))
+    f.lead(at(-1, 105), (64, 99), "Tray")
+    f.write("search-map")
 
 
 if __name__ == "__main__":
