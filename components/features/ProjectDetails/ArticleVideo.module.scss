@@ -1,26 +1,27 @@
 @import '../../../styles/vars.scss';
 @import '../../../styles/mixins.scss';
 
+.figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: $s-medium;
+    align-items: start;
+
+    figcaption {
+        grid-area: 2 / 1;
+    }
+}
+
 .video {
+    grid-column: 1 / -1;
     display: block;
     width: 100%;
     height: auto;
 }
 
-.row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: $s-medium;
-
-    figcaption {
-        min-width: 0;
-    }
-}
-
 .button {
     box-sizing: border-box;
-    flex: none;
+    grid-area: 2 / 2;
     // One width for "Play" and "Pause", so that the caption does not move.
     min-inline-size: calc(6ch + #{$s-small * 2} + #{$s-line * 2});
     min-block-size: 24px;

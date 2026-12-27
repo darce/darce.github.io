@@ -47,7 +47,9 @@ describe('ArticleVideo', () => {
             ['/images/menu-clip.webm', 'video/webm'],
             ['/images/menu-clip.mp4', 'video/mp4'],
         ])
-        expect(holder.querySelector('figure > div > figcaption')?.textContent).toBe('The menu under keyboard control.')
+        const caption = holder.querySelector('figure > figcaption')
+        expect(caption).toBe(holder.querySelector('figure')?.lastElementChild)
+        expect(caption?.textContent).toBe('The menu under keyboard control.')
         expect(holder.querySelector('button')?.className).toMatch(/waiting/)
     })
 

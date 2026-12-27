@@ -54,7 +54,7 @@ const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, h
 
     return (
         <figure
-            className={`${figureStyles.articleFigure} ${figureStyles.insetFigure} ${figureStyles.clip}`}
+            className={`${figureStyles.articleFigure} ${figureStyles.insetFigure} ${figureStyles.clip} ${styles.figure}`}
             data-layout="inset"
             data-side="auto"
             style={{
@@ -80,17 +80,15 @@ const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, h
                 <source src={`/images/${src}.webm`} type="video/webm" />
                 <source src={`/images/${src}.mp4`} type="video/mp4" />
             </video>
-            <div className={styles.row}>
-                <figcaption>{caption}</figcaption>
-                <button
-                    type="button"
-                    className={`${styles.button} ${ready ? '' : styles.waiting}`}
-                    aria-label={`${action} clip: ${alt}`}
-                    onClick={() => playing ? video.current?.pause() : play()}
-                >
-                    {action}
-                </button>
-            </div>
+            <button
+                type="button"
+                className={`${styles.button} ${ready ? '' : styles.waiting}`}
+                aria-label={`${action} clip: ${alt}`}
+                onClick={() => playing ? video.current?.pause() : play()}
+            >
+                {action}
+            </button>
+            <figcaption>{caption}</figcaption>
         </figure>
     )
 }
