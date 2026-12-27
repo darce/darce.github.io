@@ -42,11 +42,11 @@ I checked three WorkBay databases. Each `handoff.db` file holds one project’s 
 
 I compared the average size of a short packet with the size of the median task in a separate set of records. The median task falls in the middle when I sort tasks by total token use.
 
-The approximate token counts give a ratio of roughly a tenth of a percent (`300 / 300,000 = 0.001`). Each square represents the average packet.
+The approximate token counts give a ratio of roughly a tenth of a percent (`300 / 300,000 = 0.001`). Each small cube represents one average packet.
 
 <Side>
 
-<Drawing name="econ-tokens" height={240} alt="One red square represents the average packet. The median task fills 25 rows of 40 equal squares." />
+<Drawing name="econ-tokens" height={270} alt="One small cube represents the average packet. The median task forms a cube ten small cubes wide, deep and high." />
 
 </Side>
 
@@ -75,7 +75,7 @@ The background workers had a token count but received no packets. They also did 
 
 <Side>
 
-<Drawing name="econ-groups" height={104} alt="Interactive sessions lack a whole-task token count. Background workers lack a packet. Red marks the missing field in each group." />
+<Drawing name="econ-groups" height={165} alt="A dashed outline marks the missing token count in the interactive tray and the missing packet in the background tray." />
 
 </Side>
 
@@ -99,7 +99,7 @@ I will give the same task to two fresh sessions and count tokens the same way in
 
 <Side>
 
-<Drawing name="econ-trial" height={208} alt="Two cold runs measure chance. Equal lengths of relevant and unrelated text test content. The main pair compares a relevant packet with a cold run before the report." />
+<Drawing name="econ-trial" height={253} alt="Two bare blocks show cold runs. The next pairs compare a relevant packet with a hatched unrelated packet and then with a cold run." />
 
 </Side>
 

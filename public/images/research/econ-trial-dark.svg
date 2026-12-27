@@ -1,15 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" width="336" height="208" role="img">
-<text x="0" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Chance</text>
-<text x="56" y="40" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Cold run</text>
-<text x="168" y="40" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">and</text>
-<text x="280" y="40" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Cold run</text>
-<text x="0" y="72" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Content</text>
-<text x="56" y="96" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Relevant text</text>
-<text x="168" y="96" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">and</text>
-<text x="280" y="96" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Unrelated text</text>
-<text x="0" y="128" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">Main comparison</text>
-<text x="56" y="152" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="middle">Relevant text</text>
-<text x="168" y="152" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="middle">and</text>
-<text x="280" y="152" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="middle">Cold run</text>
-<text x="0" y="200" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Report on tokens and quality</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 253" width="336" height="253" role="img">
+<path d="M1.0,22.5L38.2,1.0 90.2,31.0 53.0,52.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M1.0,37.5L53.0,67.5 53.0,52.5 1.0,22.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M53.0,67.5L90.2,46.0 90.2,31.0 53.0,52.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M7.1,33.0L21.8,41.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M101.5,22.5L138.7,1.0 190.7,31.0 153.4,52.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M101.5,37.5L153.4,67.5 153.4,52.5 101.5,22.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M153.4,67.5L190.7,46.0 190.7,31.0 153.4,52.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M107.5,33.0L122.2,41.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M190.7,39.0C200.8,39.0 200.8,37.5 211.0,37.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="215.0" y="41.5" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Chance</text>
+<path d="M1.0,114.5L38.2,93.0 90.2,123.0 53.0,144.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M1.0,129.5L53.0,159.5 53.0,144.5 1.0,114.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M53.0,159.5L90.2,138.0 90.2,123.0 53.0,144.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M7.1,125.0L21.8,133.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M4.5,107.5L38.2,88.0 86.7,116.0 53.0,135.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M4.5,109.5L53.0,137.5 53.0,135.5 4.5,107.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M53.0,137.5L86.7,118.0 86.7,116.0 53.0,135.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M101.5,114.5L138.7,93.0 190.7,123.0 153.4,144.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M101.5,129.5L153.4,159.5 153.4,144.5 101.5,114.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M153.4,159.5L190.7,138.0 190.7,123.0 153.4,144.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M107.5,125.0L122.2,133.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M104.9,107.5L138.7,88.0 187.2,116.0 153.4,135.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M104.9,109.5L153.4,137.5 153.4,135.5 104.9,107.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M153.4,137.5L187.2,118.0 187.2,116.0 153.4,135.5Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M186.7,115.7L187.1,116.1" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M173.3,108.0L183.5,118.1" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M159.9,100.3L179.9,120.2" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M146.5,92.5L176.3,122.3" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M137.2,88.9L172.7,124.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M133.6,90.9L169.1,126.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M130.0,93.0L165.5,128.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M126.5,95.1L162.0,130.6" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M122.9,97.1L158.4,132.6" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M119.3,99.2L154.8,134.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M115.7,101.3L145.1,130.7" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M112.1,103.4L131.7,123.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M108.5,105.4L118.4,115.3" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M104.9,107.5L105.0,107.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M190.7,131.0C200.8,131.0 200.8,129.5 211.0,129.5" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="215.0" y="133.5" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Content</text>
+<path d="M1.0,206.5L38.2,185.0 90.2,215.0 53.0,236.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M1.0,221.5L53.0,251.5 53.0,236.5 1.0,206.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M53.0,251.5L90.2,230.0 90.2,215.0 53.0,236.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M7.1,217.0L21.8,225.5" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M4.5,199.5L38.2,180.0 86.7,208.0 53.0,227.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M4.5,201.5L53.0,229.5 53.0,227.5 4.5,199.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M53.0,229.5L86.7,210.0 86.7,208.0 53.0,227.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M101.5,206.5L138.7,185.0 190.7,215.0 153.4,236.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M101.5,221.5L153.4,251.5 153.4,236.5 101.5,206.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M153.4,251.5L190.7,230.0 190.7,215.0 153.4,236.5Z" fill="#13151a" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M107.5,217.0L122.2,225.5" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M190.7,223.0C200.8,223.0 200.8,221.5 211.0,221.5" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<text x="215.0" y="225.5" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">Main comparison</text>
 </svg>
