@@ -8,6 +8,9 @@
     line-height: $type-lh-body;
     overflow-wrap: anywhere;
 
+    // The path above the title has no space of its own on a small screen.
+    @media (max-width: $tabletMax) { padding-top: $s-medium; }
+
     :is(h2, h3, h4) { font-family: 'Roboto Flex', sans-serif; }
     :is(pre, code) { font-family: GeistMonoVariableVF, monospace; }
 
