@@ -2,7 +2,7 @@
 Daniel Arcé builds websites and desktop software for newsrooms, photographers and archives. Much of his work is about photographs, video and accessibility.
 
 ## About
-Hello, I am Daniel Arcé.
+## Hello, I am Daniel Arcé.
 
 I build interfaces for newsrooms, photographers and archives. I want software to show what it proposes, such as a name for a face in a photograph, and to let a person decide.
 
@@ -73,7 +73,7 @@ I added a map so you can browse without a query. Open **Similarity** in the left
 
 [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) explains how I built the map. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) follows one search step by step.
 
-Browse by place or date
+### Browse by place or date
 
 **Places** shows photographs by location. **Timeline** shows them by date. The app reads both from the files.
 
@@ -111,7 +111,7 @@ I checked the network traffic of an earlier version of the app. In the sequences
 
 ### Download
 
-[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for a Mac with Apple Silicon or an Intel processor. It needs macOS 14 or later. Apple has not scanned this release for known malicious software. For this reason, macOS may block the first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain how to open the app in that case.
+[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for a Mac with an Apple Silicon (Apple’s own) or Intel processor. It needs macOS 14 or later. Apple has not scanned this release for known malicious software. For this reason, macOS may block the first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain how to open the app in that case.
 
 The [GitHub repository](https://github.com/darce/visual-search-workbench) includes the model licenses and checksums, numbers you can use to verify the download. I have not published the source code there.
 
@@ -228,7 +228,7 @@ A viewer watches a live program and wants to find another story. If they have to
 
 A separate team had already rebuilt the whole MSNBC.com site, a project that [Lullabot’s account](https://www.lullabot.com/articles/msnbc-video-and-drupalcon-case-study) describes. My part came after that. I worked on the video pages, and on components for the in-house CMS, the software that editors use to write and publish pages.
 
-Panels and lists around the player
+### Panels and lists around the player
 
 I proposed to put the content around the player into collapsible panels, which a viewer could open and close. With them a viewer could bring up the comments beside the video, look through the latest coverage, or close everything and watch at full width. The video kept playing through all of these changes.
 
@@ -238,7 +238,7 @@ Two lists led to other videos. An “Up next” row below the player held the ne
 
 *A screenshot from December 2016.*
 
-What the prototypes settled
+### What the prototypes settled
 
 The prototypes had to settle the open questions before the production work, because the launch had a hard deadline of six months. A static drawing could show a player beside a comments panel. It could not show what happened to the player’s width when that panel opened, or whether viewers could still browse while a video ran. My working versions showed both.
 
@@ -250,7 +250,7 @@ The video pages were responsive, which means that the layout adapted to the widt
 
 ![Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player.](https://darce.xyz/images/msnbc-watch-full-mockup.webp)
 
-The finished interface and the launch
+### The finished interface and the launch
 
 I stayed involved while the proposals became production code, a responsibility that the internal team and the vendors shared. My share of that code included AngularJS components for the in-house CMS, which was built on Drupal, an open-source CMS. The video pages launched inside the six-month deadline. A late launch carried a risk of lawsuits from partners, and the launch on schedule helped avoid that risk.
 
@@ -271,7 +271,7 @@ WorkBay keeps such information in a database, outside any conversation. Everythi
 
 One task can span several sessions from the plan to the merge, the step that joins new code to the main code. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
-![One session plans and does the work. Another reviews it. A third checks the finding in the shared record at the gate before the merge.](https://darce.xyz/images/projects/workbay-task.svg)
+![Three workstations share one task record. At the red gate, the third session checks the reviewer’s finding before the merge.](https://darce.xyz/images/projects/workbay-task.svg)
 
 ### What the record contains
 
@@ -306,11 +306,11 @@ I moved routine steps into ordinary commands, which need no model. These command
 
 WorkBay can also give a small, separate task to a second assistant and limit how much text it may use. The limit counts tokens, the short pieces of text in which the use of a model is measured. The second assistant does not review or merge its own change, so a change and its approval stay separate steps.
 
-A map of the screens for design reviews
+### A map of the screens for design reviews
 
 Findings can also come from a review of the interface. A review of the code can miss a problem that shows only when you go through the screens of an app in order. For such reviews I make a UX map, which is an inventory of an interface (UX is short for user experience). It lists the screens, the parts of each screen, the states that they can show, such as empty or full, and the steps between them. The interface can be an existing one or a change that I plan.
 
-![Reviewers check ASCII screens, flow diagrams and tables from the UX map by rule ID. Their findings go into the record.](https://darce.xyz/images/projects/workbay-screens.svg)
+![Three sheets show a screen, a flow diagram and a table. The same red rule mark appears on the screen sheet and in the record.](https://darce.xyz/images/projects/workbay-screens.svg)
 
 A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
 
@@ -428,7 +428,7 @@ I placed thin white rings on a background as black as the stage. The rings respo
 
 ![Black-and-white photograph of a dancer in profile on a dark stage. The dancer bends forward and holds five white rings, two around the head and three larger ones around the hips and legs.](https://darce.xyz/images/bauhaus-dances-hoop-dance.jpg)
 
-A custom WordPress theme for the films
+### A custom WordPress theme for the films
 
 The site runs on WordPress, a CMS, which is the software that editors use to write and publish pages. I built a custom theme, the set of files that decides how a WordPress site looks. I began with [Underscores](https://underscores.me/), a bare starter theme. The finished theme combines PHP, the language of WordPress, with JavaScript and with animation in CSS, the language that controls how a page looks. WordPress holds the text and the films, and the theme controls how they appear. McCall can therefore change the content on her own, without a developer.
 
@@ -454,11 +454,11 @@ This essay describes [Visual Search Workbench](https://darce.xyz/projects/visual
 
 A query is what you give the app to start a search. You can use words or a photograph. Both searches look in the same folders.
 
-![Words or a photograph lead to a row of results with the closest match first.](https://darce.xyz/images/research/search-start.svg)
+![Words or a photograph lead to a row of photo cards. The first card shows the closest match in red.](https://darce.xyz/images/research/search-start.svg)
 
 Start with “room” and look for a result with the blue you remember. Select that photograph and choose **Find similar** in the panel on the right. Your choice becomes the reference photograph. The app puts the closest matches first.
 
-![Find similar uses one photograph from the text results as the query for a second search.](https://darce.xyz/images/research/search-similar.svg)
+![The red card in the first row becomes the query for similar photographs in the second row.](https://darce.xyz/images/research/search-similar.svg)
 
 The closest matches might all show rooms. How can you look for that blue across the collection without guessing which other subjects to try?
 
@@ -490,7 +490,7 @@ To select an area, choose **Select area** and draw a rectangle around a group of
 
 An average can hide the color you want. A small blue window in a brown room may leave a brown dot. Look at the photographs themselves to see where the blue appears.
 
-![A rectangle encloses six marks on the map. The Matched photos tray shows the same six photographs.](https://darce.xyz/images/research/search-map.svg)
+![A red frame encloses six marks on a map grid. The tray in front holds the six corresponding photographs.](https://darce.xyz/images/research/search-map.svg)
 
 For another view, open **3D Space** and arrange the cloud of photographs by color. Turn the cloud and draw a shape around a group to select it. You can also arrange the cloud by similarity.
 
@@ -520,7 +520,7 @@ A query is what you give the app to start a search. For this query, type “flow
 
 If you already have a photograph to use as a query, choose **Image Search…** or drop the file into the app.
 
-![Words or a photograph lead to a row of results with the closest match first.](https://darce.xyz/images/research/search-start.svg)
+![Words or a photograph lead to a row of photo cards. The first card shows the closest match in red.](https://darce.xyz/images/research/search-start.svg)
 
 ## 2. Make a result the next query
 
@@ -528,7 +528,7 @@ Select a flower photograph with a color you want to follow. The panel on the rig
 
 The flower photograph becomes your reference photograph. A heading above the results gives its name. Since you started with words, **Back to text results** takes you back to the first search.
 
-![Find similar uses one photograph from the text results as the query for a second search.](https://darce.xyz/images/research/search-similar.svg)
+![The red card in the first row becomes the query for similar photographs in the second row.](https://darce.xyz/images/research/search-similar.svg)
 
 ![A flower photograph appears above a map and rows of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
 
@@ -540,7 +540,7 @@ The **Similarity** view shows the collection on a map. Open it from the sidebar.
 
 Look near a match for dots with the color of the flower. Choose **Select area** and draw a rectangle around them. The **Matched photos** tray beside or below the map shows your selection.
 
-![A rectangle encloses six marks on the map. The Matched photos tray shows the same six photographs.](https://darce.xyz/images/research/search-map.svg)
+![A red frame encloses six marks on a map grid. The tray in front holds the six corresponding photographs.](https://darce.xyz/images/research/search-map.svg)
 
 Click one photograph to select it. [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) explains what the distances on the map mean.
 
@@ -568,11 +568,15 @@ Tags: Agent Workflows, SQLite, Semantic Retrieval, Research
 Summary: An AI coding assistant starts each session without the earlier conversations. I built WorkBay to store the decisions of a project with their reasons, so that the next session can look them up.
 An AI coding assistant is a program that writes and changes code from instructions in plain language. Each session is one conversation. The next session starts without it. I built WorkBay to store the decisions of a project with their reasons, so that a later session can look them up.
 
+![A red canvas reads “DEC. 29, 1977” in white, above a box holding a newspaper front page.](https://darce.xyz/images/research/dec-29-1977-on-kawara.jpg)
+
+*On Kawara, DEC. 29, 1977, “Thursday,” from the Today series, 1966–2013. Acrylic on canvas, 20.3 × 25.4 cm. Solomon R. Guggenheim Museum, New York. © One Million Years Foundation.*
+
 A colleague taking over a project may see an obvious fix that I ruled out three weeks ago. They can read every file, but the reason for my choice may exist only in a conversation they never saw.
 
 In [WorkBay](https://darce.xyz/projects/workbay/), session A writes decisions and their reasons into the project record. Each item in the record is an entry. Session B searches the record and first reads a short selection of entries, the context packet.
 
-![Session A writes entries to the record. Session B reads only the two entries in red.](https://darce.xyz/images/research/memory-record.svg)
+![Session A adds sheets to the project record. Session B takes two sheets from the stack.](https://darce.xyz/images/research/memory-record.svg)
 
 The record holds everything WorkBay stores about one project. Each repository, a project folder whose versions the program Git tracks, has its own record. WorkBay uses SQLite to keep the record in a single database file at `.task-state/handoff.db` on my machine.
 
@@ -594,7 +598,7 @@ An old entry, “Shadow DOM tab trapping,” could describe how the Tab key got 
 
 A small model, a program that learns from many texts, turns each entry and the question into lists of numbers called embeddings. Each list gives a position on a mathematical map. Texts with similar meanings tend to lie close together. The numbers and positions here are examples.
 
-![A model maps the keyboard focus question to the numbers 0.12 and 0.36. Its point lies near Shadow DOM tab trapping and far from an unrelated entry.](https://darce.xyz/images/research/memory-search.svg)
+![The question pin at 0.12 and 0.36 stands near Shadow DOM tab trapping and far from an unrelated entry.](https://darce.xyz/images/research/memory-search.svg)
 
 Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
@@ -618,7 +622,7 @@ All three searches draw on the same record and can supply entries for the packet
 
 In one snapshot across my repositories, review findings made up roughly four fifths of the entries with embeddings. Reasons for decisions accounted for most of the rest. I choose one open finding that could change the work before several entries that only sound similar.
 
-![The record feeds two paths into the context packet. One uses an ID or phrase. The optional path searches by meaning.](https://darce.xyz/images/research/memory-index.svg)
+![A card index and a map connect the record to the same packet. The index uses an ID or phrase and the optional map uses meaning.](https://darce.xyz/images/research/memory-index.svg)
 
 ## Where the information goes
 
@@ -626,7 +630,7 @@ Version control stores versions of the code and shares them with other people. W
 
 Entries leave my machine when I share an export, a copy of entries in a format other programs can read. If I send a packet to a model that a company hosts, the company receives those entries too.
 
-![Entries cross the edge of my machine through a shared export or a packet to a hosted model. The path to version control stops inside by default.](https://darce.xyz/images/research/memory-access.svg)
+![Two openings let entries leave my machine through a shared export or a packet to a hosted model. The version control slot stays closed by default.](https://darce.xyz/images/research/memory-access.svg)
 
 An assistant that supports WorkBay can read an export when I switch assistants. Each assistant still has its own setup and sign-in and may offer different functions.
 
@@ -642,6 +646,10 @@ Tags: Agent Workflows, Project Memory, Field Notes
 Summary: Five questions that I ask before I change code. The answers come from WorkBay, my tool that stores what earlier sessions with an AI coding assistant decided, tested, fixed and gave up.
 A session is one conversation with an AI coding assistant, a program that writes and changes code from instructions in plain language. A new session starts without the conversations of the earlier ones. I built WorkBay to store what those sessions decided, tested and found, and I use it for my own projects.
 
+![Five loosely painted figures in turquoise water beneath a dark, speckled sky and an orange moon.](https://darce.xyz/images/research/swimmers-under-orange-moon-katherine-bradford.jpg)
+
+*Katherine Bradford, Swimmers Under Orange Moon, 2025. Acrylic on canvas, 203.4 × 172.7 cm. Whitney Museum of American Art, New York; gift of Avo Samuelian and Hector Manuel Gonzalez. © Katherine Bradford.*
+
 Before I change code, I ask five questions of the project record. The record holds everything [WorkBay](https://darce.xyz/projects/workbay/) stores about one project. It lives in a file on my machine, so a session can search it long after an earlier conversation ends.
 
 [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/) explains how an entry, one item in the record, reaches a new session.
@@ -654,7 +662,7 @@ A session first sees a short selection of entries, the context packet. In this e
 
 On one small project, about three quarters of the recorded reviews had failed. I stepped back from individual changes to check how the code fit together.
 
-![The packet includes the first two of sixteen entries. Red squares mark one failed review in the packet and five consecutive failures outside it.](https://darce.xyz/images/research/memory-packet.svg)
+![Two sheets slide out of a stack of sixteen. Tabs mark one failed review in the packet and five consecutive failures farther down.](https://darce.xyz/images/research/memory-packet.svg)
 
 The mix of tasks and how reviewers checked them could also have influenced that rate. I read the findings for a common cause. Before I change the design, I need to see that cause in the current code.
 
@@ -700,6 +708,10 @@ Tags: Agent Workflows, Evaluation, Token Use, Research
 Summary: I checked three WorkBay databases to see whether a note from an earlier session saves an AI coding assistant work. I still do not know.
 An AI coding assistant writes and changes code. Each new session starts without the earlier conversations. I built WorkBay to give the assistant a short note about earlier decisions and findings.
 
+![Looping gray lines overlap a car drawing. Handwritten numbers and two rows of red, dark, and pale stripes sit below.](https://darce.xyz/images/research/stripe-drawing-danica-phelps.jpg)
+
+*Danica Phelps, stripe drawing, 2013. Graphite and watercolor on paper. © Danica Phelps.*
+
 A note about an old fix could save the assistant a second search through the code. Outdated advice could also send it to the wrong file. I measure work in tokens, the short pieces of text that the model behind the assistant reads and writes.
 
 ## What the audit found
@@ -708,9 +720,9 @@ I checked three WorkBay databases. Each `handoff.db` file holds one project’s 
 
 I compared the average size of a short packet with the size of the median task in a separate set of records. The median task falls in the middle when I sort tasks by total token use.
 
-The approximate token counts give a ratio of roughly a tenth of a percent (`300 / 300,000 = 0.001`). Each square represents the average packet.
+The approximate token counts give a ratio of roughly a tenth of a percent (`300 / 300,000 = 0.001`). Each small cube represents one average packet.
 
-![One red square represents the average packet. The median task fills 25 rows of 40 equal squares.](https://darce.xyz/images/research/econ-tokens.svg)
+![One small cube represents the average packet. The median task forms a cube ten small cubes wide, deep and high.](https://darce.xyz/images/research/econ-tokens.svg)
 
 | Measure | What I found |
 | --- | --- |
@@ -727,7 +739,7 @@ In interactive sessions, a person worked with the assistant. These sessions rece
 
 The background workers had a token count but received no packets. They also did different work. Their totals cannot tell me what a packet changes in an interactive session.
 
-![Interactive sessions lack a whole-task token count. Background workers lack a packet. Red marks the missing field in each group.](https://darce.xyz/images/research/econ-groups.svg)
+![A dashed outline marks the missing token count in the interactive tray and the missing packet in the background tray.](https://darce.xyz/images/research/econ-groups.svg)
 
 ## The planned trial
 
@@ -739,7 +751,7 @@ I will give the same task to two fresh sessions and count tokens the same way in
 
 **Main comparison.** I will compare a fixed, relevant packet with a cold run in random order. Both runs will use the same commit, a saved version of the code, and the same instructions, model settings and limits. I will keep the shared record unchanged until both finish so neither can learn from the other.
 
-![Two cold runs measure chance. Equal lengths of relevant and unrelated text test content. The main pair compares a relevant packet with a cold run before the report.](https://darce.xyz/images/research/econ-trial.svg)
+![Two bare blocks show cold runs. The next pairs compare a relevant packet with a hatched unrelated packet and then with a cold run.](https://darce.xyz/images/research/econ-trial.svg)
 
 ## What counts as cost
 
@@ -778,6 +790,10 @@ I have not run the trial or registered its plan with an outside service. For now
 Tags: Design Review, Engineering, Writing, Research
 Summary: Heuristics Canon is a public collection of rules that I maintain for the review of design, code and writing. A rule helps a reviewer to say what is wrong, where, and why.
 I maintain Heuristics Canon, a public collection of rules for reviewing design, code and writing. I use the Canon in my own reviews. A person or an AI program can use a rule to turn a vague comment into a claim someone can check.
+
+![Vessels hang among colored lines beside two stacked flag patterns and a black-and-white rectangular image.](https://darce.xyz/images/research/ventriloquist-jasper-johns.jpg)
+
+*Jasper Johns, Ventriloquist, 1986. Lithograph with chalk additions, proof before the edition. Museum of Modern Art, New York, gift of the artist. © Jasper Johns / Licensed by VAGA at Artists Rights Society (ARS), NY.*
 
 “Improve the navigation” can sound decisive when a colleague or an AI program writes it in a review. The designer still has to guess which screen to open.
 
@@ -851,7 +867,7 @@ I do not know yet whether the Canon helps a reviewer to find problems that a sho
 *The geometry behind a turning cube on a web page*
 Tags: Linear Algebra, 3D Graphics, TypeScript, DOM Manipulation, CSS Transforms
 Summary: Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
-I used TypeScript, a programming language for the web, to calculate where each corner of a cube appears. CSS moves eight flat squares to those positions.
+I used TypeScript, a programming language for the web, to calculate where each corner of a cube appears. CSS, the language that controls how a page looks, moves eight flat squares to those positions.
 
 Move your mouse to turn the cube. On a phone or tablet, scroll. Each square marks one corner of the cube. Each is a `div`, a plain HTML box on a web page.
 
@@ -869,7 +885,7 @@ Imagine a sheet of paper turning around a pin. The pin forms the axis. The axes 
 
 A turn around $z$ takes positive $x$ toward positive $y$. With $y$ pointing up, the turn looks counterclockwise. A browser counts $y$ from the top down. The same turn looks clockwise on the screen.
 
-![Two arrows turn through the same angle θ from x toward y. One points up and right, the other down and right.](https://darce.xyz/images/research/rotation-directions.svg)
+![The same turn from x toward y looks counterclockwise when y points up and clockwise when y points down.](https://darce.xyz/images/research/rotation-directions.svg)
 
 Point your right thumb along the positive axis. Your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/). The same idea works for a diagonal axis, though this demo uses only the three coordinate axes.
 
@@ -993,7 +1009,7 @@ Follow the short arm of the letter L. It starts along the $x$-axis. As it turns 
 
 The code turns every corner of the cube around its center in the same way. The distance between any two corners stays the same, so the cube keeps its shape.
 
-![A red L leans left from the dashed upright L. Both share a corner where the axes meet.](https://darce.xyz/images/research/rotation-matrix.svg)
+![The hatched L turns through angle θ around the corner where the axes meet. Dashes show its starting position.](https://darce.xyz/images/research/rotation-matrix.svg)
 
 ## The order of the turns
 
@@ -1011,7 +1027,7 @@ Lay the letter L on the floor with its long arm along $y$. Each turn moves the l
 
 The order changes which arm stands upright.
 
-![Two columns start with the same flat L. The left ends with the long arm on the floor and the right with it upright.](https://darce.xyz/images/research/rotation-turns.svg)
+![Two identical L plates start flat on square grids. Turning first leaves the short arm upright, while tipping first leaves the long arm upright.](https://darce.xyz/images/research/rotation-turns.svg)
 
 In $v' = Mv$, the matrix $M$ acts on the coordinates $v$ to give the new coordinates $v'$. Read a series of turns from right to left. The matrix closest to $v$ acts first.
 
@@ -1044,9 +1060,9 @@ export const transformPoints = (
 
 Hold a pane of glass in front of your eye. Trace a straight line from your eye to a corner of the cube. Where the line crosses the glass, mark the corner. This method is perspective projection.
 
-From the side, the near and far edges of the cube have the same height. The line to the far corner crosses the screen lower down. The image of the far edge is shorter.
+The near and far edges of the cube have the same height. The line to the far corner crosses the screen lower down. The image of the far edge is shorter.
 
-![Lines from the eye to the near and far corners cross the screen at two red marks. The near mark sits higher.](https://darce.xyz/images/research/rotation-perspective.svg)
+![Lines from the eye to the cube trace a smaller image on the screen. The far edge appears shorter than the near edge.](https://darce.xyz/images/research/rotation-perspective.svg)
 
 The eye distance $d$ measures the distance from the eye to the screen. Depth measures the distance straight ahead from the eye to a point.
 
@@ -1056,16 +1072,16 @@ $$
 \text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
 $$
 
-The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye, so a point at $z$ has depth $d - z$.
+The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye.
 
-The same ratio applies to sideways distances. Take a point $A$ at the end of an edge and call its image on the screen $B$. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
+The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
 
-![A line from the eye to A crosses the screen at B. The distances from the eye to the screen and to A are d and d − z.](https://darce.xyz/images/research/rotation-projection.svg)
+![The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z.](https://darce.xyz/images/research/rotation-projection.svg)
 
-Let $A_z$ stand for the depth of $A$ from the eye. Double the depth and the image moves halfway toward the center. Its height also halves.
+Write $d - z$ for the depth of $A$ from the eye. Double that depth and the image moves halfway toward the center. Its height also halves.
 
 $$
-B_x = A_x \cdot d / A_z
+B_x = A_x \cdot d / (d - z)
 $$
 
 The code drops the factor $d$ from the scale. This changes the size of the whole image but keeps the proportions between near and far edges.
@@ -1317,9 +1333,9 @@ The spread is the gap between the best ask and the best bid.
 
 With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. Buy at 93,050 and immediately sell at 93,000 and you lose those 50 USDT. A narrower spread reduces that loss.
 
-Market depth tells you how much can trade at each price. Each bar adds up the orders at one price. A long bar just below the best bid means a large sale can still find buyers after it exhausts the best bid.
+Market depth tells you how much can trade at each price. Each bar adds up the orders at one price. A tall bar just below the best bid means a large sale can still find buyers after it exhausts the best bid.
 
-![Bars show the amount at each price. The longest bid bar sits just below the best bid. A red bracket marks the spread.](https://darce.xyz/images/research/order-book-levels.svg)
+![The tallest bid bar stands at 92,975. The gap between the best bid at 93,000 and the best ask at 93,050 shows the spread of 50.](https://darce.xyz/images/research/order-book-levels.svg)
 
 ## The balance between the two sides
 
