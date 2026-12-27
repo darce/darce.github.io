@@ -1,10 +1,11 @@
+import { useLayoutEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Theme } from '@radix-ui/themes'
 import { useOrderBook } from '../../components/features/OrderBook/useOrderBook'
 import OrderBook from '../../components/features/OrderBook/OrderBook'
-import { OrderBookProvider } from '../../components/features/OrderBook/OrderBookProvider'
+import { OrderBookProvider, useOrderBookContext } from '../../components/features/OrderBook/OrderBookProvider'
 import { BestAsk, BestBid, OrderImbalance, Spread } from '../../components/features/OrderBook/OrderBookMetrics'
 
 /** A connection that the test opens and feeds. Unlike a browser, it still delivers messages after close(). */
@@ -93,6 +94,44 @@ describe('a change of the trading pair', () => {
         expect(cards()).toEqual(BTC)
         expect(screen.getByRole('cell', { name: '$60,000.00' })).toBeVisible()
         expect(screen.getByRole('combobox')).toBe(menu)
+    })
+
+    it('hides an update delivered after the pair changes but before socket cleanup', async () => {
+        function LateUpdate() {
+            const { symbol, loading } = useOrderBookContext()!
+            useLayoutEffect(() => {
+                if (symbol !== 'BTCUSDT') return
+                const old = FalseWebSocket.last('xrpusdt')
+                expect(old.onmessage).toBeTypeOf('function')
+                old.onmessage?.({ data: JSON.stringify({ bids: [['2.1', '3']], asks: [['2.6', '1']] }) })
+            }, [symbol])
+            return <output>{loading ? 'Waiting' : 'Ready'}</output>
+        }
+        const { container } = render(
+            <OrderBookProvider><LateUpdate /><OrderBook /></OrderBookProvider>,
+            { wrapper: Theme },
+        )
+        FalseWebSocket.last('xrpusdt').send('2', '2.5')
+        const menu = await selectBitcoin()
+        expectNoOldPair(menu, container)
+        expect(screen.getByText('Waiting')).toBeVisible()
+    })
+
+    it('ignores callbacks queued before a socket was replaced', () => {
+        const { result } = renderHook(() => useOrderBook())
+        const { onopen, onerror, onmessage, onclose } = FalseWebSocket.last('xrpusdt')
+        act(() => result.current.refresh())
+        act(() => onopen?.())
+        expect(result.current.isConnected).toBe(false)
+        FalseWebSocket.last('xrpusdt').send('2', '2.5')
+        act(() => {
+            onerror?.(new Event('error'))
+            onmessage?.({ data: JSON.stringify({ bids: [['1', '3']] }) })
+            onclose?.()
+        })
+        expect(result.current.error).toBeNull()
+        expect(result.current.isConnected).toBe(true)
+        expect(result.current.data?.bids[0].price).toBe(2)
     })
 
     it('waits for fresh prices when returning before the other pair sends a message', () => {

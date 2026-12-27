@@ -90,43 +90,47 @@ export function useWebSocket<T>({
         const ws = new WebSocket(url)
 
         ws.onopen = () => {
+            if (wsRef.current !== ws) return
             setIsConnected(true)
             setError(null)
             reconnectAttemptRef.current = 0
             onOpen?.()
         }
 
-        ws.onmessage = handleMessage
+        ws.onmessage = (event) => {
+            if (wsRef.current !== ws) return
+            handleMessage(event)
+        }
 
         ws.onerror = (e) => {
+            if (wsRef.current !== ws) return
             setError('WebSocket connection error')
             setIsConnected(false)
             onError?.(e)
         }
 
         ws.onclose = () => {
+            if (wsRef.current !== ws) return
             detachHandlers(ws)
-            if (wsRef.current === ws) {
-                wsRef.current = null
-                setIsConnected(false)
-                onClose?.()
+            wsRef.current = null
+            setIsConnected(false)
+            onClose?.()
 
-                // Auto-reconnect with exponential backoff unless intentionally closed
-                if (!intentionalCloseRef.current) {
-                    const attempt = reconnectAttemptRef.current
-                    const delay = Math.min(
-                        BASE_RECONNECT_DELAY_MS * Math.pow(2, attempt),
-                        MAX_RECONNECT_DELAY_MS
-                    )
-                    reconnectAttemptRef.current = attempt + 1
-                    // Self-reference: `connect` is still in its temporal dead zone
-                    // while this factory runs, but onclose cannot fire before the
-                    // binding is initialised, so the recursion is safe. Rewriting it
-                    // through a ref changes which generation of `connect` reconnects,
-                    // which is not a change to make without exercising the socket.
-                    // eslint-disable-next-line react-hooks/immutability
-                    reconnectTimerRef.current = setTimeout(connect, delay)
-                }
+            // Auto-reconnect with exponential backoff unless intentionally closed
+            if (!intentionalCloseRef.current) {
+                const attempt = reconnectAttemptRef.current
+                const delay = Math.min(
+                    BASE_RECONNECT_DELAY_MS * Math.pow(2, attempt),
+                    MAX_RECONNECT_DELAY_MS
+                )
+                reconnectAttemptRef.current = attempt + 1
+                // Self-reference: `connect` is still in its temporal dead zone
+                // while this factory runs, but onclose cannot fire before the
+                // binding is initialised, so the recursion is safe. Rewriting it
+                // through a ref changes which generation of `connect` reconnects,
+                // which is not a change to make without exercising the socket.
+                // eslint-disable-next-line react-hooks/immutability
+                reconnectTimerRef.current = setTimeout(connect, delay)
             }
         }
 

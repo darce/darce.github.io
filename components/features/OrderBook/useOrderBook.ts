@@ -83,9 +83,10 @@ export function useOrderBook({
         parseMessage
     })
 
+    const currentData = data?.symbol === symbol ? data : null
     return {
-        data,
-        loading: !data,
+        data: currentData,
+        loading: !currentData,
         error,
         isConnected,
         symbol,
