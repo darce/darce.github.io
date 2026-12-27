@@ -88,23 +88,28 @@
     > * + * { margin-block-start: $s-large; }
 }
 
-.source, .text, .side {
+// An article can group its blocks in sections. They follow the same spacing.
+.source, .source section, .text, .side {
     > * { margin: 0; }
     > * + * { margin-top: $s-medium; }
     > * + :is(h2, h3) { margin-top: $s-x-large; }
     > :is(h2, h3, h4) + * { margin-top: $s-small; }
+    // An empty span keeps an old link to the heading before it.
+    > :is(h2, h3, h4) + span:empty + * { margin-top: $s-small; }
 }
 
-.source {
-    > * + :is(.row, .band),
-    > :is(.row, .band) + * { margin-top: $s-large; }
+.source, .source section {
+    > * + :is(.row, .band, .orderBook, table),
+    > :is(.row, .band, .orderBook, table) + * { margin-top: $s-large; }
 
-    > * + :is(h2, h3, .row:has(> .text > :is(h2, h3):first-child)) {
+    > * + :is(section, h2, h3, .row:has(> .text > :is(h2, h3):first-child)) {
         margin-top: $s-x-large;
     }
 
     > :is(h2, h3, h4) + .row { margin-top: $s-small; }
+}
 
+.source {
     h2 {
         font-size: $type-h2;
         line-height: $type-lh-h2;

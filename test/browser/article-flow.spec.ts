@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 import { buildItemPath } from '../../lib/routes'
 import { articles } from '../support/content'
 import { changeTheme, expectCodeContrast } from '../support/browser'
+import { spacing, tokenPixels } from '../support/designTokens'
 
 for (const { section, slug, file } of articles) {
     const { content, data } = matter(fs.readFileSync(file, 'utf8'))
@@ -54,6 +55,11 @@ for (const { section, slug, file } of articles) {
                     await expect(drawing).toBeInViewport({ ratio: 0.99 })
                 }
             }
+
+            // Blocks beside a side need a visible gap, also inside a section.
+            const gaps = await body.locator('[data-article-row] + [data-article-row]').evaluateAll(rows => rows.map(row =>
+                row.getBoundingClientRect().top - row.previousElementSibling!.getBoundingClientRect().bottom))
+            for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(tokenPixels(spacing['s-large']))
 
             const root = page.locator('body')
             await expect(root).toHaveAttribute('data-theme', /^(light|dark)$/)
