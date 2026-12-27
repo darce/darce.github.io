@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { articles } from '../support/content'
 import ProjectDetails from '../../components/features/ProjectDetails/ProjectDetails'
 import { parseMarkdownFile } from '../../lib/markdownUtils'
 import { contentItemSchema } from '../../lib/schemas'
@@ -107,9 +108,8 @@ describe('article code preserves literal evidence', () => {
     })
 })
 
-describe('the seven research articles compile through the production renderer', () => {
-    it.each(['agent-memory', 'visual-search-workbench-process', 'interrogating-agent-memory', 'economics-of-agent-memory', 'heuristics-canon', 'rotation-matrices', 'order-book'])('%s keeps authored code and diagram evidence', async slug => {
-        const file = path.join(process.cwd(), 'content/research', slug + '.mdx')
+describe('research articles compile through the production renderer', () => {
+    it.each(articles.filter(article => article.section === 'research'))('$slug keeps authored code and diagram evidence', async ({ file, slug }) => {
         const { metaData, mdxSource } = await parseMarkdownFile(file)
         if (!mdxSource) throw new Error('Missing article serialization')
         const source = matter(fs.readFileSync(file, 'utf8')).content

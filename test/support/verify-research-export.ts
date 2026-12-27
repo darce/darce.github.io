@@ -7,7 +7,9 @@ import assert from 'node:assert/strict'
 const { JSDOM } = createRequire(import.meta.url)('jsdom') as { JSDOM: new (html: string) => { window: { document: Document } } }
 import matter from 'gray-matter'
 const root = fileURLToPath(new URL('../..', import.meta.url))
-const slugs = ['agent-memory', 'visual-search-workbench-process', 'interrogating-agent-memory', 'economics-of-agent-memory', 'heuristics-canon', 'rotation-matrices', 'order-book']
+const slugs = fs.readdirSync(path.join(root, 'content/research'))
+    .filter(file => file.endsWith('.mdx'))
+    .map(file => path.basename(file, '.mdx'))
 for (const slug of slugs) {
     const { content: source, data } = matter(fs.readFileSync(path.join(root, 'content/research', slug + '.mdx'), 'utf8'))
     const document = new JSDOM(fs.readFileSync(path.join(root, 'out/research', slug, 'index.html'), 'utf8')).window.document
