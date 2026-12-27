@@ -50,10 +50,10 @@
 
 .lede {
     display: grid;
+    align-items: start;
     grid-template-columns: minmax(0, 1fr);
     gap: $s-large;
     margin-bottom: $s-x-large;
-    align-items: start;
 }
 
 .metadata {
@@ -257,6 +257,18 @@
             outline: $s solid t('castShadow');
             outline-offset: $s;
         }
+    }
+}
+
+// The height of the live order book with all its rows, so that the text below
+// does not move when the data arrives. It has 4 cards and 2 tables per line on
+// a wide screen.
+@media (scripting: enabled) {
+    .orderBook {
+        min-height: 136rem;
+
+        @media (min-width: calc(#{$mobileMax} + 1px)) { min-height: 128.5rem; }
+        @media (min-width: $tabletMax) { min-height: 82.5rem; }
     }
 }
 

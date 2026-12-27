@@ -111,3 +111,13 @@ for (const width of [1440, 390]) {
         expect(book.requests, 'requests to Binance').toEqual([])
     })
 }
+
+test('the text below keeps its place when the first book arrives @viewport-matrix', async ({ page }) => {
+    const { connected, send } = await openOrderBook(page)
+    await connected(xrp)
+    const next = page.getByRole('heading', { name: 'Bids and asks', exact: true })
+    const before = (await next.boundingBox())!.y
+    await send(xrp)
+    await expectBook(page, xrp)
+    expect(Math.abs((await next.boundingBox())!.y - before)).toBeLessThanOrEqual(1)
+})

@@ -39,8 +39,14 @@ const MDXCube = () => (
     </div>
 )
 
+const MDXOrderBook = () => (
+    <div className={article.orderBook}>
+        <OrderBook />
+    </div>
+)
+
 const mdxComponents = {
-    OrderBook,
+    OrderBook: MDXOrderBook,
     OrderBookProvider,
     BestBid,
     BestAsk,
