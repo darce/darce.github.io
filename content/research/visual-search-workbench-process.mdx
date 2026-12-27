@@ -3,11 +3,11 @@ index: 1
 articleLayout: flow
 year: 2026
 title: Browsing Without Keywords
-subtitle: A search and a map for photographs without tags
+subtitle: A search and a map for photographs without descriptive tags
 type: method
 status: running
-description: A design study of Visual Search Workbench, a Mac app for your own photographs. It compares two ways to find a photograph that you cannot describe, by search and by map.
-details: Sometimes you look for a photograph and cannot name what it shows. Visual Search Workbench, a Mac app that I built to search the folders of photographs on your own computer, offers two ways to find it. This design study explains what its search and its map are each good for.
+description: How a search and a map offer different ways to find a photograph that you cannot describe.
+details: I built Visual Search Workbench to search photographs on a Mac. Here I compare a list of matches with a map of the whole collection.
 thumbnail:
   src: work/sis-layers-umap.png
   alt: Visual Search Workbench showing highlighted photographs on the Similarity map and matches in the grid below.
@@ -22,78 +22,67 @@ tags:
 
 <section>
 
-You have thousands of photographs without tags, and you want one with a certain color, the blue of a room at dusk. A photograph of a lake can have that blue. But a search for rooms can miss it, because your words name a subject and you want a color.
+You remember the blue of a room at dusk. You want that blue for a new project. A search for “room” could miss a photograph of a lake with just the right color.
 
-In [Visual Search Workbench](/projects/visual-search-workbench/), you can search with a photograph that has the right color, and the app looks for others like it. You can also look around on a map that puts similar photographs near each other. When you select a group of them there, you see those photographs together in a grid.
+This essay describes [Visual Search Workbench](/projects/visual-search-workbench/) 0.3.0, which is in development. The public download is still 0.2.10.
 
-<SearchWorkflow kind="entry" label="Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.">A search can start with words or with a photograph. Either way, the app looks in the same folders.</SearchWorkflow>
+</section>
 
-The query, which is what you search with, can be words or a photograph. A photograph in this role is called a reference image. The app compares either kind of query with its index, a file of what it learned about each photograph in your folders. The photographs themselves do not change.
+<section>
+
+## From words to a reference photograph
+
+A query is what you give the app to start a search. You can use words or a photograph.
+
+<SearchWorkflow kind="entry" label="Words and a reference photograph offer two ways to start a search. The search leads to the candidate photographs A, B, and C.">Both searches look in the same folders.</SearchWorkflow>
+
+Start with “room” and look for a result with the blue you remember. Select that photograph and choose **Find similar** in the panel on the right. Your choice becomes the reference photograph. The app puts the closest matches first.
+
+<SearchWorkflow kind="similar" label="Select B from the text results. Find similar leads to E, F, and G. Back to text results returns to A, B, and C.">Photograph B changes from a result to a query.</SearchWorkflow>
+
+The closest matches might all show rooms. How can you look for that blue across the collection without guessing which other subjects to try?
+
+</section>
+
+<section>
+
+## How the map works
+
+Open **Similarity** in the left sidebar. The map shows the whole collection, even without a query. Each dot shows the average color of one photograph. Look for groups of blue dots.
 
 <Figure
   src="work/sis-layers-umap.png"
   layout="wide"
-  alt="The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG."
-  caption="The map after Find similar. Blue outlines show where photographs that resemble the open portrait lie in the collection. The grid below shows them side by side."
+  alt="Small photographs with blue outlines appear among 2,314 dots on the map."
+  caption="In version 0.2.0, matches for a portrait in a dark bar appear in several groups."
 />
 
-</section>
+### How the app places the dots
 
-<section>
+The app uses a model, a program that learned to recognize patterns in photographs. It describes each photograph with a list of numbers. Similar lists make two photographs neighbors.
 
-## Two kinds of query
+The app finds the 15 nearest neighbors of each photograph. It starts with a simple arrangement of dots on a flat surface. Then it moves the dots in small steps. Neighbors pull together. Photographs that the app picks at random push apart.
 
-Words are a good start when you remember what a photograph shows. If you remember a red canoe, type those words. The search can find the photograph even if its file name is only a string of digits, because it uses what the photograph shows.
+The method borrows from [UMAP](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html), a way to show these relationships on a flat map. The app uses its own code.
 
-<SearchWorkflow kind="similar" label="Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.">Photograph B is first a result. It then becomes the reference image for a new search, and a button leads back to the first results.</SearchWorkflow>
+### How to read the map
 
-When you collect references, photographs that give you ideas for your own work, a good result can change what you look for. A search for flowers may find a photograph with the colors that you want. If you use that photograph as the next query, the app can find similar colors in other subjects.
+Nearby dots suggest photographs to compare. The gaps between groups tell you less. The layout can [split one group in two](https://umap-learn.readthedocs.io/en/latest/clustering.html). The [UMAP guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) shows how different settings change the spacing for the same collection.
 
-To do this, select the photograph and choose **Find similar**. The app then ranks the photographs by their likeness to the selected one, and its name stands above the new results. **Back to text results** returns you to the earlier search.
-
-<Figure
-  src="work/sis-similarity-search.png"
-  layout="wide"
-  alt="The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs."
-  caption="The results after Find similar. The banner above them names the reference image, which has the number 1 and an orange outline in the grid."
-/>
+As the app explains, “Positions are a layout, not a rank.”
 
 </section>
 
 <section>
 
-## The Similarity map
+## Compare the colors
 
-A ranked list puts the closest matches at the top, so it always needs a query. The **Similarity** map needs none. It shows the whole collection, and you can look around first, from one group of similar photographs to the next.
-
-### How the app draws the map
-
-Before the app can draw the map, it has to compare the photographs. For this it uses a model, software that has learned from many images to recognize patterns. The model describes each photograph with a list of numbers, called an embedding, and photographs that look alike get similar lists. You can read such a list as the coordinates of a point. A point on paper needs two coordinates, and these points have many more. To find similar photographs, the app looks for points that lie near each other.
-
-The map has to show all these points on a flat surface. UMAP is a published method for this problem, and its authors explain the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
-
-The app does not contain the UMAP software. It has a shorter method in the same style. First it finds the 15 nearest neighbors of each photograph and puts all the dots into a simple flat arrangement. Then it moves the dots in small steps. Neighbors pull each other closer, and photographs that the app picks at random push each other a little apart.
-
-The result keeps many neighbors together, but not all of them. A cartographer who flattens a globe onto paper has the same difficulty: neighbors can stay side by side, but the space between distant places stretches.
-
-### What the distances mean
-
-Dots that lie close together give you a place to start. The gaps between groups tell you much less. Such a method can pack one group tighter than another, and it can even show one group as two. So the size of a gap does not measure how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
-
-The same photographs can also give different maps. Two settings of UMAP help to explain why, although the app has no controls for them. The neighborhood size sets how many neighbors UMAP considers around each photograph, and the app always takes 15. A small neighborhood brings out local detail, and a large one takes more of the collection into account. The minimum distance sets how tightly the dots can pack on the finished map. The [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) shows how both settings change the same data.
-
-</section>
-
-<section>
-
-## From the map to the grid
-
-Select a region, which is a part of the map, and its photographs appear together in the grid.
+To select an area, choose **Select area** and draw a rectangle around a group of dots. The **Matched photos** tray beside or below the map shows the photographs inside the rectangle.
 
 <AsciiScreen label="A sketch of the map and the grid, not a picture of the app. A region on the map holds photographs A, B and C, and the grid shows the same three photographs. The other dots lie outside the region.">
 
 ```text
-Similarity overview
+Similarity
 ┌───────────────────────────┐
 │   . .              . .    │
 │  ┌─────────┐              │
@@ -104,7 +93,7 @@ Similarity overview
        Selected region
               │
               ▾
-      Linked image grid
+      Matched photos
       ┌───────────────────┐
       │ [A]  [B]  [C]     │
       │ Inspect these     │
@@ -114,28 +103,20 @@ Similarity overview
 
 </AsciiScreen>
 
-In the grid you can see whether two photographs really share the blue of dusk, or whether the model found them alike for another reason. If one of them has the color that you want, it can become the reference image for another search.
+An average can hide the color you want. A small blue window in a brown room may leave a brown dot. Look at the photographs themselves to see where the blue appears.
+
+For another view, open **3D Space** and arrange the cloud of photographs by color. Turn the cloud and draw a shape around a group to select it. You can also arrange the cloud by similarity.
 
 </section>
 
 <section>
 
-## Processing on your own Mac
+## Collect the photographs
 
-I designed the app to process the photographs on the Mac itself. The files stay in their folders, and the models come with the app. I tested it on a Mac with 8 GB of memory and Apple Silicon, the processors that Apple designs itself. I have not yet measured how fast it runs with larger libraries, or how much memory it then needs at its peak.
+In **Curation**, mark the photographs with **Pick** and collect them in a set. View the set as a contact sheet, a page of small photographs side by side. Now you can compare the blue of the room with the blue of the lake.
 
-Two other views, **Places** and **Timeline**, show the photographs by location and by date. The app reads both from the files, and the views now fill in while it still reads. If you move the time slider during that work, **Timeline** keeps the range that you chose last. The [case study](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes these changes, which shipped in version [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6).
+The [interaction reference](/research/visual-search-workbench-screen-reference/) follows one search from the first query to a set. The [project page](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) explains how to browse by place or date.
 
-</section>
-
-<section>
-
-## Tests that are still open
-
-I use the running app to check what a person can do with a photograph that caught their eye. The [interaction reference](/research/visual-search-workbench-screen-reference/) shows those steps one by one. When I review them, I draw on [Heuristics Canon](/research/heuristics-canon/), my collection of rules for the review of design, code and writing.
-
-I have not yet tested the app with people outside the project. Two questions need two separate tests. The first is about retrieval: whether people can find a photograph that they remember. I would ask them to look for one, and note how long it takes and where they get stuck.
-
-The second is about exploration, when people look around without a fixed target. I would give them a creative brief, a short description of a design task, and ask what led them from one photograph to the next. If only some sessions include the map, the test could show whether it helps people find references that they would have missed.
+I use [Heuristics Canon](/research/heuristics-canon/), my collection of design rules, to review these steps. I have not tested the app with people outside the project.
 
 </section>
