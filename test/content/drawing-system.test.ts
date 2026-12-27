@@ -18,6 +18,7 @@ function bounds(label: Element) {
     const baseline = Number(label.getAttribute('y'))
     const anchor = label.getAttribute('text-anchor') ?? 'start'
     const words = label.textContent ?? ''
+    expect(words).not.toMatch(/[;—]/)
     // Conservative advance in the widest monospace fallback, including indices.
     const length = [...words].length * size * 0.61
     const left = Number(label.getAttribute('x')) - length * ({ start: 0, middle: 0.5, end: 1 }[anchor] ?? NaN)
@@ -43,7 +44,7 @@ describe.each(pairs)('%s', name => {
         expect(height).toBeGreaterThan(0)
         expect(root.getAttribute('viewBox')).toBe(`0 0 336 ${height}`)
         expect(dark).toBe(light.replaceAll('#171920', '#e4e7ef').replaceAll('#d9253f', '#ff5270'))
-        expect(root.querySelector('style, [style]')).toBeNull()
+        expect(root.querySelector('style, [style], [font-weight]')).toBeNull()
         for (const node of [root, ...root.querySelectorAll('*')]) {
             for (const property of ['fill', 'stroke', 'color']) {
                 expect([null, 'none', '#171920', '#d9253f']).toContain(node.getAttribute(property))

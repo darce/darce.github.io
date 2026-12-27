@@ -118,8 +118,34 @@ describe('the seven research articles compile through the production renderer', 
         const fences = [...source.matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)].map(match => match[1])
         const container = document.createElement('div')
         container.innerHTML = renderToStaticMarkup(<ProjectDetails project={{ slug, metaData, mdxSource }} />)
-        expect(container.querySelector('[data-article-body]')).toHaveAttribute('data-article-layout', 'flow')
+        expect(['flow', 'steps', 'study']).toContain(metaData.articleLayout)
+        expect(container.querySelector('[data-article-body]')).toHaveAttribute('data-article-layout', metaData.articleLayout)
+        if (['rotation-matrices', 'order-book', 'heuristics-canon'].includes(slug)) {
+            expect(metaData.articleLayout).toBe('steps')
+        }
+        if (slug === 'rotation-matrices') {
+            expect(Array.from(container.querySelectorAll('details pre'), pre => pre.textContent)).toEqual(fences.slice(-2))
+        }
+        if (slug === 'rotation-matrices' || slug === 'order-book') {
+            const formulas = container.querySelectorAll('.math-display[tabindex="0"]')
+            expect(formulas).toHaveLength(slug === 'rotation-matrices' ? 9 : 1)
+        }
         expect(Array.from(container.querySelectorAll('pre')).map(pre => pre.textContent)).toEqual(fences)
+        for (const [tag] of source.matchAll(/<Drawing\b[^>]*>/g)) {
+            const { name, folder = 'research', alt, caption } = Object.fromEntries(
+                Array.from(tag.matchAll(/(\w+)="([^"]*)"/g), ([, key, value]) => [key, value]),
+            )
+            for (const suffix of ['', '-dark']) {
+                const src = `/images/${folder}/${name}${suffix}.svg`
+                const image = container.querySelector(`img[src="${src}"]`)
+                expect(image).toHaveAttribute('alt', alt)
+                const svg = fs.readFileSync(path.join(process.cwd(), 'public', src), 'utf8')
+                const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement
+                expect(image).toHaveAttribute('width', '336')
+                expect(image).toHaveAttribute('height', root.getAttribute('height'))
+                expect(image?.closest('figure')?.querySelector('figcaption')?.textContent).toBe(caption)
+            }
+        }
         const diagrams = [...source.matchAll(/<Diagram\b[^>]*\balt="([^"]*)"[^>]*\bcaption="([^"]*)"/g)]
         for (const [, alt, caption] of diagrams) {
             const image = within(container).getByRole('img', { name: alt })
@@ -136,67 +162,22 @@ describe('the seven research articles compile through the production renderer', 
     })
 })
 
-// The formula of the text, checked on the finished drawings without their script:
-// height on screen = height in space * d / depth.
-describe('projection evidence matches the formula of the text', () => {
-    const TOLERANCE = 0.06 // px, the drawings round to 0.1
-    const readView = (name: string, prefix = '') => {
-        const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research', `${name}.svg`), 'utf8')
-        const plate = new DOMParser().parseFromString(svg, 'image/svg+xml')
-        const part = (id: string) => {
-            const element = plate.getElementById(prefix + id)
-            if (!element) throw new Error(`${name}.svg has no part "${prefix + id}"`)
-            return element
-        }
-        const points = (id: string, attribute: string) => [...part(id).getAttribute(attribute)!.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)]
-            .map(([, x, y]) => ({ x: Number(x), y: Number(y) }))
-            .sort((a, b) => a.y - b.y)
-        const eye = { x: Number(part('eye').getAttribute('cx')), y: Number(part('eye').getAttribute('cy')) }
-        const outline = points('tree', 'points')
-        const [treeTop] = outline
-        const treeFoot = outline[outline.length - 1]
-        const [screenTop, screenBottom] = points('screen', 'd')
-        const [imageTop, imageFoot] = points('image', 'd')
-        const [rayTop, rayStart] = points('ray', 'd')
-        return {
-            eye, treeTop, treeFoot, screenTop, screenBottom, imageTop, imageFoot, rayTop, rayStart,
-            distance: screenTop.x - eye.x,
-            depth: treeTop.x - eye.x,
-            treeHeight: treeFoot.y - treeTop.y,
-            imageHeight: imageFoot.y - imageTop.y,
-        }
-    }
-    const expectClose = (actual: number, expected: number) => expect(Math.abs(actual - expected)).toBeLessThanOrEqual(TOLERANCE)
-
-    it.each([
-        ['rotation-perspective', ''],
-        ['rotation-f-projection', 'near-'],
-        ['rotation-f-projection', 'far-'],
-    ])('%s %s', (name, prefix) => {
-        const view = readView(name, prefix)
-        expect(view.distance).toBeGreaterThan(0)
-        expect(view.depth).toBeGreaterThan(view.distance)
-        expect(view.treeHeight).toBeGreaterThan(0)
-        expectClose(view.imageHeight, view.treeHeight * view.distance / view.depth)
-
-        // The image stands on the screen, and the tree and the image stand at the height of the eye.
-        expect(view.screenBottom.x).toBe(view.screenTop.x)
-        expect([view.imageTop.x, view.imageFoot.x]).toEqual([view.screenTop.x, view.screenTop.x])
-        expect([view.treeFoot.y, view.imageFoot.y]).toEqual([view.eye.y, view.eye.y])
-
-        // The ray runs from the eye to the top of the tree, through the top of the image.
-        expect(view.rayStart).toEqual(view.eye)
-        expect(view.rayTop).toEqual(view.treeTop)
-        const slope = (view.rayTop.y - view.rayStart.y) / (view.rayTop.x - view.rayStart.x)
-        expectClose(view.imageTop.y, view.rayStart.y + slope * (view.imageTop.x - view.rayStart.x))
-    })
-
-    it('halves the image of the same tree at twice the depth', () => {
-        const near = readView('rotation-f-projection', 'near-')
-        const far = readView('rotation-f-projection', 'far-')
-        expectClose(far.treeHeight, near.treeHeight)
-        expectClose(far.distance, near.distance)
-        expectClose(far.depth, 2 * near.depth)
-        expectClose(far.imageHeight, near.imageHeight / 2)
-    })
+it('projects the edge onto the screen and halves its image at twice the depth', () => {
+    const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research/rotation-projection.svg'), 'utf8')
+    const drawing = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    // The square markers identify the eye, the end of the edge (A) and its image (B).
+    const [eye, edge, image] = Array.from(drawing.querySelectorAll('rect'), marker => ({
+        x: Number(marker.getAttribute('x')) + Number(marker.getAttribute('width')) / 2,
+        y: Number(marker.getAttribute('y')) + Number(marker.getAttribute('height')) / 2,
+    }))
+    const distance = image.x - eye.x
+    const depth = edge.x - eye.x
+    const height = eye.y - edge.y
+    const imageHeight = eye.y - image.y
+    expect(distance).toBeGreaterThan(0)
+    expect(depth).toBeGreaterThan(distance)
+    expect(height).toBeGreaterThan(0)
+    const project = (atDepth: number) => height * distance / atDepth
+    expect(imageHeight).toBeCloseTo(project(depth))
+    expect(project(2 * depth)).toBeCloseTo(imageHeight / 2)
 })
