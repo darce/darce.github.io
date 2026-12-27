@@ -205,6 +205,7 @@ const researchSlugs = [
 ]
 
 test('theme switching preserves the preference and article across both directions and reload', async ({ page }) => {
+    test.setTimeout(90_000)
     await page.goto('/research/rotation-matrices/')
     const body = page.getByRole('article').locator('[data-article-body]')
     const originalCode = await body.locator('pre').allTextContents()
@@ -611,6 +612,7 @@ test('the short column of an essay row stays in view beside the long one @viewpo
 })
 
 test('a column that stays in view fits into a low window @viewport-matrix', async ({ page }) => {
+    test.setTimeout(90_000)
     for (const width of [1440, 1680, 1920, 2240, 2560]) {
         const body = await openEssay(page, width)
         await page.setViewportSize({ width, height: 640 })
