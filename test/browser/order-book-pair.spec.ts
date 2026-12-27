@@ -60,6 +60,17 @@ async function expectBook(page: Page, pair: Pair) {
     }
 }
 
+/** The amounts stand at the right of their column, and the prices at the left. */
+async function expectAlignment(page: Page) {
+    const tables = page.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Size' }) })
+    for (const table of await tables.all()) {
+        await expect(table.getByRole('columnheader', { name: 'Size' })).toHaveCSS('text-align', 'right')
+        const [price, size] = await table.getByRole('row').nth(1).getByRole('cell').all()
+        await expect(size, 'an amount').toHaveCSS('text-align', 'right')
+        await expect(price, 'a price').toHaveCSS('text-align', 'left')
+    }
+}
+
 /** The distance from the top of the document, which does not depend on the scroll position. */
 const nextHeadingTop = (page: Page) => page.getByRole('heading', { name: 'Bids and asks', exact: true })
     .evaluate(heading => heading.getBoundingClientRect().top + scrollY)
@@ -71,6 +82,7 @@ for (const width of [1440, 390]) {
         await book.connected(xrp)
         book.send(xrp)
         await expectBook(page, xrp)
+        await expectAlignment(page)
         const before = await nextHeadingTop(page)
 
         const menu = page.getByRole('combobox')

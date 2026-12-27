@@ -11,6 +11,11 @@
     [type='button'] {
         appearance: button;
     }
+
+    // The rule for the tables of an article aligns each cell to the left.
+    :global(.rt-TableCell.rt-r-ta-right) {
+        text-align: right;
+    }
 }
 
 // The green text of Radix is slightly too light on a card in the light theme.
