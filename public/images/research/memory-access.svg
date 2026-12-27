@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 160" width="336" height="160" role="img">
+<text x="0" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">My machine</text>
+<path d="M144.0,0.0 144.0,160.0" fill="none" stroke="#171920" stroke-width="1" stroke-opacity="0.3"/>
+<text x="0" y="96" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Record</text>
+<path d="M64,48V136" fill="none" stroke="#171920" stroke-width="1"/>
+<path d="M64.0,48.0 176.0,48.0" fill="none" stroke="#d9253f" stroke-width="2"/>
+<polygon points="184.0,48.0 176.0,52.0 176.0,44.0" fill="#d9253f"/>
+<text x="192" y="52" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Shared export</text>
+<path d="M64.0,92.0 176.0,92.0" fill="none" stroke="#d9253f" stroke-width="2"/>
+<polygon points="184.0,92.0 176.0,96.0 176.0,88.0" fill="#d9253f"/>
+<text x="192" y="96" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Hosted model</text>
+<path d="M64,136H128 M128,128V144" fill="none" stroke="#171920" stroke-width="2"/>
+<text x="192" y="140" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Version control</text>
+</svg>

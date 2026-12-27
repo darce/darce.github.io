@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" width="336" height="208" role="img">
+<text x="0" y="16" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">Why did keyboard focus vanish?</text>
+<path d="M16.0,24.0 16.0,40.0" fill="none" stroke="#e4e7ef" stroke-width="2"/>
+<polygon points="16.0,48.0 12.0,40.0 20.0,40.0" fill="#e4e7ef"/>
+<text x="32" y="40" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Model</text>
+<text x="0" y="64" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">[0.12, 0.36]</text>
+<path d="M16.0,72.0 16.0,96.0" fill="none" stroke="#ff5270" stroke-width="2"/>
+<polygon points="16.0,104.0 12.0,96.0 20.0,96.0" fill="#ff5270"/>
+<rect x="12" y="108" width="8" height="8" fill="#ff5270"/>
+<text x="32" y="116" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">Question</text>
+<rect x="36" y="132" width="8" height="8" fill="#e4e7ef"/>
+<text x="56" y="140" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Shadow DOM tab trapping</text>
+<rect x="316" y="196" width="8" height="8" fill="#e4e7ef"/>
+<text x="304" y="204" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="end">Unrelated entry</text>
+</svg>

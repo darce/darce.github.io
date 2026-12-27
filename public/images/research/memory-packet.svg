@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 256" width="336" height="256" role="img">
+<path d="M0.0,8.0 128.0,8.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,24.0 128.0,24.0" fill="none" stroke="#171920" stroke-width="2"/>
+<rect x="140" y="20" width="8" height="8" fill="#d9253f"/>
+<path d="M0.0,40.0 128.0,40.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,56.0 128.0,56.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,72.0 128.0,72.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,88.0 128.0,88.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,104.0 128.0,104.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,120.0 128.0,120.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,136.0 128.0,136.0" fill="none" stroke="#171920" stroke-width="2"/>
+<rect x="140" y="132" width="8" height="8" fill="#d9253f"/>
+<path d="M0.0,152.0 128.0,152.0" fill="none" stroke="#171920" stroke-width="2"/>
+<rect x="140" y="148" width="8" height="8" fill="#d9253f"/>
+<path d="M0.0,168.0 128.0,168.0" fill="none" stroke="#171920" stroke-width="2"/>
+<rect x="140" y="164" width="8" height="8" fill="#d9253f"/>
+<path d="M0.0,184.0 128.0,184.0" fill="none" stroke="#171920" stroke-width="2"/>
+<rect x="140" y="180" width="8" height="8" fill="#d9253f"/>
+<path d="M0.0,200.0 128.0,200.0" fill="none" stroke="#171920" stroke-width="2"/>
+<rect x="140" y="196" width="8" height="8" fill="#d9253f"/>
+<path d="M0.0,216.0 128.0,216.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,232.0 128.0,232.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M0.0,248.0 128.0,248.0" fill="none" stroke="#171920" stroke-width="2"/>
+<path d="M160,1H168V32H160" fill="none" stroke="#171920" stroke-width="1"/>
+<text x="184" y="20" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Context packet</text>
+<path d="M160,128H168V208H160" fill="none" stroke="#171920" stroke-width="1"/>
+<text x="184" y="172" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#d9253f" text-anchor="start">Failed reviews</text>
+</svg>
