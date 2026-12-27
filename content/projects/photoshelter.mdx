@@ -1,5 +1,6 @@
 ---
 index: 10
+articleLayout: study
 year: 2022
 title: 'PhotoShelter: Production Accessibility & Workflow Prototypes'
 subtitle: 'Menus that work without a mouse, and product prototypes'
@@ -19,10 +20,6 @@ thumbnail:
   src: photoshelter-main-menu.png
   alt: The library page of PhotoShelter, with a menu of nested folders at the left.
   position: left
-images:
-  - src: photoshelter-main-menu.png
-    alt: The library page of PhotoShelter. The menu at the left lists nested folders, with arrows to open them. Two folder cards are at the right.
-    caption: The main menu of PhotoShelter is at the left. I rebuilt its keyboard navigation.
 tags:
   - Front-End Development
   - Accessibility
@@ -33,27 +30,53 @@ tags:
   - Interaction Prototyping
   - OpenCV.js
 ---
+
+<Row>
+
 ### Keyboard access to the main menus
 
 Some people work with a keyboard in place of a mouse, for example because they cannot see the pointer or cannot hold a mouse steady. In PhotoShelter, they could not move cleanly through the main menus. At the time of this work, the product served more than 80,000 users and hosted over a billion files.
 
+<Side>
+
+<Figure
+  src="photoshelter-main-menu.png"
+  alt="The library page of PhotoShelter. The menu at the left lists nested folders, with arrows to open them. Two folder cards are at the right."
+/>
+
+</Side>
+
+</Row>
+
 The audit checked the product against WCAG 2.1, the international guidelines for accessible web pages, and found two kinds of problem. One was about screen readers, software that reads a page aloud to a person who cannot see it. Some controls lacked labels, and some lacked ARIA attributes, which tell a screen reader what a custom control is and what state it is in. The other was about keyboard focus, the marker that shows which control the keyboard acts on, and how it moved through the interface.
+
+<Band>
+
+<div style={{ maxWidth: 640 }}>
 
 <Video
   src="photoshelter-keyboard-navigation"
   alt="The library page of PhotoShelter. In the menu at the left, a gray highlight closes the list of one library and opens another. Then it moves down the new list row by row, and the list scrolls with it."
-  caption="The menu under keyboard control. The gray highlight marks the active item. It closes one library, opens another and moves down the list, which scrolls with it."
+  caption="With the keyboard, the gray highlight follows the active item as the list scrolls."
   width={640}
   height={446}
 />
 
+</div>
+
+<div style={{ maxWidth: 640 }}>
+
 <Video
   src="photoshelter-empty-trash"
   alt="The library page of PhotoShelter. A mouse pointer moves down the menu at the left, from the tab “Library” to “Trash”. The item under it has a gray highlight."
-  caption="The same menu with a mouse. The item under the pointer gets the same gray highlight as with the keyboard, down to “Trash” at the end."
+  caption="With the mouse, the same gray highlight follows the pointer."
   width={640}
   height={326}
 />
+
+</div>
+
+</Band>
 
 Existing contracts with institutions depended on proof that the product met the required accessibility standard. Those contracts were associated with $9.2M in annual recurring revenue, the income that continuing contracts bring in each year. The repairs helped reduce the risk to those contracts.
 

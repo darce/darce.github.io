@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 144" width="336" height="144" role="img">
+<text x="0" y="44" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">UX map</text>
+<path d="M56.0,40.0 96.0,40.0" fill="none" stroke="#e4e7ef" stroke-width="2"/>
+<polygon points="104.0,40.0 96.0,44.0 96.0,36.0" fill="#e4e7ef"/>
+<text x="112" y="20" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">ASCII screens</text>
+<text x="112" y="44" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Flow diagrams</text>
+<text x="112" y="68" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Tables</text>
+<path d="M224 8H232V72H224" fill="none" stroke="#e4e7ef" stroke-width="1"/>
+<path d="M232.0,40.0 280.0,40.0 280.0,88.0" fill="none" stroke="#e4e7ef" stroke-width="2"/>
+<polygon points="280.0,96.0 276.0,88.0 284.0,88.0" fill="#e4e7ef"/>
+<text x="328" y="116" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="end">Review by rule ID</text>
+<path d="M184.0,112.0 72.0,112.0" fill="none" stroke="#ff5270" stroke-width="2"/>
+<polygon points="64.0,112.0 72.0,108.0 72.0,116.0" fill="#ff5270"/>
+<text x="124" y="136" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="middle">Findings</text>
+<text x="0" y="116" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Record</text>
+</svg>

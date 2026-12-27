@@ -1,6 +1,6 @@
 ---
 index: 1
-articleLayout: flow
+articleLayout: study
 year: 2026
 title: Browsing Without Keywords
 subtitle: A search and a map for photographs without descriptive tags
@@ -30,15 +30,39 @@ This essay describes [Visual Search Workbench](/projects/visual-search-workbench
 
 <section>
 
+<Row>
+
 ## From words to a reference photograph
 
-A query is what you give the app to start a search. You can use words or a photograph.
+A query is what you give the app to start a search. You can use words or a photograph. Both searches look in the same folders.
 
-<SearchWorkflow kind="entry" label="Words and a reference photograph offer two ways to start a search. The search leads to the candidate photographs A, B, and C.">Both searches look in the same folders.</SearchWorkflow>
+<Side>
+
+<Drawing
+  name="search-start"
+  height={104}
+  alt="Words or a photograph lead to a row of results with the closest match first."
+/>
+
+</Side>
+
+</Row>
+
+<Row>
 
 Start with “room” and look for a result with the blue you remember. Select that photograph and choose **Find similar** in the panel on the right. Your choice becomes the reference photograph. The app puts the closest matches first.
 
-<SearchWorkflow kind="similar" label="Select B from the text results. Find similar leads to E, F, and G. Back to text results returns to A, B, and C.">Photograph B changes from a result to a query.</SearchWorkflow>
+<Side>
+
+<Drawing
+  name="search-similar"
+  height={136}
+  alt="Find similar uses one photograph from the text results as the query for a second search."
+/>
+
+</Side>
+
+</Row>
 
 The closest matches might all show rooms. How can you look for that blue across the collection without guessing which other subjects to try?
 
@@ -50,12 +74,19 @@ The closest matches might all show rooms. How can you look for that blue across 
 
 Open **Similarity** in the left sidebar. The map shows the whole collection, even without a query. Each dot shows the average color of one photograph. Look for groups of blue dots.
 
+<Band>
+
+<div style={{ maxWidth: 1031 }}>
+
 <Figure
   src="work/sis-layers-umap.png"
-  layout="wide"
   alt="Small photographs with blue outlines appear among 2,314 dots on the map."
   caption="In version 0.2.0, matches for a portrait in a dark bar appear in several groups."
 />
+
+</div>
+
+</Band>
 
 ### How the app places the dots
 
@@ -75,35 +106,25 @@ As the app explains, “Positions are a layout, not a rank.”
 
 <section>
 
+<Row>
+
 ## Compare the colors
 
 To select an area, choose **Select area** and draw a rectangle around a group of dots. The **Matched photos** tray beside or below the map shows the photographs inside the rectangle.
 
-<AsciiScreen label="A sketch of the map and the grid, not a picture of the app. A region on the map holds photographs A, B and C, and the grid shows the same three photographs. The other dots lie outside the region.">
-
-```text
-Similarity
-┌───────────────────────────┐
-│   . .              . .    │
-│  ┌─────────┐              │
-│  │ A  B  C │      . .     │
-│  └─────────┘              │
-│       . .                 │
-└───────────────────────────┘
-       Selected region
-              │
-              ▾
-      Matched photos
-      ┌───────────────────┐
-      │ [A]  [B]  [C]     │
-      │ Inspect these     │
-      │ photographs       │
-      └───────────────────┘
-```
-
-</AsciiScreen>
-
 An average can hide the color you want. A small blue window in a brown room may leave a brown dot. Look at the photographs themselves to see where the blue appears.
+
+<Side>
+
+<Drawing
+  name="search-map"
+  height={160}
+  alt="A rectangle encloses six marks on the map. The Matched photos tray shows the same six photographs."
+/>
+
+</Side>
+
+</Row>
 
 For another view, open **3D Space** and arrange the cloud of photographs by color. Turn the cloud and draw a shape around a group to select it. You can also arrange the cloud by similarity.
 

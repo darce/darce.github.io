@@ -5,7 +5,7 @@ title: 'Visual Search Workbench: Interaction Reference'
 subtitle: One search in five steps, with screenshots and diagrams
 type: method
 status: running
-articleLayout: flow
+articleLayout: study
 description: Follow one search for flowers in Visual Search Workbench, from the first query to a set of photographs.
 details: Use the color of a flower to look for other photographs on your Mac. Compare the matches and collect a set.
 thumbnail:
@@ -23,9 +23,9 @@ This guide describes [Visual Search Workbench](/projects/visual-search-workbench
 
 <section>
 
-## 1. Search for flowers
+<Row>
 
-<SearchWorkflow kind="entry" label="Words and a reference photograph offer two ways to start a search. The search leads to the candidate photographs A, B, and C.">Schematic. Each letter stands for one photograph throughout the diagrams.</SearchWorkflow>
+## 1. Search for flowers
 
 The search uses an index, a file that records what the app learned about each photograph in the folders you choose.
 
@@ -35,53 +35,95 @@ A query is what you give the app to start a search. For this query, type “flow
 
 If you already have a photograph to use as a query, choose **Image Search…** or drop the file into the app.
 
-</section>
+<Side>
 
-<section data-flow-layout="query">
-
-## 2. Make a result the next query
-
-<div data-flow-row="query">
-
-<div data-flow-copy="short">
-
-Select a flower photograph with a color you want to follow. The panel on the right shows the photograph and its details. Choose **Find similar** there.
-
-The flower photograph becomes your reference photograph. A heading above the results gives its name. Since you started with words, **Back to text results** takes you back to the first search.
-
-</div>
-
-<SearchWorkflow kind="similar" label="Select B from the text results. Find similar leads to E, F, and G. Back to text results returns to A, B, and C.">Schematic. Photograph B leads to a new group of matches.</SearchWorkflow>
-
-</div>
-
-<Figure
-  src="work/sis-similarity-search.png"
-  alt="A flower photograph appears above a map and rows of similar photographs."
-  caption="In version 0.2.0, the reference photograph in this search is 56740009.JPG."
-  layout="wide"
+<Drawing
+  name="search-start"
+  height={104}
+  alt="Words or a photograph lead to a row of results with the closest match first."
 />
+
+</Side>
+
+</Row>
 
 </section>
 
 <section>
 
-## 3. Select an area on the map
+<Row>
+
+## 2. Make a result the next query
+
+Select a flower photograph with a color you want to follow. The panel on the right shows the photograph and its details. Choose **Find similar** there.
+
+The flower photograph becomes your reference photograph. A heading above the results gives its name. Since you started with words, **Back to text results** takes you back to the first search.
+
+<Side>
+
+<Drawing
+  name="search-similar"
+  height={136}
+  alt="Find similar uses one photograph from the text results as the query for a second search."
+/>
+
+</Side>
+
+</Row>
+
+<Band>
+
+<div style={{ maxWidth: 1042 }}>
 
 <Figure
-  src="work/sis-layers-umap.png"
-  alt="Small photographs with outlines appear in several groups among colored dots."
-  caption="This second example from version 0.2.0 shows matches for a portrait."
-  side="left"
+  src="work/sis-similarity-search.png"
+  alt="A flower photograph appears above a map and rows of similar photographs."
+  caption="In version 0.2.0, the reference photograph in this search is 56740009.JPG."
 />
+
+</div>
+
+</Band>
+
+</section>
+
+<section>
+
+<Row>
+
+## 3. Select an area on the map
 
 The **Similarity** view shows the collection on a map. Open it from the sidebar. Each dot shows the average color of one photograph. Larger previews with outlines mark the matches.
 
 Look near a match for dots with the color of the flower. Choose **Select area** and draw a rectangle around them. The **Matched photos** tray beside or below the map shows your selection.
 
-<SearchWorkflow kind="selection" label="The rectangle encloses A, B, and C. The tray shows the same photographs.">Schematic. Dots outside the rectangle stay out of the selection.</SearchWorkflow>
+<Side>
+
+<Drawing
+  name="search-map"
+  height={160}
+  alt="A rectangle encloses six marks on the map. The Matched photos tray shows the same six photographs."
+/>
+
+</Side>
+
+</Row>
 
 Click one photograph to select it. [Browsing Without Keywords](/research/visual-search-workbench-process/) explains what the distances on the map mean.
+
+<Band>
+
+<div style={{ maxWidth: 1031 }}>
+
+<Figure
+  src="work/sis-layers-umap.png"
+  alt="Small photographs with outlines appear in several groups among colored dots."
+  caption="This second example from version 0.2.0 shows matches for a portrait."
+/>
+
+</div>
+
+</Band>
 
 </section>
 

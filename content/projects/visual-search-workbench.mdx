@@ -1,5 +1,6 @@
 ---
 index: 1
+articleLayout: study
 year: 2026
 title: Visual Search Workbench
 subtitle: A Mac app that searches photographs by words or example
@@ -29,11 +30,19 @@ I wanted to find photographs by what they show, even when the camera gives each 
 
 The app opens in **Search**. Type a word such as “flowers” and press **Search**. The results appear in the middle of the window.
 
+<Band>
+
+<div style={{ maxWidth: 1040 }}>
+
 <Figure
   src="work/sis-search-layer.png"
   alt="A search for flowers shows a photograph from a roll of scanned film."
   caption="In version 0.2.0, the app still had the name Semantic Image Search."
 />
+
+</div>
+
+</Band>
 
 Suppose one flower has a color that you want to see in other photographs. Select it and choose **Find similar** in the panel on the right. The app uses that result as the reference photograph. It becomes your next query, the starting point for a search.
 
@@ -57,17 +66,25 @@ Collect photographs in a set. You can export the set or show it as a series for 
 
 For a collection that updates itself, set rules in **Smart Galleries**. For example, use **Photo note…** to type or dictate “garden” on a photograph. A gallery with a rule for that note collects the matching photographs.
 
+<Row>
+
 ### Poses and cutouts
 
 The experimental workspace **Face & Pose** needs a scan of the library first. It finds photographs with a similar pose or head direction. It does not identify anyone.
 
 I added experimental cutouts that separate a subject from its background. Check the edges of each cutout. Then choose **Save layers…** under **Experimental tools**.
 
+<Side>
+
 <Figure
   src="work/sis-cat-layers-detail.png"
   alt="Three cutouts show a cat and two plants from one garden photograph."
   caption="In version 0.2.0, the checkerboard shows the transparent parts of each layer."
 />
+
+</Side>
+
+</Row>
 
 ### Original files
 

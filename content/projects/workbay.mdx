@@ -1,5 +1,6 @@
 ---
 index: 15
+articleLayout: study
 year: 2026
 title: WorkBay
 subtitle: A project record that AI coding assistants can share
@@ -23,14 +24,6 @@ thumbnail:
     Laws of Chance), 1916–17. Torn-and-pasted paper on paper. Museum of Modern
     Art, New York. Public domain.
   position: center
-masthead:
-  src: arp-collage-squares-laws-of-chance-1916.jpg
-  alt: Blue and white rough-edged rectangles spaced across a gray paper background.
-  caption: >-
-    Jean (Hans) Arp, Untitled (Collage with Squares Arranged According to the
-    Laws of Chance), 1916–17. Torn-and-pasted paper on paper. Museum of Modern
-    Art, New York. Public domain.
-  position: center
 tags:
   - Developer Tooling
   - AI-Assisted Development
@@ -39,20 +32,44 @@ tags:
   - SQLite
   - Review Workflows
 ---
+
+<Row>
+
 A conversation with an AI coding assistant is called a session. Each new session starts without the last one and does not know what was said there. I move my work between sessions and between different assistants. I noticed a gap in projects such as [AltContext](/projects/altcontext/), my tool for image descriptions. A recap could describe a task as nearly finished and leave out a problem that a reviewer had reported, although it still blocked the task. The next session needed that report and its evidence.
+
+<Side>
+
+<div style={{ maxWidth: 646 }}>
+
+<Figure
+  src="arp-collage-squares-laws-of-chance-1916.jpg"
+  alt="Blue and white rough-edged rectangles spaced across a gray paper background."
+  caption="Jean (Hans) Arp, Untitled (Collage with Squares Arranged According to the Laws of Chance), 1916–17. Torn-and-pasted paper on paper. Museum of Modern Art, New York. Public domain."
+/>
+
+</div>
+
+</Side>
+
+</Row>
+
+<Row>
 
 WorkBay keeps such information in a database, outside any conversation. Everything that it has stored about one project is the record of that project. A later session can read there what is still unresolved, even when it runs in a different assistant.
 
-The diagram follows one task from the plan to the merge, the step that joins new code to the main code. A session can end between two steps. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
+One task can span several sessions from the plan to the merge, the step that joins new code to the main code. The findings, the problems that a reviewer reported, stay in the record and come up again at the gate, the check before the merge.
 
-<Diagram
-    src="/images/projects/workbay-journey.svg?v=2"
-    layout="wide"
-    width={312}
-    height={306}
-    alt="Five boxes from top to bottom: plan, work, review, gate, merge. Brackets divide them among three sessions. Beside them stands the record as one tall stack. A red line leads from the review to a finding in the record, and from there back to the gate."
-    caption="One task can run through several sessions, and all of them share one record. A finding from the review, shown in red, comes up again at the gate, the check before the merge."
+<Side>
+
+<Drawing
+  name="workbay-task" folder="projects"
+  height={216}
+  alt="One session plans and does the work. Another reviews it. A third checks the finding in the shared record at the gate before the merge."
 />
+
+</Side>
+
+</Row>
 
 ### What the record contains
 
@@ -87,24 +104,29 @@ I moved routine steps into ordinary commands, which need no model. These command
 
 WorkBay can also give a small, separate task to a second assistant and limit how much text it may use. The limit counts tokens, the short pieces of text in which the use of a model is measured. The second assistant does not review or merge its own change, so a change and its approval stay separate steps.
 
+<Row>
+
 <h3 id="review-the-interface-as-well-as-the-code">A map of the screens for design reviews</h3>
 
 Findings can also come from a review of the interface. A review of the code can miss a problem that shows only when you go through the screens of an app in order. For such reviews I make a UX map, which is an inventory of an interface (UX is short for user experience). It lists the screens, the parts of each screen, the states that they can show, such as empty or full, and the steps between them. The interface can be an existing one or a change that I plan.
 
-A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
+<Side>
 
-<Diagram
-    src="/images/projects/workbay-uxmap.svg?v=2"
-    layout="wide"
-    width={312}
-    height={304}
-    alt="From top to bottom: a box named UX map, an arrow named program, and three boxes for ASCII screens, flow diagrams and tables. Brackets join the three, and an arrow leads to the review by rule ID. A red arrow named findings ends at the record."
-    caption="A program turns the UX map, a list of the screens with their parts and states, into drawings and tables. Reviewers check these against Heuristics Canon and cite each rule by its ID. Their findings, shown in red, go into the record."
+<Drawing
+  name="workbay-screens" folder="projects"
+  height={144}
+  alt="Reviewers check ASCII screens, flow diagrams and tables from the UX map by rule ID. Their findings go into the record."
 />
+
+</Side>
+
+</Row>
+
+A program turns the map into screens drawn with text characters (ASCII), flow diagrams (in the Mermaid format) and tables (in Markdown). People and assistants can review these against [Heuristics Canon](/research/heuristics-canon/), my set of rules for design, code and writing, and cite each rule by its ID. Their findings go into the record of the task, are addressed in the code, and can be checked again after the change.
 
 One automatic check tests the structure of the map. Another can catch an action that leads to a screen that does not exist. Neither shows that the interface works for the people who use it.
 
-The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public. For an example of drawn screens that explain an app, see the [interaction reference](/research/visual-search-workbench-screen-reference/) for Visual Search Workbench.
+The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public. For an example, see the [interaction reference](/research/visual-search-workbench-screen-reference/) for Visual Search Workbench.
 
 ### Use and open questions
 

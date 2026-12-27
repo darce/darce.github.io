@@ -75,6 +75,10 @@ describe('generated text exports reflect the current source inventory', () => {
         expect(text).toContain(example)
         expect(text.replace(example, '')).not.toMatch(/<\/?(?:section|div)\b/)
     })
+    it('exports both WorkBay drawings with their alternatives and absolute image links', () => {
+        const images = [...full.matchAll(/!\[([^\]\n]+)\]\(https:\/\/darce\.xyz\/images\/projects\/(workbay-[a-z]+)\.svg\)/g)]
+        expect(images.map(match => match[2])).toEqual(['workbay-task', 'workbay-screens'])
+    })
     it('preserves workflow meaning and captions for readers of the text export', () => {
         const source = '<SearchWorkflow kind="similar" label="Open a photograph, choose Find similar, and return with Back to text results.">Schematic: the chosen photograph remains the reference.</SearchWorkflow>'
         const text = stripMdxComponents(source)
