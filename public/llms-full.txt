@@ -48,72 +48,72 @@ Portrait by Liam Maloney.
 *A Mac app that searches photographs by words or example*
 Year: 2026
 Tags: Interaction Design, Visual Search, UMAP, SwiftUI, Core ML, macOS Development
-Summary: Visual Search Workbench is a Mac app that searches the photographs in your own folders, by words or by an example photograph. A map places photographs that look alike near each other.
-Visual Search Workbench is a Mac app that searches the folders of photographs on your own computer. You can search with words or with an example photograph, and a map of the collection shows which photographs look alike. I designed the app and built it in SwiftUI, Apple’s toolkit for app interfaces.
+Summary: Visual Search Workbench searches photographs on a Mac by words or by a reference photograph.
+I designed and built Visual Search Workbench in SwiftUI, Apple’s toolkit for app interfaces. The app searches photographs in folders you choose.
 
-You often remember what a photograph shows, but its file name may be only a number from the camera. Visual Search Workbench searches by what the photograph shows, so the name does not matter. Nobody has to add tags, the descriptive words that people attach to files, before the first search. The app reads the folders that you choose and keeps what it learned about each photograph in a separate file, the index. The photographs themselves stay where they are and do not change.
+This page describes version 0.3.0, which is in development. The public download is still 0.2.10.
 
-The first screenshot shows a search for flowers in a collection of scanned film. The results fill a grid at the bottom of the window, and the selected photograph is open at the top. The dots between them are a map of the collection, with one dot for each photograph.
+I wanted to find photographs by what they show, even when the camera gives each file a number. I built a search that needs no tags, the descriptive words you can add to a file.
 
-![The app after a search for flowers. The photograph 56740009.JPG stands at the top, with its details and buttons beside it. Below are one experimental cutout, the Similarity map and a grid with the first results.](https://darce.xyz/images/work/sis-search-layer.png)
+### Search by words or by photograph
 
-*A search for flowers. The screenshots on this page show version 0.2.0 of the app, which then had the name Semantic Image Search. The version that you can download is 0.2.10.*
+The app opens in **Search**. Type a word such as “flowers” and press **Search**. The results appear in the middle of the window.
 
-### Two ways to search
+![A search for flowers shows a photograph from a roll of scanned film.](https://darce.xyz/images/work/sis-search-layer.png)
 
-A query, which is what you search with, can be words or a photograph. Words work well when you can describe what you remember. A photograph works well when the quality that you want is easier to show than to describe. You can drop a file into the app, or choose **Find similar** on a photograph that is already in the collection. That photograph is then the reference image, and the app looks for others that resemble it.
+*In version 0.2.0, the app still had the name Semantic Image Search.*
 
-A search for flowers, for example, might find a photograph whose color makes you want to see others like it. I built the app so that this photograph can become the next query, and nobody has to invent words for the color. It can lead to photographs that would have been difficult to ask for in words. While a photograph is the query, a banner above the results names it, and the button **Back to text results** returns to the earlier search.
+Suppose one flower has a color that you want to see in other photographs. Select it and choose **Find similar** in the panel on the right. The app uses that result as the reference photograph. It becomes your next query, the starting point for a search.
 
-![The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
+### Browse the collection
 
-*The banner names the photograph that is now the query. In the grid, the same photograph has the number 1 and an orange outline.*
+I added a map so you can browse without a query. Open **Similarity** in the left sidebar. The map places dots for similar photographs near each other. Choose **Select area** and draw a rectangle to see the selection in the **Matched photos** tray.
 
-### A map of similar photographs
+**Grid snap** arranges photographs in a regular grid of up to 324 tiles. In **3D Space**, you can turn a cloud of photographs and group them by color or similarity.
 
-A search ranks its results, with the closest matches first. To look at the whole collection, you can open the part of the window called Explore. Its **Similarity** map draws each photograph as a dot, with similar photographs near each other.
+[Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) explains how I built the map. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) follows one search step by step.
 
-To compare photographs, the app uses a model, which is a program that learned from many images. The model describes each photograph with a list of numbers, called an embedding, and the app keeps these lists in the index. Photographs that look alike get similar lists. The app then turns these lists into a map, with a layout in the style of UMAP. This published method gives each list a place on a flat surface and tries to keep similar lists close together.
+Browse by place or date
 
-When you select a region, which is any part of the map, the grid below shows the photographs in it. There you can look at the photographs themselves and choose one as the next reference image.
+**Places** shows photographs by location. **Timeline** shows them by date. The app reads both from the files.
 
-![The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG.](https://darce.xyz/images/work/sis-layers-umap.png)
+### Choose photographs for a set
 
-*The map after Find similar. Blue outlines mark photographs that resemble the chosen one, which has an orange outline. The grid below the map shows the same photographs.*
+In **Curation**, use **Compare sharpness** to compare similar photographs side by side. The app suggests a choice. You decide which photographs to mark with **Pick** or **Reject**. Neither action deletes a file.
 
-A region is not a named category, and the distance between two dots is not an exact measure of how different the photographs are. My essay [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) looks at what the map adds to a search. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) is an illustrated guide to the views and controls.
+Collect photographs in a set. You can export the set or show it as a series for social media.
 
-The same photographs by place and time
+For a collection that updates itself, set rules in **Smart Galleries**. For example, use **Photo note…** to type or dictate “garden” on a photograph. A gallery with a rule for that note collects the matching photographs.
 
-Explore has two more views, **Places** and **Timeline**, and your selection stays the same when you move between the three. Places shows where the photographs were taken, from the coordinates that are stored in their files. Timeline shows when, over a period that you can make longer or shorter. When you come back to a view, its zoom and its position are as you left them. If you select one photograph, the app shows the information in its file, such as the camera, the capture time and the location.
+### Poses and cutouts
 
-The app needs time to read the dates and locations of a whole collection. Before release 0.2.6, the whole view had to wait for them. Now the map and the timeline appear right away and fill in as the information arrives. The time slider, which sets the period, needed a correction as well. While you drag it, the app works on one period after another, and an older one can finish late. The selection and the results now always end on the period that you chose last.
+The experimental workspace **Face & Pose** needs a scan of the library first. It finds photographs with a similar pose or head direction. It does not identify anyone.
 
-The [release notes](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6) also describe smaller repairs, such as a crash of the preview on data from some cameras. Folders with the same name now show where they are stored. One count now has the right singular and plural, both on the screen and in VoiceOver, the screen reader that reads the Mac’s screen aloud.
+I added experimental cutouts that separate a subject from its background. Check the edges of each cutout. Then choose **Save layers…** under **Experimental tools**.
 
-### An experiment with cutouts
+![Three cutouts show a cat and two plants from one garden photograph.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
 
-A search can lead to a photograph whose subject you want to use in a composition. As a side experiment, I added a function that proposes cutouts. It separates the subject from the background and offers it as a layer, on which everything else is transparent. You can inspect each layer and save it for use elsewhere.
+*In version 0.2.0, the checkerboard shows the transparent parts of each layer.*
 
-![A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
+### Original files
 
-*Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent.*
+The app stores what it learns about each photograph in a separate file called the index. Neither search nor indexing changes the originals.
 
-In this example, the app proposed three layers and gave each one a label, such as “cat” or “plant”. The result still needs your judgment, because an edge can be rough or a label can be wrong.
+Only **Fix Rotated Photos…** can write the correct orientation into an original file. The app asks you to confirm the change first. You can save an upright copy instead.
 
-### Where the photographs are processed
+### Processing on the Mac
 
-The app processes the photographs on the Mac itself. Core ML, which is part of Apple’s own software, runs the models on the device. The models for search and for cutouts come with the app, so it does not have to download them at the first launch. I also checked the network traffic of the app. In the sequences of steps that I tested, I found no sign that data from the collection left the Mac.
+The app processes photographs on your Mac. It includes the models, programs that learned to recognize patterns in photographs.
 
-### What has been tested so far
+Three options stay off until you turn them on. Apple can supply detailed maps. For cutout names, you can use Ollama, a program on the same Mac, or enter a server address. Only the server option sends reduced copies of photographs to another computer. The app asks first.
 
-My checks include a Mac with 8 GB of memory and Apple Silicon (a processor that Apple designs itself). I still have to measure how the app performs with larger collections and how much memory it uses at its peak. I have not yet run a study with people outside the project. Such a study must show whether the app helps people find photographs that they remember. It must also show whether they can collect useful references for a creative brief, the short text that describes a design job.
+I checked the network traffic of an earlier version of the app. In the sequences of steps that I tested, I found no sign that data from the collection left the Mac.
 
 ### Download
 
-[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for a Mac with Apple Silicon or an Intel processor. It needs macOS 14 or later. The app is not notarized, which means that Apple has not scanned it for known malicious software. For this reason, macOS may block the first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain how to open the app in that case.
+[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for a Mac with Apple Silicon or an Intel processor. It needs macOS 14 or later. Apple has not scanned this release for known malicious software. For this reason, macOS may block the first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain how to open the app in that case.
 
-The [GitHub repository](https://github.com/darce/visual-search-workbench), the public folder of the project, offers the app itself, the license information for the models, and checksums. A checksum is a number with which you can check that a download arrived unchanged. The source code of the app is not published there.
+The [GitHub repository](https://github.com/darce/visual-search-workbench) includes the model licenses and checksums, numbers you can use to verify the download. I have not published the source code there.
 
 ### AltContext
 *WordPress image descriptions, drafted by software and checked by editors*
@@ -433,67 +433,59 @@ The films are self-hosted, which means that they play from the site’s own serv
 ## Research
 
 ### Browsing Without Keywords
-*A search and a map for photographs without tags*
+*A search and a map for photographs without descriptive tags*
 Tags: Visual Search, UMAP, Interaction Design, On-Device ML, Research
-Summary: A design study of Visual Search Workbench, a Mac app for your own photographs. It compares two ways to find a photograph that you cannot describe, by search and by map.
-Sometimes you look for a photograph and cannot name what it shows. Visual Search Workbench, a Mac app that I built to search the folders of photographs on your own computer, offers two ways to find it. This design study explains what its search and its map are each good for.
+Summary: How a search and a map offer different ways to find a photograph that you cannot describe.
+I built Visual Search Workbench to search photographs on a Mac. Here I compare a list of matches with a map of the whole collection.
 
-You have thousands of photographs without tags, and you want one with a certain color, the blue of a room at dusk. A photograph of a lake can have that blue. But a search for rooms can miss it, because your words name a subject and you want a color.
+You remember the blue of a room at dusk. You want that blue for a new project. A search for “room” could miss a photograph of a lake with just the right color.
 
-In [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/), you can search with a photograph that has the right color, and the app looks for others like it. You can also look around on a map that puts similar photographs near each other. When you select a group of them there, you see those photographs together in a grid.
+This essay describes [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) 0.3.0, which is in development. The public download is still 0.2.10.
 
-Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.
+## From words to a reference photograph
 
-_A search can start with words or with a photograph. Either way, the app looks in the same folders._
+A query is what you give the app to start a search. You can use words or a photograph.
 
-The query, which is what you search with, can be words or a photograph. A photograph in this role is called a reference image. The app compares either kind of query with its index, a file of what it learned about each photograph in your folders. The photographs themselves do not change.
+Words and a reference photograph offer two ways to start a search. The search leads to the candidate photographs A, B, and C.
 
-![The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG.](https://darce.xyz/images/work/sis-layers-umap.png)
+_Both searches look in the same folders._
 
-*The map after Find similar. Blue outlines show where photographs that resemble the open portrait lie in the collection. The grid below shows them side by side.*
+Start with “room” and look for a result with the blue you remember. Select that photograph and choose **Find similar** in the panel on the right. Your choice becomes the reference photograph. The app puts the closest matches first.
 
-## Two kinds of query
+Select B from the text results. Find similar leads to E, F, and G. Back to text results returns to A, B, and C.
 
-Words are a good start when you remember what a photograph shows. If you remember a red canoe, type those words. The search can find the photograph even if its file name is only a string of digits, because it uses what the photograph shows.
+_Photograph B changes from a result to a query._
 
-Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.
+The closest matches might all show rooms. How can you look for that blue across the collection without guessing which other subjects to try?
 
-_Photograph B is first a result. It then becomes the reference image for a new search, and a button leads back to the first results._
+## How the map works
 
-When you collect references, photographs that give you ideas for your own work, a good result can change what you look for. A search for flowers may find a photograph with the colors that you want. If you use that photograph as the next query, the app can find similar colors in other subjects.
+Open **Similarity** in the left sidebar. The map shows the whole collection, even without a query. Each dot shows the average color of one photograph. Look for groups of blue dots.
 
-To do this, select the photograph and choose **Find similar**. The app then ranks the photographs by their likeness to the selected one, and its name stands above the new results. **Back to text results** returns you to the earlier search.
+![Small photographs with blue outlines appear among 2,314 dots on the map.](https://darce.xyz/images/work/sis-layers-umap.png)
 
-![The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
+*In version 0.2.0, matches for a portrait in a dark bar appear in several groups.*
 
-*The results after Find similar. The banner above them names the reference image, which has the number 1 and an orange outline in the grid.*
+### How the app places the dots
 
-## The Similarity map
+The app uses a model, a program that learned to recognize patterns in photographs. It describes each photograph with a list of numbers. Similar lists make two photographs neighbors.
 
-A ranked list puts the closest matches at the top, so it always needs a query. The **Similarity** map needs none. It shows the whole collection, and you can look around first, from one group of similar photographs to the next.
+The app finds the 15 nearest neighbors of each photograph. It starts with a simple arrangement of dots on a flat surface. Then it moves the dots in small steps. Neighbors pull together. Photographs that the app picks at random push apart.
 
-### How the app draws the map
+The method borrows from [UMAP](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html), a way to show these relationships on a flat map. The app uses its own code.
 
-Before the app can draw the map, it has to compare the photographs. For this it uses a model, software that has learned from many images to recognize patterns. The model describes each photograph with a list of numbers, called an embedding, and photographs that look alike get similar lists. You can read such a list as the coordinates of a point. A point on paper needs two coordinates, and these points have many more. To find similar photographs, the app looks for points that lie near each other.
+### How to read the map
 
-The map has to show all these points on a flat surface. UMAP is a published method for this problem, and its authors explain the steps in [How UMAP Works](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html).
+Nearby dots suggest photographs to compare. The gaps between groups tell you less. The layout can [split one group in two](https://umap-learn.readthedocs.io/en/latest/clustering.html). The [UMAP guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) shows how different settings change the spacing for the same collection.
 
-The app does not contain the UMAP software. It has a shorter method in the same style. First it finds the 15 nearest neighbors of each photograph and puts all the dots into a simple flat arrangement. Then it moves the dots in small steps. Neighbors pull each other closer, and photographs that the app picks at random push each other a little apart.
+As the app explains, “Positions are a layout, not a rank.”
 
-The result keeps many neighbors together, but not all of them. A cartographer who flattens a globe onto paper has the same difficulty: neighbors can stay side by side, but the space between distant places stretches.
+## Compare the colors
 
-### What the distances mean
-
-Dots that lie close together give you a place to start. The gaps between groups tell you much less. Such a method can pack one group tighter than another, and it can even show one group as two. So the size of a gap does not measure how different two photographs are. The [UMAP clustering guide](https://umap-learn.readthedocs.io/en/latest/clustering.html) shows what that can look like.
-
-The same photographs can also give different maps. Two settings of UMAP help to explain why, although the app has no controls for them. The neighborhood size sets how many neighbors UMAP considers around each photograph, and the app always takes 15. A small neighborhood brings out local detail, and a large one takes more of the collection into account. The minimum distance sets how tightly the dots can pack on the finished map. The [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html) shows how both settings change the same data.
-
-## From the map to the grid
-
-Select a region, which is a part of the map, and its photographs appear together in the grid.
+To select an area, choose **Select area** and draw a rectangle around a group of dots. The **Matched photos** tray beside or below the map shows the photographs inside the rectangle.
 
 ```text
-Similarity overview
+Similarity
 ┌───────────────────────────┐
 │   . .              . .    │
 │  ┌─────────┐              │
@@ -504,7 +496,7 @@ Similarity overview
        Selected region
               │
               ▾
-      Linked image grid
+      Matched photos
       ┌───────────────────┐
       │ [A]  [B]  [C]     │
       │ Inspect these     │
@@ -514,89 +506,83 @@ Similarity overview
 
 _A sketch of the map and the grid, not a picture of the app. A region on the map holds photographs A, B and C, and the grid shows the same three photographs. The other dots lie outside the region._
 
-In the grid you can see whether two photographs really share the blue of dusk, or whether the model found them alike for another reason. If one of them has the color that you want, it can become the reference image for another search.
+An average can hide the color you want. A small blue window in a brown room may leave a brown dot. Look at the photographs themselves to see where the blue appears.
 
-## Processing on your own Mac
+For another view, open **3D Space** and arrange the cloud of photographs by color. Turn the cloud and draw a shape around a group to select it. You can also arrange the cloud by similarity.
 
-I designed the app to process the photographs on the Mac itself. The files stay in their folders, and the models come with the app. I tested it on a Mac with 8 GB of memory and Apple Silicon, the processors that Apple designs itself. I have not yet measured how fast it runs with larger libraries, or how much memory it then needs at its peak.
+## Collect the photographs
 
-Two other views, **Places** and **Timeline**, show the photographs by location and by date. The app reads both from the files, and the views now fill in while it still reads. If you move the time slider during that work, **Timeline** keeps the range that you chose last. The [case study](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) describes these changes, which shipped in version [0.2.6](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6).
+In **Curation**, mark the photographs with **Pick** and collect them in a set. View the set as a contact sheet, a page of small photographs side by side. Now you can compare the blue of the room with the blue of the lake.
 
-## Tests that are still open
+The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) follows one search from the first query to a set. The [project page](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time) explains how to browse by place or date.
 
-I use the running app to check what a person can do with a photograph that caught their eye. The [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) shows those steps one by one. When I review them, I draw on [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), my collection of rules for the review of design, code and writing.
-
-I have not yet tested the app with people outside the project. Two questions need two separate tests. The first is about retrieval: whether people can find a photograph that they remember. I would ask them to look for one, and note how long it takes and where they get stuck.
-
-The second is about exploration, when people look around without a fixed target. I would give them a creative brief, a short description of a design task, and ask what led them from one photograph to the next. If only some sessions include the map, the test could show whether it helps people find references that they would have missed.
+I use [Heuristics Canon](https://darce.xyz/research/heuristics-canon/), my collection of design rules, to review these steps. I have not tested the app with people outside the project.
 
 ### Visual Search Workbench: Interaction Reference
 *One search in five steps, with screenshots and diagrams*
 Tags: Visual Search, UMAP, Interaction Design, Interface Reference
-Summary: How to use Visual Search Workbench, a Mac app that searches your own photographs. One search in five steps, from the first words to a map, places, dates and a cutout.
-I designed and built Visual Search Workbench, a Mac app that searches the folders of photographs on your own computer. This page follows one search step by step, from the first words to a finished selection.
+Summary: Follow one search for flowers in Visual Search Workbench, from the first query to a set of photographs.
+Use the color of a flower to look for other photographs on your Mac. Compare the matches and collect a set.
 
-The example starts with a search for flowers. One of the results has a color that interests you. From there, [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) offers two ways to continue. You can use the photograph as your next query, which is what you search with. Or you can open the Similarity map, which puts similar photographs near each other. When you select a group of them there, they appear in the grid, the rows of photographs that show the results.
+This guide describes [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/) 0.3.0, which is in development. The public download is still 0.2.10.
 
-The screenshots show version 0.2.x of the app. In the diagrams, a letter always stands for the same photograph, so you can follow it from one view to the next.
+## 1. Search for flowers
 
-## 1. Give the search a starting point
+Words and a reference photograph offer two ways to start a search. The search leads to the candidate photographs A, B, and C.
 
-Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.
+_Schematic. Each letter stands for one photograph throughout the diagrams._
 
-_Schematic. A search can start with words or with a reference image, and both lead to a grid of photographs._
+The search uses an index, a file that records what the app learned about each photograph in the folders you choose.
 
-The search uses an index, a file of what the app learned about each photograph in the folders that you choose. The photographs stay in those folders, and you do not have to tag them first.
+The sidebar on the left lists the workspaces. The app opens in **Search**.
 
-Use words when you can describe the photograph that you remember. A photograph can also be the query, and then it is called a reference image. It helps when something is easier to show than to describe, for example the light on a face. You can drop such a photograph into the app.
+A query is what you give the app to start a search. For this query, type “flowers” and press **Search**. The results appear in the middle.
+
+If you already have a photograph to use as a query, choose **Image Search…** or drop the file into the app.
 
 ## 2. Make a result the next query
 
-Open a result with a color or another quality that you want to follow, and choose **Find similar**. That photograph becomes the query.
+Select a flower photograph with a color you want to follow. The panel on the right shows the photograph and its details. Choose **Find similar** there.
 
-Its name stands above the new results. **Back to text results** returns you to the earlier search.
+The flower photograph becomes your reference photograph. A heading above the results gives its name. Since you started with words, **Back to text results** takes you back to the first search.
 
-Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.
+Select B from the text results. Find similar leads to E, F, and G. Back to text results returns to A, B, and C.
 
-_Schematic. Photograph B is first a search result and then the query for the next search._
+_Schematic. Photograph B leads to a new group of matches._
 
-![The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
+![A flower photograph appears above a map and rows of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
 
-*The same step in the app. The banner names the reference image and holds the button Back to text results.*
+*In version 0.2.0, the reference photograph in this search is 56740009.JPG.*
 
-## 3. Explore a region on the Similarity map
+## 3. Select an area on the map
 
-![The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG.](https://darce.xyz/images/work/sis-layers-umap.png)
+![Small photographs with outlines appear in several groups among colored dots.](https://darce.xyz/images/work/sis-layers-umap.png)
 
-*The Similarity view after Find similar. Blue outlines mark photographs that resemble the one with the orange outline.*
+*This second example from version 0.2.0 shows matches for a portrait.*
 
-The **Similarity** view shows the collection as a cloud of dots, one for each photograph. Dots that lie close together are a good place to look for photographs that resemble each other.
+The **Similarity** view shows the collection on a map. Open it from the sidebar. Each dot shows the average color of one photograph. Larger previews with outlines mark the matches.
 
-The app places the dots with a layout in the style of UMAP, a published method that puts similar items close together on a map. It tries to keep neighbors together, but the large gaps between groups can stretch or shrink. [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) explains how to read the map and how it differs from a list of search results.
+Look near a match for dots with the color of the flower. Choose **Select area** and draw a rectangle around them. The **Matched photos** tray beside or below the map shows your selection.
 
-A region on the map holds photographs A, B, and C. An arrow leads to the image grid, which shows the same photographs. The other dots on the map lie outside the region.
+The rectangle encloses A, B, and C. The tray shows the same photographs.
 
-_Schematic. The photographs in the selected region of the map are the ones in the grid._
+_Schematic. Dots outside the rectangle stay out of the selection._
 
-Select a region, a part of the map, and its photographs fill the grid. There you can see what they have in common, the light or something else, and decide which one to follow.
+Click one photograph to select it. [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/) explains what the distances on the map mean.
 
-## 4. Examine the selection by place or time
+## 4. Check the place and date
 
-One group on the map may share the same late afternoon light. Select it in **Similarity**, then switch to **Places**. That view shows where you took the photographs. It reads the locations that are stored in the files. **Timeline** shows whether they come from one afternoon or from several visits. You can widen or narrow the period that it covers.
+If you recognize a garden, open **Places** to look for other photographs from that location. You can select photographs that the search missed. Those photographs have no rank in the results.
 
-The selection stays the same in every view, so you can ask both questions about the same photographs. Each view also keeps its position and its zoom while you are in another one. A new selection in **Places** can include photographs that the text search did not find. The grid shows them too, but they have no rank in the search results.
+Open **Timeline** to look by date. Check for other photographs from the day of your visit.
 
-## 5. Inspect a photograph or use a cutout
+## 5. Collect a set
 
-![A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental.](https://darce.xyz/images/work/sis-cat-layers-detail.png)
+Open **Curation**. Use **Compare sharpness** to see similar photographs side by side. The app makes a suggestion and deletes nothing.
 
-*Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent.*
+Mark each photograph with **Pick** or **Reject**. Collect your picks in a set. View it as a contact sheet, a page of small photographs.
 
-When you open a photograph, you see what its file records about it, such as the camera. If you want its subject, such as this cat, for a composition of your own, try the experimental cutout tool. It suggests a layer, which is the subject alone on a transparent background. Before you save a layer for use elsewhere, check its edges, such as the fur around the cat’s face.
-
-## How I use this page
-
-I use these steps to review the running app. I follow one photograph through all the views, and then I check that I can return to the earlier search. If the position of a control needs more thought, I sketch the screen in text. The [product page](https://darce.xyz/projects/visual-search-workbench/) has the details on installation and releases.
+The [project page](https://darce.xyz/projects/visual-search-workbench/) gives installation instructions.
 
 ### The Record Outlives the Chat
 *How an old decision reaches a new coding session*
@@ -628,9 +614,9 @@ For example, I could ask, “Why did keyboard focus vanish?” Keyboard focus is
 
 ![The question points down through a small model to a row of numbers, and from there to a map. On the map a dashed line joins the red point, the question, to a black point, the old decision. A gray point, an unrelated entry, lies far away.](https://darce.xyz/images/research/memory-vector.svg?v=3)
 
-*The drawing uses another question, about a retry, a second attempt after a failure. A small model turns the question, shown in red, into a list of numbers, called an embedding. The numbers give the question a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example.*
+*The drawing uses another question, about a retry, a second attempt after a failure. A small model, a program trained on many texts, turns the question, shown in red, into a list of numbers, called an embedding. The numbers give the question a place on the map. The entry about the old decision lies near it, and an unrelated entry lies far away. The numbers and the places are only an example.*
 
-The search by meaning can connect the question and the old entry because it compares numbers. A small neural model, a program trained on many texts, turns the text of an entry into a list of numbers called an embedding. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
+The search by meaning can connect the question and the old entry because it compares numbers. The small model turns the text of an entry into a list of numbers. It does the same with the question. The numbers act as coordinates on a mathematical map, where texts with similar meanings tend to lie near each other. Reimers and Gurevych describe this way to compare sentences in their [Sentence-BERT paper](https://arxiv.org/abs/1908.10084).
 
 What I get from the search is an entry to read, and the code may have changed since someone wrote it. So I check where the Tab key takes me in the current code before I use the old explanation. For the same reason I read the entries and check their evidence before I approve a merge, which joins new work to the main code. I also do this before I close a finding or mark two findings as duplicates.
 

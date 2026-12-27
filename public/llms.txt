@@ -10,7 +10,7 @@
 - [Full text](https://darce.xyz/llms-full.txt): The full text of the About page, the projects and the research, in one plain-text file
 
 ## Projects
-- [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/): Visual Search Workbench is a Mac app that searches the photographs in your own folders, by words or by an example photograph. A map places photographs that look alike near each other.
+- [Visual Search Workbench](https://darce.xyz/projects/visual-search-workbench/): Visual Search Workbench searches photographs on a Mac by words or by a reference photograph.
 - [AltContext](https://darce.xyz/projects/altcontext/): AltContext is a WordPress tool that drafts image descriptions for blind readers. It combines the photograph, the publisher’s list of people and the page, and an editor checks each draft.
 - [PhotoShelter: Production Accessibility & Workflow Prototypes](https://darce.xyz/projects/photoshelter/): PhotoShelter stores large photograph collections for organizations. I led its accessibility audit, rebuilt keyboard navigation in its menus, and built workflow prototypes in React.
 - [MSNBC Video: Browsing Around Continuous Playback](https://darce.xyz/projects/msnbc/): I proposed and prototyped panels that let MSNBC viewers browse while a video kept playing. I then helped deliver the AngularJS interface with the internal team and external vendors.
@@ -21,8 +21,8 @@
 - [bauhausdances.org: Visual Identity & Custom WordPress Theme](https://darce.xyz/projects/bauhausdances/): The Bauhaus Dances are stage works from the 1920s that Debra McCall reconstructed in 1982. I designed and built the WordPress site that shows the films of her reconstruction.
 
 ## Research
-- [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/): A design study of Visual Search Workbench, a Mac app for your own photographs. It compares two ways to find a photograph that you cannot describe, by search and by map.
-- [Visual Search Workbench: Interaction Reference](https://darce.xyz/research/visual-search-workbench-screen-reference/): How to use Visual Search Workbench, a Mac app that searches your own photographs. One search in five steps, from the first words to a map, places, dates and a cutout.
+- [Browsing Without Keywords](https://darce.xyz/research/visual-search-workbench-process/): How a search and a map offer different ways to find a photograph that you cannot describe.
+- [Visual Search Workbench: Interaction Reference](https://darce.xyz/research/visual-search-workbench-screen-reference/): Follow one search for flowers in Visual Search Workbench, from the first query to a set of photographs.
 - [The Record Outlives the Chat](https://darce.xyz/research/agent-memory/): An AI coding assistant starts each session without the earlier conversations. I built WorkBay to store the decisions of a project with their reasons, so that the next session can look them up.
 - [Five Questions for a Cold Log](https://darce.xyz/research/interrogating-agent-memory/): Five questions that I ask before I change code. The answers come from WorkBay, my tool that stores what earlier sessions with an AI coding assistant decided, tested, fixed and gave up.
 - [The Cost of Remembering](https://darce.xyz/research/economics-of-agent-memory/): It is not known yet whether a note from an earlier session saves an AI coding assistant work. An audit of three databases could not show it, and the trial that could has not been run.
