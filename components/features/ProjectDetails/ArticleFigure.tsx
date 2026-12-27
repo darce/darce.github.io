@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import ResponsiveImage from '../../common/ResponsiveImage/ResponsiveImage'
 import ImageViewer from '../../common/ImageViewer/ImageViewer'
 import { getImageEntry } from '../../../lib/imageManifest'
+import layoutStyles from './ArticleLayout.module.scss'
 import styles from './ProjectDetails.module.scss'
 
 interface ArticleFigureProps {
@@ -13,6 +14,7 @@ interface ArticleFigureProps {
     side?: 'auto' | 'left' | 'right'
     width?: number
     height?: number
+    columnLayout?: boolean
     inspectable?: boolean
     className?: string
     onError?: () => void
@@ -21,7 +23,7 @@ interface ArticleFigureProps {
 
 const ArticleFigure: React.FC<ArticleFigureProps> = ({
     src, alt, caption, layout = 'inset', side = 'auto', width, height,
-    inspectable = true, className = '', onError, children,
+    columnLayout = false, inspectable = true, className = '', onError, children,
 }) => {
     const [viewing, setViewing] = useState(false)
     const entry = getImageEntry(src)
@@ -40,15 +42,15 @@ const ArticleFigure: React.FC<ArticleFigureProps> = ({
         onError={onError}
     />
     const figure = <figure
-        className={`${styles.articleFigure} ${layout === 'inset' ? styles.insetFigure : ''} ${className}`}
+        className={columnLayout ? layoutStyles.figure : `${styles.articleFigure} ${layout === 'inset' ? styles.insetFigure : ''} ${className}`}
         data-layout={layout}
         data-side={side}
         style={dimensions}
     >
-        {inspectable ? <button type="button" className={styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog" onClick={() => setViewing(true)}>
+        {inspectable ? <button type="button" className={columnLayout ? layoutStyles.imageTrigger : styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog" onClick={() => setViewing(true)}>
             {image}
         </button> : image}
-        <figcaption>{caption ?? alt}</figcaption>
+        {(!columnLayout || caption) && <figcaption>{caption ?? alt}</figcaption>}
     </figure>
 
     return <>

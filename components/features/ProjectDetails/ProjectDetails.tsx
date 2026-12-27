@@ -17,6 +17,8 @@ import 'katex/dist/katex.min.css'
 import cubeStyles from '../../common/Cube/Cube.module.scss'
 import { formatResearchMeta } from '../../../lib/researchEvidenceLabels'
 import styles from './ProjectDetails.module.scss'
+import layoutStyles from './ArticleLayout.module.scss'
+import { Row, Side, Band, MoreCode, Drawing, ArticleDiv } from './ArticleLayout'
 
 // Dynamic imports for MDX components — render noscript fallback when JS is unavailable
 const NoScriptFallback = () => (
@@ -107,6 +109,13 @@ const mdxComponents = {
     hr: () => null,
 }
 
+const columnComponents = {
+    ...mdxComponents,
+    Row, Side, Band, MoreCode, Drawing,
+    div: ArticleDiv,
+    Figure: (props: React.ComponentProps<typeof ArticleFigure>) => <ArticleFigure {...props} columnLayout />,
+}
+
 interface ProjectDetailsProps {
     project: MarkdownData
     className?: string
@@ -124,40 +133,45 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
     }
 
     const editorialMeta = formatResearchMeta(project.metaData.type, project.metaData.status)
-    const { subtitle, details } = project.metaData
+    const { subtitle, details, articleLayout, masthead } = project.metaData
+    const columns = articleLayout === 'steps' || articleLayout === 'study'
+    const article = columns ? layoutStyles : styles
+    const credit = masthead?.caption ?? (columns ? undefined : masthead?.alt)
 
     return (
-        <article className={`${styles.projectDetails} ${className || ''} `}>
+        <article className={`${article.projectDetails} ${className || ''} `}>
             <h2>{project.metaData.title}</h2>
-            {editorialMeta && <p className={styles.editorialMeta}>{editorialMeta}</p>}
-            <div className={styles.lede}>
-                <div className={styles.metadata}>
+            {editorialMeta && <p className={article.editorialMeta}>{columns
+                ? editorialMeta.split(' · ').map(label => <span key={label}>{label}</span>)
+                : editorialMeta}</p>}
+            <div className={article.lede}>
+                <div className={article.metadata}>
                     {project.metaData.links && (
-                        <div className={styles.links}>
+                        <div className={article.links}>
                             <a target="_blank" rel="noopener noreferrer" href={project.metaData.links[0].url}>{project.metaData.links[0].label}</a>
                         </div>
                     )}
-                    {subtitle && subtitle !== details && <p className={styles.deck}>{subtitle}</p>}
+                    {subtitle && subtitle !== details && <p className={article.deck}>{subtitle}</p>}
                     <p>{details}</p>
                 </div>
-                {project.metaData.masthead && (
-                    <figure className={styles.masthead} data-article-masthead>
-                        <div className={styles.mastheadPlate}>
+                {masthead && (
+                    <figure className={article.masthead} data-article-masthead>
+                        <div className={article.mastheadPlate}>
                             <ResponsiveImage
-                                src={project.metaData.masthead.src}
-                                alt={project.metaData.masthead.alt}
+                                src={masthead.src}
+                                alt={masthead.alt}
                                 priority
-                                sizes="(max-width: 1024px) 100vw, 680px"
-                                style={{ width: 'auto', height: 'auto' }}
+                                sizes={columns ? "100vw" : "(max-width: 1024px) 100vw, 680px"}
+                                style={columns ? undefined : { width: 'auto', height: 'auto' }}
                             />
                         </div>
-                        <figcaption>{project.metaData.masthead.caption ?? project.metaData.masthead.alt}</figcaption>
+                        {credit && <figcaption>{credit}</figcaption>}
                     </figure>
                 )}
             </div>
 
             <div
-                className={`${styles.post} ${project.metaData.articleLayout === 'flow' ? styles.flowPost : ''}`}
+                className={`${article.post} ${project.metaData.articleLayout === 'flow' ? styles.flowPost : ''}`}
                 data-article-body
                 data-article-layout={project.metaData.articleLayout}
             >
@@ -167,6 +181,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                         return (
                             <ArticleFigure
                                 key={index}
+                                columnLayout={columns}
                                 src={image.src}
                                 alt={image.alt}
                                 caption={image.caption}
@@ -175,11 +190,11 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                             />
                         )
                     })}
-                <div className={styles.source} data-figure-start={(project.metaData.images?.length ?? 0) % 2 === 0 ? 'right' : 'left'}>
-                    <MDXRemote {...project.mdxSource} components={mdxComponents} />
+                <div className={article.source} data-figure-start={(project.metaData.images?.length ?? 0) % 2 === 0 ? 'right' : 'left'}>
+                    <MDXRemote {...project.mdxSource} components={columns ? columnComponents : mdxComponents} />
                 </div>
             </div>
-            <hr className={styles.divider} />
+            {!columns && <hr className={styles.divider} />}
         </article >
     )
 }

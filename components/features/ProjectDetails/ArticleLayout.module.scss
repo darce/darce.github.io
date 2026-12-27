@@ -1,0 +1,218 @@
+@use '../../../styles/generated/portfolio-tokens' as tokens;
+@import '../../../styles/vars.scss';
+
+.projectDetails {
+    min-width: 0;
+    font-family: system-ui, sans-serif;
+    line-height: $type-lh-body;
+    overflow-wrap: anywhere;
+
+    :is(h2, h3, h4) { font-family: 'Roboto Flex', sans-serif; }
+    :is(pre, code) { font-family: GeistMonoVariableVF, monospace; }
+
+    > h2 {
+        margin: 0 0 $s-small;
+        font-size: tokens.$typography-article-title-size;
+        line-height: tokens.$typography-article-title-line-height;
+
+        @media (max-width: $tabletMax) {
+            font-size: tokens.$typography-article-title-mobile-size;
+            line-height: tokens.$typography-article-title-mobile-line-height;
+        }
+    }
+
+    :where(figure) {
+        margin: 0;
+        min-width: 0;
+    }
+
+    figcaption {
+        margin-top: $s-small;
+        font-size: $type-caption;
+        line-height: $type-lh-caption;
+        font-style: italic;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.editorialMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $s-medium;
+    margin: 0 0 $s-medium;
+}
+
+.lede {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $s-large;
+    margin-bottom: $s-x-large;
+}
+
+.metadata {
+    p { margin: 0; }
+    > * + p { margin-top: $s-medium; }
+}
+
+.links { display: flex; }
+.deck { font-size: 1.15rem; }
+.masthead, .mastheadPlate, .figure { width: 100%; }
+
+.post {
+    container: article-body / inline-size;
+    > * + * { margin-block-start: $s-large; }
+}
+
+.source, .text, .side {
+    > * { margin: 0; }
+    > * + * { margin-top: $s-medium; }
+    > * + :is(h2, h3) { margin-top: $s-x-large; }
+    > :is(h2, h3, h4) + * { margin-top: $s-small; }
+}
+
+.source {
+    > * + :is(.row, .band),
+    > :is(.row, .band) + * { margin-top: $s-large; }
+
+    > * + :is(h2, h3, .row:has(> .text > :is(h2, h3):first-child)) {
+        margin-top: $s-x-large;
+    }
+
+    > :is(h2, h3, h4) + .row { margin-top: $s-small; }
+
+    h2 {
+        font-size: $type-h2;
+        line-height: $type-lh-h2;
+        font-variation-settings: 'wght' #{$type-wght-h2};
+
+        @media (max-width: $tabletMax) {
+            font-size: $type-h2-mobile;
+        }
+    }
+
+    h3 {
+        font-size: $type-h3;
+        line-height: $type-lh-h3;
+        font-variation-settings: 'wght' #{$type-wght-h3};
+    }
+}
+
+.row, .band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: $s-medium;
+}
+
+@container article-body (min-width: calc(53.5rem + #{$s-x-large})) {
+    .row:has(> .side) {
+        grid-template-columns: minmax(0, 1fr) 33.5rem;
+        gap: $s-x-large;
+
+        @media (min-width: 120rem) {
+            grid-template-columns: minmax(0, 1fr) min(40rem, 100% - 20rem - #{$s-x-large});
+        }
+    }
+
+    .band:has(> :nth-child(2)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: $s-large;
+    }
+
+    // A single uncaptioned landscape or square drawing is at most 28rem tall.
+    // Unknown heights (widgets, code, formulas and captions) scroll with text.
+    @media screen and (min-height: calc(28rem + #{$s-x-large})) {
+        .post[data-article-layout='steps'] .side:has(> .drawing[data-square-or-wider='true']:only-child):not(:has(figcaption)) {
+            position: sticky;
+            top: $s-large;
+        }
+    }
+}
+
+.imageTrigger {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    cursor: zoom-in;
+    line-height: 0;
+}
+
+.drawing {
+    width: 100%;
+    max-width: 28rem;
+
+    img.dark { display: none; }
+    :global(.theme--dark) & img.light { display: none; }
+    :global(.theme--dark) & img.dark { display: block; }
+}
+
+.source :global(.math-display) {
+    overflow-x: auto;
+
+    :global(.katex-display) {
+        margin: 0;
+        > :global(.katex) { text-align: left; }
+    }
+}
+
+.more summary {
+    cursor: pointer;
+    font: inherit;
+    margin-bottom: $s-small;
+    + pre { margin: 0; }
+}
+
+.projectDetails {
+    pre {
+        overflow-x: auto;
+        padding: $s-medium;
+        tab-size: 4;
+        white-space: pre;
+
+        > code {
+            display: block;
+            padding: 0;
+            overflow: visible;
+        }
+    }
+
+    @include themeComponent($themes) {
+        .more summary { color: t('link'); }
+
+        // Outrank even GitHub's compound selectors for highlighted titles.
+        .source pre {
+            color: t('text');
+            background: t('surface');
+
+            code, code span {
+                background: transparent;
+                color: inherit;
+            }
+
+            code :global(.hljs-keyword),
+            code :global(.hljs-string),
+            code :global(.hljs-number) {
+                color: t('link');
+            }
+        }
+
+        :is(.imageTrigger, summary, pre, :global(.math-display)):focus-visible {
+            outline: $s solid t('castShadow');
+            outline-offset: $s;
+        }
+    }
+}
+
+@media print {
+    .more summary { display: none; }
+    .more::details-content { content-visibility: visible; }
+    .more > pre { white-space: pre-wrap; }
+}

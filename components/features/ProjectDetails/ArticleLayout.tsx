@@ -1,0 +1,66 @@
+import React, { Children, isValidElement, useState } from 'react'
+import ImageViewer from '../../common/ImageViewer/ImageViewer'
+import styles from './ArticleLayout.module.scss'
+
+type Content = { children: React.ReactNode }
+
+export const Side = ({ children }: Content) => (
+    <div className={styles.side}>{children}</div>
+)
+
+export function Row({ children }: Content) {
+    const text: React.ReactNode[] = []
+    const side: React.ReactNode[] = []
+    Children.toArray(children).forEach(child => {
+        if (isValidElement(child) && child.type === Side) side.push(child)
+        else text.push(child)
+    })
+    return (
+        <div className={styles.row}>
+            <div className={styles.text}>{text}</div>
+            {side}
+        </div>
+    )
+}
+
+export const Band = ({ children }: Content) => (
+    <div className={styles.band}>{children}</div>
+)
+
+export const MoreCode = ({ label, children }: Content & { label: string }) => (
+    <details className={styles.more}>
+        <summary>{label}</summary>
+        {children}
+    </details>
+)
+
+interface DrawingProps {
+    name: string
+    folder?: 'research' | 'projects'
+    height: number
+    alt: string
+    caption?: string
+}
+
+export function Drawing({ name, folder = 'research', height, alt, caption }: DrawingProps) {
+    const [viewing, setViewing] = useState<string>()
+    const base = `${folder}/${name}`
+    const size = { width: 336, height }
+    return (
+        <figure className={styles.drawing} data-square-or-wider={height <= size.width}>
+            <button type="button" className={styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog"
+                onClick={event => setViewing(event.currentTarget.closest('.theme--dark') ? `${base}-dark.svg` : `${base}.svg`)}>
+                <img className={styles.light} src={`/images/${base}.svg`} alt={alt} loading="lazy" {...size} />
+                <img className={styles.dark} src={`/images/${base}-dark.svg`} alt={alt} loading="lazy" {...size} />
+            </button>
+            {caption && <figcaption>{caption}</figcaption>}
+            {viewing && <ImageViewer src={viewing} alt={alt} {...size} onClose={() => setViewing(undefined)} />}
+        </figure>
+    )
+}
+
+// KaTeX emits this wrapper for display math. Leave other MDX divs alone.
+export const ArticleDiv = (props: React.ComponentPropsWithoutRef<'div'>) =>
+    props.className?.split(' ').includes('math-display')
+        ? <div {...props} tabIndex={0} />
+        : <div {...props} />

@@ -10,10 +10,14 @@ function stripMdxComponents(content) {
         // A Figure carries editorial evidence, not runtime-only UI. Keep its
         // image alternative, caption, and any prose wrapped beside it. A Video
         // names its files without an ending, and its poster is the image.
-        .replace(/<(Figure|Diagram|Video)\b([^>]*)>/g, (_match, component, attributes) => {
-            const src = attributes.match(/\bsrc="([^"]*)"/)?.[1]
-            const alt = attributes.match(/\balt="([^"]*)"/)?.[1]
-            const caption = attributes.match(/\bcaption="([^"]*)"/)?.[1]
+        .replace(/<\/?(?:Row|Side|Band|MoreCode)\b(?:[^"'>]|"[^"]*"|'[^']*')*>/g, '')
+        .replace(/<(Figure|Diagram|Video|Drawing)\b((?:[^"'>]|"[^"]*"|'[^']*')*)>/g, (_match, component, attributes) => {
+            const props = Object.fromEntries(Array.from(
+                attributes.matchAll(/\s([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g),
+                ([, key, double, single]) => [key, double ?? single],
+            ))
+            const { alt, caption, folder = 'research', name } = props
+            const src = component === 'Drawing' && name ? `${folder}/${name}.svg` : props.src
             const imagePath = component === 'Diagram' ? src : `/images/${src}${component === 'Video' ? '-poster.webp' : ''}`
             return [src && alt ? `![${alt}](${imagePath})` : '', caption ? `*${caption}*` : ''].filter(Boolean).join('\n\n')
         })

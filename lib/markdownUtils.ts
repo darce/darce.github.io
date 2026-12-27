@@ -128,7 +128,7 @@ const normalizeMetaData = (rawData: unknown, filePath: string): MetaData => {
         ['tags', asOptionalStringArray],
         ['type', asOptionalString],
         ['status', asOptionalString],
-        ['articleLayout', asOptionalString],
+        ['articleLayout', value => isString(value) ? value.trim() : value],
     ]
 
     for (const [key, normalize] of fieldNormalizers) {

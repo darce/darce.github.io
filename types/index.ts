@@ -28,7 +28,7 @@ export interface MetaData {
     tags?: string[]
     type?: 'experiment' | 'method' | 'note'
     status?: 'registered' | 'running' | 'measured' | 'rerun' | 'closed'
-    articleLayout?: 'flow'
+    articleLayout?: 'flow' | 'steps' | 'study'
 }
 
 export interface ContentIndexData {
