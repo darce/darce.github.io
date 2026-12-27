@@ -15,12 +15,24 @@ interface ArticleFigureProps {
     children?: React.ReactNode
 }
 
+/** The styles limit a picture to its own width, and a portrait one beside text to a height. */
+export function figureSize(src: string, width?: number, height?: number) {
+    const native = getImageEntry(src) ?? { width, height }
+    if (!native.width) return {}
+    return {
+        'data-portrait': native.height ? native.height > native.width : undefined,
+        style: {
+            '--figure-native-width': `${native.width}px`,
+            ...(native.height && { '--figure-ratio': native.width / native.height }),
+        } as React.CSSProperties,
+    }
+}
+
 const ArticleFigure: React.FC<ArticleFigureProps> = ({
     src, alt, caption, width, height, onError, children,
 }) => {
     const [viewing, setViewing] = useState(false)
-    const nativeWidth = getImageEntry(src)?.width ?? width
-    const dimensions = nativeWidth ? { '--figure-native-width': `${nativeWidth}px` } as React.CSSProperties : undefined
+    const size = figureSize(src, width, height)
     const image = <ResponsiveImage
         src={src}
         alt={alt}
@@ -29,7 +41,7 @@ const ArticleFigure: React.FC<ArticleFigureProps> = ({
         sizes="auto, 100vw"
         onError={onError}
     />
-    const figure = <figure className={styles.figure} style={dimensions}>
+    const figure = <figure className={styles.figure} {...size}>
         <button type="button" className={styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog" onClick={() => setViewing(true)}>
             {image}
         </button>

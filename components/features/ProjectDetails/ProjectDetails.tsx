@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 import { MarkdownData } from '../../../types'
 import { MDXRemote } from 'next-mdx-remote'
 import ResponsiveImage from '../../common/ResponsiveImage/ResponsiveImage'
-import ArticleFigure from './ArticleFigure'
+import ArticleFigure, { figureSize } from './ArticleFigure'
 import ArticleVideo from './ArticleVideo'
 import ArticleCode from './ArticleCode'
 import { OrderBookProvider } from '../OrderBook/OrderBookProvider'
@@ -89,15 +89,13 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                     <p>{details}</p>
                 </div>
                 {masthead && (
-                    <figure className={article.masthead} data-article-masthead>
-                        <div className={article.mastheadPlate}>
-                            <ResponsiveImage
-                                src={masthead.src}
-                                alt={masthead.alt}
-                                priority
-                                sizes="100vw"
-                            />
-                        </div>
+                    <figure className={article.masthead} data-article-masthead {...figureSize(masthead.src)}>
+                        <ResponsiveImage
+                            src={masthead.src}
+                            alt={masthead.alt}
+                            priority
+                            sizes="100vw"
+                        />
                         {masthead.caption && <figcaption>{masthead.caption}</figcaption>}
                     </figure>
                 )}

@@ -2,6 +2,7 @@
 @import '../../../styles/vars.scss';
 
 .projectDetails {
+    container: article-body / inline-size;
     min-width: 0;
     font-family: system-ui, sans-serif;
     line-height: $type-lh-body;
@@ -49,6 +50,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: $s-large;
     margin-bottom: $s-x-large;
+    align-items: start;
 }
 
 .metadata {
@@ -58,9 +60,20 @@
 
 .links { display: flex; }
 .deck { font-size: 1.15rem; }
-.masthead, .mastheadPlate, .figure { width: 100%; }
+.figure {
+    width: 100%;
+    max-width: var(--figure-native-width, 100%);
+}
 
-.figure { max-width: var(--figure-native-width, 100%); }
+.masthead img { max-width: var(--figure-native-width, 100%); }
+
+// A portrait picture beside text is only as tall as a short passage, and its
+// caption uses the full column. A phone shows it at full width.
+.masthead img, .side .figure[data-portrait='true'] .imageTrigger {
+    @media (min-width: calc(#{$mobileMax} + 1px)) {
+        max-width: min(var(--figure-native-width, 100%), tokens.$article-flow-maximum-image-height * var(--figure-ratio, 1));
+    }
+}
 
 .noScript {
     padding: $s-medium;
@@ -72,7 +85,6 @@
 }
 
 .post {
-    container: article-body / inline-size;
     > * + * { margin-block-start: $s-large; }
 }
 
@@ -118,7 +130,7 @@
 }
 
 @container article-body (min-width: calc(53.5rem + #{$s-x-large})) {
-    .row:has(> .side) {
+    .row:has(> .side), .lede:has(> .masthead) {
         grid-template-columns: minmax(0, 1fr) 33.5rem;
         gap: $s-x-large;
 
