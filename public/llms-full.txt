@@ -236,7 +236,7 @@ Two lists led to other videos. An “Up next” row below the player held the ne
 
 ![The MSNBC player, clip details and Up next row appear on the left. The latest videos appear on the right.](https://darce.xyz/images/msnbc-interface.png)
 
-*This screenshot shows the interface in December 2016. The launch took place on a different day.*
+*A screenshot from December 2016.*
 
 What the prototypes settled
 
