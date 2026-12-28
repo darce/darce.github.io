@@ -44,6 +44,9 @@ body {
 // Override Radix Theme wrapper background to match page canvas
 .radix-themes[data-is-root-theme] {
     --color-background: #{$terminal};
+    // Radix uses px here. These sizes follow the text size of the browser.
+    font-size: 1rem;
+    line-height: 1.5rem;
 }
 
 // Radix keeps this rule in components.css, which only the order book loads.

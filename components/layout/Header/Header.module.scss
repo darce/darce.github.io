@@ -32,7 +32,9 @@
         .title {
             font-family: 'Roboto Flex', Arial, Helvetica, sans-serif;
             font-size: 3.2rem;
-            margin: $s-large 0 0 0;
+            // A long name can wrap. The margins take back the extra line height.
+            line-height: 1.1;
+            margin: calc(#{$s-large} + (1.8rem - 1.1em) / 2) 0 calc((1.8rem - 1.1em) / 2);
 
             @include themeComponent($themes) {
                 color: t('header');
@@ -40,6 +42,7 @@
 
             @media(max-width: $tabletMax) {
                 font-size: 1.4rem;
+                line-height: inherit;
                 margin: 0 0 $s-small 0;
             }
         }

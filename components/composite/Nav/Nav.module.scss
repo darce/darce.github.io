@@ -23,6 +23,7 @@
         padding: 0;
         margin: 0 $s-large;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
 
         @media (max-width: $tabletMax) {
