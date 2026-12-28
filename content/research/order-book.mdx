@@ -153,8 +153,14 @@ Binance calls the asset people trade (BASE) the base asset. It calls the asset t
 
 ```json
 {
-  "bids": [["2.35", "1500"], ["2.34", "800"]],
-  "asks": [["2.36", "1200"], ["2.37", "600"]]
+  "bids": [
+    ["2.35", "1500"],
+    ["2.34", "800"]
+  ],
+  "asks": [
+    ["2.36", "1200"],
+    ["2.37", "600"]
+  ]
 }
 ```
 
@@ -172,8 +178,14 @@ The page adds up the amounts on each side to get the bid volume and ask volume.
 <Side>
 
 ```typescript
-const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
-const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
+const totalBidVolume = bids.reduce(
+  (sum, entry) => sum + entry.size,
+  0
+)
+const totalAskVolume = asks.reduce(
+  (sum, entry) => sum + entry.size,
+  0
+)
 ```
 
 </Side>
@@ -201,7 +213,9 @@ The ratio runs from -1 to +1. When both sides are empty, the calculation would d
 <Side>
 
 ```typescript
-const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
+const orderImbalance =
+  (totalBidVolume - totalAskVolume) /
+  (totalBidVolume + totalAskVolume)
 ```
 
 </Side>

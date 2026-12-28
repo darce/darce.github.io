@@ -110,8 +110,9 @@ it('reserves both theme variants and opens the active drawing in the viewer', as
     expect(print).toMatch(/\.projectDetails \.drawing img\.light\s*\{\s*display: block/)
     expect(print).toMatch(/\.projectDetails \.drawing img\.dark\s*\{\s*display: none/)
     expect(print).toMatch(/\.projectDetails pre\s*\{\s*white-space: pre-wrap;\s*overflow-wrap: anywhere/)
+    expect(images[0]).not.toHaveAttribute('loading', 'lazy')
+    expect(images[1]).toHaveAttribute('loading', 'lazy')
     for (const image of images) {
-        expect(image).toHaveAttribute('loading', 'lazy')
         expect(image).toHaveAttribute('width', '336')
         expect(image).toHaveAttribute('height', '244')
         expect(image).toHaveAttribute('alt', 'Angle')

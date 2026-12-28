@@ -60,7 +60,7 @@ export function Drawing({ name, folder = 'research', height, labelTop, alt, capt
             style={labelTop ? { '--label-top': labelTop } as React.CSSProperties : undefined}>
             <button type="button" className={styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog"
                 onClick={event => setViewing(event.currentTarget.closest('.theme--dark') ? `${base}-dark.svg` : `${base}.svg`)}>
-                <img className={styles.light} src={`/images/${base}.svg`} alt={alt} loading="lazy" {...size} />
+                <img className={styles.light} src={`/images/${base}.svg`} alt={alt} {...size} />
                 <img className={styles.dark} src={`/images/${base}-dark.svg`} alt={alt} loading="lazy" {...size} />
             </button>
             {caption && <figcaption>{caption}</figcaption>}
