@@ -52,6 +52,7 @@ export function useWebSocket<T>({
     if (dataUrl !== url) {
         setDataUrl(url)
         setData(null)
+        setError(null)
     }
 
     const clearReconnectTimer = useCallback(() => {
@@ -66,12 +67,12 @@ export function useWebSocket<T>({
         try {
             if (parseMessage) {
                 const parsed = parseMessage(event)
-                if (parsed !== null) {
-                    setData(parsed)
-                }
+                if (parsed === null) return
+                setData(parsed)
             } else {
                 setData(JSON.parse(event.data))
             }
+            setError(null)
         } catch {
             // Silently drop unparseable messages
         }
@@ -92,7 +93,6 @@ export function useWebSocket<T>({
         ws.onopen = () => {
             if (wsRef.current !== ws) return
             setIsConnected(true)
-            setError(null)
             reconnectAttemptRef.current = 0
             onOpen?.()
         }
@@ -118,6 +118,7 @@ export function useWebSocket<T>({
 
             // Auto-reconnect with exponential backoff unless intentionally closed
             if (!intentionalCloseRef.current) {
+                setError('WebSocket connection closed')
                 const attempt = reconnectAttemptRef.current
                 const delay = Math.min(
                     BASE_RECONNECT_DELAY_MS * Math.pow(2, attempt),

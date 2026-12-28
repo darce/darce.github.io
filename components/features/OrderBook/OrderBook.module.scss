@@ -100,21 +100,14 @@
     white-space: nowrap;
 }
 
-// Loading & Error states
-.loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-    color: var(--gray-11);
-}
+// Keep the last book in the layout while the connection recovers.
+.levels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 
-.error {
-    padding: $s-medium;
-    background: var(--red-a3);
-    border: 1px solid var(--red-a6);
-    border-radius: 0;
-    color: var(--red-11);
+    > * {
+        grid-area: 1 / 1;
+    }
 }
 
 // Two prices next to each other leave no room for the amounts on a phone.

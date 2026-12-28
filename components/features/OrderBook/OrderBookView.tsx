@@ -21,6 +21,7 @@ export interface OrderBookViewProps {
   /** The book of the selected symbol, or null until it arrives */
   data: OrderBookData | null
   symbol: string
+  message?: string
   loading: boolean
   isConnected: boolean
   showConnectionStatus?: boolean
@@ -36,13 +37,14 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
   className,
   data,
   symbol,
+  message,
   loading,
   isConnected,
   showConnectionStatus = false,
   onSymbolChange,
   onRefresh
 }) => {
-  const metrics = useMemo(() => calculateMetrics(data), [data])
+  const metrics = useMemo(() => calculateMetrics(message ? null : data), [data, message])
   const bids = data?.bids ?? NO_LEVELS
   const asks = data?.asks ?? NO_LEVELS
 
@@ -71,10 +73,20 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
       />
 
       {/* flow-root counts the outer margins in the measured height. */}
-      <div ref={levelsRef} style={{ display: 'flow-root', minHeight: data ? undefined : reservedHeight }}>
-        <DepthChart bids={bids} asks={asks} />
+      <div className={styles.levels}>
+        <div role="status">{message}</div>
+        <div
+          ref={levelsRef}
+          style={{
+            display: 'flow-root',
+            minHeight: data ? undefined : reservedHeight,
+            visibility: message ? 'hidden' : undefined
+          }}
+        >
+          <DepthChart bids={bids} asks={asks} />
 
-        <OrderTables bids={bids} asks={asks} />
+          <OrderTables bids={bids} asks={asks} />
+        </div>
       </div>
 
       <ConnectionStatus

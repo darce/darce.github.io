@@ -71,7 +71,9 @@ const expectNoOldPair = (menu: HTMLElement, container: HTMLElement) => {
     expect(menu).toHaveFocus()
 }
 
-describe('a change of the trading pair', () => {
+const unavailable = 'Live prices are not available. Reload the page to try again.'
+
+describe('order book connections', () => {
     beforeEach(() => {
         FalseWebSocket.all = []
         vi.stubGlobal('WebSocket', FalseWebSocket)
@@ -79,6 +81,52 @@ describe('a change of the trading pair', () => {
         vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
     })
     afterEach(() => { vi.unstubAllGlobals() })
+
+    it('announces a failure before the first book only once', () => {
+        const { container } = showArticle()
+        expect(screen.getByText('Loading order book data...')).toBeVisible()
+        act(() => FalseWebSocket.last('xrpusdt').onerror?.(new Event('error')))
+        expect(screen.getByRole('status')).toHaveTextContent(unavailable)
+        expect(screen.getByText(unavailable)).toBeVisible()
+        expect(container.textContent).not.toMatch(/Loading|WebSocket/)
+        expect(cards().flat()).toEqual(['–', '–', '–', '–'])
+    })
+
+    it('announces a close without an error before the first book', () => {
+        showArticle()
+        act(() => FalseWebSocket.last('xrpusdt').onclose?.())
+        expect(screen.getByRole('status')).toHaveTextContent(unavailable)
+        expect(screen.queryByText('Loading order book data...')).toBeNull()
+    })
+
+    it('replaces the message only when the retry delivers a book', () => {
+        vi.useFakeTimers()
+        try {
+            showArticle()
+            FalseWebSocket.last('xrpusdt').fail()
+            act(() => { vi.advanceTimersByTime(1000) })
+            const retry = FalseWebSocket.last('xrpusdt')
+            act(() => retry.onopen?.())
+            expect(screen.getByRole('status')).toHaveTextContent(unavailable)
+            retry.send('2', '2.5')
+            expect(screen.queryByText(unavailable)).toBeNull()
+            expect(cards()).toEqual(XRP)
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
+    it('announces a lost connection and hides stale prices', () => {
+        const { container } = showArticle()
+        const socket = FalseWebSocket.last('xrpusdt')
+        socket.send('2', '2.5')
+        socket.fail()
+        expect(screen.getByRole('status')).toHaveTextContent(unavailable)
+        expect(screen.getByText(unavailable)).toBeVisible()
+        expect(screen.queryByRole('cell', { name: '$2.0000' })).toBeNull()
+        expect(container.textContent).not.toMatch(/WebSocket|Connecting/)
+        expect(cards()).toEqual(EMPTY)
+    })
 
     it('hides the prices of the old pair until the first message of the new pair', async () => {
         const { container } = showArticle()

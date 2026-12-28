@@ -20,9 +20,9 @@ const useOrderBookMetrics = (propSymbol?: string): ViewMetrics => {
     initialSymbol: propSymbol ?? 'XRPUSDT',
     enabled: !context,
   })
-  const { data } = context ?? ownOrderBook
+  const { data, error } = context ?? ownOrderBook
 
-  return useMemo(() => calculateMetrics(data), [data])
+  return useMemo(() => calculateMetrics(error ? null : data), [data, error])
 }
 
 /**

@@ -37,6 +37,14 @@ async function openOrderBook(page: Page) {
     }
 }
 
+test('a close before the first book replaces the loading text', async ({ page }) => {
+    await page.routeWebSocket(/binance/, socket => socket.close())
+    await page.goto('/research/order-book/')
+    const message = 'Live prices are not available. Reload the page to try again.'
+    await expect(page.getByRole('status').filter({ hasText: message })).toBeVisible()
+    await expect(page.getByText('Loading order book data...')).toHaveCount(0)
+})
+
 const depthChart = (page: Page) => page.getByRole('heading', { name: 'Order Book Depth' }).locator('xpath=following-sibling::*[1]')
 
 /** Measure the text itself: a box can be small while its text runs out of it. */
