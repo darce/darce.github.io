@@ -316,7 +316,7 @@ A program turns the map into screens drawn with text characters (ASCII), flow di
 
 One automatic check tests the structure of the map. Another can catch an action that leads to a screen that does not exist. Neither shows that the interface works for the people who use it.
 
-The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public. For an example, see the [interaction reference](https://darce.xyz/research/visual-search-workbench-screen-reference/) for Visual Search Workbench.
+The instructions for such reviews are in the public WorkBay repository. The program that draws and reviews the map belongs to a separate software package, Design Canvas, which is not public.
 
 ### Use and open questions
 
@@ -532,7 +532,7 @@ The flower photograph becomes your reference photograph. A heading above the res
 
 ![A flower photograph appears above a map and rows of similar photographs.](https://darce.xyz/images/work/sis-similarity-search.png)
 
-*In version 0.2.0, the reference photograph in this search is 56740009.JPG.*
+*In version 0.2.0, an orange outline marks the reference photograph, 56740009.JPG. The large photograph is the second match.*
 
 ## 3. Select an area on the map
 
@@ -720,7 +720,7 @@ I checked three WorkBay databases. Each `handoff.db` file holds one project’s 
 
 I compared the average size of a short packet with the size of the median task in a separate set of records. The median task falls in the middle when I sort tasks by total token use.
 
-The approximate token counts give a ratio of roughly a tenth of a percent (`300 / 300,000 = 0.001`). Each small cube represents one average packet.
+The average short packet has about 300 tokens. The median task has close to 300,000, about 1,000 times as many. Each small cube represents one average packet.
 
 ![One small cube represents the average packet. The median task forms a cube ten small cubes wide, deep and high.](https://darce.xyz/images/research/econ-tokens.svg)
 
@@ -805,7 +805,7 @@ The rules cover interaction design, accessibility, engineering and writing. A de
 
 ## One rule in use
 
-Visual Search Workbench is my Mac app that searches photographs by what they show. Its similarity map can hold thousands of photographs, each as one dot. The grid shows the photographs in rows.
+[Visual Search Workbench](https://darce.xyz/research/visual-search-workbench-process/) is my Mac app that searches photographs by what they show. Its similarity map can hold thousands of photographs, each as one dot. The grid shows the photographs in rows.
 
 I select a group of dots on the map and look for the same photographs in the grid. If I lose track of them, I point to both views and ask for a shared highlight.
 
@@ -839,7 +839,7 @@ A flat map can stretch or squeeze gaps between groups, much as a paper atlas dis
 
 A map that keeps neighbors together does not show true distances. I can still look for neighbors on the map and check them in the grid.
 
-Whether the map helps people explore a collection is a question for the [Visual Search Workbench design article](https://darce.xyz/research/visual-search-workbench-process/).
+I have not tested whether the map helps people explore a collection.
 
 ## What a finding must contain
 
@@ -887,7 +887,7 @@ A turn around $z$ takes positive $x$ toward positive $y$. With $y$ pointing up, 
 
 ![The same turn from x toward y looks counterclockwise when y points up and clockwise when y points down.](https://darce.xyz/images/research/rotation-directions.svg)
 
-Point your right thumb along the positive axis. Your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/). The same idea works for a diagonal axis, though this demo uses only the three coordinate axes.
+With $y$ pointing up, point your right thumb along the positive axis. Your fingers curl in the direction of a positive turn. With the $y$-axis of a browser, use your left hand. Lynch and Park use the right-hand rule in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/). The same idea works for a diagonal axis, though this demo uses only the three coordinate axes.
 
 The code measures the angle $\theta$ (theta) in radians, a unit in which a quarter turn equals $\pi/2$. Each matrix uses the sine and cosine of the angle. Together these two numbers give a position on a circle.
 
@@ -1074,9 +1074,9 @@ $$
 
 The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye.
 
-The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
+The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The drawing shows only part of the front face of the cube. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
 
-![The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z.](https://darce.xyz/images/research/rotation-projection.svg)
+![The drawing shows only part of the front face of the cube. The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z.](https://darce.xyz/images/research/rotation-projection.svg)
 
 Write $d - z$ for the depth of $A$ from the eye. Double that depth and the image moves halfway toward the center. Its height also halves.
 
