@@ -92,7 +92,8 @@
 
 }
 
-.image {
+// Stronger than the rule for pictures in an article, where the viewer opens.
+.viewport .image {
     display: block;
     width: 100%;
     height: 100%;
