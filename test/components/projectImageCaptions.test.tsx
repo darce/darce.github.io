@@ -147,22 +147,23 @@ describe('research articles compile through the production renderer', () => {
     })
 })
 
-it('projects the edge onto the screen and halves its image at twice the depth', () => {
+it('projects the corner onto the screen on a straight line from the eye', () => {
     const svg = fs.readFileSync(path.join(process.cwd(), 'public/images/research/rotation-projection.svg'), 'utf8')
     const drawing = new DOMParser().parseFromString(svg, 'image/svg+xml')
-    // The square markers identify the eye, the end of the edge (A) and its image (B).
-    const [eye, edge, image] = Array.from(drawing.querySelectorAll('rect'), marker => ({
-        x: Number(marker.getAttribute('x')) + Number(marker.getAttribute('width')) / 2,
-        y: Number(marker.getAttribute('y')) + Number(marker.getAttribute('height')) / 2,
-    }))
-    const distance = image.x - eye.x
-    const depth = edge.x - eye.x
-    const height = eye.y - edge.y
-    const imageHeight = eye.y - image.y
-    expect(distance).toBeGreaterThan(0)
-    expect(depth).toBeGreaterThan(distance)
-    expect(height).toBeGreaterThan(0)
-    const project = (atDepth: number) => height * distance / atDepth
-    expect(imageHeight).toBeCloseTo(project(depth))
-    expect(project(2 * depth)).toBeCloseTo(imageHeight / 2)
+    const solids = Array.from(drawing.querySelectorAll('path'))
+        .filter(part => part.getAttribute('fill') === part.getAttribute('stroke'))
+        .map(part => Array.from(part.getAttribute('d')!.matchAll(/(-?[\d.]+),(-?[\d.]+)/g), ([, x, y]) => ({ x: Number(x), y: Number(y) })))
+    const middle = (values: number[]) => (Math.min(...values) + Math.max(...values)) / 2
+    // The marks are the pupil of the eye, the corner (A) and its image (B).
+    const [eye, corner, image] = solids.filter(points => points.length > 3)
+        .map(points => ({ x: middle(points.map(point => point.x)), y: middle(points.map(point => point.y)) }))
+    // An arrowhead starts at its tip. The last two pairs measure d and d - z.
+    const tips = solids.filter(points => points.length === 3).map(([tip]) => tip)
+    expect(tips).toHaveLength(6)
+    const length = (from: number) => Math.hypot(tips[from + 1].x - tips[from].x, tips[from + 1].y - tips[from].y)
+    const scale = length(2) / length(4)
+    expect(scale).toBeGreaterThan(0)
+    expect(scale).toBeLessThan(1)
+    expect(image.x - eye.x).toBeCloseTo(scale * (corner.x - eye.x), 0)
+    expect(image.y - eye.y).toBeCloseTo(scale * (corner.y - eye.y), 0)
 })
