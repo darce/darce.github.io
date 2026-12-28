@@ -45,16 +45,19 @@ interface DrawingProps {
     name: string
     folder?: 'research' | 'projects'
     height: number
+    /** Blank units above a label at the top, so that its ink meets the first line of the text. */
+    labelTop?: number
     alt: string
     caption?: string
 }
 
-export function Drawing({ name, folder = 'research', height, alt, caption }: DrawingProps) {
+export function Drawing({ name, folder = 'research', height, labelTop, alt, caption }: DrawingProps) {
     const [viewing, setViewing] = useState<string>()
     const base = `${folder}/${name}`
     const size = { width: 336, height }
     return (
-        <figure className={styles.drawing} data-square-or-wider={height <= size.width}>
+        <figure className={styles.drawing} data-square-or-wider={height <= size.width}
+            style={labelTop ? { '--label-top': labelTop } as React.CSSProperties : undefined}>
             <button type="button" className={styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog"
                 onClick={event => setViewing(event.currentTarget.closest('.theme--dark') ? `${base}-dark.svg` : `${base}.svg`)}>
                 <img className={styles.light} src={`/images/${base}.svg`} alt={alt} loading="lazy" {...size} />

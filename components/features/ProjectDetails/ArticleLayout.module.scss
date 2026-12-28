@@ -187,12 +187,13 @@
         margin-top: calc((1lh - 1cap) / 2 * 1.15);
     }
 
-    .side > pre:first-child {
+    // Text and code have their own space above the capital letters.
+    .side > :is(pre, p, ul, ol, blockquote):first-child {
         @include align-capitals(-1);
     }
 
-    // Match KaTeX's display font for the measurement. A matrix fills its box.
-    .side > :global(.math-display):first-child:not(:has(:global(.mtable))) {
+    // Match KaTeX's display font for the measurement. A matrix or a fraction fills its box.
+    .side > :global(.math-display):first-child:not(:has(:global(:is(.mtable, .mfrac)))) {
         font: 1.21em/1.2 KaTeX_Main, serif;
         :global(.katex) { font-size: inherit; }
         @include align-capitals(-1);
@@ -225,8 +226,13 @@
 }
 
 .drawing {
+    --drawing-width: 28rem;
     width: 100%;
-    max-width: 28rem;
+    max-width: var(--drawing-width);
+
+    .side > &:first-child {
+        margin-top: calc(min(100%, var(--drawing-width)) / -336 * var(--label-top, 0));
+    }
 
     img.dark { display: none; }
     :global(.theme--dark) & img.light { display: none; }
