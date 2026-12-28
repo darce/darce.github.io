@@ -253,6 +253,12 @@
         padding: $s-small $s-large $s-small 0;
         text-align: start;
         vertical-align: top;
+
+        // Very large text on a phone: a long word breaks, so the table stays on the screen.
+        @container article-body (max-width: 14rem) {
+            padding-right: $s-small;
+            overflow-wrap: anywhere;
+        }
     }
 }
 
@@ -334,6 +340,16 @@
 }
 
 @media print {
+    // Paper is light, also when the page is dark.
+    .projectDetails.projectDetails {
+        color: $ink;
+        background: $paper;
+
+        .source pre, .source pre span { color: inherit !important; }
+        a { color: $electric-ultramarine !important; }
+        [data-vertex-id] { mix-blend-mode: normal; }
+    }
+
     .projectDetails .drawing {
         img.light { display: block; }
         img.dark { display: none; }
