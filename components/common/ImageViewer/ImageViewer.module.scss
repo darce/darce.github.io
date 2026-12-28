@@ -90,10 +90,11 @@
         display: contents;
     }
 
+    // Some browsers give each source a grid row, which pushes the picture down.
+    source { display: none; }
 }
 
-// Stronger than the rule for pictures in an article, where the viewer opens.
-.viewport .image {
+.image {
     display: block;
     width: 100%;
     height: 100%;
