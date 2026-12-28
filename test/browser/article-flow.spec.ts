@@ -1,9 +1,10 @@
 import fs from 'node:fs'
 import matter from 'gray-matter'
-import { expect, test } from '@playwright/test'
+import sharp from 'sharp'
+import { expect, test, type Page } from '@playwright/test'
 import { buildItemPath } from '../../lib/routes'
 import { articles } from '../support/content'
-import { changeTheme, expectCodeContrast } from '../support/browser'
+import { auditBrowser, changeTheme, expectCodeContrast, wcag, contrastRatio } from '../support/browser'
 import { spacing, tokenPixels } from '../support/designTokens'
 
 for (const { section, slug, file } of articles) {
@@ -79,3 +80,202 @@ for (const { section, slug, file } of articles) {
         })
     }
 }
+
+const research = articles.filter(({ section }) => section === 'research')
+    .map(article => ({ ...article, layout: matter(fs.readFileSync(article.file, 'utf8')).data.articleLayout }))
+const rotation = buildItemPath('research', 'rotation-matrices')
+
+async function openArticle(page: Page, route: string) {
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    // The cards of the order book arrive after the page.
+    await expect(page.locator('[data-article-side]:empty')).toHaveCount(0)
+}
+
+test.describe('first line of a row', () => {
+    test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: { width: 1492, height: 900 } })
+
+    for (const { slug } of research.filter(({ layout }) => layout === 'steps')) {
+        test(`${slug}: each side starts at the capital letters and on one left edge @viewport-matrix`, async ({ page }) => {
+            await openArticle(page, buildItemPath('research', slug))
+            await page.addStyleTag({ content: '[data-article-side] { position: static !important; }' })
+            await page.locator('[data-article-side] img:visible').evaluateAll(images => Promise.all((images as HTMLImageElement[]).map(image => {
+                image.loading = 'eager'
+                return image.decode()
+            })))
+            const sides = await page.locator('[data-article-side]').evaluateAll(elements => {
+                const context = document.createElement('canvas').getContext('2d')!
+                // The top of the capital letters on the first line of an element.
+                const capitals = (element: Element) => {
+                    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, node =>
+                        /[^\s\u200b]/.test(node.textContent!) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)
+                    const text = walker.nextNode()!
+                    const range = document.createRange()
+                    range.setStart(text, 0)
+                    range.setEnd(text, 1)
+                    const box = range.getClientRects()[0]
+                    const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(text.parentElement!)
+                    context.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`
+                    const font = context.measureText('H')
+                    const baseline = box.top + (box.height + font.fontBoundingBoxAscent - font.fontBoundingBoxDescent) / 2
+                    return baseline - font.actualBoundingBoxAscent + scrollY
+                }
+                return elements.map(side => {
+                    const content = side.firstElementChild!
+                    const box = content.getBoundingClientRect()
+                    const isLine = content.matches('p, ul, ol, blockquote, pre') || (content.matches('.math-display') && !content.querySelector('.mtable, .mfrac'))
+                    return {
+                        name: content.textContent!.slice(0, 40) || content.querySelector('img')?.alt.slice(0, 40) || 'cube',
+                        prose: capitals(side.parentElement!.querySelector(':scope > :nth-last-child(2)')!),
+                        // A card starts at its border.
+                        line: isLine ? capitals(content.querySelector('.katex-html') ?? content) : content.matches('.rt-Card') ? box.top + scrollY : null,
+                        left: box.left, width: box.width, bottom: box.bottom + scrollY,
+                    }
+                })
+            })
+            expect(sides.length).toBeGreaterThan(0)
+            const { data, info } = await sharp(await page.screenshot({ fullPage: true })).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+            const pixel = (x: number, y: number) => data.subarray((y * info.width + x) * 3, (y * info.width + x) * 3 + 3)
+            for (const { name, prose, line, left, width, bottom } of sides) {
+                let top = line
+                const paper = pixel(Math.floor(left) - 8, Math.floor(prose))
+                for (let y = Math.floor(prose) - 12; top === null && y < bottom; y++) {
+                    for (let x = Math.floor(left); x < left + width; x++) {
+                        if (pixel(x, y).reduce((sum, value, index) => sum + Math.abs(value - paper[index]), 0) > 90) { top = y; break }
+                    }
+                }
+                expect(top, `${name}: no content`).not.toBeNull()
+                expect.soft(Math.abs(top! - prose), `${name}: ${top} beside capital letters at ${prose}`).toBeLessThanOrEqual(2)
+                // KaTeX has blank space of up to 3 px before its first glyph.
+                expect.soft(Math.abs(left - sides[0].left), `${name}: left edge`).toBeLessThanOrEqual(3)
+            }
+        })
+    }
+})
+
+for (const { slug } of research) {
+    test(`${slug}: accessibility audit in both themes`, async ({ page }) => {
+        await openArticle(page, buildItemPath('research', slug))
+        await auditBrowser(page)
+        await changeTheme(page)
+        await auditBrowser(page)
+    })
+
+    for (const width of [390, 1025]) {
+        test(`${slug}: text at 200 % stays complete at ${width}px @viewport-matrix`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 })
+            await openArticle(page, buildItemPath('research', slug))
+            const size = () => page.locator('article p').first().evaluate(element => parseFloat(getComputedStyle(element).fontSize))
+            const before = await size()
+            await page.addStyleTag({ content: 'html { font-size: 200%; }' })
+            expect(await size()).toBeCloseTo(before * 2)
+            expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+
+            const faults = await page.evaluate(() => {
+                const found: string[] = []
+                const label = (element: Element) => `${element.tagName} ${element.textContent!.trim().slice(0, 40)}`
+                const scrolls = (element: Element | null): boolean => !!element && element !== document.body
+                    && (/auto|scroll/.test(getComputedStyle(element).overflowX) || scrolls(element.parentElement))
+                const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+                for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+                    const parent = text.parentElement!
+                    if (!text.textContent!.trim() || !parent.checkVisibility() || parent.closest('.katex-mathml, noscript, [class*="skip"]') || scrolls(parent)) continue
+                    const range = document.createRange()
+                    range.selectNodeContents(text)
+                    // The short titles of the previous and next page end with an ellipsis.
+                    if (getComputedStyle(parent).textOverflow === 'ellipsis') continue
+                    for (const box of range.getClientRects()) {
+                        if (box.width && (box.right > innerWidth + 1 || box.left < -1)) { found.push(`cut off: ${label(parent)}`); break }
+                    }
+                }
+                const overlap = (a: Element, b: Element) => {
+                    const [first, second] = [a.getBoundingClientRect(), b.getBoundingClientRect()]
+                    return Math.min(first.right, second.right) - Math.max(first.left, second.left) > 1
+                        && Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top) > 1
+                }
+                const groups = ['#primary-navigation', '#primary-navigation ul', 'article', '[data-article-body] *:not(p, pre, pre *, .math-display, .math-display *, figure, figure *, .math-inline, .math-inline *)']
+                for (const parent of document.querySelectorAll(groups.join())) {
+                    const blocks = [...parent.children].filter(child => child.checkVisibility() && getComputedStyle(child).display !== 'inline')
+                    blocks.forEach((block, index) => blocks.slice(index + 1).forEach(next => {
+                        if (overlap(block, next)) found.push(`overlap: ${label(block)} / ${label(next)}`)
+                    }))
+                }
+                for (const cell of document.querySelectorAll('article table :is(th, td)')) {
+                    if (cell.scrollWidth > cell.clientWidth + 1) found.push(`table: ${label(cell)}`)
+                }
+                return found
+            })
+            expect(faults).toEqual([])
+        })
+    }
+}
+
+test('a long code line scrolls with the keyboard', async ({ page }) => {
+    await openArticle(page, rotation)
+    const all = page.locator('[data-article-side] pre')
+    const long = await all.evaluateAll(blocks => blocks.findIndex(block => block.scrollWidth > block.clientWidth + 80))
+    expect(long).toBeGreaterThanOrEqual(0)
+    const code = all.nth(long)
+    await code.focus()
+    const left = () => code.evaluate(element => element.scrollLeft)
+    await page.keyboard.press('ArrowRight')
+    expect(await left()).toBeGreaterThan(0)
+    await expect(code).not.toHaveCSS('outline-style', 'none')
+    await page.keyboard.press('End')
+    expect(await code.evaluate(element => element.scrollWidth - element.clientWidth - element.scrollLeft)).toBeLessThanOrEqual(1)
+    await page.keyboard.press('Home')
+    expect(await left()).toBe(0)
+})
+
+test('a drawing that stays in view is complete in a low window and covers nothing @viewport-matrix', async ({ page }) => {
+    await page.setViewportSize({ width: 1492, height: 500 })
+    let sticky = 0
+    for (const { slug } of research.filter(({ layout }) => layout === 'steps')) {
+        await openArticle(page, buildItemPath('research', slug))
+        for (const side of await page.locator('[data-article-side]').all()) {
+            if (await side.evaluate(element => getComputedStyle(element).position) !== 'sticky') continue
+            sticky++
+            for (const place of [0, 0.5, 1]) {
+                const state = await side.evaluate((element, place) => {
+                    const row = element.parentElement!
+                    const offset = parseFloat(getComputedStyle(element).top)
+                    const travel = row.getBoundingClientRect().height - element.getBoundingClientRect().height
+                    window.scrollBy({ top: row.getBoundingClientRect().top - offset + travel * place, behavior: 'instant' })
+                    const box = element.getBoundingClientRect()
+                    const covered = [...document.querySelectorAll('header, nav, [data-article-body] :is(p, pre, h2, h3, h4, img)')].filter(other => {
+                        const it = other.getBoundingClientRect()
+                        return !element.contains(other) && it.width && it.left < box.right - 1 && it.right > box.left + 1 && it.top < box.bottom - 1 && it.bottom > box.top + 1
+                    })
+                    return { top: box.top, bottom: box.bottom, covered: covered.map(other => other.textContent!.slice(0, 40)) }
+                }, place)
+                expect.soft(state.covered, slug).toEqual([])
+                expect.soft(state.top, slug).toBeGreaterThanOrEqual(0)
+                expect.soft(state.bottom, slug).toBeLessThanOrEqual(500)
+            }
+        }
+    }
+    expect(sticky).toBeGreaterThan(0)
+})
+
+test('print from the dark theme shows light drawings, dark text and the complete code', async ({ page }) => {
+    await openArticle(page, rotation)
+    if (await page.locator('body').getAttribute('data-theme') !== 'dark') await changeTheme(page)
+    await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark')
+    await page.emulateMedia({ media: 'print' })
+    const drawings = page.locator('[data-article-body] figure[data-square-or-wider]')
+    expect(await drawings.count()).toBeGreaterThan(0)
+    for (const drawing of await drawings.all()) {
+        await expect(drawing.locator('img:visible')).toHaveCount(1)
+        await expect(drawing.locator('img:visible')).not.toHaveAttribute('src', /-dark\.svg$/)
+    }
+    const colors = await page.locator('article').evaluate(element => [element, element.querySelector('p')!, element.querySelector('pre')!]
+        .map(part => getComputedStyle(part)).map(({ color, backgroundColor }) => ({ color, backgroundColor })))
+    for (const { color } of colors) expect(contrastRatio(color, colors[0].backgroundColor)).toBeGreaterThanOrEqual(wcag.textContrast)
+    const code = await page.locator('article pre').evaluateAll(blocks => blocks.map(block => ({
+        hidden: block.scrollWidth - block.clientWidth, height: block.checkVisibility() ? block.getBoundingClientRect().height : 0,
+    })))
+    for (const { hidden, height } of code) {
+        expect(hidden).toBeLessThanOrEqual(1)
+        expect(height).toBeGreaterThan(0)
+    }
+})
