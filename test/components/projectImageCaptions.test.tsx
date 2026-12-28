@@ -14,7 +14,6 @@ import type { MarkdownData } from '../../types'
 
 const src = Object.keys(manifest)[0]
 const masthead = { src, alt: ' Visible masthead features ', caption: ' Masthead credit ' }
-const gallery = { src, alt: ' Visible gallery features ', caption: ' Gallery credit ', position: ' top ', scale: 1.2 }
 const title = 'Caption fixture'
 const subtitle = 'Image metadata compatibility'
 
@@ -45,32 +44,30 @@ describe('image metadata through the real MDX pipeline', () => {
     }
     it('keeps visual descriptions separate from captions and normalizes whitespace', async () => {
         const thumbnail = { ...masthead, caption: ' Thumbnail credit ' }
-        const project = await parseFixture({ thumbnail, masthead, images: [gallery] })
-        for (const [input, output] of [[thumbnail, project.metaData.thumbnail], [masthead, project.metaData.masthead], [gallery, project.metaData.images?.[0]]] as const) {
+        const project = await parseFixture({ thumbnail, masthead })
+        for (const [input, output] of [[thumbnail, project.metaData.thumbnail], [masthead, project.metaData.masthead]] as const) {
             expect(output?.src).toBe(input.src.trim())
             expect(output?.alt).toBe(input.alt.trim())
             expect(output?.caption).toBe(input.caption.trim())
         }
-        expect(project.metaData.images?.[0].position).toBe(gallery.position.trim())
-        expect(project.metaData.images?.[0].scale).toBe(gallery.scale)
-        expectFigures(project, [masthead, gallery])
+        expectFigures(project, [masthead])
     })
     it('does not repeat alternative text as a caption', async () => {
         const legacyMasthead = { src: masthead.src, alt: masthead.alt }
-        const legacyGallery = { src: gallery.src, alt: gallery.alt }
-        expectFigures(await parseFixture({ masthead: legacyMasthead, images: [legacyGallery] }), [legacyMasthead, legacyGallery])
+        expectFigures(await parseFixture({ masthead: legacyMasthead }), [legacyMasthead])
     })
-    it('ignores blank and non-string captions during normalization but rejects their raw schema shape', async () => {
+    it.each([
+        { caption: '   ', valid: true },
+        { caption: 42, valid: false },
+    ])('drops masthead caption $caption during normalization', async ({ caption, valid }) => {
         const legacyMasthead = { src: masthead.src, alt: masthead.alt }
-        const legacyGallery = { src: gallery.src, alt: gallery.alt }
-        const fields = { masthead: { ...legacyMasthead, caption: '   ' }, images: [{ ...legacyGallery, caption: 42 }] }
+        const fields = { masthead: { ...legacyMasthead, caption } }
         const project = await parseFixture(fields)
         expect(project.metaData.masthead).not.toHaveProperty('caption')
-        expect(project.metaData.images?.[0]).not.toHaveProperty('caption')
-        expect(contentItemSchema.safeParse({ title, subtitle, articleLayout: 'study', ...fields }).success).toBe(false)
-        expectFigures(project, [legacyMasthead, legacyGallery])
+        expect(contentItemSchema.safeParse({ title, subtitle, articleLayout: 'study', ...fields }).success).toBe(valid)
+        expectFigures(project, [legacyMasthead])
     })
-    it('renders image-free projects and their supplied action without requiring a gallery', async () => {
+    it('renders image-free projects and their supplied action', async () => {
         const link = { url: 'https://exhibition.example/record/', label: 'Exhibition record' }
         const project = await parseFixture({ links: [link] })
         const container = expectFigures(project, [])

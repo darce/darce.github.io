@@ -11,7 +11,6 @@ interface ArticleFigureProps {
     caption?: string
     width?: number
     height?: number
-    onError?: () => void
 }
 
 /** The styles limit a picture to its own width, and a portrait one beside text to a height. */
@@ -28,7 +27,7 @@ export function figureSize(src: string, width?: number, height?: number) {
 }
 
 const ArticleFigure: React.FC<ArticleFigureProps> = ({
-    src, alt, caption, width, height, onError,
+    src, alt, caption, width, height,
 }) => {
     const [viewing, setViewing] = useState(false)
     const size = figureSize(src, width, height)
@@ -38,7 +37,6 @@ const ArticleFigure: React.FC<ArticleFigureProps> = ({
         width={width}
         height={height}
         sizes="auto, 100vw"
-        onError={onError}
     />
     const figure = <figure className={styles.figure} {...size}>
         <button type="button" className={styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog" onClick={() => setViewing(true)}>

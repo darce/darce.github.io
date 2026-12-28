@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React from 'react'
 import dynamic from 'next/dynamic'
 import { MarkdownData } from '../../../types'
 import { MDXRemote } from 'next-mdx-remote'
@@ -67,12 +67,6 @@ interface ProjectDetailsProps {
 }
 
 const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) => {
-    const [failedImages, setFailedImages] = useState<Set<number>>(new Set())
-
-    const handleImageError = useCallback((index: number) => {
-        setFailedImages(prev => new Set(prev).add(index))
-    }, [])
-
     if (!project) {
         return null
     }
@@ -112,19 +106,6 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, className }) =
                 data-article-body
                 data-article-layout={articleLayout}
             >
-                {project.metaData.images &&
-                    project.metaData.images.map((image, index) => {
-                        if (failedImages.has(index)) return null
-                        return (
-                            <ArticleFigure
-                                key={index}
-                                src={image.src}
-                                alt={image.alt}
-                                caption={image.caption}
-                                onError={() => handleImageError(index)}
-                            />
-                        )
-                    })}
                 <div className={article.source}>
                     <MDXRemote {...project.mdxSource} components={mdxComponents} />
                 </div>
