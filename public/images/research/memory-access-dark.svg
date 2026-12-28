@@ -69,7 +69,7 @@
 <path d="M59.2,44.4C94.6,44.4 94.6,7.4 130.0,7.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
 <text x="134.0" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">My machine</text>
 <path d="M29.8,119.4L29.8,44.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
-<text x="1.0" y="25.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Version</text>
+<text x="1.0" y="22.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Version</text>
 <text x="1.0" y="38.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">control</text>
 <path d="M17.7,176.4C20.3,176.4 20.3,232.4 23.0,232.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
 <text x="27.0" y="236.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">Shared export</text>

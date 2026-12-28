@@ -113,7 +113,7 @@ def access():
     f.lead(at(58, 0, 75), (121, -141), "My machine")
     x, y = at(0, 24, 41)
     f.line((x, y), (x, y - 75), thin=True)
-    f.label((-8, y - 94), "Version")
+    f.label((-8, y - 97), "Version")
     f.label((-8, y - 81), "control")
     f.lead(at(-39, 49, 16), (14, 84), "Shared export", accent=True)
     f.lead(at(40, 160, 16), (182, 84), "Hosted model", accent=True)
