@@ -232,6 +232,24 @@ test('full-size evidence opens a fitted modal with an icon close control and key
     await expect.poll(() => page.evaluate(() => document.body.style.overflow), 'Close after text resize completes scroll unlock').toBe(originalOverflow)
 })
 
+test('the work cards stay inside the page with text at 200 %', async ({ page }) => {
+    await page.goto('/work/')
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' })
+    for (const width of [390, 1025]) {
+        await page.setViewportSize({ width, height: 1000 })
+        const cards = await page.locator('#main-content a:has(article)').evaluateAll(elements => elements.map(card => ({
+            name: card.querySelector('h1, h2, h3, h4')!.textContent,
+            right: card.getBoundingClientRect().right,
+            cut: Math.max(...[card.firstElementChild!, ...card.querySelectorAll('h1, h2, h3, h4, p')].map(part => part.scrollWidth - part.clientWidth)),
+        })))
+        expect(cards.length).toBeGreaterThan(0)
+        for (const { name, right, cut } of cards) {
+            expect.soft(right, `${name} ends inside the page at ${width}px`).toBeLessThanOrEqual(width)
+            expect.soft(cut, `${name} has no cut text at ${width}px`).toBeLessThanOrEqual(1)
+        }
+    }
+})
+
 test.describe('the clips of the PhotoShelter menu', () => {
     const state = (clip: Locator) => clip.evaluate((element: HTMLVideoElement) => ({
         ended: element.ended, paused: element.paused, atEnd: element.duration > 0 && element.duration - element.currentTime < 0.1,
