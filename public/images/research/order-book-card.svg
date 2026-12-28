@@ -47,13 +47,14 @@
 <path d="M22.6,262.6C30.6,262.6 30.6,275.6 38.6,275.6" fill="none" stroke="#171920" stroke-width="0.75"/>
 <text x="42.6" y="279.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">92,925</text>
 <path d="M117.9,207.6L162.9,181.6" fill="none" stroke="#b91c34" stroke-width="1.25"/>
-<path d="M168.1,244.6L200.2,263.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
-<path d="M227.0,210.6L259.0,229.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
-<path d="M212.3,250.1L201.9,256.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
-<path d="M195.0,260.1L200.4,253.5 203.4,258.7Z" fill="#b91c34" stroke="#b91c34" stroke-width="0.75"/>
-<path d="M236.5,236.1L246.9,230.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
-<path d="M253.8,226.1L248.4,232.7 245.4,227.5Z" fill="#b91c34" stroke="#b91c34" stroke-width="0.75"/>
-<text x="224.4" y="247.1" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#b91c34" text-anchor="middle">50</text>
-<text x="253.8" y="260.1" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#b91c34" text-anchor="start">Spread</text>
+<path d="M120.5,209.1L130.9,215.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M165.5,183.1L175.9,189.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M138.7,207.6L135.2,209.6" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M128.3,213.6L133.7,207.0 136.7,212.2Z" fill="#b91c34" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M162.9,193.6L166.4,191.6" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M173.3,187.6L167.9,194.2 164.9,189.0Z" fill="#b91c34" stroke="#b91c34" stroke-width="0.75"/>
+<text x="150.8" y="204.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#b91c34" text-anchor="middle">50</text>
+<path d="M136.9,196.6C139.4,196.6 139.4,68.6 141.9,68.6" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<text x="145.9" y="72.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#b91c34" text-anchor="start">Spread</text>
 </g>
 </svg>

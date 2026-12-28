@@ -23,11 +23,14 @@ def levels():
                 x, y = at(depth, 0, height)
                 f.lead((x, y), (x - 24, y - 18), name)
 
-    f.line(at(3 * step + side, side), at(5 * step, side), accent=True)
-    for depth in (3 * step, 5 * step):
-        f.line(at(depth + side / 2, 82), at(depth + side / 2, 119), thin=True, accent=True)
-    f.dimension(at(3 * step + side / 2, 113), at(5 * step + side / 2, 113), "50", accent=True)
-    f.label(at(4 * step + side / 2, 147), "Spread", accent=True)
+    # Short extension lines from the ends of the gap stay clear of the prices.
+    ends = 3 * step + side, 5 * step
+    f.line(*(at(depth, side) for depth in ends), accent=True)
+    for depth in ends:
+        f.line(at(depth, side + 3), at(depth, side + 15), thin=True, accent=True)
+    f.dimension(*(at(depth, side + 12) for depth in ends), "50", accent=True)
+    x, y = at(sum(ends) / 2 - 4, side)
+    f.lead((x, y), (x + 5, y - 128), "Spread", accent=True)
     f.write("order-book-levels", card="order-book-card")
 
 
