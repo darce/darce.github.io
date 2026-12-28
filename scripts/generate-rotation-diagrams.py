@@ -136,7 +136,7 @@ def perspective():
         f.line(at(0, 0), seen(*p), thin=True)
     f.eye(at(0, 0))
     x, y = at(D, -44, 92)
-    f.lead((x, y), (x - 22, y - 26), "Screen")
+    f.lead((x, y), (x - 1, y - 26), "Screen")
     x, y = at(far, 0, tall)
     f.lead((x, y), (x + 16, y - 26), "Cube")
     x, y = front[1]

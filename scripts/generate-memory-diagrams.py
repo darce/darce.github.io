@@ -111,9 +111,10 @@ def access():
     sheets(f, -39, 31, 16, 2, accent=True)
     sheets(f, 37, 118, 16, 2, accent=True)
     f.lead(at(58, 0, 75), (121, -141), "My machine")
-    f.lead(at(0, 24, 41), (9, -98), "Version control")
-    f.lead(at(-39, 49, 16), (-5, 84), "Shared export", accent=True)
-    f.lead(at(40, 174, 16), (184, 84), "Hosted model", accent=True)
+    f.lead(at(0, 24, 41), (9, -98), "control")
+    f.label((5, -108), "Version", anchor="end")
+    f.lead(at(-39, 49, 16), (14, 84), "Shared export", accent=True)
+    f.lead(at(40, 160, 16), (182, 84), "Hosted model", accent=True)
     f.write("memory-access")
 
 

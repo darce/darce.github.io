@@ -79,8 +79,8 @@ def screens():
         f.lead((x, y), (x + 16, y - 26), name)
     record(f, -106, 138, rule=True)
     f.lead(at(-106, 180, 10), (99, 168), "Record")
-    f.line(at(27, 53, 2), (44, 45), thin=True, accent=True)
-    f.lead(at(-61, 143, 20), (44, 45), "Rule ID", accent=True)
+    f.line(at(27, 53, 2), (60, 52), thin=True, accent=True)
+    f.lead(at(-61, 143, 20), (60, 52), "Rule ID", accent=True)
     f.write("workbay-screens", folder="projects")
 
 
