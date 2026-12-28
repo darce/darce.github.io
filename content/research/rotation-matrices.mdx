@@ -65,7 +65,7 @@ A turn around $z$ takes positive $x$ toward positive $y$. With $y$ pointing up, 
 
 </Row>
 
-Point your right thumb along the positive axis. Your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/). The same idea works for a diagonal axis, though this demo uses only the three coordinate axes.
+With $y$ pointing up, point your right thumb along the positive axis. Your fingers curl in the direction of a positive turn. With the $y$-axis of a browser, use your left hand. Lynch and Park use the right-hand rule in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/). The same idea works for a diagonal axis, though this demo uses only the three coordinate axes.
 
 The code measures the angle $\theta$ (theta) in radians, a unit in which a quarter turn equals $\pi/2$. Each matrix uses the sine and cosine of the angle. Together these two numbers give a position on a circle.
 
@@ -386,11 +386,11 @@ $$
 
 The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye.
 
-The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
+The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The drawing shows only part of the front face of the cube. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
 
 <Side>
 
-<Drawing name="rotation-projection" height={266} labelTop={1} alt="The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z." />
+<Drawing name="rotation-projection" height={266} labelTop={1} alt="The drawing shows only part of the front face of the cube. The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z." />
 
 </Side>
 
