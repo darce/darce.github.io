@@ -42,8 +42,11 @@ const shortWay = (difference: number) => difference - Math.round(difference / FU
 const px = (value: number) => `${value.toFixed(2)}px`
 
 const project = ({ x, y }: Angles) => transformPoints(CORNERS, x, y, 0, 500, 10)
-const initialX = project(START).map(point => point.x)
-const scale = (240 - tokens.spacing.small.$value.value) / (Math.max(...initialX) - Math.min(...initialX))
+const initial = project(START)
+const initialX = initial.map(point => point.x)
+const left = Math.min(...initialX)
+const top = Math.min(...initial.map(point => point.y))
+const scale = (240 - tokens.spacing.small.$value.value) / (Math.max(...initialX) - left)
 
 // Each coordinate is at most the corner radius, even after rotation.
 // The closest possible point gives an upper bound on perspective magnification.
@@ -55,8 +58,6 @@ function pose(angles: Angles, decorative: boolean) {
     const points = project(angles)
     if (decorative) return points.map(({ x, y, z }) => `translate3d(${px(x)}, ${px(y)}, ${px(z)})`)
 
-    const left = Math.min(...points.map(point => point.x))
-    const top = Math.min(...points.map(point => point.y))
     return points.map(({ x, y, z }) =>
         `translate3d(${fieldLength(x - left)}, ${fieldLength(y - top)}, ${px(z)})`)
 }

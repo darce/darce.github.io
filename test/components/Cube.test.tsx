@@ -22,14 +22,16 @@ const headerPose = (x: number, y: number) => projected(x, y)
     .map(({ x, y, z }) => [x, y, z].map(value => Number(value.toFixed(2))))
 
 // Compare the article's percentages in units of the original projection.
-const startX = projected(0, 0).map(point => point.x)
-const scale = (240 - SQUARE_SIZE) / (Math.max(...startX) - Math.min(...startX))
-const poseAfter = (x: number, y: number) => {
-    const points = projected(x, y)
-    const left = Math.min(...points.map(point => point.x))
-    const top = Math.min(...points.map(point => point.y))
-    return points.map(point => [point.x - left, point.y - top].map(value => expect.closeTo(value, 3)))
-}
+const start = projected(0, 0)
+const left = Math.min(...start.map(point => point.x))
+const top = Math.min(...start.map(point => point.y))
+const scale = (240 - SQUARE_SIZE) / (Math.max(...start.map(point => point.x)) - left)
+const poseAfter = (x: number, y: number) => projected(x, y)
+    .map(point => [point.x - left, point.y - top].map(value => expect.closeTo(value, 3)))
+
+const center = (points: number[][]) => [0, 1].map(axis =>
+    points.reduce((sum, point) => sum + point[axis], 0) * scale / points.length,
+)
 
 const squares = (root: ParentNode) => Array.from(root.querySelectorAll<HTMLElement>('[data-vertex-id]'))
 const positions = (root: ParentNode) => squares(root).map(square => {
@@ -90,11 +92,12 @@ describe('Cube', () => {
         }))
     })
 
-    it('aligns the article cube at rest and keeps turns inside the same field', () => {
+    it('aligns the article cube at rest and keeps its center and field fixed as it turns', () => {
         const { container } = render(<Cube />)
         const field = container.firstElementChild as HTMLElement
         const width = Number.parseFloat(field.style.maxWidth)
         const points = positions(container)
+        const origin = center(points)
         expect(Math.min(...points.map(([x]) => x))).toBe(0)
         expect(Math.min(...points.map(([, y]) => y))).toBe(0)
         expect(Math.max(...points.map(([x]) => x)) * scale + SQUARE_SIZE).toBeCloseTo(240)
@@ -102,10 +105,11 @@ describe('Cube', () => {
             moveMouse(i / 12, i / 7)
             settle()
             expect(Number.parseFloat(field.style.maxWidth)).toBe(width)
-            for (const value of positions(container).flat()) {
-                expect(value * scale).toBeGreaterThanOrEqual(0)
-                expect(value * scale).toBeLessThanOrEqual(width)
-            }
+            // Opposite corners cancel the linear terms. Perspective and
+            // coordinate rounding shift the mean by less than 0.063px per axis.
+            center(positions(container)).forEach((value, axis) => {
+                expect(Math.abs(value - origin[axis])).toBeLessThan(0.063)
+            })
         }
     })
 

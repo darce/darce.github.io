@@ -9,6 +9,12 @@
         container-type: inline-size;
         height: auto;
         aspect-ratio: 1;
+
+        // In a stacked row the left margin is 24px. A turn extends
+        // 30.62px beyond a 312px field, or 23.55px beyond a 240px field.
+        @container article-body (width < 53.75rem) {
+            width: min(100%, #{$s-large * 10});
+        }
     }
 
     .vertex {
