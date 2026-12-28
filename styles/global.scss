@@ -78,6 +78,21 @@ body[data-theme='dark'] {
     background-color: $terminal;
 }
 
+@media print {
+    body[data-theme], .radix-themes[data-is-root-theme], .layout .header .marquee {
+        background: $paper !important;
+        color: $ink;
+    }
+
+    .layout .header .marquee * { color: $ink !important; }
+    .layout .skip-links, #primary-navigation, #site-footer { display: none; }
+
+    .layout .content:has(> article) {
+        display: block;
+        > nav { display: none; }
+    }
+}
+
 .theme--dark ::selection {
     background-color: $coral-bright;
     color: $terminal;

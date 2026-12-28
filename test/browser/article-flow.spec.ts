@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import matter from 'gray-matter'
 import sharp from 'sharp'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
 import { buildItemPath } from '../../lib/routes'
 import { articles } from '../support/content'
 import { auditBrowser, changeTheme, expectCodeContrast, wcag, contrastRatio } from '../support/browser'
@@ -12,7 +12,7 @@ for (const { section, slug, file } of articles) {
     const sides = content.match(/<Side>/g)?.length ?? 0
     const drawings = content.match(/<Drawing\b/g)?.length ?? 0
 
-    for (const width of [390, 1024, 1492, 1920]) {
+    for (const width of [390, 1024, 1280, 1492, 1920]) {
         test(`${section}/${slug} at ${width}px @viewport-matrix`, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 })
             await page.goto(buildItemPath(section, slug))
@@ -41,7 +41,7 @@ for (const { section, slug, file } of articles) {
                 } else {
                     edge ??= box.x
                     expect(Math.abs(box.x - edge)).toBeLessThanOrEqual(1)
-                    if (width >= 1492) expect(box.x).toBeGreaterThan(prose.x + prose.width)
+                    if (width >= 1280) expect(box.x).toBeGreaterThan(prose.x + prose.width)
                 }
 
                 const drawing = side.locator(':scope > figure[data-square-or-wider="true"]:only-child:not(:has(figcaption))')
@@ -55,6 +55,10 @@ for (const { section, slug, file } of articles) {
                     })
                     await expect(drawing).toBeInViewport({ ratio: 0.99 })
                 }
+            }
+
+            for (const block of await body.locator('[data-article-side] :is(pre, .math-display):visible').all()) {
+                await expect(block).toHaveCSS('overflow-x', 'auto')
             }
 
             // Blocks beside a side need a visible gap, also inside a section.
@@ -161,7 +165,7 @@ for (const { slug } of research) {
         await auditBrowser(page)
     })
 
-    for (const width of [390, 1025]) {
+    for (const width of [390, 1025, 1280]) {
         test(`${slug}: text at 200 % stays complete at ${width}px @viewport-matrix`, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 })
             await openArticle(page, buildItemPath('research', slug))
@@ -169,6 +173,11 @@ for (const { slug } of research) {
             const before = await size()
             await page.addStyleTag({ content: 'html { font-size: 200%; }' })
             expect(await size()).toBeCloseTo(before * 2)
+            for (const side of await page.locator('[data-article-side]').all()) {
+                const inset = await side.evaluate(element =>
+                    element.getBoundingClientRect().left - element.parentElement!.getBoundingClientRect().left)
+                expect(Math.abs(inset)).toBeLessThanOrEqual(1)
+            }
             expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 
             const faults = await page.evaluate(() => {
@@ -277,5 +286,42 @@ test('print from the dark theme shows light drawings, dark text and the complete
     for (const { hidden, height } of code) {
         expect(hidden).toBeLessThanOrEqual(1)
         expect(height).toBeGreaterThan(0)
+    }
+})
+
+test('the site name and order book print in dark ink from the dark theme', async ({ page }) => {
+    const levels = (price: number, step: number, size: string) =>
+        Array.from({ length: 20 }, (_, i) => [(price + i * step).toFixed(4), size])
+    const book = { bids: levels(2.35, -0.0001, '1500'), asks: levels(2.36, 0.0001, '500') }
+    const sockets: WebSocketRoute[] = []
+    await page.routeWebSocket(/binance/, socket => { sockets.push(socket) })
+    await openArticle(page, buildItemPath('research', 'order-book'))
+    await expect.poll(() => sockets.length).toBeGreaterThan(0)
+    sockets.at(-1)!.send(JSON.stringify(book))
+    const body = page.locator('body')
+    if (await body.getAttribute('data-theme') !== 'dark') await changeTheme(page)
+    await expect(body).toHaveAttribute('data-theme', 'dark')
+    await page.emulateMedia({ media: 'print' })
+    await expect(page.locator('header h1')).toBeVisible()
+    await expect(page.locator('nav:visible, #site-footer:visible, header button:visible')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Order Book Depth' })).toBeVisible()
+    await expect(page.getByRole('cell', { name: '$2.3500', exact: true })).toBeVisible()
+    await expect(page.locator('article .rt-Badge')).toBeVisible()
+
+    const paper = await page.locator('article').evaluate(element => getComputedStyle(element).backgroundColor)
+    const texts = await page.locator('header, article').evaluateAll(roots => roots.flatMap(root => {
+        const found = []
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const element = node.parentElement!
+            const text = node.textContent?.trim()
+            if (!text || !element.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })) continue
+            found.push({ text, color: getComputedStyle(element).color })
+        }
+        return found
+    }))
+    expect(texts.length).toBeGreaterThan(0)
+    for (const { text, color } of texts) {
+        expect.soft(contrastRatio(color, paper), text).toBeGreaterThanOrEqual(wcag.textContrast)
     }
 })

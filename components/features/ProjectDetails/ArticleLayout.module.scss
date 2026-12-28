@@ -171,7 +171,7 @@
     }
 }
 
-@container article-body (min-width: 53.75rem) {
+@container article-body (min-width: 49rem) {
     .row:has(> .side:not(:empty)), .lede:has(> .masthead) {
         grid-template-columns: minmax(22rem, 1fr) clamp(24rem, 45%, 33.5rem);
         column-gap: $s-x-large;
@@ -343,9 +343,12 @@
     .projectDetails.projectDetails {
         color: $ink;
         background: $paper;
+        --color-panel: #{$paper};
+        --color-surface: #{$paper};
 
-        .source pre, .source pre span { color: inherit !important; }
-        a { color: $electric-ultramarine !important; }
+        // Widgets, links and syntax highlighting set their own screen colours.
+        * { color: $ink !important; }
+        .source pre { background: transparent !important; }
         [data-vertex-id] { mix-blend-mode: normal; }
     }
 
