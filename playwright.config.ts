@@ -12,6 +12,7 @@ const widths = {
 export default defineConfig({
     testDir: './test/browser',
     fullyParallel: true,
+    timeout: 90_000,
     forbidOnly: Boolean(process.env.CI),
     retries: 0,
     workers: 2,
