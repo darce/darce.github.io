@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, render, renderHook, screen } from '@testing-library/react'
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Theme } from '@radix-ui/themes'
 import { useOrderBook } from '../../components/features/OrderBook/useOrderBook'
@@ -72,6 +72,7 @@ const expectNoOldPair = (menu: HTMLElement, container: HTMLElement) => {
 }
 
 const unavailable = 'Live prices are not available. Reload the page to try again.'
+const lostConnection = 'Live prices are not available. Select Refresh to try again.'
 
 describe('order book connections', () => {
     beforeEach(() => {
@@ -88,6 +89,7 @@ describe('order book connections', () => {
         act(() => FalseWebSocket.last('xrpusdt').onerror?.(new Event('error')))
         expect(screen.getByRole('status')).toHaveTextContent(unavailable)
         expect(screen.getByText(unavailable)).toBeVisible()
+        expect(screen.queryByRole('button', { name: 'Refresh' })).toBeNull()
         expect(container.textContent).not.toMatch(/Loading|WebSocket/)
         expect(cards().flat()).toEqual(['–', '–', '–', '–'])
     })
@@ -121,11 +123,24 @@ describe('order book connections', () => {
         const socket = FalseWebSocket.last('xrpusdt')
         socket.send('2', '2.5')
         socket.fail()
-        expect(screen.getByRole('status')).toHaveTextContent(unavailable)
-        expect(screen.getByText(unavailable)).toBeVisible()
+        expect(screen.getByRole('status')).toHaveTextContent(lostConnection)
+        expect(screen.getByText(lostConnection)).toBeVisible()
         expect(screen.queryByRole('cell', { name: '$2.0000' })).toBeNull()
         expect(container.textContent).not.toMatch(/WebSocket|Connecting/)
         expect(cards()).toEqual(EMPTY)
+    })
+
+    it('reconnects immediately with Refresh after losing the connection', () => {
+        showArticle()
+        const socket = FalseWebSocket.last('xrpusdt')
+        socket.send('2', '2.5')
+        socket.fail()
+        fireEvent.click(screen.getByRole('button', { name: 'Refresh' }))
+        const retry = FalseWebSocket.last('xrpusdt')
+        expect(retry).not.toBe(socket)
+        retry.send('3', '3.5')
+        expect(screen.queryByText(lostConnection)).toBeNull()
+        expect(values('Best Bid')).toEqual(['$3.0000', '$3.0000'])
     })
 
     it('hides the prices of the old pair until the first message of the new pair', async () => {

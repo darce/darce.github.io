@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Box, Flex, Text } from '@radix-ui/themes'
+import { Box } from '@radix-ui/themes'
 import './radixStyles'
 import { useOrderBook } from './useOrderBook'
 import { useOrderBookContext } from './OrderBookProvider'
@@ -42,8 +42,6 @@ const OrderBook: React.FC<OrderBookProps> = ({
         refresh
     } = sharedContext ?? ownHook
 
-    const message = error ? 'Live prices are not available. Reload the page to try again.' : undefined
-
     // After the first book, the view stays mounted, so a change of the pair keeps the menu and its focus.
     const [hasLoaded, setHasLoaded] = useState(false)
     if (data && !hasLoaded) {
@@ -52,10 +50,8 @@ const OrderBook: React.FC<OrderBookProps> = ({
 
     if (!data && !hasLoaded) {
         return (
-            <Box className={`${styles.orderBook} ${className || ''}`}>
-                <Flex align="center" justify="center" py="9">
-                    <Text role="status" color="gray">{message ?? 'Loading order book data...'}</Text>
-                </Flex>
+            <Box className={`${styles.orderBook} ${className || ''}`} role="status" data-book-unavailable={error ? true : undefined}>
+                {error ? 'Live prices are not available. Reload the page to try again.' : 'Loading order book data...'}
             </Box>
         )
     }
@@ -66,7 +62,7 @@ const OrderBook: React.FC<OrderBookProps> = ({
             data={data}
             symbol={symbol}
             loading={loading && !error}
-            message={message}
+            message={error ? 'Live prices are not available. Select Refresh to try again.' : undefined}
             isConnected={isConnected}
             showConnectionStatus={!error}
             onSymbolChange={setSymbol}

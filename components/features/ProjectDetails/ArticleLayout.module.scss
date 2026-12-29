@@ -335,7 +335,7 @@
 // does not move when the data arrives. It has 4 cards and 2 tables per line on
 // a wide screen.
 @media screen and (scripting: enabled) {
-    .orderBook {
+    .orderBook:not(:has([data-book-unavailable])) {
         min-height: 136rem;
 
         @media (min-width: calc(#{$mobileMax} + 1px)) { min-height: 128.5rem; }

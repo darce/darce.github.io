@@ -41,8 +41,12 @@ test('a close before the first book replaces the loading text', async ({ page })
     await page.routeWebSocket(/binance/, socket => socket.close())
     await page.goto('/research/order-book/')
     const message = 'Live prices are not available. Reload the page to try again.'
-    await expect(page.getByRole('status').filter({ hasText: message })).toBeVisible()
+    const status = page.getByRole('status').filter({ hasText: message })
+    await expect(status).toBeVisible()
     await expect(page.getByText('Loading order book data...')).toHaveCount(0)
+    const next = page.getByRole('heading', { name: 'Bids and asks', exact: true })
+    const bottom = await status.evaluate(element => element.getBoundingClientRect().bottom)
+    expect(await next.evaluate(element => element.getBoundingClientRect().top) - bottom).toBeLessThan(400)
 })
 
 const depthChart = (page: Page) => page.getByRole('heading', { name: 'Order Book Depth' }).locator('xpath=following-sibling::*[1]')
