@@ -221,11 +221,11 @@ for (const { slug } of research) {
 
 test('a long code line scrolls with the keyboard', async ({ page }) => {
     await openArticle(page, rotation)
-    const all = page.locator('[data-article-side] pre')
-    const long = await all.evaluateAll(blocks => blocks.findIndex(block => block.scrollWidth > block.clientWidth + 80))
-    expect(long).toBeGreaterThanOrEqual(0)
-    const code = all.nth(long)
+    const code = page.locator('[data-article-body] pre').first()
+    await code.locator('code').evaluate(element => { element.textContent = 'x'.repeat(500) })
+    await expect.poll(() => code.evaluate(element => element.scrollWidth - element.clientWidth)).toBeGreaterThan(80)
     await code.focus()
+    await expect(code).toBeFocused()
     const left = () => code.evaluate(element => element.scrollLeft)
     await page.keyboard.press('ArrowRight')
     expect(await left()).toBeGreaterThan(0)
