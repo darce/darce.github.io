@@ -271,6 +271,9 @@ test('print from the dark theme shows light drawings, dark text and the complete
     if (await page.locator('body').getAttribute('data-theme') !== 'dark') await changeTheme(page)
     await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark')
     await page.emulateMedia({ media: 'print' })
+    await expect(page.locator('article [data-vertex-id]').first()).toHaveCSS('print-color-adjust', 'exact')
+    const link = page.locator('article a[href^="http"]:not([class])').first()
+    expect(await link.evaluate(element => getComputedStyle(element, '::after').printColorAdjust)).toBe('exact')
     const drawings = page.locator('[data-article-body] figure[data-square-or-wider]')
     expect(await drawings.count()).toBeGreaterThan(0)
     for (const drawing of await drawings.all()) {
@@ -304,7 +307,9 @@ test('the site name and order book print in dark ink from the dark theme', async
     await page.emulateMedia({ media: 'print' })
     await expect(page.locator('header h1')).toBeVisible()
     await expect(page.locator('nav:visible, #site-footer:visible, header button:visible')).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: 'Order Book Depth' })).toBeVisible()
+    const depth = page.getByRole('heading', { name: 'Order Book Depth' })
+    await expect(depth).toBeVisible()
+    await expect(page.locator('article section > div').filter({ has: depth })).toHaveCSS('min-height', '0px')
     await expect(page.getByRole('cell', { name: '$2.3500', exact: true })).toBeVisible()
     await expect(page.locator('article .rt-Badge')).toBeVisible()
 

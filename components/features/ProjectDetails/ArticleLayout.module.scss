@@ -87,10 +87,6 @@
     }
 }
 
-.post {
-    > * + * { margin-block-start: $s-large; }
-}
-
 // An article can group its blocks in sections. They follow the same spacing.
 .source, .source section, .heading, .text, .side {
     > * { margin: 0; }
@@ -329,7 +325,7 @@
 // The height of the live order book with all its rows, so that the text below
 // does not move when the data arrives. It has 4 cards and 2 tables per line on
 // a wide screen.
-@media (scripting: enabled) {
+@media screen and (scripting: enabled) {
     .orderBook {
         min-height: 136rem;
 
@@ -339,6 +335,8 @@
 }
 
 @media print {
+    .heading { break-after: avoid; }
+
     // Paper is light, also when the page is dark.
     .projectDetails.projectDetails {
         color: $ink;

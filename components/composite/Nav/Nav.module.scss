@@ -28,6 +28,7 @@
 
         @media (max-width: $tabletMax) {
             margin: 0;
+            padding-left: $s-medium;
             flex: 1;
             min-width: 0;
         }
@@ -41,6 +42,7 @@
             line-height: inherit;
 
             &:first-child > a {
+                margin-left: -$s-medium;
                 padding-left: $s-large;
             }
         }

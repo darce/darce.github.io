@@ -40,6 +40,11 @@
     height: $s-small;
     image-rendering: pixelated;
 
+    @media print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
     @include themeComponent($themes) {
         background-color: t('border');
     }
