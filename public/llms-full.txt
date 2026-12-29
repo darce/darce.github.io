@@ -903,18 +903,26 @@ $$
 
 ```typescript
 const rotationX = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [1, 0, 0],
-        [0, Math.cos(angle), -Math.sin(angle)],
-        [0, Math.sin(angle), Math.cos(angle)]
+  const rotationMatrix = [
+    [1, 0, 0],
+    [
+      0,
+      Math.cos(angle),
+      -Math.sin(angle)
+    ],
+    [
+      0,
+      Math.sin(angle),
+      Math.cos(angle)
     ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 ```
 
@@ -930,18 +938,26 @@ $$
 
 ```typescript
 const rotationY = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), 0, Math.sin(angle)],
-        [0, 1, 0],
-        [-Math.sin(angle), 0, Math.cos(angle)]
+  const rotationMatrix = [
+    [
+      Math.cos(angle),
+      0,
+      Math.sin(angle)
+    ],
+    [0, 1, 0],
+    [
+      -Math.sin(angle),
+      0,
+      Math.cos(angle)
     ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 ```
 
@@ -957,18 +973,26 @@ $$
 
 ```typescript
 const rotationZ = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), -Math.sin(angle), 0],
-        [Math.sin(angle), Math.cos(angle), 0],
-        [0, 0, 1]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [
+      Math.cos(angle),
+      -Math.sin(angle),
+      0
+    ],
+    [
+      Math.sin(angle),
+      Math.cos(angle),
+      0
+    ],
+    [0, 0, 1]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 ```
 
@@ -984,18 +1008,26 @@ The TypeScript function `matrixMultiplyVertex` works through one corner at a tim
 
 ```typescript
 const matrixMultiplyVertex = (
-    matrix: number[][],
-    vertex: Vertex
+  matrix: number[][],
+  vertex: Vertex
 ): Vertex => {
-    const result: number[][] = []
-    for (let i = 0; i < matrix.length; i++) {
-        let sum = 0
-        sum += matrix[i][0] * vertex.x
-        sum += matrix[i][1] * vertex.y
-        sum += matrix[i][2] * vertex.z
-        result[i] = [sum]
-    }
-    return { x: result[0][0], y: result[1][0], z: result[2][0] }
+  const result: number[][] = []
+  for (
+    let i = 0;
+    i < matrix.length;
+    i++
+  ) {
+    let sum = 0
+    sum += matrix[i][0] * vertex.x
+    sum += matrix[i][1] * vertex.y
+    sum += matrix[i][2] * vertex.z
+    result[i] = [sum]
+  }
+  return {
+    x: result[0][0],
+    y: result[1][0],
+    z: result[2][0]
+  }
 }
 ```
 
@@ -1041,18 +1073,33 @@ The scale sets the size of the cube on the page. The function `scaleXYZ` scales 
 
 ```typescript
 export const transformPoints = (
-    vertexArray: Vertex[],
-    angleX: number,
-    angleY: number,
-    angleZ: number,
-    scale: number,
-    eyeDistance: number,
+  vertexArray: Vertex[],
+  angleX: number,
+  angleY: number,
+  angleZ: number,
+  scale: number,
+  eyeDistance: number,
 ) => {
-    let rotatedPoints = rotationX(vertexArray, angleX)
-    rotatedPoints = rotationY(rotatedPoints, angleY)
-    rotatedPoints = rotationZ(rotatedPoints, angleZ)
-    const scaledPoints = scaleXYZ(rotatedPoints, scale)
-    return projectPoints(scaledPoints, eyeDistance)
+  let rotatedPoints = rotationX(
+    vertexArray,
+    angleX
+  )
+  rotatedPoints = rotationY(
+    rotatedPoints,
+    angleY
+  )
+  rotatedPoints = rotationZ(
+    rotatedPoints,
+    angleZ
+  )
+  const scaledPoints = scaleXYZ(
+    rotatedPoints,
+    scale
+  )
+  return projectPoints(
+    scaledPoints,
+    eyeDistance
+  )
 }
 ```
 
@@ -1098,22 +1145,26 @@ At $z=d$ the formula would divide by zero. The cube never comes that close. Prog
 
 ```typescript
 const projectPoints = (
-    vertexArray: Vertex[],
-    eyeDistance: number
+  vertexArray: Vertex[],
+  eyeDistance: number
 ): Vertex[] => {
-    const result: Vertex[] = []
-    vertexArray.forEach(vertex => {
-        const perspectiveScale = 1 / (eyeDistance - vertex.z)
-        const projectionMatrix = [
-            [perspectiveScale, 0, 0],
-            [0, perspectiveScale, 0],
-            [0, 0, 1]
-        ]
-        result.push(
-            matrixMultiplyVertex(projectionMatrix, vertex)
-        )
-    })
-    return result
+  const result: Vertex[] = []
+  vertexArray.forEach(vertex => {
+    const perspectiveScale =
+      1 / (eyeDistance - vertex.z)
+    const projectionMatrix = [
+      [perspectiveScale, 0, 0],
+      [0, perspectiveScale, 0],
+      [0, 0, 1]
+    ]
+    result.push(
+      matrixMultiplyVertex(
+        projectionMatrix,
+        vertex
+      )
+    )
+  })
+  return result
 }
 ```
 
@@ -1127,20 +1178,20 @@ JSX lets you write HTML inside TypeScript. This example uses `vertices`, `styles
 
 ```typescript
 {vertices.map((vertex, index) => (
-    <div
-        key={index}
-        className={styles.vertex}
-        style={{
-            // Template literal: backticks allow embedded
-            // expressions ${...} to inject computed coordinates
-            // directly into the CSS string
-            transform: `translate3d(
-                ${vertex.x + center.x}px,
-                ${vertex.y + center.y}px,
-                ${vertex.z}px
-            )`
-        }}
-    />
+  <div
+    key={index}
+    className={styles.vertex}
+    style={{
+      // Backticks let you use
+      // ${...} to insert values
+      // into the CSS string.
+      transform: `translate3d(
+        ${vertex.x + center.x}px,
+        ${vertex.y + center.y}px,
+        ${vertex.z}px
+      )`
+    }}
+  />
 ))}
 ```
 
@@ -1150,140 +1201,140 @@ The first listing turns the corners and the second puts them on the screen. Both
 
 ```typescript
 interface Vertex {
-    x: number
-    y: number
-    z: number
+  x: number
+  y: number
+  z: number
 }
 
 const rotationX = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [1, 0, 0],
-        [0, Math.cos(angle), -Math.sin(angle)],
-        [0, Math.sin(angle), Math.cos(angle)]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [1, 0, 0],
+    [0, Math.cos(angle), -Math.sin(angle)],
+    [0, Math.sin(angle), Math.cos(angle)]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 
 const rotationY = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), 0, Math.sin(angle)],
-        [0, 1, 0],
-        [-Math.sin(angle), 0, Math.cos(angle)]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [Math.cos(angle), 0, Math.sin(angle)],
+    [0, 1, 0],
+    [-Math.sin(angle), 0, Math.cos(angle)]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 
 const rotationZ = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), -Math.sin(angle), 0],
-        [Math.sin(angle), Math.cos(angle), 0],
-        [0, 0, 1]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [Math.cos(angle), -Math.sin(angle), 0],
+    [Math.sin(angle), Math.cos(angle), 0],
+    [0, 0, 1]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 
 const transformPointsWithMatrix = (
-    vertexArray: Vertex[],
-    matrix: number[][]
+  vertexArray: Vertex[],
+  matrix: number[][]
 ): Vertex[] => {
-    return vertexArray.map(vertex =>
-        matrixMultiplyVertex(matrix, vertex)
-    )
+  return vertexArray.map(vertex =>
+    matrixMultiplyVertex(matrix, vertex)
+  )
 }
 
 const matrixMultiplyVertex = (
-    matrix: number[][],
-    vertex: Vertex
+  matrix: number[][],
+  vertex: Vertex
 ): Vertex => {
-    const result: number[][] = []
-    for (let i = 0; i < matrix.length; i++) {
-        let sum = 0
-        sum += matrix[i][0] * vertex.x
-        sum += matrix[i][1] * vertex.y
-        sum += matrix[i][2] * vertex.z
-        result[i] = [sum]
-    }
-    return { x: result[0][0], y: result[1][0], z: result[2][0] }
+  const result: number[][] = []
+  for (let i = 0; i < matrix.length; i++) {
+    let sum = 0
+    sum += matrix[i][0] * vertex.x
+    sum += matrix[i][1] * vertex.y
+    sum += matrix[i][2] * vertex.z
+    result[i] = [sum]
+  }
+  return { x: result[0][0], y: result[1][0], z: result[2][0] }
 }
 ```
 
 ```typescript
 const scaleXYZ = (
-    vertexArray: Vertex[],
-    scale: number
+  vertexArray: Vertex[],
+  scale: number
 ): Vertex[] => {
-    const scaleMatrix = [
-        [scale, 0, 0],
-        [0, scale, 0],
-        [0, 0, 1]
-    ]
-    return transformPointsWithMatrix(vertexArray, scaleMatrix)
+  const scaleMatrix = [
+    [scale, 0, 0],
+    [0, scale, 0],
+    [0, 0, 1]
+  ]
+  return transformPointsWithMatrix(vertexArray, scaleMatrix)
 }
 
 const projectPoints = (
-    vertexArray: Vertex[],
-    eyeDistance: number
+  vertexArray: Vertex[],
+  eyeDistance: number
 ): Vertex[] => {
-    const result: Vertex[] = []
-    vertexArray.forEach(vertex => {
-        const perspectiveScale = 1 / (eyeDistance - vertex.z)
-        const projectionMatrix = [
-            [perspectiveScale, 0, 0],
-            [0, perspectiveScale, 0],
-            [0, 0, 1]
-        ]
-        result.push(
-            matrixMultiplyVertex(projectionMatrix, vertex)
-        )
-    })
-    return result
+  const result: Vertex[] = []
+  vertexArray.forEach(vertex => {
+    const perspectiveScale = 1 / (eyeDistance - vertex.z)
+    const projectionMatrix = [
+      [perspectiveScale, 0, 0],
+      [0, perspectiveScale, 0],
+      [0, 0, 1]
+    ]
+    result.push(
+      matrixMultiplyVertex(projectionMatrix, vertex)
+    )
+  })
+  return result
 }
 
 export const transformPoints = (
-    vertexArray: Vertex[],
-    angleX: number,
-    angleY: number,
-    angleZ: number,
-    scale: number,
-    eyeDistance: number,
+  vertexArray: Vertex[],
+  angleX: number,
+  angleY: number,
+  angleZ: number,
+  scale: number,
+  eyeDistance: number,
 ) => {
-    let rotatedPoints = rotationX(vertexArray, angleX)
-    rotatedPoints = rotationY(rotatedPoints, angleY)
-    rotatedPoints = rotationZ(rotatedPoints, angleZ)
-    const scaledPoints = scaleXYZ(rotatedPoints, scale)
-    return projectPoints(scaledPoints, eyeDistance)
+  let rotatedPoints = rotationX(vertexArray, angleX)
+  rotatedPoints = rotationY(rotatedPoints, angleY)
+  rotatedPoints = rotationZ(rotatedPoints, angleZ)
+  const scaledPoints = scaleXYZ(rotatedPoints, scale)
+  return projectPoints(scaledPoints, eyeDistance)
 }
 
 {vertices.map((vertex, index) => (
-    <div
-        key={index}
-        className={styles.vertex}
-        style={{
-            transform: `translate3d(
-                ${vertex.x + center.x}px,
-                ${vertex.y + center.y}px,
-                ${vertex.z}px
-            )`
-        }}
-    />
+  <div
+    key={index}
+    className={styles.vertex}
+    style={{
+      transform: `translate3d(
+        ${vertex.x + center.x}px,
+        ${vertex.y + center.y}px,
+        ${vertex.z}px
+      )`
+    }}
+  />
 ))}
 ```
 
@@ -1351,8 +1402,14 @@ Binance calls the asset people trade (BASE) the base asset. It calls the asset t
 
 ```json
 {
-  "bids": [["2.35", "1500"], ["2.34", "800"]],
-  "asks": [["2.36", "1200"], ["2.37", "600"]]
+  "bids": [
+    ["2.35", "1500"],
+    ["2.34", "800"]
+  ],
+  "asks": [
+    ["2.36", "1200"],
+    ["2.37", "600"]
+  ]
 }
 ```
 
@@ -1362,8 +1419,14 @@ The page adds up the amounts on each side to get the bid volume and ask volume.
 - Sellers offer 1,800 BASE (1,200 + 600).
 
 ```typescript
-const totalBidVolume = bids.reduce((sum, entry) => sum + entry.size, 0)
-const totalAskVolume = asks.reduce((sum, entry) => sum + entry.size, 0)
+const totalBidVolume = bids.reduce(
+  (sum, entry) => sum + entry.size,
+  0
+)
+const totalAskVolume = asks.reduce(
+  (sum, entry) => sum + entry.size,
+  0
+)
 ```
 
 #### From the amounts to a ratio
@@ -1375,7 +1438,9 @@ Subtract the ask volume from the bid volume. Divide the difference by the total 
 The ratio runs from -1 to +1. When both sides are empty, the calculation would divide by zero. The cards then show a dash.
 
 ```typescript
-const orderImbalance = (totalBidVolume - totalAskVolume) / (totalBidVolume + totalAskVolume)
+const orderImbalance =
+  (totalBidVolume - totalAskVolume) /
+  (totalBidVolume + totalAskVolume)
 ```
 
 | Result | What It Means |
