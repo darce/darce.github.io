@@ -160,10 +160,10 @@
     }
 }
 
-@mixin align-capitals($direction: 1) {
-    margin-top: calc((1lh - 1cap) / 2 * #{$direction});
+@mixin align-capitals($direction: 1, $padding: 0px) {
+    margin-top: calc((1lh - 1cap) / 2 * #{$direction} - $padding);
     @supports not ((height: 1lh) and (height: 1cap)) {
-        margin-top: 7px * $direction;
+        margin-top: 7px * $direction - $padding;
     }
 }
 
@@ -173,7 +173,15 @@
         column-gap: $s-x-large;
     }
 
-    .row > .side:not(:empty), .lede > .masthead {
+    .row > .side:not(:empty) {
+        @media screen {
+            @include align-capitals;
+            // Align the formula itself, excluding the padding around its scroll area.
+            &:has(> :global(.math-display):first-child) { @include align-capitals(1, $s-small); }
+        }
+    }
+
+    .lede > .masthead {
         @include align-capitals;
     }
 
@@ -184,14 +192,14 @@
 
     // Text and code have their own space above the capital letters.
     .side > :is(pre, p, ul, ol, blockquote):first-child {
-        @include align-capitals(-1);
+        @media screen { @include align-capitals(-1); }
     }
 
     // Match KaTeX's display font for the measurement. A matrix or a fraction fills its box.
     .side > :global(.math-display):first-child:not(:has(:global(:is(.mtable, .mfrac)))) {
         font: 1.21em/1.2 KaTeX_Main, serif;
         :global(.katex) { font-size: inherit; }
-        @include align-capitals(-1);
+        @media screen { @include align-capitals(-1); }
     }
 
     .band:has(> :nth-child(2)) {
@@ -258,6 +266,7 @@
 }
 
 .source :global(.math-display) {
+    padding-block: $s-small;
     overflow-x: auto;
 
     @media (max-width: $mobileMax) { font-size: 0.875em; }
@@ -335,6 +344,9 @@
 }
 
 @media print {
+    .source :global(.math-display) { overflow: visible; }
+
+    .row { display: block; }
     .heading { break-after: avoid; }
 
     // Paper is light, also when the page is dark.
@@ -350,6 +362,12 @@
         [data-vertex-id] { mix-blend-mode: normal; }
     }
 
+    .projectDetails :is(.figure, .masthead) img {
+        width: auto;
+        max-width: 100%;
+        max-block-size: 12cm;
+    }
+
     .projectDetails .drawing {
         img.light { display: block; }
         img.dark { display: none; }
@@ -358,6 +376,8 @@
     .projectDetails pre {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
+        orphans: 6;
+        widows: 6;
     }
 
     @supports selector(::details-content) {
