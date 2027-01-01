@@ -1123,7 +1123,7 @@ The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points 
 
 The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The drawing shows only part of the front face of the cube. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
 
-![The drawing shows only part of the front face of the cube. The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z.](https://darce.xyz/images/research/rotation-projection.svg)
+![The drawing shows only part of the front face of the cube. The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z. The widths are Aₓ in space and Bₓ on the screen.](https://darce.xyz/images/research/rotation-projection.svg)
 
 Write $d - z$ for the depth of $A$ from the eye. Double that depth and the image moves halfway toward the center. Its height also halves.
 
@@ -1453,10 +1453,10 @@ const orderImbalance =
 
 #### What the ratio tells you
 
-The example gives a positive result because buyers want more BASE than sellers offer. The calculation rounds the result to two decimal places. The card would show **12.20%** because it uses the ratio before rounding.
+The example gives a positive result because buyers want more BASE than sellers offer. The card would show it as a percentage with two decimal places: **12.20%**.
 
 $$
-\frac{2300 - 1800}{2300 + 1800} = \frac{500}{4100} = 0.12
+\frac{2300 - 1800}{2300 + 1800} = \frac{500}{4100} \approx 0.12
 $$
 
 ## How waiting orders turn into trades

@@ -22,7 +22,7 @@ const escapeTitle = (title: string) => title.replace(/[[\]]/g, '\\$&')
 function withGeneratedSite(contentFiles: Record<string, string>, check: (site: { read: (file: string) => string; generate: (...args: string[]) => void }) => void) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-export-'))
     try {
-        for (const dir of ['scripts/lib', 'lib', 'public', 'content/research']) fs.mkdirSync(path.join(root, dir), { recursive: true })
+        for (const dir of ['scripts/lib', 'lib', 'public', 'content/research', 'content/projects']) fs.mkdirSync(path.join(root, dir), { recursive: true })
         for (const file of ['scripts/generate-llm-content.js', 'scripts/lib/strip-mdx-components.js', 'lib/siteMeta.json']) fs.copyFileSync(file, path.join(root, file))
         for (const [file, text] of Object.entries(contentFiles)) fs.writeFileSync(path.join(root, file), text)
         const nodeRequire = createRequire(import.meta.url)
@@ -166,14 +166,16 @@ it('test-only generation updates text exports idempotently without touching the 
     })
 })
 
-it.each(['Artist credit', 'A red canvas'])('exports the masthead once with caption "%s"', caption => {
-    const masthead = { src: 'research/art.jpg', alt: 'A red canvas', caption }
-    withGeneratedSite({
-        'content/research/art.mdx': matter.stringify('Article text.', { title: 'Art', masthead }),
-    }, ({ generate, read }) => {
-        generate('--skip-sitemap')
-        const article = read('public/llms-full.txt').split('### Art\n')[1].trim()
-        const image = '![A red canvas](https://darce.xyz/images/research/art.jpg)'
-        expect(article).toBe([image, caption === masthead.alt ? '' : `*${caption}*`, 'Article text.'].filter(Boolean).join('\n\n'))
+describe.each(['research', 'projects'])('content/%s', folder => {
+    it.each(['Artist credit', 'A red canvas'])('exports the masthead once with caption "%s"', caption => {
+        const masthead = { src: 'research/art.jpg', alt: 'A red canvas', caption }
+        withGeneratedSite({
+            [`content/${folder}/art.mdx`]: matter.stringify('Article text.', { title: 'Art', masthead }),
+        }, ({ generate, read }) => {
+            generate('--skip-sitemap')
+            const article = read('public/llms-full.txt').split('### Art\n')[1].split('\n## ')[0].trim()
+            const image = '![A red canvas](https://darce.xyz/images/research/art.jpg)'
+            expect(article).toBe([image, caption === masthead.alt ? '' : `*${caption}*`, 'Article text.'].filter(Boolean).join('\n\n'))
+        })
     })
 })

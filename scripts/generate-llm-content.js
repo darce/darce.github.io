@@ -128,6 +128,9 @@ function generateLlmsFullTxt(projects, research, about) {
         if (p.data.description) sections.push(`Summary: ${p.data.description}`)
         if (p.data.details) sections.push(p.data.details)
         sections.push('')
+        if (p.data.masthead) {
+            sections.push(absolutizeLocalLinks(formatFigure(p.data.masthead)), '')
+        }
         sections.push(absolutizeLocalLinks(stripMdxComponents(p.content), SITE_URL))
         sections.push('')
     }
