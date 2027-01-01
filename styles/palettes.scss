@@ -43,44 +43,21 @@ $themes: (
     ),
 );
 
-/** Compiles selector to: 
-    .base.theme--default in global.scss
-*/
-@mixin themeGlobal($themes: $themes) {
-    @each $theme, $map in $themes {
-        &.theme--#{$theme} {
-            $theme-map: (
-                ) !global;
-
-            @each $key, $submap in $map {
-                $value: map-get(map-get($themes, $theme), '#{$key}'
-                );
-            $theme-map: map-merge($theme-map, ($key: $value)) !global;
-        }
-
-        @content;
-        $theme-map: null !global;
-    }
-}
-}
-
-
+// Paper is light, so a print of a dark page uses the default theme.
 @mixin themeComponent($themes: $themes) {
-    @each $theme, $map in $themes {
-        :global(.theme--#{$theme}) & {
-            $theme-map: (
-                ) !global;
-
-            @each $key, $submap in $map {
-                $value: map-get(map-get($themes, $theme), '#{$key}'
-                );
-            $theme-map: map-merge($theme-map, ($key: $value)) !global;
-        }
-
+    :global(:is(.theme--default, .theme--dark)) & {
+        $theme-map: map-get($themes, default) !global;
         @content;
         $theme-map: null !global;
     }
-}
+
+    @media screen {
+        :global(.theme--dark) & {
+            $theme-map: map-get($themes, dark) !global;
+            @content;
+            $theme-map: null !global;
+        }
+    }
 }
 
 @function t($key) {

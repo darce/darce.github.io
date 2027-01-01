@@ -5,7 +5,21 @@ import { NAV_ITEMS } from '../../lib/routes'
 import type { AxeResults } from 'axe-core'
 
 // Independent WCAG requirements are the oracle, not values read from the site's CSS.
-export const wcag = { minimumTarget: 24, textContrast: 4.5 }
+export const wcag = { minimumTarget: 24, textContrast: 4.5, graphicContrast: 3 }
+
+export function visibleTexts(roots: Locator) {
+    return roots.evaluateAll(roots => roots.flatMap(root => {
+        const found = []
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const element = node.parentElement!
+            const text = node.textContent?.trim()
+            if (!text || !element.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })) continue
+            found.push({ text, color: getComputedStyle(element).color })
+        }
+        return found
+    }))
+}
 
 export async function expectImagesReady(images: Locator) {
     for (const image of await images.all()) {

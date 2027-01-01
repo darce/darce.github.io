@@ -1,6 +1,8 @@
 @use "sass:math";
 @import '../../../styles/vars.scss';
 
+$dark-green: #1f7a52;
+
 // OrderBook SCSS - Styles for custom depth chart visualization
 // Most layout/typography now handled by Radix Themes components
 
@@ -25,7 +27,7 @@
 
 // The green text of Radix is slightly too light on a card in the light theme.
 :global(body[data-theme='light']) :is(.orderBook, .metricCard) [data-accent-color='green'] {
-    --accent-a11: #1f7a52;
+    --accent-a11: #{$dark-green};
 }
 
 // Depth Chart - Custom visualization (not replaceable with Radix)
@@ -122,4 +124,12 @@
         grid-column: 1;
         text-align: center;
     }
+}
+
+// A browser does not print background colours unless the reader asks for it.
+@media print {
+    .bar { border-bottom: $s solid; }
+    .bidBar { border-color: $dark-green; }
+    .askBar { border-color: var(--red-9); }
+    .metricCard { break-inside: avoid; }
 }

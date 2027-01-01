@@ -107,8 +107,7 @@ it('reserves both theme variants and opens the active drawing in the viewer', as
     expect(css).toMatch(/:global\(\.theme--dark\) \.drawing img\.light\s*\{\s*display: none/)
     expect(css).toMatch(/:global\(\.theme--dark\) \.drawing img\.dark\s*\{\s*display: block/)
     const print = css.split('@media print').at(-1)!
-    expect(print).toMatch(/\.projectDetails \.drawing img\.light\s*\{\s*display: block/)
-    expect(print).toMatch(/\.projectDetails \.drawing img\.dark\s*\{\s*display: none/)
+    expect(css).toMatch(/@media screen\s*\{\s*:global\(\.theme--dark\) \.drawing img\.light\s*\{[^}]*\}\s*:global\(\.theme--dark\) \.drawing img\.dark/)
     expect(print).toMatch(/\.projectDetails pre\s*\{\s*white-space: pre-wrap;\s*overflow-wrap: anywhere/)
     expect(images[0]).not.toHaveAttribute('loading', 'lazy')
     expect(images[1]).toHaveAttribute('loading', 'lazy')

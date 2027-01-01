@@ -240,8 +240,10 @@
     max-width: var(--drawing-width);
 
     img.dark { display: none; }
-    :global(.theme--dark) & img.light { display: none; }
-    :global(.theme--dark) & img.dark { display: block; }
+    @media screen {
+        :global(.theme--dark) & img.light { display: none; }
+        :global(.theme--dark) & img.dark { display: block; }
+    }
 }
 
 .source blockquote {
@@ -353,28 +355,21 @@
     .source > p:last-child,
     .source > section:last-child > p:last-child { break-before: avoid; }
 
-    // Paper is light, also when the page is dark.
+    // Radix keeps the colours of the dark page, and paper is light.
     .projectDetails.projectDetails {
         color: $ink;
         background: $paper;
         --color-panel: #{$paper};
         --color-surface: #{$paper};
+        --gray-a5: var(--black-a3);
 
-        // Widgets, links and syntax highlighting set their own screen colours.
-        * { color: $ink !important; }
-        .source pre { background: transparent !important; }
-        [data-vertex-id] { mix-blend-mode: normal; }
+        :is(.orderBook, :global(.rt-Card)) * { color: $ink !important; }
     }
 
     .projectDetails :is(.figure, .masthead) img {
         width: auto;
         max-width: 100%;
         max-block-size: 9cm;
-    }
-
-    .projectDetails .drawing {
-        img.light { display: block; }
-        img.dark { display: none; }
     }
 
     .projectDetails pre {

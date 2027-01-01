@@ -87,7 +87,7 @@ body[data-theme='dark'] {
         color: $ink;
     }
 
-    .layout .header .marquee * { color: $ink !important; }
+    *, ::before, ::after { transition: none !important; }
     .layout .skip-links, #primary-navigation, #site-footer { display: none; }
 
     .layout .content:has(> article) {
@@ -106,10 +106,6 @@ body[data-theme='dark'] {
     color: $paper-raised;
 }
 
-.base__palette {
-    @include themeGlobal($themes) {}
-}
-
 a {
     text-decoration: none;
     // Theme ink and its ground change together; interpolation can cross
@@ -121,9 +117,6 @@ a {
     text-decoration: underline;
     text-decoration-thickness: $s-line;
     text-underline-offset: $s;
-}
-
-.theme--default #main-content a:not([class]) {
     color: $electric-ultramarine;
 
     @media (hover: hover) {
@@ -133,13 +126,9 @@ a {
     }
 }
 
-.theme--dark #main-content a:not([class]) {
-    color: $sky-blue;
-
-    @media (hover: hover) {
-        &:hover {
-            font-variation-settings: 'wght' 600;
-        }
+@media screen {
+    .theme--dark #main-content a:not([class]) {
+        color: $sky-blue;
     }
 }
 

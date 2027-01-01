@@ -53,7 +53,9 @@
         mix-blend-mode: multiply;
     }
 
-    :global(.theme--dark) & {
-        mix-blend-mode: screen;
+    @media screen {
+        :global(.theme--dark) & {
+            mix-blend-mode: screen;
+        }
     }
 }

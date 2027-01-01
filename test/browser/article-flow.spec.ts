@@ -4,7 +4,7 @@ import sharp from 'sharp'
 import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
 import { buildItemPath } from '../../lib/routes'
 import { articles } from '../support/content'
-import { auditBrowser, changeTheme, expectCodeContrast, wcag, contrastRatio } from '../support/browser'
+import { auditBrowser, changeTheme, expectCodeContrast, wcag, contrastRatio, paintedBackground, visibleTexts } from '../support/browser'
 import { spacing, tokenPixels } from '../support/designTokens'
 
 for (const { section, slug, file } of articles) {
@@ -31,7 +31,7 @@ for (const { section, slug, file } of articles) {
             const canvas = (await body.boundingBox())!
             let edge: number | undefined
             for (const row of await body.locator('[data-article-row]:has(> [data-article-side])').all()) {
-                const text = row.locator(':scope > :first-child:not([data-article-side])')
+                const text = row.locator(':scope > :nth-last-child(2)')
                 const side = row.locator(':scope > [data-article-side]')
                 const prose = (await text.boundingBox())!
                 const box = (await side.boundingBox())!
@@ -266,6 +266,53 @@ test('a drawing that stays in view is complete in a low window and covers nothin
     expect(sticky).toBeGreaterThan(0)
 })
 
+test('formula styles are there when an article opens by a link', async ({ page }) => {
+    await page.goto('/research/')
+    await page.route(url => url.pathname.endsWith('.css'), async route => {
+        await new Promise(resolve => setTimeout(resolve, 1500))
+        await route.continue()
+    })
+    await page.getByRole('link', { name: /3D Without Canvas or WebGL/ }).first().click()
+    // The list has the same title, so the heading must be in the article itself.
+    await page.getByRole('article').filter({ has: page.locator('[data-article-body]') })
+        .getByRole('heading', { name: '3D Without Canvas or WebGL' }).waitFor()
+    const hasFormulaStyles = await page.evaluate(() => [...document.styleSheets].some(sheet =>
+        [...sheet.cssRules].some(rule => rule instanceof CSSStyleRule && /\.katex(?![\w-])/.test(rule.selectorText))))
+    expect(hasFormulaStyles).toBe(true)
+})
+
+test('text, cube vertices and card borders print with enough contrast from the dark theme', async ({ page }) => {
+    for (const path of ['/', '/work/', '/research/', '/about/', '/privacy/', '/no-such-page/']) {
+        await page.goto(path)
+        const body = page.locator('body')
+        if (await body.getAttribute('data-theme') !== 'dark') await changeTheme(page)
+        await expect(body).toHaveAttribute('data-theme', 'dark')
+        await page.emulateMedia({ media: 'print' })
+        const paper = await paintedBackground(page.locator('main'))
+        const texts = await visibleTexts(page.locator('header, main'))
+        expect(texts.length).toBeGreaterThan(0)
+        for (const { text, color } of texts) {
+            expect.soft(contrastRatio(color, paper), `${path} ${text}`).toBeGreaterThanOrEqual(wcag.textContrast)
+        }
+        const vertices = await page.locator('[data-vertex-id]:visible').evaluateAll(elements => elements.map(element => {
+            const { backgroundColor, mixBlendMode } = getComputedStyle(element)
+            return { backgroundColor, mixBlendMode }
+        }))
+        expect(vertices.length, path).toBeGreaterThan(0)
+        for (const vertex of vertices) {
+            expect.soft(vertex.mixBlendMode, path).not.toBe('screen')
+            expect.soft(contrastRatio(vertex.backgroundColor, paper), path).toBeGreaterThanOrEqual(wcag.graphicContrast)
+        }
+        if (path === '/' || path === '/work/') {
+            const card = page.locator('main a[href^="/projects/"]').first()
+            await expect(card).toHaveCSS('border-top-style', 'solid')
+            const border = await card.evaluate(element => getComputedStyle(element).borderTopColor)
+            expect.soft(contrastRatio(border, paper), path).toBeGreaterThanOrEqual(wcag.graphicContrast)
+        }
+        await page.emulateMedia({ media: 'screen' })
+    }
+})
+
 test('print from the dark theme shows light drawings, dark text and the complete code', async ({ page }) => {
     await openArticle(page, rotation)
     if (await page.locator('body').getAttribute('data-theme') !== 'dark') await changeTheme(page)
@@ -314,17 +361,22 @@ test('the site name and order book print in dark ink from the dark theme', async
     await expect(page.locator('article .rt-Badge')).toBeVisible()
 
     const paper = await page.locator('article').evaluate(element => getComputedStyle(element).backgroundColor)
-    const texts = await page.locator('header, article').evaluateAll(roots => roots.flatMap(root => {
-        const found = []
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
-        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-            const element = node.parentElement!
-            const text = node.textContent?.trim()
-            if (!text || !element.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })) continue
-            found.push({ text, color: getComputedStyle(element).color })
+    for (const name of ['bidBar', 'askBar']) {
+        const bars = await page.locator(`[class*="${name}"]`).evaluateAll(elements => elements.map(element => {
+            const { borderBottomStyle, borderBottomColor } = getComputedStyle(element)
+            return { borderBottomStyle, borderBottomColor }
+        }))
+        expect(bars.length).toBeGreaterThan(0)
+        for (const bar of bars) {
+            expect(bar.borderBottomStyle).toBe('solid')
+            expect(contrastRatio(bar.borderBottomColor, paper)).toBeGreaterThanOrEqual(wcag.graphicContrast)
         }
-        return found
-    }))
+    }
+    const cards = page.locator('[class*="metricCard"]')
+    await expect(cards).toHaveCount(8)
+    for (const card of await cards.all()) await expect(card).toHaveCSS('break-inside', 'avoid')
+
+    const texts = await visibleTexts(page.locator('header, article'))
     expect(texts.length).toBeGreaterThan(0)
     for (const { text, color } of texts) {
         expect.soft(contrastRatio(color, paper), text).toBeGreaterThanOrEqual(wcag.textContrast)
