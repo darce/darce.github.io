@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
@@ -30,16 +31,24 @@ describe('responsive image data', () => {
         expect(urls.length).toBeGreaterThan(0)
         expect(urls.sort()).toEqual(publicUrls(path.join(publicDirectory, 'images', '_gen')).sort())
     })
-    it('gives each candidate the width and the type of its file', () => {
+    it('gives each candidate the width and the type of its file', async () => {
+        const checks: Promise<void>[] = []
         for (const src of sources) {
             const { avif, webp, fallback } = getImageEntry(src)!
             const files = [[avif, 'avif'], [webp, 'webp'], [fallback.candidates, fallback.type === 'image/png' ? 'png' : 'jpg']] as const
             for (const [candidates, extension] of files) {
                 expect(candidates.length).toBeGreaterThan(0)
-                for (const { w, src: url } of candidates) expect(url).toMatch(new RegExp(`-${w}\\.${extension}$`))
+                const format = { avif: 'heif', webp: 'webp', jpg: 'jpeg', png: 'png' }[extension]
+                for (const { w, src: url } of candidates) {
+                    expect(url).toMatch(new RegExp(`-${w}\\.${extension}$`))
+                    checks.push(sharp(path.join(publicDirectory, url)).metadata().then(metadata => {
+                        expect(metadata, url).toMatchObject({ width: w, format })
+                    }))
+                }
             }
         }
-    })
+        await Promise.all(checks)
+    }, 60_000)
     it('resolves generated entries with leading slash or query parameters', () => {
         const [src] = sources
         const entry = getImageEntry(src)

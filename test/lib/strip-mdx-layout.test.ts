@@ -45,3 +45,8 @@ it.each([1, 2, 3, 4, 5, 6])('preserves the level of h%i outside code', level => 
     expect(stripMdxComponents(`<section>${heading}Body.</section>\n\n${code}`))
         .toBe(`${'#'.repeat(level)} An example\n\nBody.\n\n${code}`)
 })
+
+it('keeps the address of a link with attributes before and after href', () => {
+    const source = '<small>Portrait by <a class="credit" href="https://example.com/" rel="author">Liam Maloney</a>.</small>'
+    expect(stripMdxComponents(source)).toBe('Portrait by [Liam Maloney](https://example.com/).')
+})

@@ -4,14 +4,15 @@ import Link from 'next/link'
 import type { NextPageWithLayout } from './_app'
 import Layout from '../components/layout/Layout'
 import { getMdxContent, getMdxIndexContent } from '../lib/getMdxContent'
-import { SITE_NAME } from '../lib/seo'
 import styles from '../styles/notFound.module.scss'
 
 const NotFoundPage: NextPageWithLayout = () => {
+    const pageTitle = 'Page not found'
     return (
         <div className="contentCards">
             <Head>
-                <title>404 — {SITE_NAME}</title>
+                <title>{pageTitle}</title>
+                <meta key="og:title" property="og:title" content={pageTitle} />
                 <meta name="robots" content="noindex" />
             </Head>
             <h2>Page not found</h2>

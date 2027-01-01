@@ -3,17 +3,18 @@ import Head from 'next/head'
 import type { NextPageWithLayout } from './_app'
 import Layout from '../components/layout/Layout'
 import { getMdxContent, getMdxIndexContent } from '../lib/getMdxContent'
-import { SITE_URL, SITE_NAME } from '../lib/seo'
+import { SITE_URL } from '../lib/seo'
 
 const PrivacyPage: NextPageWithLayout = () => {
+    const pageTitle = 'Privacy policy of darce.xyz'
     const description = 'This policy says which data about your visit darce.xyz sends to two services that measure visits, and how you can turn both of them off.'
 
     return (
         <div className="singleColumn">
             <Head>
-                <title>Privacy — {SITE_NAME}</title>
+                <title>{pageTitle}</title>
                 <meta key="description" name="description" content={description} />
-                <meta key="og:title" property="og:title" content={`Privacy — ${SITE_NAME}`} />
+                <meta key="og:title" property="og:title" content={pageTitle} />
                 <meta key="og:description" property="og:description" content={description} />
                 <meta key="og:url" property="og:url" content={`${SITE_URL}/privacy/`} />
             </Head>

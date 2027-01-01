@@ -14,5 +14,22 @@ describe('source content assets', () => {
         for (const match of content.matchAll(/(?:\]\(|src=["'])(\/images\/[^)"'\s]+)/g)) {
             expectPublicAssetExists(match[1])
         }
+        for (const [, component, attributes] of content.matchAll(/<(Figure|Video|Drawing)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g)) {
+            const props = Object.fromEntries(Array.from(
+                attributes.matchAll(/\s(src|folder|name)\s*=\s*(["'])(.*?)\2/g),
+                ([, key, , value]) => [key, value],
+            ))
+            if (component === 'Drawing') {
+                const base = `/images/${props.folder ?? 'research'}/${props.name}`
+                expectPublicAssetExists(`${base}.svg`)
+                expectPublicAssetExists(`${base}-dark.svg`)
+            } else if (component === 'Video') {
+                for (const suffix of ['.webm', '.mp4', '-poster.webp']) {
+                    expectPublicAssetExists(`/images/${props.src}${suffix}`)
+                }
+            } else if (!props.src.startsWith('/')) {
+                expectPublicAssetExists(`/images/${props.src}`)
+            }
+        }
     })
 })

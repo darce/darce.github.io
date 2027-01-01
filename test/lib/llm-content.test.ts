@@ -8,10 +8,36 @@ import { createRequire } from 'node:module'
 import { allContentFiles, articles } from '../support/content'
 import { buildItemPath } from '../../lib/routes'
 
-const { stripMdxComponents } = createRequire(import.meta.url)('../../scripts/lib/strip-mdx-components.js') as { stripMdxComponents: (content: string) => string }
+const { nestHeadings, stripMdxComponents } = createRequire(import.meta.url)('../../scripts/lib/strip-mdx-components.js') as {
+    stripMdxComponents: (content: string) => string
+    nestHeadings: (text: string, top: number) => string
+}
 const { absolutizeLocalLinks } = createRequire(import.meta.url)('../../scripts/generate-llm-content.js') as { absolutizeLocalLinks: (content: string, siteUrl?: string) => string }
 const full = fs.readFileSync(path.join(process.cwd(), 'public/llms-full.txt'), 'utf8')
 const index = fs.readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8')
+
+const fences = /^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*$/gm
+const articleStarts = articles.map(({ file }) => {
+    const { data } = matter(fs.readFileSync(file, 'utf8'))
+    return full.indexOf(`\n### ${data.title}\n`)
+})
+
+function articleText(title: string) {
+    const marker = `\n### ${title}\n`
+    const start = full.indexOf(marker)
+    expect(start).toBeGreaterThan(0)
+    const boundaries = [...articleStarts, full.indexOf('\n## Research\n'), full.length]
+    return full.slice(start + marker.length, Math.min(...boundaries.filter(position => position > start)))
+}
+
+function checkOutline(source: string, exported: string, top: number) {
+    const prose = exported.replace(fences, '')
+    const headings = Array.from(source.replace(fences, '').matchAll(/^(#{1,6}) (.+)$|<h([1-6])\b[^>]*>(.*?)<\/h\3>/gm),
+        ([, hashes, text, level, html]) => ({ level: hashes?.length ?? Number(level), text: text ?? html }))
+    const highest = Math.min(...headings.map(heading => heading.level))
+    expect(prose.match(/^#{1,6} .+$/gm) ?? []).toEqual(headings.map(({ level, text }) =>
+        '#'.repeat(Math.min(6, top + level - highest)) + ' ' + text))
+}
 
 // llmstxt.org: a list entry is a link with a name, then optional notes after a colon.
 const entryPattern = /^- \[((?:\\[[\]]|[^[\]\\])+)\]\(((?:https:\/\/|mailto:)[^\s()]+)\)(?:: (\S.*))?$/
@@ -99,9 +125,35 @@ describe('generated text exports reflect the current source inventory', () => {
         expect(full).toContain(`### ${data.title}`)
         expect(full).toContain(data.subtitle)
         if (data.details) expect(full).toContain(data.details)
-        expect(full).toContain(absolutizeLocalLinks(stripMdxComponents(content), 'https://darce.xyz').trim())
-        const evidence = [...(content.match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
-        for (const block of evidence) expect(full).toContain(block)
+        const body = absolutizeLocalLinks(nestHeadings(stripMdxComponents(content), 4))
+        const article = articleText(data.title)
+        expect(article).toContain(body)
+        const metadata = article.slice(0, article.indexOf(body))
+        const link = data.links?.[0]
+        expect(metadata.match(/^Link:.*$/gm) ?? []).toEqual(link ? [`Link: [${escapeTitle(link.label)}](${link.url})`] : [])
+        const evidence = [...(content.match(fences) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
+        for (const block of evidence) expect(article).toContain(block)
+    })
+    it.each(articles)('$section/$slug keeps its headings below its title and preserves each media alternative', ({ file }) => {
+        const { data, content } = matter(fs.readFileSync(file, 'utf8'))
+        const article = articleText(data.title)
+        expect(article.replace(fences, '')).not.toMatch(/^#{1,3} /m)
+        checkOutline(content, article, 4)
+        for (const [tag] of content.replace(fences, '').matchAll(/<(?:Figure|Drawing|Video)\b(?:[^>"']|"[^"]*"|'[^']*')*>/g)) {
+            const alt = tag.match(/\salt\s*=\s*(["'])([\s\S]*?)\1/)?.[2]
+            expect(alt, tag).toBeTruthy()
+            expect(article).toContain(`![${alt}](`)
+        }
+    })
+    it('shifts headings up to level six and leaves code unchanged', () => {
+        const code = '```sh\n# Shell comment\n```\n\n~~~md\n## Example\n~~~'
+        withGeneratedSite({
+            'content/projects/example.mdx': matter.stringify(`## Start\n\n${code}\n\n##### End`, { title: 'Example' }),
+        }, ({ generate, read }) => {
+            generate('--skip-sitemap')
+            const text = read('public/llms-full.txt')
+            expect(text).toContain(`#### Start\n\n${code}\n\n###### End`)
+        })
     })
     it('names each entry of the index with a link', () => {
         const entries = listEntries(index)
@@ -126,7 +178,9 @@ describe('generated text exports reflect the current source inventory', () => {
     it('retains the About body rather than only its wrapper or an arbitrary character count', () => {
         const about = allContentFiles.find(file => path.basename(path.dirname(file)) === 'about')!
         const { content } = matter(fs.readFileSync(about, 'utf8'))
-        expect(full).toContain(absolutizeLocalLinks(stripMdxComponents(content), 'https://darce.xyz').trim())
+        const body = full.split('## About\n')[1].split('\n## Projects\n')[0]
+        expect(body).toContain(absolutizeLocalLinks(nestHeadings(stripMdxComponents(content), 3)))
+        checkOutline(content, body, 3)
         expect(full).not.toMatch(/<\/?(?:Intro|AboutCard)\b/)
     })
 })
@@ -136,14 +190,18 @@ it('unwraps article rows, sides, bands and code disclosures while preserving dra
     expect(stripMdxComponents(source)).toBe('Text.![Index](/images/research/memory-index.svg)\n\n*Lookup.*\nExample.')
 })
 
-it('escapes brackets in a title and writes only the link without a description', () => {
+it('escapes brackets in the title and the first link label without a description', () => {
     withGeneratedSite({
-        'content/research/brackets.mdx': '---\ntitle: "Arrays [part 1]"\n---\nText.',
+        'content/research/brackets.mdx': matter.stringify('Text.', {
+            title: 'Arrays [part 1]',
+            links: [{ label: 'Tool [1]', url: 'https://example.com/' }, { label: 'Other', url: 'https://example.org/' }],
+        }),
     }, ({ generate, read }) => {
         generate('--skip-sitemap')
         const entry = listEntries(read('public/llms.txt')).find(line => line.includes('/research/brackets/'))
         expect(entry).toBe('- [Arrays \\[part 1\\]](https://darce.xyz/research/brackets/)')
         expect(entry).toMatch(entryPattern)
+        expect(read('public/llms-full.txt').match(/^Link:.*$/gm)).toEqual(['Link: [Tool \\[1\\]](https://example.com/)'])
     })
 })
 

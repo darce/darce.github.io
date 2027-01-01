@@ -40,6 +40,7 @@ const Headshot = ({ image }: { image: MetaImage }) => (
 )
 
 const AboutPage: NextPageWithLayout<AboutPageProps> = ({ aboutData }) => {
+    const pageTitle = `About ${SITE_NAME}`
     const aboutContent = aboutData[0]
     const headShotObj = aboutContent.metaData.images ? aboutContent.metaData.images[0] : null
 
@@ -57,9 +58,9 @@ const AboutPage: NextPageWithLayout<AboutPageProps> = ({ aboutData }) => {
     return (
         <div className={`aboutPage ${styles.about}`}>
             <Head>
-                <title>About — {SITE_NAME}</title>
+                <title>{pageTitle}</title>
                 <meta key="description" name="description" content={aboutPageDescription} />
-                <meta key="og:title" property="og:title" content={`About — ${SITE_NAME}`} />
+                <meta key="og:title" property="og:title" content={pageTitle} />
                 <meta key="og:description" property="og:description" content={aboutPageDescription} />
                 <meta key="og:url" property="og:url" content={`${SITE_URL}/about/`} />
                 <script
