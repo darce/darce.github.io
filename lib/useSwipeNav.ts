@@ -9,13 +9,17 @@ interface UseSwipeNavOptions {
     next: string | null
 }
 
-/**
- * Touch swipe navigation between sibling pages.
- * Swipe right → previous, swipe left → next.
- * Only activates on mobile viewports.
- */
+const scrollsSideways = (target: EventTarget | null) => {
+    for (let element = target instanceof Element ? target : null; element; element = element.parentElement) {
+        if (element.scrollWidth > element.clientWidth && /auto|scroll/.test(getComputedStyle(element).overflowX)) return true
+    }
+    return false
+}
+
+/** Swipe right for the previous page or left for the next page. */
 export function useSwipeNav({ prev, next }: UseSwipeNavOptions) {
     const router = useRouter()
+    const tracking = useRef(false)
     const startX = useRef(0)
     const startY = useRef(0)
 
@@ -23,11 +27,17 @@ export function useSwipeNav({ prev, next }: UseSwipeNavOptions) {
         if (!prev && !next) return
 
         const onTouchStart = (e: TouchEvent) => {
+            tracking.current = e.touches.length === 1 &&
+                (window.visualViewport?.scale ?? 1) <= 1.01 &&
+                !scrollsSideways(e.target)
+            if (!tracking.current) return
             startX.current = e.touches[0].clientX
             startY.current = e.touches[0].clientY
         }
 
         const onTouchEnd = (e: TouchEvent) => {
+            if (!tracking.current) return
+            tracking.current = false
             const dx = e.changedTouches[0].clientX - startX.current
             const dy = Math.abs(e.changedTouches[0].clientY - startY.current)
 

@@ -14,10 +14,13 @@ describe('buildItemPath', () => {
 describe('resolveNavPath', () => {
     it('maps root to /', () => {
         expect(resolveNavPath('/')).toBe('/')
+        expect(resolveNavPath('/?utm_source=test')).toBe('/')
+        expect(resolveNavPath('/#x')).toBe('/')
     })
 
     it('maps /work to /work', () => {
         expect(resolveNavPath('/work')).toBe('/work')
+        expect(resolveNavPath('/work/?a=/research')).toBe('/work')
     })
 
     it('maps /projects/* to /work', () => {

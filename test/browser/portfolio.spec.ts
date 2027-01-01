@@ -172,3 +172,119 @@ for (const { file, slug, section } of projects) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
     })
 }
+
+test('Back and reload keep the position in the research list', async ({ page }) => {
+    await page.goto('/research/')
+    await page.evaluate(() => document.fonts.ready)
+    const main = page.getByRole('main')
+    const listHeading = main.getByRole('heading', { name: 'Research', level: 2, exact: true })
+    const card = main.locator('a:has(article)').last()
+    const title = await card.getByRole('heading').innerText()
+    const position = await card.evaluate(element => {
+        element.scrollIntoView({ block: 'center' })
+        return window.scrollY
+    })
+    expect(position).toBeGreaterThan(100)
+    const expectPosition = async (y: number) => {
+        await expect(listHeading).toBeVisible()
+        await expect.poll(() => page.evaluate(oldY => Math.abs(window.scrollY - oldY), y)).toBeLessThanOrEqual(100)
+        expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+    }
+
+    await card.click()
+    await expect(main.getByRole('heading', { name: title, level: 2, exact: true })).toBeVisible()
+    await page.goBack()
+    await expectPosition(position)
+
+    const beforeReload = await page.evaluate(() => window.scrollY)
+    await page.reload()
+    await expectPosition(beforeReload)
+})
+
+for (const size of [100, 200]) {
+    test(`all skip links fit at 320 px with text at ${size} %`, async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 800 })
+        await page.goto('/')
+        if (size === 200) await page.addStyleTag({ content: 'html { font-size: 200%; }' })
+        const links = page.locator('.skip-link')
+        await expect(links).toHaveCount(3)
+        for (const link of await links.all()) {
+            await page.keyboard.press('Tab')
+            await expect(link).toBeFocused()
+        }
+        for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 1 })
+    })
+}
+
+test('home cards put pictures above the text on phones and beside it on wider screens', async ({ page }) => {
+    await page.goto('/')
+    const cards = page.getByRole('main').locator('a[href^="/projects/"]')
+    const pending = cards.locator('span[aria-hidden="true"]:empty')
+    await expect(pending).toHaveCount(1)
+    const illustrated = cards.filter({ has: page.locator('img') })
+    expect(await illustrated.count()).toBeGreaterThan(0)
+    for (const width of [390, 640, 641, 1280]) {
+        await page.setViewportSize({ width, height: 800 })
+        if (width <= 640) await expect(pending).toBeHidden()
+        else await expect(pending).toHaveCSS('width', '120px')
+        for (const card of await illustrated.all()) {
+            const picture = card.locator('img')
+            await expect(picture).toBeVisible()
+            const image = (await picture.boundingBox())!
+            const title = (await card.getByRole('heading').boundingBox())!
+            if (width <= 640) {
+                const inside = await card.evaluate(element => element.clientWidth)
+                expect(Math.abs(image.width - inside)).toBeLessThanOrEqual(1)
+                expect(Math.abs(image.height - image.width * 9 / 16)).toBeLessThanOrEqual(1)
+                expect(title.y).toBeGreaterThanOrEqual(image.y + image.height)
+            } else {
+                expect(image.width).toBe(120)
+                expect(title.x).toBeGreaterThanOrEqual(image.x + image.width)
+                expect(title.y).toBeLessThan(image.y + image.height)
+            }
+        }
+    }
+})
+
+test('the theme button keeps all four colours in forced colours mode', async ({ page }) => {
+    await page.goto('/')
+    const squares = themeButton(page).locator('span > span')
+    await expect(squares).toHaveCount(4)
+    const colours = () => squares.evaluateAll(items => items.map(item => getComputedStyle(item).backgroundColor))
+    const original = await colours()
+    expect(new Set(original).size).toBe(4)
+    await page.emulateMedia({ forcedColors: 'active' })
+    await expect.poll(colours).toEqual(original)
+})
+
+test('previous and next titles fit in cards of equal height on phones', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await page.goto('/research/agent-memory/')
+    await page.evaluate(() => document.fonts.ready)
+    const boxes = page.getByRole('navigation', { name: 'Previous and next' }).locator('a > div')
+    await expect(boxes).toHaveCount(2)
+    for (const box of await boxes.all()) {
+        const title = box.locator('span:last-child')
+        await expect(title).toBeVisible()
+        await expect(title).not.toHaveCSS('text-overflow', 'ellipsis')
+        expect(await title.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
+    }
+    const heights = await boxes.evaluateAll(items => items.map(item => item.getBoundingClientRect().height))
+    expect(Math.abs(heights[0] - heights[1])).toBeLessThanOrEqual(1)
+})
+
+test('the side menu uses link colour only for other titles and omits underlines', async ({ page }) => {
+    await page.setViewportSize({ width: tokenPixels(breakpoints.tabletMax) + 320, height: 800 })
+    await page.goto('/research/agent-memory/')
+    const menu = page.getByRole('navigation', { name: 'research', exact: true })
+    await expect(menu).toBeVisible()
+    const text = await cssColor(page, themes.dark.text)
+    const link = await cssColor(page, themes.dark.link)
+    for (const item of await menu.getByRole('link').all()) {
+        await expect(item).toHaveCSS('text-decoration-line', 'none')
+    }
+    await expect(menu.locator('a[aria-current="page"] p:first-child')).toHaveCSS('color', text)
+    const other = menu.locator('a:not([aria-current])').first()
+    await expect(other.locator('p:first-child')).toHaveCSS('color', link)
+    await expect(other.locator('p:last-child')).toHaveCSS('color', text)
+})

@@ -88,10 +88,7 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
                                 I build websites and desktop software for newsrooms and archives, often around
                                 photographs. I use working prototypes, because people can try an idea and find out
                                 where an interface gets in their way. Before I worked independently, I spent years at
-                                PhotoShelter, where organizations store their photographs, and at the news channel
-                                MSNBC. At PhotoShelter, I rebuilt the keyboard navigation so that people could use the
-                                menus without a mouse. At MSNBC, I helped build a page on which live video kept
-                                playing while viewers looked for another story.
+                                PhotoShelter and MSNBC.
                             </p>
                             <a className={styles.cta} href="mailto:daniel.arce@gmail.com">
                                 <span className={styles.ctaInner}>Get in touch</span>
@@ -118,7 +115,7 @@ const Landing: NextPageWithLayout<LandingProps> = ({ featuredProjects }) => {
                                                         <ResponsiveImage
                                                             src={icon.src}
                                                             alt=""
-                                                            sizes="120px"
+                                                            sizes="(max-width: 640px) 100vw, 480px"
                                                             priority={index < 2}
                                                             style={{
                                                                 width: '100%',

@@ -161,11 +161,26 @@ $project-icon: $s-x-large * 2 + $s-large;
     }
 }
 
-/* Media-pending slot: keeps the icon column occupied so the text column
-   never collapses into it (RLSE-04 — never skip the figure slot). */
+// Keep the text columns aligned on wide screens and avoid a blank row on phones.
 .projectIconPending {
     @include themeComponent($themes) {
         background-color: t('inactiveBg');
+    }
+}
+
+@media (max-width: 640px) {
+    .projectHead {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .projectIcon {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .projectIconPending {
+        display: none;
     }
 }
 

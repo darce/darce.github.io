@@ -22,6 +22,7 @@ const Menu: React.FC<MenuProps> = ({ section, projects, selectedProject, onSelec
                         <li key={project.slug + index}
                             className={isSelected ? styles.selected : ''}>
                             <Link
+                                className={styles.link}
                                 href={buildItemPath(section, project.slug)}
                                 aria-label={project.metaData.title ?? project.slug}
                                 aria-current={isSelected ? 'page' : undefined}

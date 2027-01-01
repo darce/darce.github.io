@@ -16,17 +16,15 @@ export const buildItemPath = (section: ContentSection, slug: string): string =>
     `/${section}/${slug}`
 
 export const resolveNavPath = (asPath: string): string => {
-    if (asPath === '/') {
-        return '/'
-    }
-    if (asPath.startsWith('/work') || asPath.startsWith('/projects')) {
+    const path = asPath.split(/[?#]/)[0] || '/'
+    if (path.startsWith('/work') || path.startsWith('/projects')) {
         return '/work'
     }
-    if (asPath.startsWith('/research')) {
+    if (path.startsWith('/research')) {
         return '/research'
     }
-    if (asPath.startsWith('/about')) {
+    if (path.startsWith('/about')) {
         return '/about'
     }
-    return asPath
+    return path
 }

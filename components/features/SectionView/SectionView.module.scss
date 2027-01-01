@@ -29,6 +29,10 @@
 
     @include hoverLift;
 
+    > div {
+        height: 100%;
+    }
+
     @include themeComponent($themes) {
         color: t('text');
         border-color: t('text');
@@ -52,7 +56,5 @@
     padding: 0 $s-medium $s-medium;
     font-variation-settings: 'wght' 500;
     font-size: 0.95rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
