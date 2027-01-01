@@ -51,6 +51,65 @@ test('a close before the first book replaces the loading text', async ({ page })
 
 const depthChart = (page: Page) => page.getByRole('heading', { name: 'Order Book Depth' }).locator('xpath=following-sibling::*[1]')
 
+const bars = (page: Page) => depthChart(page).locator('[class*="bidBar"], [class*="askBar"]')
+
+for (const theme of ['light', 'dark'] as const) {
+    test(`each depth bar has a visible lower line in the ${theme} theme`, async ({ page }) => {
+        const send = await openOrderBook(page)
+        await send(hugeOrderBook(1))
+        await expect(page.locator('body')).toHaveAttribute('data-theme', /^(light|dark)$/)
+        if (await page.locator('body').getAttribute('data-theme') !== theme) await changeTheme(page)
+
+        const background = await depthChart(page).evaluate(chart => {
+            // Radix paints a translucent panel over the page on the card’s pseudo-element.
+            const context = new OffscreenCanvas(1, 1).getContext('2d')!
+            const card = chart.closest('.rt-Card')!
+            const layers = [getComputedStyle(card, '::before').backgroundColor]
+            for (let node: Element | null = card; node; node = node.parentElement) {
+                layers.push(getComputedStyle(node).backgroundColor)
+            }
+            for (const color of layers.reverse()) {
+                context.fillStyle = color
+                context.fillRect(0, 0, 1, 1)
+            }
+            const [red, green, blue] = context.getImageData(0, 0, 1, 1).data
+            return `rgb(${red}, ${green}, ${blue})`
+        })
+        const lines = await bars(page).evaluateAll(elements => elements.map(element => {
+            const { borderBottomStyle, borderBottomColor } = getComputedStyle(element)
+            return { borderBottomStyle, borderBottomColor }
+        }))
+        expect(lines).toHaveLength(2 * SHOWN_LEVELS)
+        for (const line of lines) {
+            expect(line.borderBottomStyle).toBe('solid')
+            expect(contrastRatio(line.borderBottomColor, background)).toBeGreaterThanOrEqual(wcag.graphicContrast)
+        }
+    })
+}
+
+test('forced colors preserve the width and lower line of each depth bar', async ({ page }) => {
+    const send = await openOrderBook(page)
+    const book = hugeOrderBook(1)
+    for (const level of [...book.bids, ...book.asks]) level[1] = '1'
+    await send(book)
+    await page.emulateMedia({ forcedColors: 'active' })
+    const lines = await bars(page).evaluateAll(elements => elements.map(element => {
+        const { borderBottomStyle, borderBottomWidth } = getComputedStyle(element)
+        return {
+            borderBottomStyle, borderBottomWidth,
+            width: element.getBoundingClientRect().width,
+            fullWidth: element.parentElement!.getBoundingClientRect().width,
+        }
+    }))
+    expect(lines).toHaveLength(2 * SHOWN_LEVELS)
+    for (const line of lines) {
+        expect(line.borderBottomStyle).toBe('solid')
+        expect(line.borderBottomWidth).toBe('2px')
+        expect(line.width).toBeGreaterThan(0)
+        expect(line.width).toBe(line.fullWidth)
+    }
+})
+
 /** Measure the text itself: a box can be small while its text runs out of it. */
 const measure = (page: Page) => depthChart(page).evaluate(chart => [...chart.children].map(row => {
     const amounts: Array<{ text: string; lines: number; box: DOMRect; cell: DOMRect }> = []

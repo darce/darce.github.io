@@ -150,7 +150,10 @@ export function useWebSocket<T>({
         }
     }, [clearReconnectTimer])
 
-    // Manage connection lifecycle
+    useEffect(() => {
+        reconnectAttemptRef.current = 0
+    }, [url])
+
     useEffect(() => {
         if (enabled) {
             connect()

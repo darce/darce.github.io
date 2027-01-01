@@ -63,16 +63,19 @@ $dark-green: #1f7a52;
     top: 0;
     bottom: 0;
     box-sizing: border-box;
+    border-bottom: $s solid;
 }
 
 .bidBar {
     right: 0;
     background-color: var(--green-a4);
+    border-color: $dark-green;
 }
 
 .askBar {
     left: 0;
     background-color: var(--red-a4);
+    border-color: var(--red-9);
 }
 
 .priceColumn {
@@ -126,10 +129,6 @@ $dark-green: #1f7a52;
     }
 }
 
-// A browser does not print background colours unless the reader asks for it.
 @media print {
-    .bar { border-bottom: $s solid; }
-    .bidBar { border-color: $dark-green; }
-    .askBar { border-color: var(--red-9); }
     .metricCard { break-inside: avoid; }
 }

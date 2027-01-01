@@ -1,36 +1,22 @@
 import { useState, useMemo } from 'react'
-import { OrderBookData } from '../../../types'
+import { OrderBookData, OrderBookEntry } from '../../../types'
 import { useWebSocket } from './useWebSocket'
 
 const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws'
 
-/**
- * Parse Binance WebSocket message into OrderBookData
- *
- * Binance sends depth updates in this format:
- * {
- *   "bids": [["0.0024", "10"], ["0.0023", "5"]],
- *   "asks": [["0.0025", "8"], ["0.0026", "12"]]
- * }
- *
- * We transform to: { symbol, bids: [{price, size}], asks: [{price, size}] }
- *
- * Binance uses "b"/"a" shorthand in some stream types and "bids"/"asks" in others.
- */
+const isNumber = (text: unknown) => typeof text === 'string' && text.trim() !== '' && Number.isFinite(Number(text))
+
+const parseSide = (side: unknown): OrderBookEntry[] | null =>
+    Array.isArray(side) && side.every(level => Array.isArray(level) && isNumber(level[0]) && isNumber(level[1]))
+        ? side.map(([price, size]) => ({ price: Number(price), size: Number(size) }))
+        : null
+
 const parseBinanceMessage = (symbol: string) => (event: MessageEvent): OrderBookData | null => {
     try {
         const wsData = JSON.parse(event.data)
-        return {
-            symbol,
-            bids: (wsData.bids || wsData.b || []).map((b: string[]) => ({
-                price: parseFloat(b[0]),
-                size: parseFloat(b[1])
-            })),
-            asks: (wsData.asks || wsData.a || []).map((a: string[]) => ({
-                price: parseFloat(a[0]),
-                size: parseFloat(a[1])
-            })),
-        }
+        const bids = parseSide(wsData.bids ?? wsData.b)
+        const asks = parseSide(wsData.asks ?? wsData.a)
+        return bids && asks ? { symbol, bids, asks } : null
     } catch {
         return null
     }

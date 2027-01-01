@@ -8,7 +8,10 @@ import OrderBook from '../../components/features/OrderBook/OrderBook'
 import { OrderBookProvider, useOrderBookContext } from '../../components/features/OrderBook/OrderBookProvider'
 import { BestAsk, BestBid, OrderImbalance, Spread } from '../../components/features/OrderBook/OrderBookMetrics'
 
-/** A connection that the test opens and feeds. Unlike a browser, it still delivers messages after close(). */
+const bookMessage = (bid: string, ask: string) => ({
+    data: JSON.stringify({ bids: [[bid, '3']], asks: [[ask, '1']] })
+})
+
 class FalseWebSocket {
     static all: FalseWebSocket[] = []
     onopen: (() => void) | null = null
@@ -26,7 +29,7 @@ class FalseWebSocket {
     send(bid: string, ask: string) {
         act(() => {
             this.onopen?.()
-            this.onmessage?.({ data: JSON.stringify({ bids: [[bid, '3']], asks: [[ask, '1']] }) })
+            this.onmessage?.(bookMessage(bid, ask))
         })
     }
     fail() {
@@ -82,6 +85,51 @@ describe('order book connections', () => {
         vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
     })
     afterEach(() => { vi.unstubAllGlobals() })
+
+    it('keeps the last book after invalid messages and accepts empty lists', () => {
+        showArticle()
+        const socket = FalseWebSocket.last('xrpusdt')
+        socket.send('2', '2.5')
+        expect(cards()).toEqual(XRP)
+        for (const message of [
+            { bids: [['NaN', '3']], asks: [] },
+            { bids: [], asks: [['3', '2junk']] },
+            { bids: [['2']], asks: [] },
+            { error: { code: 1, msg: 'x' } },
+            { result: null, id: 1 },
+            null,
+            { bids: [['2', '3']] },
+        ]) {
+            const data = JSON.stringify(message)
+            act(() => socket.onmessage!({ data }))
+            expect(cards(), data).toEqual(XRP)
+        }
+        act(() => socket.onmessage!({ data: JSON.stringify({ bids: [], asks: [] }) }))
+        expect(cards()).toEqual(EMPTY)
+    })
+
+    it('retries a new pair after one second even if the old pair failed three times', () => {
+        vi.useFakeTimers()
+        try {
+            const { result } = renderHook(() => useOrderBook())
+            for (const delay of [1000, 2000]) {
+                const socket = FalseWebSocket.last('xrpusdt')
+                socket.fail()
+                act(() => { vi.advanceTimersByTime(delay) })
+                expect(FalseWebSocket.last('xrpusdt')).not.toBe(socket)
+            }
+            FalseWebSocket.last('xrpusdt').fail()
+            act(() => result.current.setSymbol('BTCUSDT'))
+            const bitcoin = FalseWebSocket.last('btcusdt')
+            bitcoin.fail()
+            act(() => { vi.advanceTimersByTime(999) })
+            expect(FalseWebSocket.last('btcusdt')).toBe(bitcoin)
+            act(() => { vi.advanceTimersByTime(1) })
+            expect(FalseWebSocket.last('btcusdt')).not.toBe(bitcoin)
+        } finally {
+            vi.useRealTimers()
+        }
+    })
 
     it('announces a failure before the first book only once', () => {
         const { container } = showArticle()
@@ -209,7 +257,7 @@ describe('order book connections', () => {
         FalseWebSocket.last('xrpusdt').send('2', '2.5')
         act(() => {
             onerror?.(new Event('error'))
-            onmessage?.({ data: JSON.stringify({ bids: [['1', '3']] }) })
+            onmessage!(bookMessage('1', '1.5'))
             onclose?.()
         })
         expect(result.current.error).toBeNull()
@@ -220,6 +268,7 @@ describe('order book connections', () => {
     it('waits for fresh prices when returning before the other pair sends a message', () => {
         const { result } = renderHook(() => useOrderBook())
         const old = FalseWebSocket.last('xrpusdt')
+        const { onmessage } = old
         old.send('2', '2.5')
         expect(result.current.data?.bids[0].price).toBe(2)
 
@@ -228,7 +277,7 @@ describe('order book connections', () => {
         act(() => result.current.setSymbol('XRPUSDT'))
         expect(result.current.data).toBeNull()
 
-        old.send('2.1', '2.6')
+        act(() => onmessage!(bookMessage('2.1', '2.6')))
         expect(result.current.data).toBeNull()
         FalseWebSocket.last('xrpusdt').send('2.2', '2.7')
         expect(result.current.data?.bids[0].price).toBe(2.2)
@@ -239,9 +288,10 @@ describe('order book connections', () => {
         try {
             const { result } = renderHook(() => useOrderBook())
             const old = FalseWebSocket.last('xrpusdt')
+            const { onmessage } = old
             old.send('2', '2.5')
             old.fail()
-            old.send('2.1', '2.6')
+            act(() => onmessage!(bookMessage('2.1', '2.6')))
             expect(result.current.isConnected).toBe(false)
             act(() => { vi.advanceTimersByTime(1000) })
             const retry = FalseWebSocket.last('xrpusdt')
@@ -257,15 +307,16 @@ describe('order book connections', () => {
     it('ignores a late message of the old connection', async () => {
         const { container } = showArticle()
         const old = FalseWebSocket.last('xrpusdt')
+        const { onmessage } = old
         old.send('2', '2.5')
         const menu = await selectBitcoin()
 
-        old.send('2.1', '2.6')
+        act(() => onmessage!(bookMessage('2.1', '2.6')))
         expect(cards()).toEqual(EMPTY)
         expectNoOldPair(menu, container)
 
         FalseWebSocket.last('btcusdt').send('60000', '60010')
-        old.send('2.2', '2.7')
+        act(() => onmessage!(bookMessage('2.2', '2.7')))
         expect(cards()).toEqual(BTC)
         expect(screen.getByRole('cell', { name: '$60,000.00' })).toBeVisible()
     })

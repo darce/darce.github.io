@@ -109,9 +109,9 @@ The spread is the gap between the best ask and the best bid.
 
 ### Market depth
 
-With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. Buy at 93,050 and immediately sell at 93,000 and you lose those 50 USDT. A narrower spread reduces that loss.
+With a bid of 93,000 and an ask of 93,050, the spread is 50 USDT per bitcoin. If you buy one bitcoin at 93,050 USDT and sell it immediately at 93,000 USDT, you lose 50 USDT. A narrower spread reduces that loss.
 
-Market depth tells you how much can trade at each price. Each bar adds up the orders at one price. A tall bar just below the best bid means a large sale can still find buyers after it exhausts the best bid.
+Market depth tells you how much can trade at each price. Each bar adds up the orders at one price. In the drawing, a taller bar means a larger amount. In the live chart, a wider bar means a larger amount. A large amount just below the best bid means that a large sale can still find buyers after it exhausts the best bid.
 
 <Side>
 
@@ -170,7 +170,27 @@ Binance calls the asset people trade (BASE) the base asset. It calls the asset t
 
 <Row>
 
-The page adds up the amounts on each side to get the bid volume and ask volume.
+Binance sends each number as text. The page converts both lists before it adds up the amounts.
+
+<Side>
+
+```typescript
+const parse = (side: string[][]) =>
+  side.map(([price, size]) => ({
+    price: Number(price),
+    size: Number(size)
+  }))
+const bids = parse(message.bids)
+const asks = parse(message.asks)
+```
+
+</Side>
+
+</Row>
+
+<Row>
+
+The page then adds up the amounts on each side to get the bid volume and ask volume.
 
 - Buyers want 2,300 BASE (1,500 + 800).
 - Sellers offer 1,800 BASE (1,200 + 600).
@@ -208,14 +228,18 @@ Subtract the ask volume from the bid volume. Divide the difference by the total 
 
 <Row>
 
-The ratio runs from -1 to +1. When both sides are empty, the calculation would divide by zero. The cards then show a dash.
+The ratio runs from -1 to +1. When both sides are empty, the calculation would divide by zero. The code returns `null` instead, and the cards show a dash.
 
 <Side>
 
 ```typescript
+const totalVolume =
+  totalBidVolume + totalAskVolume
 const orderImbalance =
-  (totalBidVolume - totalAskVolume)
-  / (totalBidVolume + totalAskVolume)
+  totalVolume > 0
+  ? (totalBidVolume - totalAskVolume)
+    / totalVolume
+  : null
 ```
 
 </Side>

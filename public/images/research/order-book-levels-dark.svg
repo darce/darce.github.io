@@ -44,14 +44,12 @@
 <path d="M15.7,266.6L29.5,258.6 29.5,215.1 15.7,223.1Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
 <path d="M22.6,262.6C30.6,262.6 30.6,275.6 38.6,275.6" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
 <text x="42.6" y="279.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">92,925</text>
-<path d="M117.9,207.6L162.9,181.6" fill="none" stroke="#ff5270" stroke-width="1.25"/>
-<path d="M120.5,209.1L130.9,215.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
-<path d="M165.5,183.1L175.9,189.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
-<path d="M138.7,207.6L135.2,209.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
-<path d="M128.3,213.6L133.7,207.0 136.7,212.2Z" fill="#ff5270" stroke="#ff5270" stroke-width="0.75"/>
-<path d="M162.9,193.6L166.4,191.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
-<path d="M173.3,187.6L167.9,194.2 164.9,189.0Z" fill="#ff5270" stroke="#ff5270" stroke-width="0.75"/>
-<text x="150.8" y="204.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="middle">50</text>
-<path d="M136.9,196.6C139.4,196.6 139.4,68.6 141.9,68.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
-<text x="145.9" y="72.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">Spread</text>
+<path d="M104.0,147.8L104.0,102.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M162.9,92.0L162.9,68.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M121.3,97.6L110.9,103.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M104.0,107.6L109.4,101.0 112.4,106.2Z" fill="#ff5270" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M145.6,83.6L156.0,77.6" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M162.9,73.6L157.5,80.2 154.5,75.0Z" fill="#ff5270" stroke="#ff5270" stroke-width="0.75"/>
+<text x="133.5" y="94.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="middle">50</text>
+<text x="133.5" y="66.6" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="middle">Spread</text>
 </svg>

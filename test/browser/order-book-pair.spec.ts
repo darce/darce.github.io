@@ -110,6 +110,7 @@ for (const width of [1440, 390]) {
 
         const menu = page.getByRole('combobox')
         await expect(menu).toHaveText(xrp.label)
+        await expect(menu).toHaveAccessibleName(`Trading pair ${xrp.label}`)
         const sameMenu = await menu.elementHandle()
         await menu.click()
         await page.getByRole('option', { name: bitcoin.label }).click()
@@ -121,6 +122,7 @@ for (const width of [1440, 390]) {
         await expect(page.getByText('Update ID')).toHaveCount(0)
         await expect(menu).toBeVisible()
         await expect(menu).toHaveText(bitcoin.label)
+        await expect(menu).toHaveAccessibleName(`Trading pair ${bitcoin.label}`)
         await expect(menu).toBeFocused()
         expect(await menu.evaluate((element, old) => element === old, sameMenu), 'the menu is still the same element').toBe(true)
         const waiting = await nextHeadingTop(page)
