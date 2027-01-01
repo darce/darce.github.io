@@ -23,8 +23,10 @@ export function formatResearchMeta(type?: string, status?: string): string | nul
     if (type === 'experiment' && status === 'registered') return TYPE_LABELS.experiment
     if (type === 'note' && status === 'closed') return 'Interactive study'
 
-    const labels = []
-    if (type) labels.push(formatResearchBadge('type', type))
-    if (status) labels.push(formatResearchBadge('status', status))
-    return labels.join(' · ') || null
+    if (!type) return status ? formatResearchBadge('status', status) : null
+    const label = formatResearchBadge('type', type)
+    if (!status) return label
+
+    const state = formatResearchBadge('status', status)
+    return `${label}, ${state[0].toLowerCase()}${state.slice(1)}`
 }

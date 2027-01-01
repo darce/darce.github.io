@@ -33,7 +33,13 @@
             padding: 0;
         }
 
-        a {
+        &:not(.selected) .title {
+            @include themeComponent($themes) {
+                color: t('link');
+            }
+        }
+
+        .link {
             color: inherit;
             text-decoration: none;
             display: block;

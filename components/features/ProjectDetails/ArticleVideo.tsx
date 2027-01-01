@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import figureStyles from './ProjectDetails.module.scss'
+import figureStyles from './ArticleLayout.module.scss'
 import styles from './ArticleVideo.module.scss'
 
 interface ArticleVideoProps {
@@ -16,6 +16,7 @@ const noSubscription = () => () => {}
 const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, height }) => {
     const video = useRef<HTMLVideoElement>(null)
     const [playing, setPlaying] = useState(false)
+    const [failed, setFailed] = useState(false)
     // False in the static HTML, where the browser's own controls stand in.
     const ready = useSyncExternalStore(noSubscription, () => true, () => false)
 
@@ -31,9 +32,10 @@ const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, h
             return
         }
         if (typeof IntersectionObserver === 'undefined') return
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
         const observer = new IntersectionObserver(entries => {
+            if (reducedMotion.matches) return
             if (entries.some(entry => entry.intersectionRatio >= 0.5)) {
                 observer.disconnect()
                 play()
@@ -54,13 +56,8 @@ const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, h
 
     return (
         <figure
-            className={`${figureStyles.articleFigure} ${figureStyles.insetFigure} ${figureStyles.clip}`}
-            data-layout="inset"
-            data-side="auto"
-            style={{
-                '--figure-native-width': `${width}px`,
-                '--figure-aspect-ratio': width / height,
-            } as React.CSSProperties}
+            className={`${figureStyles.figure} ${styles.figure}`}
+            style={{ '--figure-native-width': `${width}px` } as React.CSSProperties}
         >
             <video
                 ref={video}
@@ -73,24 +70,25 @@ const ArticleVideo: React.FC<ArticleVideoProps> = ({ src, alt, caption, width, h
                 width={width}
                 height={height}
                 aria-label={alt}
-                onPlay={() => setPlaying(true)}
+                onPlaying={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 onEnded={() => setPlaying(false)}
             >
                 <source src={`/images/${src}.webm`} type="video/webm" />
-                <source src={`/images/${src}.mp4`} type="video/mp4" />
+                <source src={`/images/${src}.mp4`} type="video/mp4" onError={() => {
+                    setFailed(true)
+                    setPlaying(false)
+                }} />
             </video>
-            <div className={styles.row}>
-                <figcaption>{caption}</figcaption>
-                <button
-                    type="button"
-                    className={`${styles.button} ${ready ? '' : styles.waiting}`}
-                    aria-label={`${action} clip: ${alt}`}
-                    onClick={() => playing ? video.current?.pause() : play()}
-                >
-                    {action}
-                </button>
-            </div>
+            <button
+                type="button"
+                className={`${styles.button} ${ready && !failed ? '' : styles.waiting}`}
+                aria-label={`${action} clip: ${alt}`}
+                onClick={() => playing ? video.current?.pause() : play()}
+            >
+                {action}
+            </button>
+            <figcaption>{caption}</figcaption>
         </figure>
     )
 }

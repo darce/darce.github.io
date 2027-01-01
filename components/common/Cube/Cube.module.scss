@@ -2,27 +2,24 @@
 
 .cubeContainer {
     position: relative;
-    height: 280px;
     width: 100%;
-    overflow: visible;
+    padding: 0 $s-small $s-small 0;
 
-    // In a row of an essay, the box is as high as the text beside it. The cube
-    // finds its center at 50% of this box. A larger zoom keeps that center.
-    @media (min-width: #{$tabletMax + 1}) {
-        @container article-body (min-width: 61rem) {
-            :global([data-essay-row]) & {
-                height: 100%;
-                min-height: 280px;
+    .cube {
+        container-type: inline-size;
+        height: auto;
+        aspect-ratio: 1;
 
-                > .cube {
-                    zoom: 2.5;
-                    // The corner of a square is at the center of the box. Half
-                    // a square back, the middle of the whole cube is there.
-                    top: calc(#{$s-small} / -2);
-                    left: calc(#{$s-small} / -2);
-                }
-            }
+        // In a stacked row the left margin is 24px. A turn extends
+        // 30.62px beyond a 312px field, or 23.55px beyond a 240px field.
+        @container article-body (width < 49rem) {
+            width: min(100%, #{$s-large * 10});
         }
+    }
+
+    .vertex {
+        top: 0;
+        left: 0;
     }
 }
 
@@ -43,6 +40,11 @@
     height: $s-small;
     image-rendering: pixelated;
 
+    @media print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
     @include themeComponent($themes) {
         background-color: t('border');
     }
@@ -51,7 +53,17 @@
         mix-blend-mode: multiply;
     }
 
-    :global(.theme--dark) & {
-        mix-blend-mode: screen;
+    @media screen {
+        :global(.theme--dark) & {
+            mix-blend-mode: screen;
+        }
+    }
+
+    // Forced colours remove the background colour of the theme.
+    @media (forced-colors: active) {
+        :global(:is(.theme--default, .theme--dark)) & {
+            background-color: CanvasText;
+            mix-blend-mode: normal;
+        }
     }
 }

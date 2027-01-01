@@ -33,6 +33,7 @@ interface ResearchProps {
 }
 
 const Research: NextPageWithLayout<ResearchProps> = ({ researchData }) => {
+    const pageTitle = `Research by ${SITE_NAME}`
     const description = 'From my daily work: how AI coding assistants can use earlier decisions, how to critique design and code, and how to find photographs without keywords.'
     const groups = groupPortfolioItems(researchData, GROUPS, {
         id: 'further-studies',
@@ -54,9 +55,9 @@ const Research: NextPageWithLayout<ResearchProps> = ({ researchData }) => {
     return (
         <>
             <Head>
-                <title>Research — {SITE_NAME}</title>
+                <title>{pageTitle}</title>
                 <meta key="description" name="description" content={description} />
-                <meta key="og:title" property="og:title" content={`Research — ${SITE_NAME}`} />
+                <meta key="og:title" property="og:title" content={pageTitle} />
                 <meta key="og:description" property="og:description" content={description} />
                 <meta key="og:url" property="og:url" content={`${SITE_URL}/research/`} />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />

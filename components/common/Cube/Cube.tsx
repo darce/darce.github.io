@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { transformPoints } from '../../../lib/matrixTransformations'
+import tokens from '../../../design-tokens/portfolio.tokens.json'
 import styles from './Cube.module.scss'
 
 interface CubeProps {
@@ -36,14 +37,30 @@ const turned = (turnsX: number, turnsY: number): Angles => ({
 /** A pose returns after each full turn, so it is never more than half a turn away. */
 const shortWay = (difference: number) => difference - Math.round(difference / FULL_TURN) * FULL_TURN
 
-// Two decimals: Node and a browser can differ in the last digits of Math.sin,
+// Round CSS coordinates: Node and a browser can differ in the last digits of Math.sin,
 // and React would then report that the static HTML does not match.
 const px = (value: number) => `${value.toFixed(2)}px`
 
-const pose = ({ x, y }: Angles) => transformPoints(CORNERS, x, y, 0, 500, 10)
-    .map(corner => `translate3d(${px(corner.x)}, ${px(corner.y)}, ${px(corner.z)})`)
+const project = ({ x, y }: Angles) => transformPoints(CORNERS, x, y, 0, 500, 10)
+const initial = project(START)
+const initialX = initial.map(point => point.x)
+const left = Math.min(...initialX)
+const top = Math.min(...initial.map(point => point.y))
+const scale = (240 - tokens.spacing.small.$value.value) / (Math.max(...initialX) - left)
 
-const START_POSE = pose(START)
+// Each coordinate is at most the corner radius, even after rotation.
+// The closest possible point gives an upper bound on perspective magnification.
+const radius = Math.sqrt(3) / 2
+const field = Math.ceil(2 * radius * 500 / (10 - radius) * scale)
+const fieldLength = (distance: number) => `${(distance * scale / field * 100).toFixed(4)}cqw`
+
+function pose(angles: Angles, decorative: boolean) {
+    const points = project(angles)
+    if (decorative) return points.map(({ x, y, z }) => `translate3d(${px(x)}, ${px(y)}, ${px(z)})`)
+
+    return points.map(({ x, y, z }) =>
+        `translate3d(${fieldLength(x - left)}, ${fieldLength(y - top)}, ${px(z)})`)
+}
 
 const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
     const cubeRef = useRef<HTMLDivElement>(null)
@@ -57,7 +74,10 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
         const isSmallScreen = () => window.innerWidth <= mobileMax
         // A tablet can be wider than a small screen, but it has no mouse.
         const noHover = window.matchMedia('(hover: none)')
-        const followsScroll = () => isSmallScreen() || noHover.matches
+        // The header cube follows one input, so a desktop page can scroll without turning it.
+        const usesScroll = () => !decorative || isSmallScreen() || noHover.matches
+        const usesMouse = () => !noHover.matches && !(decorative && isSmallScreen())
+        let mouse = { x: 0, y: 0 }
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
         let current = START
         let target = START
@@ -66,7 +86,7 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
 
         const place = (angles: Angles) => {
             current = angles
-            pose(angles).forEach((transform, index) => { squares[index].style.transform = transform })
+            pose(angles, decorative).forEach((transform, index) => { squares[index].style.transform = transform })
         }
 
         const step = (now: number, previous = now - 16) => {
@@ -88,15 +108,19 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
             if (!frame) frame = requestAnimationFrame(step)
         }
 
-        const scrolled = () => {
-            const turns = 2 * window.scrollY / window.innerHeight
-            return turned(turns, turns)
+        const aim = () => {
+            const turns = usesScroll() ? 2 * window.scrollY / window.innerHeight : 0
+            const { x, y } = usesMouse() ? mouse : { x: 0, y: 0 }
+            return turned(turns + x, turns + y)
         }
         const handleScroll = () => {
-            if (followsScroll()) follow(scrolled())
+            if (usesScroll()) follow(aim())
         }
         const handleMouseMove = (event: MouseEvent) => {
-            if (!followsScroll()) follow(turned(event.clientY / window.innerHeight, event.clientX / window.innerWidth))
+            const next = { x: event.clientY / window.innerHeight, y: event.clientX / window.innerWidth }
+            if (!usesMouse() || !Number.isFinite(next.x + next.y)) return
+            mouse = next
+            follow(aim())
         }
 
         const stop = () => {
@@ -112,8 +136,8 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
             } else if (!onScreen) {
                 stop()
             } else {
-                if (followsScroll()) {
-                    const angles = scrolled()
+                if (usesScroll()) {
+                    const angles = aim()
                     if (Number.isFinite(angles.x + angles.y)) target = angles
                     place(target)
                 }
@@ -139,8 +163,8 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
     }, [decorative])
 
     return (
-        <div className={`${styles.cube} ${className || ''}`} ref={cubeRef}>
-            {START_POSE.map((transform, index) => (
+        <div className={`${styles.cube} ${className || ''}`} ref={cubeRef} style={decorative ? undefined : { maxWidth: field }}>
+            {pose(START, decorative).map((transform, index) => (
                 <div key={index} className={styles.vertex} style={{ transform }} data-vertex-id={index}></div>
             ))}
         </div>

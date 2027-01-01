@@ -22,10 +22,11 @@ const SymbolSelector: React.FC<SymbolSelectorProps> = ({
   onSymbolChange,
   onRefresh
 }) => {
+  const label = SYMBOLS.find(pair => pair.id === symbol)?.label ?? symbol
   return (
     <Flex justify="between" align="center" gap="3" mb="4">
       <Select.Root value={symbol} onValueChange={onSymbolChange}>
-        <Select.Trigger variant="surface" />
+        <Select.Trigger variant="surface" aria-label={`Trading pair ${label}`} />
         <Select.Content position="popper">
           {SYMBOLS.map(s => (
             <Select.Item key={s.id} value={s.id}>{s.label}</Select.Item>
@@ -35,7 +36,8 @@ const SymbolSelector: React.FC<SymbolSelectorProps> = ({
       <Button
         variant="soft"
         onClick={onRefresh}
-        disabled={loading}
+        // Radix disables a loading button by default, which removes focus.
+        disabled={false}
         loading={loading}
       >
         Refresh

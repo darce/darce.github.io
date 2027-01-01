@@ -1,0 +1,387 @@
+@use '../../../styles/generated/portfolio-tokens' as tokens;
+@import '../../../styles/vars.scss';
+
+.projectDetails {
+    container: article-body / inline-size;
+    min-width: 0;
+    font-family: system-ui, sans-serif;
+    line-height: $type-lh-body;
+    overflow-wrap: anywhere;
+
+    // The path above the title has no space of its own on a small screen.
+    @media (max-width: $tabletMax) { padding-top: $s-medium; }
+
+    :is(h2, h3, h4) { font-family: 'Roboto Flex', sans-serif; }
+    :is(pre, code) { font-family: GeistMonoVariableVF, monospace; }
+
+    > h2 {
+        margin: 0 0 $s-small;
+        font-size: tokens.$typography-article-title-size;
+        line-height: tokens.$typography-article-title-line-height;
+
+        @media (max-width: $tabletMax) {
+            font-size: tokens.$typography-article-title-mobile-size;
+            line-height: tokens.$typography-article-title-mobile-line-height;
+        }
+    }
+
+    :where(figure) {
+        margin: 0;
+        min-width: 0;
+    }
+
+    figcaption {
+        margin-top: $s-small;
+        font-size: $type-caption;
+        line-height: $type-lh-caption;
+        font-style: italic;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.editorialMeta {
+    margin: 0 0 $s-medium;
+}
+
+.lede {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $s-large;
+    margin-bottom: $s-x-large;
+}
+
+.metadata {
+    p { margin: 0; }
+    > * + p { margin-top: $s-medium; }
+}
+
+.links { display: flex; }
+.deck { font-size: 1.15rem; }
+.figure {
+    width: 100%;
+    max-width: var(--figure-native-width, 100%);
+}
+
+.masthead img { max-width: var(--figure-native-width, 100%); }
+
+// A portrait picture beside text is only as tall as a short passage, and its
+// caption uses the full column. A phone shows it at full width.
+.masthead img, .side .figure[data-portrait='true'] .imageTrigger {
+    @media (min-width: calc(#{$mobileMax} + 1px)) {
+        max-width: min(var(--figure-native-width, 100%), tokens.$article-flow-maximum-image-height * var(--figure-ratio, 1));
+    }
+}
+
+.noScript {
+    padding: $s-medium;
+    border: $s-line solid;
+
+    @include themeComponent($themes) {
+        border-color: t('text');
+    }
+}
+
+// An article can group its blocks in sections. They follow the same spacing.
+.source, .source section, .heading, .text, .side {
+    > * { margin: 0; }
+    > * + * { margin-top: $s-medium; }
+    > * + :is(h2, h3) { margin-top: $s-x-large; }
+    > :is(h2, h3, h4) + * { margin-top: $s-small; }
+    // An empty span keeps an old link to the heading before it.
+    > :is(h2, h3, h4) + span:empty + * { margin-top: $s-small; }
+}
+
+.source, .source section {
+    > * + :is(.row, .band, .orderBook, table),
+    > :is(.row, .band, .orderBook, table) + * { margin-top: $s-large; }
+
+    > * + :is(section, h2, h3, .row:has(> .heading > :is(h2, h3):first-child)) {
+        margin-top: $s-x-large;
+    }
+
+    > :is(h2, h3, h4) + .row { margin-top: $s-small; }
+}
+
+.source {
+    h2 {
+        font-size: $type-h2;
+        line-height: $type-lh-h2;
+        font-variation-settings: 'wght' #{$type-wght-h2};
+
+        @media (max-width: $tabletMax) {
+            font-size: $type-h2-mobile;
+        }
+    }
+
+    h3 {
+        font-size: $type-h3;
+        line-height: $type-lh-h3;
+        font-variation-settings: 'wght' #{$type-wght-h3};
+    }
+}
+
+.row, .band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: $s-medium;
+}
+
+.heading, .text {
+    grid-column: 1;
+}
+
+.heading {
+    margin-bottom: $s-small;
+}
+
+.row {
+    row-gap: 0;
+    > .side:not(:empty) { margin-top: $s-medium; }
+}
+
+.side {
+    min-width: 0;
+    &:empty { display: none; }
+
+    // Pull the scroll area with the glyphs so the first stroke stays visible.
+    :global(.math-display) {
+        margin-inline-start: -0.05em;
+
+        &:has(:global(.base):first-child > :global(.strut) + :global(.mopen)) {
+            margin-inline-start: -0.15em;
+        }
+    }
+}
+
+@mixin align-capitals($direction: 1, $padding: 0px) {
+    margin-top: calc((1lh - 1cap) / 2 * #{$direction} - $padding);
+    @supports not ((height: 1lh) and (height: 1cap)) {
+        margin-top: 7px * $direction - $padding;
+    }
+}
+
+@container article-body (min-width: 49rem) {
+    .row:has(> .side:not(:empty)), .lede:has(> .masthead) {
+        grid-template-columns: minmax(22rem, 1fr) clamp(24rem, 45%, 33.5rem);
+        column-gap: $s-x-large;
+    }
+
+    .row > .side:not(:empty) {
+        @media screen {
+            @include align-capitals;
+            // Align the formula itself, excluding the padding around its scroll area.
+            &:has(> :global(.math-display):first-child) { @include align-capitals(1, $s-small); }
+        }
+    }
+
+    .lede > .masthead {
+        @include align-capitals;
+    }
+
+    .lede:has(.deck:first-child) > .masthead {
+        // Only the offset follows the larger opening line.
+        margin-top: calc((1lh - 1cap) / 2 * 1.15);
+    }
+
+    // Text and code have their own space above the capital letters.
+    .side > :is(pre, p, ul, ol, blockquote):first-child {
+        @media screen { @include align-capitals(-1); }
+    }
+
+    .side > .drawing:first-child {
+        @media screen {
+            margin-top: calc(min(100%, var(--drawing-width)) / -336 * var(--label-top, 0));
+        }
+    }
+
+    // Match KaTeX's display font for the measurement. A matrix or a fraction fills its box.
+    .side > :global(.math-display):first-child:not(:has(:global(:is(.mtable, .mfrac)))) {
+        font: 1.21em/1.2 KaTeX_Main, serif;
+        :global(.katex) { font-size: inherit; }
+        @media screen { @include align-capitals(-1); }
+    }
+
+    .band:has(> :nth-child(2)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: $s-large;
+    }
+
+    // A single uncaptioned landscape or square drawing is at most 28rem tall.
+    // Unknown heights (widgets, code, formulas and captions) scroll with text.
+    @media screen and (min-height: calc(28rem + #{$s-x-large})) {
+        .post[data-article-layout='steps'] .side:has(> .drawing[data-square-or-wider='true']:only-child):not(:has(figcaption)) {
+            position: sticky;
+            top: $s-large;
+        }
+    }
+}
+
+.imageTrigger {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.imageTrigger :is(picture, img) { display: block; }
+
+.drawing {
+    --drawing-width: 28rem;
+    width: 100%;
+    max-width: var(--drawing-width);
+
+    img.dark { display: none; }
+    @media screen {
+        :global(.theme--dark) & img.light { display: none; }
+        :global(.theme--dark) & img.dark { display: block; }
+    }
+}
+
+.source blockquote {
+    margin-inline: 0;
+    > * { margin: 0; }
+}
+
+.source > table, .source section > table {
+    border-collapse: collapse;
+    // Keep each word of a narrow column on one line.
+    overflow-wrap: break-word;
+
+    :is(th, td) {
+        padding: $s-small $s-large $s-small 0;
+        text-align: start;
+        vertical-align: top;
+
+        // Very large text on a phone: a long word breaks, so the table stays on the screen.
+        @container article-body (max-width: 14rem) {
+            padding-right: $s-small;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+.source :global(.math-display) {
+    padding-block: $s-small;
+    overflow-x: auto;
+
+    @media screen and (max-width: $mobileMax) { font-size: 0.875em; }
+
+    :global(.katex-display) {
+        margin: 0;
+        > :global(.katex) { text-align: left; }
+    }
+}
+
+// An inline formula and the punctuation after it stay on one line.
+.source :global(.math-inline) { white-space: nowrap; }
+
+.more summary {
+    cursor: pointer;
+    font: inherit;
+    margin-bottom: $s-small;
+    + pre { margin: 0; }
+}
+
+.projectDetails {
+    pre {
+        overflow-x: auto;
+        padding: $s-medium;
+        tab-size: 4;
+        white-space: pre;
+
+        > code {
+            display: block;
+            padding: 0;
+            overflow: visible;
+        }
+    }
+
+    .side pre { padding: 0; }
+
+    @include themeComponent($themes) {
+        .more summary { color: t('link'); }
+
+        .source pre {
+            color: t('text');
+            background: t('surface');
+
+            code, code span {
+                background: transparent;
+                color: inherit;
+            }
+
+            code :global(.hljs-keyword),
+            code :global(.hljs-string),
+            code :global(.hljs-number) {
+                color: t('link');
+            }
+        }
+
+        .source .side pre { background: transparent; }
+
+        :is(.imageTrigger, summary, pre, :global(.math-display)):focus-visible {
+            outline: $s solid t('castShadow');
+            outline-offset: $s;
+        }
+    }
+}
+
+// The height of the live order book with all its rows, so that the text below
+// does not move when the data arrives. It has 4 cards and 2 tables per line on
+// a wide screen.
+@media screen and (scripting: enabled) {
+    .orderBook:not(:has([data-book-unavailable])) {
+        min-height: 136rem;
+
+        @media (min-width: calc(#{$mobileMax} + 1px)) { min-height: 128.5rem; }
+        @media (min-width: $tabletMax) { min-height: 82.5rem; }
+    }
+}
+
+@media print {
+    .source :global(.math-display) { overflow: visible; }
+
+    .row { display: block; }
+    .heading { break-after: avoid; }
+    .source > p:last-child,
+    .source > section:last-child > p:last-child { break-before: avoid; }
+
+    // Radix keeps the colours of the dark page, and paper is light.
+    .projectDetails.projectDetails {
+        color: $ink;
+        background: $paper;
+        --color-panel: #{$paper};
+        --color-surface: #{$paper};
+        --gray-a5: var(--black-a3);
+
+        :is(.orderBook, :global(.rt-Card)) * { color: $ink !important; }
+    }
+
+    .projectDetails :is(.figure, .masthead) img {
+        width: auto;
+        max-width: 100%;
+        max-block-size: 9cm;
+    }
+
+    .projectDetails pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        orphans: 6;
+        widows: 6;
+    }
+
+    @supports selector(::details-content) {
+        .more summary { display: none; }
+        .more::details-content { content-visibility: visible; }
+    }
+}

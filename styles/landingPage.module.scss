@@ -4,15 +4,6 @@
 
 $project-icon: $s-x-large * 2 + $s-large;
 
-.landing {
-    max-width: 720px;
-    padding: $s-x-large;
-
-    @media (max-width: $tabletMax) {
-        padding: $s-large;
-    }
-}
-
 .hero {
     margin-bottom: $s-x-large;
 }
@@ -40,7 +31,7 @@ $project-icon: $s-x-large * 2 + $s-large;
 
     img {
         display: block;
-        border-radius: 50%;
+        border-radius: 0;
         image-rendering: pixelated;
     }
 
@@ -104,10 +95,8 @@ $project-icon: $s-x-large * 2 + $s-large;
     margin-top: $s-x-large;
 
     h2 {
-        font-size: 1rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        font-weight: 400;
+        font-size: 1.4rem;
+        font-weight: 600;
         margin: 0 0 $s-large 0;
 
         @include themeComponent($themes) {
@@ -172,16 +161,27 @@ $project-icon: $s-x-large * 2 + $s-large;
     }
 }
 
-/* Media-pending slot: keeps the icon column occupied so the text column
-   never collapses into it (RLSE-04 — never skip the figure slot). */
+// Keep the text columns aligned on wide screens and avoid a blank row on phones.
 .projectIconPending {
     @include themeComponent($themes) {
-        background: repeating-conic-gradient(
-            t('text') 0% 25%, transparent 0% 50%
-        ) 0 0 / 4px 4px;
-        border-right: $s-line solid t('text');
+        background-color: t('inactiveBg');
     }
-    opacity: 0.25;
+}
+
+@media (max-width: 640px) {
+    .projectHead {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .projectIcon {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .projectIconPending {
+        display: none;
+    }
 }
 
 .projectText {
@@ -222,7 +222,7 @@ $project-icon: $s-x-large * 2 + $s-large;
 
     @media (hover: hover) {
         &:hover {
-            font-variation-settings: 'wght' 600;
+            text-decoration: underline;
         }
     }
 }

@@ -30,6 +30,7 @@ interface WorkProps {
 }
 
 const Work: NextPageWithLayout<WorkProps> = ({ projectsData }) => {
+    const pageTitle = `Work by ${SITE_NAME}`
     const description = 'These projects are websites and products made with teams, my own tools for Mac, WordPress and coding, and software for archives and exhibitions. Most deal with photographs, video or publishing.'
     const groups = groupPortfolioItems(projectsData, GROUPS, { id: 'more-work', title: 'Further work' })
     const orderedItems = groups.flatMap(group => group.items)
@@ -47,9 +48,9 @@ const Work: NextPageWithLayout<WorkProps> = ({ projectsData }) => {
     return (
         <>
             <Head>
-                <title>Work — {SITE_NAME}</title>
+                <title>{pageTitle}</title>
                 <meta key="description" name="description" content={description} />
-                <meta key="og:title" property="og:title" content={`Work — ${SITE_NAME}`} />
+                <meta key="og:title" property="og:title" content={pageTitle} />
                 <meta key="og:description" property="og:description" content={description} />
                 <meta key="og:url" property="og:url" content={`${SITE_URL}/work/`} />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />

@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -34,6 +35,14 @@ function watchVisibility() {
 describe('ArticleVideo', () => {
     beforeEach(() => { vi.unstubAllGlobals() })
 
+    it('keeps the clip, button and caption in document order in the grid', () => {
+        const sass = createRequire(import.meta.url)('sass') as typeof import('sass')
+        const { css } = sass.compile('components/features/ProjectDetails/ArticleVideo.module.scss', {
+            logger: sass.Logger.silent,
+        })
+        expect(css).not.toMatch(/\b(?:grid-area|grid-row|order)\s*:/)
+    })
+
     it('is a complete figure with the controls of the browser before JavaScript runs', () => {
         const holder = document.createElement('div')
         holder.innerHTML = renderToStaticMarkup(clip)
@@ -47,7 +56,11 @@ describe('ArticleVideo', () => {
             ['/images/menu-clip.webm', 'video/webm'],
             ['/images/menu-clip.mp4', 'video/mp4'],
         ])
-        expect(holder.querySelector('figure > div > figcaption')?.textContent).toBe('The menu under keyboard control.')
+        const caption = holder.querySelector('figure > figcaption')
+        expect(element.nextElementSibling).toBe(holder.querySelector('button'))
+        expect(caption?.previousElementSibling).toBe(holder.querySelector('button'))
+        expect(caption).toBe(holder.querySelector('figure')?.lastElementChild)
+        expect(caption?.textContent).toBe('The menu under keyboard control.')
         expect(holder.querySelector('button')?.className).toMatch(/waiting/)
     })
 
@@ -91,12 +104,40 @@ describe('ArticleVideo', () => {
         expect(play).toHaveBeenCalledTimes(1)
     })
 
+    it('checks reduced motion again when the clip comes into view', async () => {
+        const show = watchVisibility()
+        const motion = { matches: false }
+        vi.mocked(window.matchMedia).mockReturnValue(motion as MediaQueryList)
+        render(clip)
+        motion.matches = true
+        await show(1)
+        expect(play).not.toHaveBeenCalled()
+        motion.matches = false
+        await show(0)
+        await show(1)
+        expect(play).toHaveBeenCalledTimes(1)
+    })
+
+    it('hides the button only after the last source fails', () => {
+        render(clip)
+        const button = screen.getByRole('button')
+        const [first, last] = video().querySelectorAll('source')
+        fireEvent.error(first)
+        expect(button.className).not.toMatch(/waiting/)
+        fireEvent.playing(video())
+        fireEvent.error(last)
+        expect(button.className).toMatch(/waiting/)
+        expect(button).toHaveTextContent(/^Play$/)
+    })
+
     it('names the button after the events of the video, not after the click', () => {
         render(clip)
         const button = screen.getByRole('button')
         fireEvent.click(button)
         expect(button).toHaveAccessibleName('Play clip: A menu opens.')
         fireEvent.play(video())
+        expect(button).toHaveTextContent(/^Play$/)
+        fireEvent.playing(video())
         expect(button).toHaveAccessibleName('Pause clip: A menu opens.')
         expect(button).toHaveTextContent(/^Pause$/)
         fireEvent.click(button)
@@ -105,7 +146,7 @@ describe('ArticleVideo', () => {
         fireEvent.pause(video())
         expect(button).toHaveAccessibleName('Play clip: A menu opens.')
         expect(button).toHaveTextContent(/^Play$/)
-        fireEvent.play(video())
+        fireEvent.playing(video())
         fireEvent.ended(video())
         expect(button).toHaveAccessibleName('Play clip: A menu opens.')
     })
@@ -114,10 +155,9 @@ describe('ArticleVideo', () => {
         play.mockImplementation(() => Promise.reject(new DOMException('No supported source', 'NotSupportedError')))
         render(clip)
         const button = screen.getByRole('button')
-        // Some refusals come after the event `play`.
         await act(async () => {
             fireEvent.click(button)
-            fireEvent.play(video())
+            fireEvent.playing(video())
         })
         expect(button).toHaveAccessibleName('Play clip: A menu opens.')
     })

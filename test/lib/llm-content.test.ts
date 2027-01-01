@@ -8,10 +8,36 @@ import { createRequire } from 'node:module'
 import { allContentFiles, articles } from '../support/content'
 import { buildItemPath } from '../../lib/routes'
 
-const { stripMdxComponents } = createRequire(import.meta.url)('../../scripts/lib/strip-mdx-components.js') as { stripMdxComponents: (content: string) => string }
+const { nestHeadings, stripMdxComponents } = createRequire(import.meta.url)('../../scripts/lib/strip-mdx-components.js') as {
+    stripMdxComponents: (content: string) => string
+    nestHeadings: (text: string, top: number) => string
+}
 const { absolutizeLocalLinks } = createRequire(import.meta.url)('../../scripts/generate-llm-content.js') as { absolutizeLocalLinks: (content: string, siteUrl?: string) => string }
 const full = fs.readFileSync(path.join(process.cwd(), 'public/llms-full.txt'), 'utf8')
 const index = fs.readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8')
+
+const fences = /^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*$/gm
+const articleStarts = articles.map(({ file }) => {
+    const { data } = matter(fs.readFileSync(file, 'utf8'))
+    return full.indexOf(`\n### ${data.title}\n`)
+})
+
+function articleText(title: string) {
+    const marker = `\n### ${title}\n`
+    const start = full.indexOf(marker)
+    expect(start).toBeGreaterThan(0)
+    const boundaries = [...articleStarts, full.indexOf('\n## Research\n'), full.length]
+    return full.slice(start + marker.length, Math.min(...boundaries.filter(position => position > start)))
+}
+
+function checkOutline(source: string, exported: string, top: number) {
+    const prose = exported.replace(fences, '')
+    const headings = Array.from(source.replace(fences, '').matchAll(/^(#{1,6}) (.+)$|<h([1-6])\b[^>]*>(.*?)<\/h\3>/gm),
+        ([, hashes, text, level, html]) => ({ level: hashes?.length ?? Number(level), text: text ?? html }))
+    const highest = Math.min(...headings.map(heading => heading.level))
+    expect(prose.match(/^#{1,6} .+$/gm) ?? []).toEqual(headings.map(({ level, text }) =>
+        '#'.repeat(Math.min(6, top + level - highest)) + ' ' + text))
+}
 
 // llmstxt.org: a list entry is a link with a name, then optional notes after a colon.
 const entryPattern = /^- \[((?:\\[[\]]|[^[\]\\])+)\]\(((?:https:\/\/|mailto:)[^\s()]+)\)(?:: (\S.*))?$/
@@ -22,7 +48,7 @@ const escapeTitle = (title: string) => title.replace(/[[\]]/g, '\\$&')
 function withGeneratedSite(contentFiles: Record<string, string>, check: (site: { read: (file: string) => string; generate: (...args: string[]) => void }) => void) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-export-'))
     try {
-        for (const dir of ['scripts/lib', 'lib', 'public', 'content/research']) fs.mkdirSync(path.join(root, dir), { recursive: true })
+        for (const dir of ['scripts/lib', 'lib', 'public', 'content/research', 'content/projects']) fs.mkdirSync(path.join(root, dir), { recursive: true })
         for (const file of ['scripts/generate-llm-content.js', 'scripts/lib/strip-mdx-components.js', 'lib/siteMeta.json']) fs.copyFileSync(file, path.join(root, file))
         for (const [file, text] of Object.entries(contentFiles)) fs.writeFileSync(path.join(root, file), text)
         const nodeRequire = createRequire(import.meta.url)
@@ -43,7 +69,7 @@ describe('generated text exports reflect the current source inventory', () => {
     it('absolutizes local links and images while preserving code and other URLs', () => {
         const source = [
             '[PhotoShelter](/projects/photoshelter/ "Portfolio")',
-            '![Diagram](/images/research/memory-loop.svg?v=2)',
+            '![Diagram](/images/research/memory-index.svg?v=2)',
             '[Places](/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time)',
             '[External](https://example.com/path)',
             '[Protocol relative](//example.com/path)',
@@ -53,7 +79,7 @@ describe('generated text exports reflect the current source inventory', () => {
         ].join('\n')
         expect(absolutizeLocalLinks(source, 'https://darce.xyz/')).toBe([
             '[PhotoShelter](https://darce.xyz/projects/photoshelter/ "Portfolio")',
-            '![Diagram](https://darce.xyz/images/research/memory-loop.svg?v=2)',
+            '![Diagram](https://darce.xyz/images/research/memory-index.svg?v=2)',
             '[Places](https://darce.xyz/projects/visual-search-workbench/#look-at-the-selection-by-place-or-time)',
             '[External](https://example.com/path)',
             '[Protocol relative](//example.com/path)',
@@ -68,27 +94,24 @@ describe('generated text exports reflect the current source inventory', () => {
     })
     it('unwraps nested layout containers and preserves literal HTML examples', () => {
         const example = '```html\n<div>Example markup</div>\n```'
-        const source = '<section>\n<div data-flow-row="query">\n<div>Inspect the photograph.</div>\nFollow the diagram.\n</div>\n</section>\n\n' + example
+        const source = '<section>\n<div>\n<div>Inspect the photograph.</div>\nFollow the diagram.\n</div>\n</section>\n\n' + example
         const text = stripMdxComponents(source)
         expect(text).toContain('Inspect the photograph.')
         expect(text).toContain('Follow the diagram.')
         expect(text).toContain(example)
         expect(text.replace(example, '')).not.toMatch(/<\/?(?:section|div)\b/)
     })
-    it('preserves workflow meaning and captions for readers of the text export', () => {
-        const source = '<SearchWorkflow kind="similar" label="Open a photograph, choose Find similar, and return with Back to text results.">Schematic: the chosen photograph remains the reference.</SearchWorkflow>'
-        const text = stripMdxComponents(source)
-        expect(text).toContain('Open a photograph, choose Find similar, and return with Back to text results.')
-        expect(text).toContain('Schematic: the chosen photograph remains the reference.')
-        expect(text).not.toMatch(/SearchWorkflow|kind=|label=/)
+    it('exports both WorkBay drawings with their alternatives and absolute image links', () => {
+        const images = [...full.matchAll(/!\[([^\]\n]+)\]\(https:\/\/darce\.xyz\/images\/projects\/(workbay-[a-z]+)\.svg\)/g)]
+        expect(images.map(match => match[2])).toEqual(['workbay-task', 'workbay-screens'])
     })
-    it('keeps inset figure evidence and its explanation in the text alternative', () => {
-        const source = '<Figure src="menu.gif" alt="Focus moving through a menu" caption="Keyboard navigation." width={640} height={446} inspectable>\n\nFocus must cross component boundaries.\n\n</Figure>'
+    it('keeps figure evidence and its explanation in the text alternative', () => {
+        const source = '<Figure src="menu.gif" alt="Focus moving through a menu" caption="Keyboard navigation." width={640} height={446}>\n\nFocus must cross component boundaries.\n\n</Figure>'
         const text = stripMdxComponents(source)
         expect(text).toContain('![Focus moving through a menu](/images/menu.gif)')
         expect(text).toContain('*Keyboard navigation.*')
         expect(text).toContain('Focus must cross component boundaries.')
-        expect(text).not.toMatch(/<\/?Figure\b|width=|inspectable/)
+        expect(text).not.toMatch(/<\/?Figure\b|width=/)
     })
     it('keeps the poster, the alternative, and the caption of a clip', () => {
         const source = 'Before.\n\n<Video\n  src="menu-clip"\n  alt="A highlight moves through a menu"\n  caption="The menu under keyboard control."\n  width={640}\n  height={446}\n/>\n\nAfter.'
@@ -102,9 +125,35 @@ describe('generated text exports reflect the current source inventory', () => {
         expect(full).toContain(`### ${data.title}`)
         expect(full).toContain(data.subtitle)
         if (data.details) expect(full).toContain(data.details)
-        expect(full).toContain(absolutizeLocalLinks(stripMdxComponents(content), 'https://darce.xyz').trim())
-        const evidence = [...(content.match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
-        for (const block of evidence) expect(full).toContain(block)
+        const body = absolutizeLocalLinks(nestHeadings(stripMdxComponents(content), 4))
+        const article = articleText(data.title)
+        expect(article).toContain(body)
+        const metadata = article.slice(0, article.indexOf(body))
+        const link = data.links?.[0]
+        expect(metadata.match(/^Link:.*$/gm) ?? []).toEqual(link ? [`Link: [${escapeTitle(link.label)}](${link.url})`] : [])
+        const evidence = [...(content.match(fences) ?? []), ...(content.match(/\$\$[\s\S]*?\$\$/g) ?? [])]
+        for (const block of evidence) expect(article).toContain(block)
+    })
+    it.each(articles)('$section/$slug keeps its headings below its title and preserves each media alternative', ({ file }) => {
+        const { data, content } = matter(fs.readFileSync(file, 'utf8'))
+        const article = articleText(data.title)
+        expect(article.replace(fences, '')).not.toMatch(/^#{1,3} /m)
+        checkOutline(content, article, 4)
+        for (const [tag] of content.replace(fences, '').matchAll(/<(?:Figure|Drawing|Video)\b(?:[^>"']|"[^"]*"|'[^']*')*>/g)) {
+            const alt = tag.match(/\salt\s*=\s*(["'])([\s\S]*?)\1/)?.[2]
+            expect(alt, tag).toBeTruthy()
+            expect(article).toContain(`![${alt}](`)
+        }
+    })
+    it('shifts headings up to level six and leaves code unchanged', () => {
+        const code = '```sh\n# Shell comment\n```\n\n~~~md\n## Example\n~~~'
+        withGeneratedSite({
+            'content/projects/example.mdx': matter.stringify(`## Start\n\n${code}\n\n##### End`, { title: 'Example' }),
+        }, ({ generate, read }) => {
+            generate('--skip-sitemap')
+            const text = read('public/llms-full.txt')
+            expect(text).toContain(`#### Start\n\n${code}\n\n###### End`)
+        })
     })
     it('names each entry of the index with a link', () => {
         const entries = listEntries(index)
@@ -129,29 +178,30 @@ describe('generated text exports reflect the current source inventory', () => {
     it('retains the About body rather than only its wrapper or an arbitrary character count', () => {
         const about = allContentFiles.find(file => path.basename(path.dirname(file)) === 'about')!
         const { content } = matter(fs.readFileSync(about, 'utf8'))
-        expect(full).toContain(absolutizeLocalLinks(stripMdxComponents(content), 'https://darce.xyz').trim())
-        expect(full).not.toMatch(/<\/?(?:AsciiScreen|Intro|AboutCard|PullQuote)\b/)
+        const body = full.split('## About\n')[1].split('\n## Projects\n')[0]
+        expect(body).toContain(absolutizeLocalLinks(nestHeadings(stripMdxComponents(content), 3)))
+        checkOutline(content, body, 3)
+        expect(full).not.toMatch(/<\/?(?:Intro|AboutCard)\b/)
     })
 })
 
-it('preserves existing diagram alternatives, paired diagrams, and their captions', () => {
-    const source = '<DiagramPair>\n<Diagram src="/images/research/rotation-ccw.svg?v=7" alt="Positive turn with y up" caption="A geometric convention, not a measurement." />\n<Diagram src="/images/research/rotation-cw.svg?v=7" alt="Same turn with screen y down" />\n</DiagramPair>'
-    const text = stripMdxComponents(source)
-    expect(text).toContain('![Positive turn with y up](/images/research/rotation-ccw.svg?v=7)')
-    expect(text).toContain('*A geometric convention, not a measurement.*')
-    expect(text).toContain('![Same turn with screen y down](/images/research/rotation-cw.svg?v=7)')
-    expect(text).not.toMatch(/DiagramPair|<Diagram/)
+it('unwraps article rows, sides, bands and code disclosures while preserving drawings', () => {
+    const source = '<Row>Text.<Side><Drawing name="memory-index" alt="Index" height={184} caption="Lookup." /></Side></Row>\n<Band><MoreCode label="Show code">Example.</MoreCode></Band>'
+    expect(stripMdxComponents(source)).toBe('Text.![Index](/images/research/memory-index.svg)\n\n*Lookup.*\nExample.')
 })
 
-
-it('escapes brackets in a title and writes only the link without a description', () => {
+it('escapes brackets in the title and the first link label without a description', () => {
     withGeneratedSite({
-        'content/research/brackets.mdx': '---\ntitle: "Arrays [part 1]"\n---\nText.',
+        'content/research/brackets.mdx': matter.stringify('Text.', {
+            title: 'Arrays [part 1]',
+            links: [{ label: 'Tool [1]', url: 'https://example.com/' }, { label: 'Other', url: 'https://example.org/' }],
+        }),
     }, ({ generate, read }) => {
         generate('--skip-sitemap')
         const entry = listEntries(read('public/llms.txt')).find(line => line.includes('/research/brackets/'))
         expect(entry).toBe('- [Arrays \\[part 1\\]](https://darce.xyz/research/brackets/)')
         expect(entry).toMatch(entryPattern)
+        expect(read('public/llms-full.txt').match(/^Link:.*$/gm)).toEqual(['Link: [Tool \\[1\\]](https://example.com/)'])
     })
 })
 
@@ -171,5 +221,19 @@ it('test-only generation updates text exports idempotently without touching the 
         expect(read('public/sitemap.xml')).toBe('canonical sitemap sentinel')
         generate()
         expect(read('public/sitemap.xml')).toContain('/research/example/')
+    })
+})
+
+describe.each(['research', 'projects'])('content/%s', folder => {
+    it.each(['Artist credit', 'A red canvas'])('exports the masthead once with caption "%s"', caption => {
+        const masthead = { src: 'research/art.jpg', alt: 'A red canvas', caption }
+        withGeneratedSite({
+            [`content/${folder}/art.mdx`]: matter.stringify('Article text.', { title: 'Art', masthead }),
+        }, ({ generate, read }) => {
+            generate('--skip-sitemap')
+            const article = read('public/llms-full.txt').split('### Art\n')[1].split('\n## ')[0].trim()
+            const image = '![A red canvas](https://darce.xyz/images/research/art.jpg)'
+            expect(article).toBe([image, caption === masthead.alt ? '' : `*${caption}*`, 'Article text.'].filter(Boolean).join('\n\n'))
+        })
     })
 })

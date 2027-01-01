@@ -1,6 +1,7 @@
-import React, { useEffect, useId, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import ResponsiveImage from '../ResponsiveImage/ResponsiveImage'
+import { getImageEntry } from '../../../lib/imageManifest'
 import styles from './ImageViewer.module.scss'
 
 interface ImageViewerProps {
@@ -14,7 +15,10 @@ interface ImageViewerProps {
 const ImageViewer: React.FC<ImageViewerProps> = ({ src, alt, width, height, onClose }) => {
     const dialogRef = useRef<HTMLDialogElement>(null)
     const closeRef = useRef<HTMLButtonElement>(null)
-    const titleId = useId()
+    const native = getImageEntry(src) ?? { width, height }
+    const limits = /\.svg(?:[?#]|$)/i.test(src) ? undefined : {
+        maxWidth: native.width, maxHeight: native.height,
+    }
 
     useEffect(() => {
         const dialog = dialogRef.current!
@@ -36,7 +40,7 @@ const ImageViewer: React.FC<ImageViewerProps> = ({ src, alt, width, height, onCl
         <dialog
             ref={dialogRef}
             className={styles.viewer}
-            aria-labelledby={titleId}
+            aria-label={alt}
             aria-modal="true"
             onTouchStart={event => event.stopPropagation()}
             onTouchEnd={event => event.stopPropagation()}
@@ -64,7 +68,6 @@ const ImageViewer: React.FC<ImageViewerProps> = ({ src, alt, width, height, onCl
         >
             <div className={styles.frame}>
                 <div className={styles.toolbar}>
-                    <h2 id={titleId}>{alt}</h2>
                     <button ref={closeRef} type="button" aria-label="Close" title="Close" onClick={() => dialogRef.current?.close()}>
                         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -72,7 +75,7 @@ const ImageViewer: React.FC<ImageViewerProps> = ({ src, alt, width, height, onCl
                     </button>
                 </div>
                 <div className={styles.viewport} role="region" aria-label="Image" tabIndex={0}>
-                    <ResponsiveImage src={src} alt={alt} width={width} height={height} sizes="100vw" priority className={styles.image} />
+                    <ResponsiveImage src={src} alt={alt} width={width} height={height} sizes="100vw" priority className={styles.image} style={limits} />
                 </div>
             </div>
         </dialog>,

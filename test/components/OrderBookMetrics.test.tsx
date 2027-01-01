@@ -10,7 +10,7 @@ const book = vi.hoisted(() => ({ data: null as OrderBookData | null }))
 vi.mock('../../components/features/OrderBook/useOrderBook', () => ({ useOrderBook: () => book }))
 
 const level = (price: number, size: number): OrderBookEntry => ({ price, size })
-const data = (bids: OrderBookEntry[], asks: OrderBookEntry[]): OrderBookData => ({ symbol: 'XRPUSDT', lastUpdateId: 1, bids, asks })
+const data = (bids: OrderBookEntry[], asks: OrderBookEntry[]): OrderBookData => ({ symbol: 'XRPUSDT', bids, asks })
 
 /** The text and the color of the four cards. */
 const cards = () => ['Best Bid', 'Best Ask', 'Spread', 'Order Imbalance'].map(label => {

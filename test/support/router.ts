@@ -4,5 +4,6 @@ import { vi } from 'vitest'
 export const router = {
     asPath: '/', pathname: '/', route: '/', query: {}, isReady: true,
     push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(),
+    beforePopState: vi.fn(),
     events: { on: vi.fn(), off: vi.fn() },
 }

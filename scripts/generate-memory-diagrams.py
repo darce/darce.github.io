@@ -1,243 +1,147 @@
 #!/usr/bin/env python3
-"""Concept plates for the agent-memory research entries.
+"""Isometric plates for the project record, search and context packets."""
 
-Same contract as generate-rotation-diagrams.py: site tokens, hard-edge SVG,
-labels only (captions live in the MDX Diagram components).
+from diagrams.isometric import ACCENT, Figure, at
 
-One unit is one pixel on every screen, and a plate is at most 312 wide, the
-content width of a 360px phone. A label needs up to 8 units per character in
-the widest fallback font. test/content/drawings.test.ts checks these rules.
-"""
-
-from __future__ import annotations
-
-from pathlib import Path
-
-OUT = Path(__file__).resolve().parents[1] / "public" / "images" / "research"
-
-PAPER = "#ffffff"
-INK = "#171920"
-INK2 = "#464c5c"
-CORAL = "#d9253f"
-FONT = "ui-monospace, GeistMonoVariableVF, Helvetica, monospace"
+SHEET = (39, 56, 2)
+STEP = 6.5
 
 
-def svg(w: float, h: float, prefix: str, body: str) -> str:
-    defs = (
-        "<defs>"
-        f'<marker id="{prefix}-ink" viewBox="0 0 10 10" refX="9" refY="5" '
-        'markerWidth="6.5" markerHeight="6.5" orient="auto">'
-        f'<path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker>'
-        f'<marker id="{prefix}-coral" viewBox="0 0 10 10" refX="9" refY="5" '
-        'markerWidth="6.5" markerHeight="6.5" orient="auto">'
-        f'<path d="M0,0 L10,5 L0,10 z" fill="{CORAL}"/></marker>'
-        "</defs>"
-    )
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
-        f'width="{w}" height="{h}" role="img">\n'
-        f'<rect x="0" y="0" width="{w}" height="{h}" fill="{PAPER}"/>\n'
-        f"{defs}\n{body}\n</svg>\n"
-    )
+def sheets(f, d, w, h, count, *, accent=False):
+    for i in range(count):
+        f.box(d, w, h + i * STEP, SHEET, accent=accent)
 
 
-# Every label has one size. Lines of a label stand 16 apart.
-SIZE = 13
-LEADING = 16
-# One entry of the record, and the distance from one entry to the next.
-ENTRY = 11
-PITCH = 15
+def terminal(f, d, w):
+    f.box(d, w, 0, (7, 56, 53))
+    f.face(*(at(d, w + x, z) for x, z in ((5, 6), (51, 6), (51, 48), (5, 48))), thin=True)
+    f.line(at(d, w + 11, 41), at(d, w + 16, 37), at(d, w + 11, 33))
+    f.line(at(d, w + 20, 33), at(d, w + 27, 33))
 
 
-def text(x, y, s, *, fill=INK, anchor="start") -> str:
-    return (
-        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{SIZE}" '
-        f'fill="{fill}" text-anchor="{anchor}">{s}</text>'
-    )
+def record():
+    f = Figure()
+    terminal(f, 0, 0)
+    sheets(f, 57, 89, 0, 8)
+    sheets(f, 29, 44, 65, 2)
+    terminal(f, 137, 184)
+    sheets(f, 94, 141, 18, 2, accent=True)
+    f.arrow((65, -21), (108, -21))
+    f.arrow((210, -46), (253, -46), accent=True)
+    f.lead(at(4, 45), (60, 66), "Session A")
+    f.lead(at(57, 132), (181, 75), "Record")
+    f.lead(at(141, 197, 53), (267, -89), "Session B")
+    f.write("memory-record")
 
 
-def label(x, middle, *lines, fill=INK, anchor="start") -> str:
-    """One or more lines of text, centered on the height `middle`."""
-    first = middle + 4.5 - LEADING * (len(lines) - 1) / 2
-    return "".join(
-        text(x, first + LEADING * i, s, fill=fill, anchor=anchor)
-        for i, s in enumerate(lines)
-    )
+def map_slab(f, d, w, h, size):
+    f.box(d, w, h - 6, (size, size, 6))
+    for i in range(1, 10):
+        k = size * i / 10
+        f.line(at(d + k, w, h), at(d + k, w + size, h), thin=True)
+        f.line(at(d, w + k, h), at(d + size, w + k, h), thin=True)
 
 
-def line(x1, y1, x2, y2, *, stroke=INK, width=1.5, end=None, dash=None) -> str:
-    extra = f' marker-end="url(#{end})"' if end else ""
-    extra += f' stroke-dasharray="{dash}"' if dash else ""
-    return (
-        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
-        f'stroke="{stroke}" stroke-width="{width}" fill="none"{extra}/>'
-    )
+def pin(f, d, w, h, length, *, accent=False):
+    head = at(d, w, h + length)
+    f.line(at(d, w, h), head, accent=accent)
+    f.mark(head, accent=accent)
+    return head
 
 
-def arrow(x, top, bottom, prefix, *, stroke=INK) -> str:
-    """An arrow down from the edge `top`; its tip touches the edge `bottom`."""
-    end = f"{prefix}-coral" if stroke == CORAL else f"{prefix}-ink"
-    return line(x, top, x, bottom - 1.5, stroke=stroke, end=end)
+def search():
+    f = Figure()
+    size = 168
+    map_slab(f, 0, 0, 0, size)
+    # Both coordinates start at the left corner. Short ticks locate the
+    # projections without fitting dimension arrows into a 0.12-unit span.
+    d, w = size * 0.12, size * 0.36
+    f.line(at(d, -9), at(d, w), at(-9, w), thin=True, accent=True, dash="hidden")
+    f.label(at(d, -14), "0.12", anchor="end", accent=True)
+    f.label(at(-16, w, -9), "0.36", anchor="end", accent=True)
+    far = pin(f, 154, 150, 0, 36)
+    near = pin(f, 51, 62, 0, 67)
+    question = pin(f, d, w, 0, 36, accent=True)
+    f.lead(near, (105, -126), "Shadow DOM tab trapping")
+    f.lead(far, (245, -103), "Unrelated entry")
+    f.lead(question, (40, -54), "Question", accent=True)
+    f.write("memory-search")
 
 
-def box(x, y, w, h, *, stroke=INK, width=1.5, dash=None, fill="none") -> str:
-    extra = f' stroke-dasharray="{dash}"' if dash else ""
-    return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
-        f'stroke="{stroke}" stroke-width="{width}"{extra}/>'
-    )
+def index():
+    f = Figure()
+    # The drawer and the map sit between the same record and packet.
+    for d, w in ((121, 0), (0, 121)):
+        f.line(at(20, 28), at(d + 20, w + 28), at(141, 149), thin=True)
+    sheets(f, 0, 0, 0, 7)
+    f.box(116, -4, 0, (55, 64, 23))
+    for i in reversed(range(5)):
+        d = 123 + i * 10
+        w = 2 + i * 10
+        f.face(at(d, 0, 23), at(d, 56, 23), at(d, 56, 44), at(d, w + 12, 44),
+               at(d, w + 12, 50), at(d, w, 50), at(d, w, 44), at(d, 0, 44))
+    f.box(112, 16, 8, (4, 24, 7))
+    map_slab(f, -14, 115, 6, 70)
+    for d, w in ((41, 171), (-5, 140), (7, 141)):
+        pin(f, d, w, 6, 19)
+    sheets(f, 121, 121, 0, 2, accent=True)
+    f.lead(at(0, 18), (35, 44), "Record")
+    f.lead(at(163, 48, 46), (199, -108), "ID or phrase")
+    f.lead(at(26, 185), (204, 111), "Meaning")
+    f.label((208, 132), "(optional)")
+    f.lead(at(156, 177, 0), (277, 54), "Packet", accent=True)
+    f.write("memory-index")
 
 
-def point(x, y, fill) -> str:
-    """A square of 8, centered on x and y."""
-    return f'<rect x="{x - 4}" y="{y - 4}" width="8" height="8" fill="{fill}"/>'
+def access():
+    f = Figure()
+    # Open case, with the record visible above the front and side walls.
+    f.box(0, 0, 0, (118, 118, 5))
+    f.box(0, 0, 5, (118, 5, 70))
+    f.box(113, 5, 5, (5, 113, 70))
+    sheets(f, 37, 31, 6, 10)
+    f.box(0, 5, 5, (5, 108, 48))
+    f.box(0, 113, 5, (118, 5, 48))
+    for low, high in ((12, 29), (34, 47)):
+        slot = [at(0, w, h) for w, h in ((24, low), (94, low), (94, high), (24, high))]
+        f.face(*slot)
+        if low == 34:
+            f.hatch(slot)
+    f.face(*(at(d, 118, h) for d, h in ((28, 12), (84, 12), (84, 29), (28, 29))))
+    sheets(f, -39, 31, 16, 2, accent=True)
+    sheets(f, 37, 118, 16, 2, accent=True)
+    f.lead(at(58, 0, 75), (121, -141), "My machine")
+    x, y = at(0, 24, 41)
+    f.line((x, y), (x, y - 75), thin=True)
+    f.label((-8, y - 97), "Version")
+    f.label((-8, y - 81), "control")
+    f.lead(at(-39, 49, 16), (14, 84), "Shared export", accent=True)
+    f.lead(at(40, 160, 16), (182, 84), "Hosted model", accent=True)
+    f.write("memory-access")
 
 
-def record_height(n) -> int:
-    return PITCH * (n - 1) + ENTRY
-
-
-def record(x, y, w, n, *, red=(), marked=()) -> str:
-    """The record: a stack of n flat boxes, each of them one entry.
-
-    Entries in `red` are red as a whole; entries in `marked` hold a red square.
-    """
-    b = []
-    for i in range(n):
-        top = y + PITCH * i
-        color = CORAL if i + 1 in red else INK
-        fill = CORAL if i + 1 in red else "none"
-        b.append(box(x, top, w, ENTRY, stroke=color, width=1, fill=fill))
-        if i + 1 in marked:
-            b.append(point(x + w - 9, top + ENTRY / 2, CORAL))
-    return "".join(b)
-
-
-def packet(x, y, w) -> str:
-    """A box of height 46 that holds the two red entries."""
-    return box(x, y, w, 46) + record(x + 10, y + 10, w - 20, 2, red={1, 2})
-
-
-def memory_loop() -> str:
-    b = []
-    # session A and the lines of its conversation
-    b.append(box(8, 8, 208, 58))
-    for y, length in [(20, 150), (31, 184), (42, 96), (53, 168)]:
-        b.append(line(20, y, 20 + length, y, stroke=INK2, width=1))
-    b.append(label(224, 37, "session A"))
-    b.append(arrow(112, 66, 100, "loop"))
-    b.append(label(120, 82, "writes entries"))
-    # the record, from which two entries go on
-    b.append(record(8, 100, 208, 5, red={2, 4}))
-    b.append(label(224, 135.5, "the record"))
-    b.append(arrow(112, 171.5, 206, "loop", stroke=CORAL))
-    b.append(label(120, 188, "context packet", fill=CORAL))
-    b.append(packet(8, 206, 208))
-    b.append(label(224, 229, "session B"))
-    return svg(312, 260, "loop", "".join(b))
-
-
-def memory_vector() -> str:
-    b = []
-    b.append(box(8, 8, 176, 42, stroke=CORAL))
-    b.append(label(96, 29, "Why was the retry", "approach rejected?", anchor="middle"))
-    b.append(label(192, 29, "question", fill=CORAL))
-    b.append(arrow(96, 50, 82, "vec"))
-    b.append(label(104, 65, "small model"))
-    b.append(box(8, 82, 176, 26))
-    b.append(label(96, 95, "0.12, \u22120.83, 0.07, \u2026", anchor="middle"))
-    b.append(label(192, 95, "embedding"))
-    b.append(arrow(96, 108, 138, "vec"))
-    # the map: two texts near each other, one far away
-    b.append(box(8, 138, 296, 110, width=1))
-    b.append(label(16, 152, "map of meanings"))
-    b.append(line(162, 175, 186, 193, dash="3 3", width=1))
-    b.append(point(158, 172, CORAL))
-    b.append(label(148, 172, "question", fill=CORAL, anchor="end"))
-    b.append(point(190, 196, INK))
-    b.append(label(200, 198, "old decision"))
-    b.append(point(22, 234, INK2))
-    b.append(label(32, 234, "unrelated entry", fill=INK2))
-    return svg(312, 256, "vec", "".join(b))
-
-
-def memory_layers() -> str:
-    b = []
-    b.append(record(8, 8, 232, 5, red={2, 4}))
-    b.append(label(248, 43.5, "the", "record"))
-    for x in (62, 186):
-        b.append(arrow(x, 79.5, 110, "layers"))
-        b.append(arrow(x, 152, 182, "layers"))
-    b.append(box(8, 110, 108, 42))
-    b.append(label(62, 131, "search by ID", "or phrase", anchor="middle"))
-    b.append(box(132, 110, 108, 42, dash="4 3"))
-    b.append(label(186, 131, "search by", "meaning", anchor="middle"))
-    b.append(packet(8, 182, 232))
-    b.append(label(248, 205, "context", "packet"))
-    return svg(312, 236, "layers", "".join(b))
-
-
-def memory_boundary() -> str:
-    b = []
-    b.append(label(8, 14, "my machine"))
-    b.append(box(8, 27, 296, 121))
-    b.append(label(20, 40, "the record"))
-    b.append(record(20, 53, 272, 5, red={2, 4}))
-    # two ways out, and one that stops inside the frame
-    for x in (52, 156):
-        b.append(arrow(x, 124.5, 180, "bound", stroke=CORAL))
-    b.append(line(260, 124.5, 260, 142))
-    b.append(line(251, 142, 269, 142))
-    for x, words in [
-        (8, ("shared", "export")),
-        (112, ("hosted", "model")),
-        (216, ("version", "control")),
-    ]:
-        b.append(box(x, 180, 88, 42))
-        b.append(label(x + 44, 201, *words, anchor="middle"))
-    return svg(312, 230, "bound", "".join(b))
-
-
-def bracket(x, top, bottom, tick) -> str:
-    """A bracket at x; `tick` points toward the entries."""
-    return (
-        line(x, top, x, bottom)
-        + line(x, top, x + tick, top)
-        + line(x, bottom, x + tick, bottom)
-    )
-
-
-def memory_window() -> str:
-    b = []
-    top = 8
-    b.append(record(104, top, 90, 16, marked={2, 9, 10, 11, 12, 13}))
-    bottom = top + record_height(16)
-    b.append(bracket(90, top, bottom, 7))
-    b.append(label(8, (top + bottom) / 2, "the whole", "record"))
-    seen = top + record_height(2)
-    b.append(bracket(208, top, seen, -7))
-    b.append(label(216, (top + seen) / 2 + 2, "one session", "sees these"))
-    group = top + PITCH * 8 + record_height(5) / 2
-    b.append(label(204, group, "failed", "reviews", fill=CORAL))
-    return svg(312, bottom + 8, "win", "".join(b))
-
-
-PLATES = {
-    "memory-loop.svg": memory_loop,
-    "memory-vector.svg": memory_vector,
-    "memory-layers.svg": memory_layers,
-    "memory-boundary.svg": memory_boundary,
-    "memory-window.svg": memory_window,
-}
-
-
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in PLATES.items():
-        path = OUT / name
-        path.write_text(fn())
-        print(f"wrote {path.relative_to(OUT.parents[1])}")
+def packet():
+    f = Figure()
+    depth, width, thickness = (2 * n for n in SHEET)
+    step = 2 * STEP
+    for i in range(16):
+        row, height = 15 - i, i * step
+        out = 34 if row < 2 else 0
+        f.box(-out, 0, height, (depth, width, thickness))
+        if row == 1 or 8 <= row <= 12:
+            f.face(*(at(-out, w, h) for w, h in ((94, height), (114, height), (114, height + 4), (94, height + 4))),
+                   accent=True, fill=ACCENT)
+    x = at(depth, width)[0] + 14
+    for first, last, text, accent in ((0, 1, "Context packet", False), (8, 12, "Failed reviews", True)):
+        top, bottom = at(depth, width, (15 - first) * step + 4)[1], at(depth, width, (15 - last) * step)[1]
+        f.line((x, top), (x + 6, top), (x + 6, bottom), (x, bottom), thin=True, accent=accent)
+        f.label((x + 12, (top + bottom) / 2 + 4), text, accent=accent)
+    f.write("memory-packet")
 
 
 if __name__ == "__main__":
-    main()
+    record()
+    search()
+    index()
+    access()
+    packet()

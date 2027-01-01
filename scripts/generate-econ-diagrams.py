@@ -1,178 +1,76 @@
 #!/usr/bin/env python3
-"""Concept plates for The Economics of Remembering.
+"""Isometric plates for the audit and the planned trial."""
 
-Same contract as generate-memory-diagrams.py: site tokens, hard-edge SVG,
-labels only (captions live in the MDX Diagram components). No absolute
-counts in labels; the record's numbers change daily, the shapes do not.
+from diagrams.isometric import ACCENT, Figure, at
 
-One unit is one pixel on every screen, and a plate is at most 312 wide, the
-content width of a 360px phone. A label needs up to 8 units per character in
-the widest fallback font. test/content/drawings.test.ts checks these rules.
-"""
-
-from __future__ import annotations
-
-from pathlib import Path
-
-OUT = Path(__file__).resolve().parents[1] / "public" / "images" / "research"
-
-PAPER = "#ffffff"
-INK = "#171920"
-INK2 = "#464c5c"
-CORAL = "#d9253f"
-FONT = "ui-monospace, GeistMonoVariableVF, Helvetica, monospace"
+SHEET = (39, 56, 2)
 
 
-def svg(w: float, h: float, prefix: str, body: str) -> str:
-    defs = (
-        "<defs>"
-        f'<marker id="{prefix}-ink" viewBox="0 0 10 10" refX="9" refY="5" '
-        'markerWidth="6.5" markerHeight="6.5" orient="auto">'
-        f'<path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker>'
-        "</defs>"
-    )
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
-        f'width="{w}" height="{h}" role="img">\n'
-        f'<rect x="0" y="0" width="{w}" height="{h}" fill="{PAPER}"/>\n'
-        f"{defs}\n{body}\n</svg>\n"
-    )
+def tokens():
+    """One tile for each average packet, 1,000 tiles for the median task."""
+    f = Figure()
+    unit, deep, wide, thick = 5.9, 25, 40, 3
+    size = unit * deep, unit * wide
+    f.box(0, 0, -thick, (*size, thick))
+    for i in range(1, deep):
+        f.line(at(i * unit, 0), at(i * unit, size[1]), thin=True)
+    for i in range(1, wide):
+        f.line(at(0, i * unit), at(size[0], i * unit), thin=True)
+    d, w = 0, 29 * unit
+    f.face(at(d, w), at(d + unit, w), at(d + unit, w + unit), at(d, w + unit), fill=ACCENT, accent=True)
+    x, y = at(d + unit / 2, w + unit / 2)
+    f.lead((x, y), (x - 28, y + 44), "Average packet", accent=True)
+    x, y = at(size[0], 12 * unit)
+    f.lead((x, y), (x + 20, y - 26), "Median task")
+    f.write("econ-tokens")
 
 
-# Every label has one size. Lines of a label stand 16 apart.
-SIZE = 13
-LEADING = 16
+def groups():
+    f = Figure()
+    for offset, name in ((0, "Interactive"), (99, "Background")):
+        d = w = offset
+        f.box(d, w, 0, (110, 76, 5))
+        f.box(d + 107, w, 5, (3, 76, 7))
+        f.box(d, w, 5, (107, 3, 7))
+        f.box(d + 53, w + 3, 5, (3, 70, 2))
+        if offset == 0:
+            for z in (5, 11.5):
+                f.box(d + 62, w + 10, z, SHEET)
+            missing = 9
+        else:
+            # A counter with four raised wheels.
+            f.box(d + 9, w + 10, 5, (39, 56, 7))
+            for i in range(4):
+                f.box(d + 19, w + 15 + 12 * i, 12, (19, 10, 4))
+            missing = 62
+        f.face(*(at(d + missing + x, w + y, 5) for x, y in ((0, 10), (39, 10), (39, 66), (0, 66))),
+               accent=True, dash="hidden")
+        f.box(d, w + 73, 5, (110, 3, 3))
+        f.box(d, w, 5, (3, 73, 3))
+        f.lead(at(d + 110, w + 44, 12), (at(offset, offset)[0] + 104, -85), name)
+    f.lead(at(77, 10, 13.5), (58, -61), "Packet")
+    f.lead(at(108, 146, 12), (201, 64), "Token count")
+    f.write("econ-groups")
 
 
-def text(x, y, s, *, fill=INK, anchor="start") -> str:
-    return (
-        f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{SIZE}" '
-        f'fill="{fill}" text-anchor="{anchor}">{s}</text>'
-    )
-
-
-def label(x, middle, *lines, fill=INK, anchor="start") -> str:
-    """One or more lines of text, centered on the height `middle`."""
-    first = middle + 4.5 - LEADING * (len(lines) - 1) / 2
-    return "".join(
-        text(x, first + LEADING * i, s, fill=fill, anchor=anchor)
-        for i, s in enumerate(lines)
-    )
-
-
-def line(x1, y1, x2, y2, *, stroke=INK, width=1.5, end=None, dash=None) -> str:
-    extra = f' marker-end="url(#{end})"' if end else ""
-    extra += f' stroke-dasharray="{dash}"' if dash else ""
-    return (
-        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
-        f'stroke="{stroke}" stroke-width="{width}" fill="none"{extra}/>'
-    )
-
-
-def arrow(x, top, bottom, prefix, *, stroke=INK) -> str:
-    """An arrow down from the edge `top`; its tip touches the edge `bottom`."""
-    end = f"{prefix}-coral" if stroke == CORAL else f"{prefix}-ink"
-    return line(x, top, x, bottom - 1.5, stroke=stroke, end=end)
-
-
-def box(x, y, w, h, *, stroke=INK, width=1.5, dash=None, fill="none") -> str:
-    extra = f' stroke-dasharray="{dash}"' if dash else ""
-    return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
-        f'stroke="{stroke}" stroke-width="{width}"{extra}/>'
-    )
-
-
-def econ_scale() -> str:
-    # One square stands for about 300 tokens: 300 for the packet, and
-    # 40 x 25 squares for the 300,000 of the task.
-    side, pitch, columns, rows = 5, 7, 40, 25
-    left, top = 8, 54
-    gap = pitch - side
-    w, h = pitch * columns - gap, pitch * rows - gap
-    field = "".join(
-        f"M{left} {top + side / 2 + pitch * row}h{w}" for row in range(rows)
-    )
-    b = [
-        f'<rect x="{left}" y="13" width="{side}" height="{side}" fill="{CORAL}"/>',
-        label(left + 13, 15.5, "average packet", fill=CORAL),
-        label(left, 41, "median task"),
-        # A line of dashes for each row. Safari rounds the tile of a <pattern>
-        # to whole pixels, and then the field shows part of a 26th row.
-        f'<path d="{field}" fill="none" stroke="{INK}" '
-        f'stroke-width="{side}" stroke-dasharray="{side} {gap}"/>',
-    ]
-    return svg(left + w + 8, top + h + 8, "scale", "".join(b))
-
-
-def econ_gap() -> str:
-    b = []
-    w, h = 112, 36
-    rows = [(46, ("packet",)), (92, ("token", "count"))]
-    for y, words in rows:
-        b.append(label(8, y + h / 2, *words))
-    for x, words, present in [
-        (68, ("interactive", "sessions"), 0),
-        (192, ("background", "workers"), 1),
-    ]:
-        b.append(label(x + w / 2, 23, *words, anchor="middle"))
-        for i, (y, _) in enumerate(rows):
-            there = i == present
-            b.append(
-                box(x, y, w, h, fill=INK)
-                if there
-                else box(x, y, w, h, stroke=CORAL, dash="4 3")
-            )
-            b.append(
-                label(
-                    x + w / 2,
-                    y + h / 2,
-                    "yes" if there else "missing",
-                    fill=PAPER if there else CORAL,
-                    anchor="middle",
-                )
-            )
-    return svg(312, 136, "gap", "".join(b))
-
-
-def econ_design() -> str:
-    b = []
-    left, w, h, gap, step = 24, 136, 32, 8, 48
-    steps = [
-        (("cold run", "cold run"), INK),
-        (("relevant packet", "unrelated packet"), INK),
-        (("with packet", "cold run"), CORAL),
-        (("tokens and quality",), INK),
-    ]
-    for i, (words, color) in enumerate(steps):
-        y = 8 + step * i
-        b.append(label(12, y + h / 2, str(i + 1), anchor="middle"))
-        # one box alone is as wide as a pair
-        each = w if len(words) == 2 else 2 * w + gap
-        for j, word in enumerate(words):
-            x = left + (w + gap) * j
-            b.append(box(x, y, each, h, stroke=color))
-            b.append(label(x + each / 2, y + h / 2, word, fill=color, anchor="middle"))
-        if i:
-            # from number to number, 5 away from both
-            b.append(arrow(12, y - step + h / 2 + 10, y + h / 2 - 10, "des"))
-    return svg(312, 8 + step * 3 + h + 8, "des", "".join(b))
-
-
-PLATES = {
-    "econ-scale.svg": econ_scale,
-    "econ-gap.svg": econ_gap,
-    "econ-design.svg": econ_design,
-}
-
-
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in PLATES.items():
-        path = OUT / name
-        path.write_text(fn())
-        print(f"wrote {path.relative_to(OUT.parents[1])}")
+def trial():
+    f = Figure()
+    for row, name in enumerate(("Chance", "Content", "Main comparison")):
+        main = row == 2
+        h = -row * 92
+        for column in range(2):
+            d = w = column * 58
+            f.box(d, w, h, (43, 60, 15), accent=main)
+            f.line(at(d, w + 7, h + 8), at(d, w + 24, h + 8), thin=True, accent=main)
+            if row == 1 or (main and column == 0):
+                top, _, _ = f.box(d + 2, w + 2, h + 20, SHEET, accent=main)
+                if column:
+                    f.hatch(top)
+        f.lead(at(101, 118, h + 7), (210, -h), name, accent=main)
+    f.write("econ-trial")
 
 
 if __name__ == "__main__":
-    main()
+    tokens()
+    groups()
+    trial()

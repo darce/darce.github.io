@@ -3,6 +3,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 const MAX_RECONNECT_DELAY_MS = 30_000
 const BASE_RECONNECT_DELAY_MS = 1_000
 
+function detachHandlers(ws: WebSocket) {
+    ws.onopen = null
+    ws.onmessage = null
+    ws.onerror = null
+    ws.onclose = null
+}
+
 export interface UseWebSocketOptions<T> {
     url: string
     enabled?: boolean
@@ -32,6 +39,7 @@ export function useWebSocket<T>({
     onError
 }: UseWebSocketOptions<T>): UseWebSocketResult<T> {
     const [data, setData] = useState<T | null>(null)
+    const [dataUrl, setDataUrl] = useState(url)
     const [isConnected, setIsConnected] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
@@ -39,6 +47,13 @@ export function useWebSocket<T>({
     const reconnectAttemptRef = useRef(0)
     const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
     const intentionalCloseRef = useRef(false)
+
+    // Reset before rendering a different stream, but retain data across retries.
+    if (dataUrl !== url) {
+        setDataUrl(url)
+        setData(null)
+        setError(null)
+    }
 
     const clearReconnectTimer = useCallback(() => {
         if (reconnectTimerRef.current) {
@@ -52,12 +67,12 @@ export function useWebSocket<T>({
         try {
             if (parseMessage) {
                 const parsed = parseMessage(event)
-                if (parsed !== null) {
-                    setData(parsed)
-                }
+                if (parsed === null) return
+                setData(parsed)
             } else {
                 setData(JSON.parse(event.data))
             }
+            setError(null)
         } catch {
             // Silently drop unparseable messages
         }
@@ -69,48 +84,54 @@ export function useWebSocket<T>({
         intentionalCloseRef.current = false
 
         if (wsRef.current) {
-            wsRef.current.onclose = null
+            detachHandlers(wsRef.current)
             wsRef.current.close()
         }
 
         const ws = new WebSocket(url)
 
         ws.onopen = () => {
+            if (wsRef.current !== ws) return
             setIsConnected(true)
-            setError(null)
             reconnectAttemptRef.current = 0
             onOpen?.()
         }
 
-        ws.onmessage = handleMessage
+        ws.onmessage = (event) => {
+            if (wsRef.current !== ws) return
+            handleMessage(event)
+        }
 
         ws.onerror = (e) => {
+            if (wsRef.current !== ws) return
             setError('WebSocket connection error')
             setIsConnected(false)
             onError?.(e)
         }
 
         ws.onclose = () => {
-            if (wsRef.current === ws) {
-                setIsConnected(false)
-                onClose?.()
+            if (wsRef.current !== ws) return
+            detachHandlers(ws)
+            wsRef.current = null
+            setIsConnected(false)
+            onClose?.()
 
-                // Auto-reconnect with exponential backoff unless intentionally closed
-                if (!intentionalCloseRef.current) {
-                    const attempt = reconnectAttemptRef.current
-                    const delay = Math.min(
-                        BASE_RECONNECT_DELAY_MS * Math.pow(2, attempt),
-                        MAX_RECONNECT_DELAY_MS
-                    )
-                    reconnectAttemptRef.current = attempt + 1
-                    // Self-reference: `connect` is still in its temporal dead zone
-                    // while this factory runs, but onclose cannot fire before the
-                    // binding is initialised, so the recursion is safe. Rewriting it
-                    // through a ref changes which generation of `connect` reconnects,
-                    // which is not a change to make without exercising the socket.
-                    // eslint-disable-next-line react-hooks/immutability
-                    reconnectTimerRef.current = setTimeout(connect, delay)
-                }
+            // Auto-reconnect with exponential backoff unless intentionally closed
+            if (!intentionalCloseRef.current) {
+                setError('WebSocket connection closed')
+                const attempt = reconnectAttemptRef.current
+                const delay = Math.min(
+                    BASE_RECONNECT_DELAY_MS * Math.pow(2, attempt),
+                    MAX_RECONNECT_DELAY_MS
+                )
+                reconnectAttemptRef.current = attempt + 1
+                // Self-reference: `connect` is still in its temporal dead zone
+                // while this factory runs, but onclose cannot fire before the
+                // binding is initialised, so the recursion is safe. Rewriting it
+                // through a ref changes which generation of `connect` reconnects,
+                // which is not a change to make without exercising the socket.
+                // eslint-disable-next-line react-hooks/immutability
+                reconnectTimerRef.current = setTimeout(connect, delay)
             }
         }
 
@@ -122,14 +143,17 @@ export function useWebSocket<T>({
         intentionalCloseRef.current = true
         clearReconnectTimer()
         if (wsRef.current) {
-            wsRef.current.onclose = null
+            detachHandlers(wsRef.current)
             wsRef.current.close()
             wsRef.current = null
             setIsConnected(false)
         }
     }, [clearReconnectTimer])
 
-    // Manage connection lifecycle
+    useEffect(() => {
+        reconnectAttemptRef.current = 0
+    }, [url])
+
     useEffect(() => {
         if (enabled) {
             connect()
@@ -142,10 +166,18 @@ export function useWebSocket<T>({
         }
     }, [enabled, connect, disconnect])
 
+    // A manual refresh closes any active socket and starts fresh without old prices.
+    const reconnect = useCallback(() => {
+        setIsConnected(false)
+        setData(null)
+        setError(null)
+        connect()
+    }, [connect])
+
     return {
         data,
         isConnected,
         error,
-        reconnect: connect
+        reconnect
     }
 }

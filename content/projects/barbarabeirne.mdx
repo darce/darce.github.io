@@ -1,5 +1,6 @@
 ---
 index: 40
+articleLayout: study
 year: 2026
 title: 'barbarabeirne.com: Archive Recovery & Web Components Rebuild'
 subtitle: Photographs recovered from a Flash site that had stopped working
@@ -19,10 +20,6 @@ thumbnail:
   src: barbara-beirne.jpg
   alt: The rebuilt site with a photograph of a boy who holds a stone to his ear.
   position: top
-images:
-  - src: barbara-beirne.jpg
-    alt: A page of the rebuilt site. A boy closes one eye and holds a stone to his ear. The menu of the site lies over the left part of the photograph.
-    caption: The rebuilt site, with a photograph from the group Children. Photograph by Barbara Beirne.
 tags:
   - Web Components
   - JavaScript
@@ -31,19 +28,28 @@ tags:
   - Accessibility
   - Archive Recovery
 ---
+
 ### An archive locked in a Flash file
 
 The old site was made with Flash, a browser plug-in that browsers no longer run. The source files, which a developer can edit, were unavailable, and the original developer could not be brought back into the project. What survived was one compiled `.SWF`, the finished file that the plug-in used to play. The photographs were inside it, but nobody could edit that file like a project or open it like a folder of photographs. Before I could rebuild the site, I had to get them out.
 
+<Row>
+
 ### The recovery
 
 I used [FFDec](https://blog.free-decompiler.com/), an open-source Flash decompiler, which is a program that takes a compiled Flash file apart. Clean copies of the images took extra work, but I recovered the complete set that the file contained. With them I made the first rebuild of the site, which showed the photographs without Flash.
+
+<Side>
 
 <Figure
   src="barbara-beirne-extracted-image.png"
   alt="Black-and-white photograph of three teenage students with schoolbooks in front of lockers. A printed statement at the right begins “In Cambodia, students do not study”."
   caption="A photograph that I recovered from the Flash file. The printed statement at the right is part of the recovered image. Photograph by Barbara Beirne."
 />
+
+</Side>
+
+</Row>
 
 ### The later rewrite
 
@@ -53,11 +59,21 @@ With the photographs recovered and the first rebuild done, I came back and rewro
 
 We chose a minimal, stark design to give Barbara’s photographs room. The navigation and the viewing controls had to lead visitors through the archive without dominating the page. In the carousel, a photograph fills the screen and a visitor can stay with it.
 
+<Band>
+
+<Figure
+  src="barbara-beirne.jpg"
+  alt="A page of the rebuilt site. A boy closes one eye and holds a stone to his ear. The menu of the site lies over the left part of the photograph."
+  caption="The rebuilt site, with a photograph from the group Children. Photograph by Barbara Beirne."
+/>
+
 <Figure
   src="barbara-beirne-custom-carousel-belfast-8.jpg"
   alt="A page of the rebuilt site. The menu is at the left, and the five buttons of the carousel are below it. The photograph shows six children on a high pile of wood, tires and furniture, some with the Ulster Banner."
   caption="The rebuilt site, with photograph 8 of 46 from the group Belfast. The buttons below the menu control the carousel. Photograph by Barbara Beirne."
 />
+
+</Band>
 
 ### Feedback on the recovery
 

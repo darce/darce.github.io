@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 287" width="336" height="287" role="img">
+<path d="M15.5,249.4L244.1,117.4" fill="none" stroke="#e4e7ef" stroke-width="0.75" stroke-dasharray="8 3 2 3"/>
+<path d="M129.8,51.4L206.0,7.4 282.2,51.4 206.0,95.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M129.8,139.4L206.0,183.4 206.0,95.4 129.8,51.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M206.0,183.4L282.2,139.4 282.2,51.4 206.0,95.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M206.0,95.4L282.2,139.4" fill="none" stroke="#e4e7ef" stroke-width="0.75" stroke-dasharray="4 3"/>
+<path d="M206.0,95.4L129.8,139.4" fill="none" stroke="#e4e7ef" stroke-width="0.75" stroke-dasharray="4 3"/>
+<path d="M206.0,95.4L206.0,7.4" fill="none" stroke="#e4e7ef" stroke-width="0.75" stroke-dasharray="4 3"/>
+<path d="M72.6,150.4L129.8,51.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M110.7,172.4L206.0,95.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M110.7,216.4L206.0,183.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M104.4,183.4L282.2,51.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M27.6,190.4L155.8,264.4 155.8,150.4 27.6,76.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25" fill-opacity="0.82"/>
+<path d="M155.8,264.4L159.2,262.4 159.2,148.4 155.8,150.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M27.6,76.4L155.8,150.4 159.2,148.4 31.1,74.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M79.0,198.1L104.4,212.7 104.4,183.4 79.0,168.7Z" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M72.6,194.4L79.0,198.1" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M110.7,216.4L104.4,212.7" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M110.7,172.4L104.4,183.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M72.6,150.4L79.0,168.7" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<path d="M72.6,194.4L110.7,216.4 110.7,172.4 72.6,150.4Z" fill="none" stroke="#ff5270" stroke-width="1.25"/>
+<path d="M15.5,249.4L72.6,150.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M15.5,249.4L110.7,172.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M15.5,249.4L110.7,216.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M15.5,249.4L104.4,183.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M2.5,249.4Q15.5,234.4 28.5,249.4Q15.5,264.4 2.5,249.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M11.5,249.4Q11.5,245.4 15.5,245.4Q19.5,245.4 19.5,249.4Q19.5,253.4 15.5,253.4Q11.5,253.4 11.5,249.4Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="1.25"/>
+<path d="M53.6,91.4C53.1,91.4 53.1,65.4 52.6,65.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="48.6" y="69.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="end">Screen</text>
+<path d="M244.1,29.4C252.1,29.4 252.1,7.4 260.1,7.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="264.1" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Cube</text>
+<path d="M110.7,216.4C120.7,216.4 120.7,278.4 130.7,278.4" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<text x="134.7" y="282.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">Image</text>
+<text x="1.5" y="281.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Eye</text>
+</svg>

@@ -1,19 +1,19 @@
 ---
 index: 10
-articleLayout: flow
+articleLayout: steps
 year: 2024
 title: 3D Without Canvas or WebGL
 subtitle: The geometry behind a turning cube on a web page
 type: note
 status: closed
 description: Eight flat squares look like a turning cube, without Canvas or WebGL, the usual 3D tools of a browser. This essay explains the geometry in words, drawings and TypeScript code.
-details: On this page, eight flat squares look like a turning cube. I built the demo with TypeScript, a programming language for the web, and CSS, which sets the position of each square. The text and the drawings explain the idea, so you can skip every formula.
+details: I used TypeScript, a programming language for the web, to calculate where each corner of a cube appears. CSS, the language that controls how a page looks, moves eight flat squares to those positions.
 links:
 - url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/
-  label: Modern Robotics — rotation matrices
+  label: Modern Robotics on rotation matrices
 thumbnail:
-  src: research/rotation-perspective.svg
-  alt: 'Seen from the side: an eye, a screen and a tree in a row. A line runs from the eye to the top of the tree. Where it crosses the screen, a short red mark shows the height of the image.'
+  src: research/rotation-perspective-card.svg
+  alt: Lines from an eye to the top corners of a cube cross a screen at two different heights.
   position: top
 tags:
 - Linear Algebra
@@ -25,667 +25,675 @@ tags:
 
 <section>
 
-<div data-essay-row="cube">
+<Row>
 
-<div data-essay-figure>
+Move your mouse or scroll to turn the cube. Each square marks one corner of the cube. Each is a `div`, a plain HTML box on a web page.
 
-<Cube />
-
-</div>
-
-<div data-essay-text>
-
-Move your mouse to turn the cube. On a phone or a tablet, scroll. You see eight small HTML squares, one for each corner of the cube. Each square is a `div`, a plain box on a web page.
-
-Browsers have two usual ways to draw a 3D scene. Canvas is an area that code fills with pixels, and WebGL lets code use the graphics chip. This cube uses neither. The TypeScript code calculates where each corner is in space and where you would see it from your seat. CSS then moves the square to that spot on the screen. When all eight squares are in the right places, they look like a solid object that turns.
+Browsers usually draw 3D scenes with Canvas or WebGL. Canvas lets code fill an area with pixels. WebGL lets code use the graphics chip. This cube needs neither.
 
 ## The corners as numbers
 
-Each corner of the cube, which the code calls a vertex, has three coordinates $(x, y, z)$. They say how far it is from the center of the cube: to the side, up or down, and toward you or away from you. Each of these three directions is called an axis.
+Each corner, or vertex, has three coordinates $(x, y, z)$. They give its position relative to the center of the cube. Each coordinate measures distance along one direction, or axis. These directions run sideways, up and down, and toward or away from you.
 
-When the cube turns, each corner needs three new numbers. A matrix, which is a table of numbers, calculates them from the old ones. A matrix that turns points is called a rotation matrix.
+When the cube turns, each corner needs three new coordinates. A rotation matrix is a table of numbers that gives the new coordinates from the old ones.
 
-</div>
+<Side>
 
-</div>
+<Cube />
+
+</Side>
+
+</Row>
 
 </section>
 
 <section>
 
-<div data-essay-row="drawing">
-
-<div data-essay-text>
+<Row>
 
 ## One axis at a time
 
-A sheet of paper that turns around a pin shows what an axis does. The pin is the axis, and the rest of the sheet moves around it. When the cube turns around the $z$-axis, the $z$ coordinate of each corner stays the same, while $x$ and $y$ change. In a turn around $x$, the coordinates $y$ and $z$ change. A turn around a diagonal axis follows the same idea, but the code for this demo does not use one.
+Imagine a sheet of paper turning around a pin. The pin forms the axis. The axes stay in place while the points move.
 
-The axes stay in place while the points move. The code measures angles in radians, a unit in which a quarter turn is $\pi/2$. If you point your right thumb along the positive axis, your fingers curl in the direction of a positive turn. Lynch and Park use this right-hand rule in their textbook [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/).
+A turn around $z$ takes positive $x$ toward positive $y$. With $y$ pointing up, the turn looks counterclockwise. A browser counts $y$ from the top down. The same turn looks clockwise on the screen.
 
-The two drawings show the same turn around $z$, from positive $x$ toward positive $y$. In the first drawing $y$ points up, so the turn looks counterclockwise. A browser counts $y$ from the top down, as in the second drawing. The numbers change in the same way, but on the screen the turn looks clockwise.
+<Side>
 
-</div>
+<Drawing name="rotation-directions" height={126} labelTop={5} alt="The same turn from x toward y looks counterclockwise when y points up and clockwise when y points down." />
 
-<div data-essay-figure>
+</Side>
 
-<DiagramPair>
-<Diagram
-    src="/images/research/rotation-ccw.svg?v=8"
-    layout="inset"
-    width={240}
-    height={200}
-    alt="An x-axis points right and a y-axis points up. A red arrow starts where they meet. An arc named θ leads from the x-axis up to the red arrow, counterclockwise."
-    caption="With y upward, the turn from x toward y looks counterclockwise. The angle of the turn is called θ (theta)."
-/>
+</Row>
 
-<Diagram
-    src="/images/research/rotation-cw.svg?v=8"
-    layout="inset"
-    width={240}
-    height={200}
-    alt="An x-axis points right and a y-axis points down. A red arrow starts where they meet. An arc named θ leads from the x-axis down to the red arrow, clockwise."
-    caption="On a screen y points down. The same turn from x toward y now looks clockwise."
-/>
-</DiagramPair>
+With $y$ pointing up, point your right thumb along the positive axis. Your fingers curl in the direction of a positive turn. With the $y$-axis of a browser, use your left hand. Lynch and Park use the right-hand rule in [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/). The same idea works for a diagonal axis, though this demo uses only the three coordinate axes.
 
-</div>
+The code measures the angle $\theta$ (theta) in radians, a unit in which a quarter turn equals $\pi/2$. Each matrix uses the sine and cosine of the angle. Together these two numbers give a position on a circle.
 
-</div>
-
-<div data-essay-row="text">
-
-<div data-essay-text>
-
-Each axis has its own matrix, and all three matrices follow one pattern. One row copies the coordinate that belongs to the axis, because the turn does not change it. The other two rows calculate the turn. They use the sine and the cosine of the angle $\theta$, two numbers that together give a position on a circle. The function with each formula applies the same table to every corner.
-
-</div>
-
-</div>
-
-<div data-essay-row="code">
-
-<div data-essay-text>
+<Row>
 
 ### Around the x-axis
 
-The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$ and the new $z$.
+The first row, $[1, 0, 0]$, copies $x$. The other two rows calculate the new $y$ and $z$.
 
-</div>
+<Side>
 
-<div data-essay-figure>
+$$
+R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}
+$$
 
-$$R_x(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$$
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-code>
+<Row>
+
+`rotationX` takes a list of corners and an angle. It builds the matrix once and passes it to `transformPointsWithMatrix`, which applies it to every corner.
+
+<Side>
 
 ```typescript
 const rotationX = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [1, 0, 0],
-        [0, Math.cos(angle), -Math.sin(angle)],
-        [0, Math.sin(angle), Math.cos(angle)]
+  const rotationMatrix = [
+    [1, 0, 0],
+    [
+      0,
+      Math.cos(angle),
+      -Math.sin(angle)
+    ],
+    [
+      0,
+      Math.sin(angle),
+      Math.cos(angle)
     ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 ```
 
-</div>
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-row="code">
-
-<div data-essay-text>
+<Row>
 
 ### Around the y-axis
 
-Here the middle row, $[0, 1, 0]$, copies $y$, while $x$ and $z$ change.
+The middle row, $[0, 1, 0]$, copies $y$. The first and last rows calculate the new $x$ and $z$.
 
-</div>
+<Side>
 
-<div data-essay-figure>
+$$
+R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}
+$$
 
-$$R_y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$$
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-code>
+<Row>
+
+`rotationY` puts the sine and cosine in the first and last columns. The middle column keeps $y$ out of the calculations for $x$ and $z$.
+
+<Side>
 
 ```typescript
 const rotationY = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), 0, Math.sin(angle)],
-        [0, 1, 0],
-        [-Math.sin(angle), 0, Math.cos(angle)]
+  const rotationMatrix = [
+    [
+      Math.cos(angle),
+      0,
+      Math.sin(angle)
+    ],
+    [0, 1, 0],
+    [
+      -Math.sin(angle),
+      0,
+      Math.cos(angle)
     ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 ```
 
-</div>
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-row="code">
-
-<div data-essay-text>
+<Row>
 
 ### Around the z-axis
 
-Here the last row, $[0, 0, 1]$, leaves $z$ unchanged. The other two rows turn the point in the $xy$-plane, the flat surface on which only $x$ and $y$ change.
+The last row, $[0, 0, 1]$, copies $z$. The first two rows turn the point in the $xy$-plane, where only $x$ and $y$ change.
 
-</div>
+<Side>
 
-<div data-essay-figure>
+$$
+R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
 
-$$R_z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-code>
+<Row>
+
+`rotationZ` uses the first two columns for the sine and cosine. The last column keeps the depth of each corner fixed.
+
+<Side>
 
 ```typescript
 const rotationZ = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), -Math.sin(angle), 0],
-        [Math.sin(angle), Math.cos(angle), 0],
-        [0, 0, 1]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [
+      Math.cos(angle),
+      -Math.sin(angle),
+      0
+    ],
+    [
+      Math.sin(angle),
+      Math.cos(angle),
+      0
+    ],
+    [0, 0, 1]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 ```
 
-</div>
+</Side>
 
-</div>
+</Row>
 
 </section>
 
 <section>
 
-<div data-essay-row="code">
-
-<div data-essay-text>
+<Row>
 
 ## The new position of a corner
 
-To use a matrix, write the three old coordinates under each other as a column. Each row of the matrix then gives one new coordinate. It multiplies the three old coordinates by its own three numbers and adds up the results. In the formula, $R$ is the matrix, and $x'$, $y'$ and $z'$ are the new coordinates.
+Write the old coordinates in a column. Multiply each coordinate by the matching number in the first row of the matrix $R$. Add the three results to get $x'$. Repeat with the next two rows to get $y'$ and $z'$.
 
-In TypeScript, the function `matrixMultiplyVertex` does this calculation for one corner. It goes through the matrix row by row, and each row gives one coordinate of the result.
+<Side>
 
-</div>
+$$
+\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}
+$$
 
-<div data-essay-figure>
+</Side>
 
-$$\begin{bmatrix} x' \\ y' \\ z' \end{bmatrix} = R \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix}$$
+</Row>
 
-</div>
+<Row>
 
-<div data-essay-code>
+The TypeScript function `matrixMultiplyVertex` works through one corner at a time. For each row, it starts `sum` at zero and adds the three products. It returns the three sums as the new coordinates.
+
+<Side>
 
 ```typescript
 const matrixMultiplyVertex = (
-    matrix: number[][],
-    vertex: Vertex
+  matrix: number[][],
+  vertex: Vertex
 ): Vertex => {
-    const result: number[][] = []
-    for (let i = 0; i < matrix.length; i++) {
-        let sum = 0
-        sum += matrix[i][0] * vertex.x
-        sum += matrix[i][1] * vertex.y
-        sum += matrix[i][2] * vertex.z
-        result[i] = [sum]
-    }
-    return { x: result[0][0], y: result[1][0], z: result[2][0] }
+  const result: number[][] = []
+  for (
+    let i = 0;
+    i < matrix.length;
+    i++
+  ) {
+    let sum = 0
+    sum += matrix[i][0] * vertex.x
+    sum += matrix[i][1] * vertex.y
+    sum += matrix[i][2] * vertex.z
+    result[i] = [sum]
+  }
+  return {
+    x: result[0][0],
+    y: result[1][0],
+    z: result[2][0]
+  }
 }
 ```
 
-</div>
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-row="drawing">
+<Row>
 
-<div data-essay-text>
+A quarter turn around $z$ takes a point one step along positive $x$ to a point one step along positive $y$. The superscript $T$ puts the coordinates in a column.
 
-A quarter turn around $z$ is a simple example: $R_z(\pi/2)(1,0,0)^T = (0,1,0)^T$. The point starts one step along positive $x$ and ends one step along positive $y$. The superscript $T$ means that the coordinates stand in a column, as in the formula.
+<Side>
 
-The code does this for every corner, so the whole cube turns around its center. The distance between any two corners stays the same, and therefore the shape does too. The drawing shows this with the letter L, before and after a turn by the angle $\theta$.
+$$
+R_z(\pi/2)(1,0,0)^T = (0,1,0)^T
+$$
 
-</div>
+</Side>
 
-<div data-essay-figure>
+</Row>
 
-<Diagram
-    src="/images/research/rotation-apply.svg?v=8"
-    layout="wide"
-    width={312}
-    height={200}
-    alt="A dashed letter L stands on the x-axis. A red L of the same size leans to the left, turned around the point where the axes meet. An arc named θ leads from the dashed L to the red one."
-    caption="The dashed L shows the position before the turn, and the red L shows the position after it. Every corner turns by the same angle θ, so the shape stays the same."
-/>
+<Row>
 
-</div>
+Follow the short arm of the letter L. It starts along the $x$-axis. As it turns through the angle $\theta$, the long arm turns through the same angle. The dashed outline marks the starting position and the red outline marks the result.
 
-</div>
+The code turns every corner of the cube around its center in the same way. The distance between any two corners stays the same, so the cube keeps its shape.
+
+<Side>
+
+<Drawing name="rotation-matrix" height={206} labelTop={5} alt="The hatched L turns through angle θ around the corner where the axes meet. Dashes show its starting position." />
+
+</Side>
+
+</Row>
 
 </section>
 
 <section>
 
-<div data-essay-row="group">
-
-<div data-essay-text>
+<Row>
 
 ## The order of the turns
 
-Two turns around different axes give a different result when their order changes. Lay the letter L on the floor, turn it by 90 degrees, and then tip it up by 90 degrees. It ends on its long arm, with the short arm in the air. If you tip it up first and then turn it, it stands upright. The first pair of drawings shows one order, and the second pair shows the other. They call the turn on the floor $R_z$, because it goes around the $z$-axis, and they call the tip $R_x$.
+Lay the letter L on the floor with its long arm along $y$. The three arrows show the axes. Each turn moves the letter through 90 degrees.
 
-</div>
+**Turn, then tip**
 
-<div data-essay-figure>
+1. Turn the L around $z$. The long arm points left along the floor.
+2. Tip it around $x$. The short arm points up.
 
-<DiagramPair>
-<Diagram
-    src="/images/research/rotation-combine-1.svg?v=9"
-    layout="inset"
-    width={312}
-    height={190}
-    alt="Three axes on a gray floor: x points right, y points to the back, z points up. A dashed L lies on the floor with its long arm along y. A curved arrow named Rz leads to a red L on the floor with its long arm to the left."
-    caption="First order, step 1: the L turns around z by 90 degrees and stays on the floor. The dashed L is its position before the turn, and the red L is its position after it. The thick line is the axis of the turn."
-/>
+**Tip, then turn**
 
-<Diagram
-    src="/images/research/rotation-combine-2.svg?v=9"
-    layout="inset"
-    width={312}
-    height={190}
-    alt="A dashed L lies on the floor with its long arm to the left. A curved arrow named Rx leads up to a red L that stands on its long arm. Its short arm points up."
-    caption="First order, step 2: from there, the L tips up around x by 90 degrees. It ends on its long arm, with the short arm in the air."
-/>
-</DiagramPair>
+1. Start again and tip the L around $x$. The long arm points up.
+2. Turn it around $z$. The short arm points toward the back.
 
-<DiagramPair>
-<Diagram
-    src="/images/research/rotation-combine-3.svg?v=9"
-    layout="inset"
-    width={312}
-    height={190}
-    alt="A dashed L lies on the floor with its long arm along y. A curved arrow named Rx leads up to a red L that stands upright, like the printed letter."
-    caption="Second order, step 1: the L starts in the same position on the floor, but it tips up around x first."
-/>
+The order changes which arm stands upright.
 
-<Diagram
-    src="/images/research/rotation-combine-4.svg?v=9"
-    layout="inset"
-    width={312}
-    height={190}
-    alt="A dashed L stands upright, like the printed letter. A curved arrow named Rz leads to a red L that is upright too, but its short arm now points to the back."
-    caption="Second order, step 2: from there, the L turns around z by 90 degrees. It ends upright, while the first order ends with the L on its long arm."
-/>
-</DiagramPair>
+<Side>
 
-</div>
+<Drawing name="rotation-turns" height={284} labelTop={2} alt="Two identical L plates start flat on square grids. Three arrows point down and right for x, up and right for y, and up for z. Turning first leaves the short arm upright, while tipping first leaves the long arm upright." />
 
-</div>
+</Side>
 
-<div data-essay-row="code">
+</Row>
 
-<div data-essay-text>
+<Row>
 
-The code for the cube turns around $x$ first, then around $y$, and then around $z$. Each turn starts with the coordinates from the turn before it. When you move the mouse or scroll, you change the first two angles. The angle for $z$ stays at zero in this demo.
+In $v' = Mv$, the matrix $M$ acts on the coordinates $v$ to give the new coordinates $v'$. Read a series of turns from right to left. The matrix closest to $v$ acts first.
 
-The function `transformPoints` is the whole calculation in this order: three turns, then the scale, then the projection.
+<Side>
 
-The scale sets the size of the cube on the page. The projection turns each position in space into a position on the flat screen, and the next section explains how.
+$$
+v' = R_z R_y R_x v
+$$
 
-A formula writes the three turns the other way around. In the notation $v' = Mv$, the matrix $M$ stands to the left of the coordinates $v$ that it acts on. In one product they are $R_z R_y R_x v$, and you read them from right to left. The turn around $x$ comes first, because it stands next to the coordinates.
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-figure>
+<Row>
 
-$$v' = R_z R_y R_x v$$
+The function `transformPoints` turns the cube around $x$, then $y$, then $z$. Each turn uses the result of the previous turn. Moving the mouse or scrolling changes the first two angles. The angle for $z$ stays at zero.
 
-</div>
+The scale sets the size of the cube on the page. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged. The projection then turns each position in space into a position on the flat screen.
 
-<div data-essay-code>
+<Side>
 
 ```typescript
 export const transformPoints = (
-    vertexArray: Vertex[],
-    angleX: number,
-    angleY: number,
-    angleZ: number,
-    scale: number,
-    eyeDistance: number,
+  vertexArray: Vertex[],
+  angleX: number,
+  angleY: number,
+  angleZ: number,
+  scale: number,
+  eyeDistance: number,
 ) => {
-    let rotatedPoints = rotationX(vertexArray, angleX)
-    rotatedPoints = rotationY(rotatedPoints, angleY)
-    rotatedPoints = rotationZ(rotatedPoints, angleZ)
-    const scaledPoints = scaleXYZ(rotatedPoints, scale)
-    return projectPoints(scaledPoints, eyeDistance)
+  let rotatedPoints = rotationX(
+    vertexArray,
+    angleX
+  )
+  rotatedPoints = rotationY(
+    rotatedPoints,
+    angleY
+  )
+  rotatedPoints = rotationZ(
+    rotatedPoints,
+    angleZ
+  )
+  const scaledPoints = scaleXYZ(
+    rotatedPoints,
+    scale
+  )
+  return projectPoints(
+    scaledPoints,
+    eyeDistance
+  )
 }
 ```
 
-</div>
+</Side>
 
-</div>
+</Row>
 
 </section>
 
 <section>
 
-<div data-essay-row="drawing">
-
-<div data-essay-text>
+<Row>
 
 ## From space to the screen
 
-Hold a pane of glass in front of your eye. Draw a straight line through your eye and a corner of the cube. Mark the spot where the line crosses the glass. That spot is where the corner goes on the screen. The name of this method is perspective projection.
+Hold a pane of glass in front of your eye. Trace a straight line from your eye to a corner of the cube. Where the line crosses the glass, mark the corner. This method is perspective projection.
 
-In the code, the screen is the glass. It lies at $z = 0$, and positive $z$ points toward the eye. The eye sits at $z = d$, so $d$ is the eye distance, the distance from the eye to the screen. A point at $z$ is then $d - z$ units away from the eye, measured straight ahead. That distance is the depth of the point. In the drawing, the longer line under the tree shows this depth.
+The near and far edges of the cube have the same height. The line to the far corner crosses the screen lower down. The image of the far edge is shorter.
 
-The line makes two triangles of the same shape, a short one that reaches the screen and a long one that reaches the point. In the drawing, the tree stands behind the screen, so its image on the screen is smaller than the tree itself. The formula says how much smaller. It multiplies the height in space by the eye distance and divides the result by the depth.
+<Side>
 
-$$\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}$$
+<Drawing name="rotation-perspective" height={287} labelTop={2} alt="Lines from the eye to the cube trace a smaller image on the screen. The far edge appears shorter than the near edge." />
 
-</div>
+</Side>
 
-<div data-essay-figure>
+</Row>
 
-<Diagram
-    src="/images/research/rotation-perspective.svg?v=18"
-    layout="wide"
-    width={312}
-    height={234}
-    alt="Seen from the side: an eye, a screen and a tree in a row. A line runs from the eye to the top of the tree. Where it crosses the screen, a short red mark shows the height of the image."
-    caption="Seen from the side: a line from the top of the tree to the eye crosses the screen. The crossing is the top of the image, shown in red. The image is as much smaller than the tree as d is shorter than the depth."
-/>
+<Row>
 
-</div>
+The eye distance $d$ measures the distance from the eye to the screen. Depth measures the distance straight ahead from the eye to a point.
 
-</div>
+The line to the corner forms two triangles of the same shape. One reaches the screen and the other reaches the corner. Their heights have the same ratio as their depths.
 
-<div data-essay-row="drawing">
+<Side>
 
-<div data-essay-text>
+$$
+\text{height on screen} = \text{height in space} \times \frac{d}{\text{depth}}
+$$
 
-The same fraction applies to $x$ and to $y$, to distances to the side as well as to heights. Call the point in space $A$ and its spot on the screen $B$. If you count from the eye, $A_z$ is the full depth, $d - z$, which the longer line under each tree in the drawing marks. That gives $B_x = A_x \cdot d / A_z$. The greater the depth, the closer the spot is to the center of the screen. This is why the far tree in the drawing looks smaller than the near tree, although both have the same size.
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-figure>
+<Row>
 
-<Diagram
-    src="/images/research/rotation-f-projection.svg?v=18"
-    layout="wide"
-    width={312}
-    height={312}
-    alt="Two side views, one above the other, each with an eye, a screen and a tree. A line runs from the eye to the top of the tree, A, and crosses the screen at B. The red image is half as high for the far tree as for the near one."
-    caption="A is the top of each tree, and B is its spot on the screen. Both trees have the same height. The far tree has twice the depth of the near one, so its image, shown in red, is half as high."
-/>
+The code puts the screen at $z = 0$ and the eye at $z = d$. Positive $z$ points toward the eye.
 
-</div>
+The same ratio applies to sideways distances. Call one corner of the cube $A$ and its image on the screen $B$. The drawing shows only part of the front face of the cube. The lengths $A_x$ and $B_x$ measure the distance from the center in space and on the screen.
 
-</div>
+<Side>
 
-<div data-essay-row="listing">
+<Drawing name="rotation-projection" height={266} labelTop={1} alt="The drawing shows only part of the front face of the cube. The line from the eye to corner A crosses the screen at B. The screen lies at depth d and A at depth d − z. The widths are Aₓ in space and Bₓ on the screen." />
 
-<div data-essay-text>
+</Side>
 
-In the drawings, the scale on the screen is $d/(d - z)$. The code leaves out the factor $d$ and uses the perspective scale $s = 1/(d - z)$. This changes the size of the whole image, but the proportion of near to far stays the same. In the code, the eye distance $d$ is called `eyeDistance`. The function `projectPoints` calculates the scale for each corner and multiplies $x$ and $y$ by it.
+</Row>
 
-Here is an example with $d=4$. A point with $x=2$ and $z=0$ lands at $x=0.5$. If the point moves closer to the eye, to $z=2$, it lands farther from the center, at $x=1$. At $z=d$ the point is level with the eye, and the formula would divide by zero. This cube never comes that close. Programs for scenes in which objects can come that close cut them off before the projection.
+<Row>
 
-</div>
+Write $d - z$ for the depth of $A$ from the eye. Double that depth and the image moves halfway toward the center. Its height also halves.
 
-<div data-essay-code>
+<Side>
+
+$$
+B_x = A_x \cdot d / (d - z)
+$$
+
+</Side>
+
+</Row>
+
+<Row>
+
+The code drops the factor $d$ from the scale. This changes the size of the whole image but keeps the proportions between near and far edges.
+
+<Side>
+
+$$
+s = \frac{1}{d - z}
+$$
+
+</Side>
+
+</Row>
+
+<Row>
+
+The function `projectPoints` uses `eyeDistance` for $d$. It calculates the scale for each corner and multiplies $x$ and $y$ by it.
+
+Take $d=4$ and a point with $x=2$. At $z=0$, the point lands at $x=0.5$ on the screen. Move it closer to the eye, to $z=2$, and it lands farther from the center, at $x=1$.
+
+At $z=d$ the formula would divide by zero. The cube never comes that close. Programs that allow objects to come that close cut them off before projection.
+
+<Side>
 
 ```typescript
 const projectPoints = (
-    vertexArray: Vertex[],
-    eyeDistance: number
+  vertexArray: Vertex[],
+  eyeDistance: number
 ): Vertex[] => {
-    const result: Vertex[] = []
-    vertexArray.forEach(vertex => {
-        const perspectiveScale = 1 / (eyeDistance - vertex.z)
-        const projectionMatrix = [
-            [perspectiveScale, 0, 0],
-            [0, perspectiveScale, 0],
-            [0, 0, 1]
-        ]
-        result.push(
-            matrixMultiplyVertex(projectionMatrix, vertex)
-        )
-    })
-    return result
+  const result: Vertex[] = []
+  vertexArray.forEach(vertex => {
+    const perspectiveScale =
+      1 / (eyeDistance - vertex.z)
+    const projectionMatrix = [
+      [perspectiveScale, 0, 0],
+      [0, perspectiveScale, 0],
+      [0, 0, 1]
+    ]
+    result.push(
+      matrixMultiplyVertex(
+        projectionMatrix,
+        vertex
+      )
+    )
+  })
+  return result
 }
 ```
 
-</div>
+</Side>
 
-</div>
+</Row>
 
-<div data-essay-row="listing">
-
-<div data-essay-text>
+<Row>
 
 ### The squares on the page
 
-An animation loop writes each new position directly to the squares, so React, the code library behind this page, does not redraw them each time. The listing shows a simpler version, in which React stores the projected corners and sets the CSS position of each square. When the mouse or a scroll changes the angles, every square gets a new position, measured from the center of the demo.
+An animation loop writes each new position directly to the squares. React, the code library behind this page, can skip redrawing them each time.
 
-The CSS function `translate3d` moves each square. If you inspect a square with the developer tools of your browser, you see the coordinates that came out of the calculation.
+In this simpler version, React stores the projected corners and sets each square’s position relative to the center of the demo. The CSS function `translate3d` moves the square. You can inspect its coordinates in your browser’s developer tools.
 
-</div>
+JSX lets you write HTML inside TypeScript. Here, `vertices` holds the projected corners, `center` holds the middle of the demo, and `styles.vertex` is the CSS class of a square.
 
-<div data-essay-code>
+<Side>
 
 ```typescript
 {vertices.map((vertex, index) => (
-    <div
-        key={index}
-        className={styles.vertex}
-        style={{
-            // Template literal: backticks allow embedded
-            // expressions ${...} to inject computed coordinates
-            // directly into the CSS string
-            transform: `translate3d(
-                ${vertex.x + center.x}px,
-                ${vertex.y + center.y}px,
-                ${vertex.z}px
-            )`
-        }}
-    />
+  <div
+    key={index}
+    className={styles.vertex}
+    style={{
+      // Backticks let you use
+      // ${...} to insert values
+      // into the CSS string.
+      transform: `translate3d(
+        ${vertex.x + center.x}px,
+        ${vertex.y + center.y}px,
+        ${vertex.z}px
+      )`
+    }}
+  />
 ))}
 ```
 
-</div>
+</Side>
 
-</div>
+</Row>
 
 </section>
 
 <section>
 
-<div data-essay-row="complete">
-
-<div data-essay-text>
-
 ## The complete code
 
-These two listings bring all the functions together. The first turns the points, and the second puts them on the screen. They follow `lib/matrixTransformations.ts`, the file with the calculation for the cube, but their multiplication works only for three coordinates. The function `scaleXYZ` scales $x$ and $y$ and leaves $z$ unchanged, so the depth of each corner stays the same. The second listing ends with JSX, a way to write HTML inside TypeScript. This part uses `vertices`, `styles` and `center` from the simpler version of the React component, which the section “The squares on the page” describes.
+The first listing turns the corners and the second puts them on the screen. Both follow `lib/matrixTransformations.ts`, but the multiplication here works only for three coordinates.
 
-</div>
-
-<div data-essay-code>
+<MoreCode label="Show the complete code">
 
 ```typescript
 interface Vertex {
-    x: number
-    y: number
-    z: number
+  x: number
+  y: number
+  z: number
 }
 
 const rotationX = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [1, 0, 0],
-        [0, Math.cos(angle), -Math.sin(angle)],
-        [0, Math.sin(angle), Math.cos(angle)]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [1, 0, 0],
+    [0, Math.cos(angle), -Math.sin(angle)],
+    [0, Math.sin(angle), Math.cos(angle)]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 
 const rotationY = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), 0, Math.sin(angle)],
-        [0, 1, 0],
-        [-Math.sin(angle), 0, Math.cos(angle)]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [Math.cos(angle), 0, Math.sin(angle)],
+    [0, 1, 0],
+    [-Math.sin(angle), 0, Math.cos(angle)]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 
 const rotationZ = (
-    vertexArray: Vertex[],
-    angle: number
+  vertexArray: Vertex[],
+  angle: number
 ): Vertex[] => {
-    const rotationMatrix = [
-        [Math.cos(angle), -Math.sin(angle), 0],
-        [Math.sin(angle), Math.cos(angle), 0],
-        [0, 0, 1]
-    ]
-    return transformPointsWithMatrix(
-        vertexArray,
-        rotationMatrix
-    )
+  const rotationMatrix = [
+    [Math.cos(angle), -Math.sin(angle), 0],
+    [Math.sin(angle), Math.cos(angle), 0],
+    [0, 0, 1]
+  ]
+  return transformPointsWithMatrix(
+    vertexArray,
+    rotationMatrix
+  )
 }
 
 const transformPointsWithMatrix = (
-    vertexArray: Vertex[],
-    matrix: number[][]
+  vertexArray: Vertex[],
+  matrix: number[][]
 ): Vertex[] => {
-    return vertexArray.map(vertex =>
-        matrixMultiplyVertex(matrix, vertex)
-    )
+  return vertexArray.map(vertex =>
+    matrixMultiplyVertex(matrix, vertex)
+  )
 }
 
 const matrixMultiplyVertex = (
-    matrix: number[][],
-    vertex: Vertex
+  matrix: number[][],
+  vertex: Vertex
 ): Vertex => {
-    const result: number[][] = []
-    for (let i = 0; i < matrix.length; i++) {
-        let sum = 0
-        sum += matrix[i][0] * vertex.x
-        sum += matrix[i][1] * vertex.y
-        sum += matrix[i][2] * vertex.z
-        result[i] = [sum]
-    }
-    return { x: result[0][0], y: result[1][0], z: result[2][0] }
+  const result: number[][] = []
+  for (let i = 0; i < matrix.length; i++) {
+    let sum = 0
+    sum += matrix[i][0] * vertex.x
+    sum += matrix[i][1] * vertex.y
+    sum += matrix[i][2] * vertex.z
+    result[i] = [sum]
+  }
+  return { x: result[0][0], y: result[1][0], z: result[2][0] }
 }
 ```
-
-</div>
-
-<div data-essay-code>
 
 ```typescript
 const scaleXYZ = (
-    vertexArray: Vertex[],
-    scale: number
+  vertexArray: Vertex[],
+  scale: number
 ): Vertex[] => {
-    const scaleMatrix = [
-        [scale, 0, 0],
-        [0, scale, 0],
-        [0, 0, 1]
-    ]
-    return transformPointsWithMatrix(vertexArray, scaleMatrix)
+  const scaleMatrix = [
+    [scale, 0, 0],
+    [0, scale, 0],
+    [0, 0, 1]
+  ]
+  return transformPointsWithMatrix(vertexArray, scaleMatrix)
 }
 
 const projectPoints = (
-    vertexArray: Vertex[],
-    eyeDistance: number
+  vertexArray: Vertex[],
+  eyeDistance: number
 ): Vertex[] => {
-    const result: Vertex[] = []
-    vertexArray.forEach(vertex => {
-        const perspectiveScale = 1 / (eyeDistance - vertex.z)
-        const projectionMatrix = [
-            [perspectiveScale, 0, 0],
-            [0, perspectiveScale, 0],
-            [0, 0, 1]
-        ]
-        result.push(
-            matrixMultiplyVertex(projectionMatrix, vertex)
-        )
-    })
-    return result
+  const result: Vertex[] = []
+  vertexArray.forEach(vertex => {
+    const perspectiveScale = 1 / (eyeDistance - vertex.z)
+    const projectionMatrix = [
+      [perspectiveScale, 0, 0],
+      [0, perspectiveScale, 0],
+      [0, 0, 1]
+    ]
+    result.push(
+      matrixMultiplyVertex(projectionMatrix, vertex)
+    )
+  })
+  return result
 }
 
 export const transformPoints = (
-    vertexArray: Vertex[],
-    angleX: number,
-    angleY: number,
-    angleZ: number,
-    scale: number,
-    eyeDistance: number,
+  vertexArray: Vertex[],
+  angleX: number,
+  angleY: number,
+  angleZ: number,
+  scale: number,
+  eyeDistance: number,
 ) => {
-    let rotatedPoints = rotationX(vertexArray, angleX)
-    rotatedPoints = rotationY(rotatedPoints, angleY)
-    rotatedPoints = rotationZ(rotatedPoints, angleZ)
-    const scaledPoints = scaleXYZ(rotatedPoints, scale)
-    return projectPoints(scaledPoints, eyeDistance)
+  let rotatedPoints = rotationX(vertexArray, angleX)
+  rotatedPoints = rotationY(rotatedPoints, angleY)
+  rotatedPoints = rotationZ(rotatedPoints, angleZ)
+  const scaledPoints = scaleXYZ(rotatedPoints, scale)
+  return projectPoints(scaledPoints, eyeDistance)
 }
 
 {vertices.map((vertex, index) => (
-    <div
-        key={index}
-        className={styles.vertex}
-        style={{
-            transform: `translate3d(
-                ${vertex.x + center.x}px,
-                ${vertex.y + center.y}px,
-                ${vertex.z}px
-            )`
-        }}
-    />
+  <div
+    key={index}
+    className={styles.vertex}
+    style={{
+      transform: `translate3d(
+        ${vertex.x + center.x}px,
+        ${vertex.y + center.y}px,
+        ${vertex.z}px
+      )`
+    }}
+  />
 ))}
 ```
 
-</div>
-
-</div>
+</MoreCode>
 
 </section>

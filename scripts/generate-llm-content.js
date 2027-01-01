@@ -2,7 +2,7 @@ const fs = require('fs')
 const path = require('path')
 const { execSync } = require('child_process')
 const matter = require('gray-matter')
-const { stripMdxComponents } = require('./lib/strip-mdx-components')
+const { formatFigure, nestHeadings, stripMdxComponents } = require('./lib/strip-mdx-components')
 
 const SITE_URL = 'https://darce.xyz'
 const SITE_NAME = 'Daniel Arcé'
@@ -49,10 +49,14 @@ function readSection(subDir) {
 // Generate llms.txt
 // ---------------------------------------------------------------------------
 
+function markdownLink(title, url) {
+    const name = title.replace(/[[\]]/g, '\\$&')
+    return `[${name}](${url})`
+}
+
 /** One list entry in the format of llmstxt.org: a link with a name, then optional notes. */
 function llmsEntry(title, url, notes) {
-    const name = title.replace(/[[\]]/g, '\\$&')
-    return `- [${name}](${url})${notes ? `: ${notes}` : ''}`
+    return `- ${markdownLink(title, url)}${notes ? `: ${notes}` : ''}`
 }
 
 function generateLlmsTxt(projects, research) {
@@ -113,37 +117,25 @@ function generateLlmsFullTxt(projects, research, about) {
     // About
     if (about.length > 0) {
         sections.push('## About')
-        sections.push(absolutizeLocalLinks(stripMdxComponents(about[0].content), SITE_URL))
+        sections.push(absolutizeLocalLinks(nestHeadings(stripMdxComponents(about[0].content), 3)))
         sections.push('')
     }
 
-    // Projects
-    sections.push('## Projects')
-    sections.push('')
-    for (const p of projects) {
-        sections.push(`### ${p.data.title}`)
-        if (p.data.subtitle) sections.push(`*${p.data.subtitle}*`)
-        if (p.data.year) sections.push(`Year: ${p.data.year}`)
-        if (p.data.tags?.length) sections.push(`Tags: ${p.data.tags.join(', ')}`)
-        if (p.data.description) sections.push(`Summary: ${p.data.description}`)
-        if (p.data.details) sections.push(p.data.details)
-        sections.push('')
-        sections.push(absolutizeLocalLinks(stripMdxComponents(p.content), SITE_URL))
-        sections.push('')
-    }
-
-    // Research
-    sections.push('## Research')
-    sections.push('')
-    for (const r of research) {
-        sections.push(`### ${r.data.title}`)
-        if (r.data.subtitle) sections.push(`*${r.data.subtitle}*`)
-        if (r.data.tags?.length) sections.push(`Tags: ${r.data.tags.join(', ')}`)
-        if (r.data.description) sections.push(`Summary: ${r.data.description}`)
-        if (r.data.details) sections.push(r.data.details)
-        sections.push('')
-        sections.push(absolutizeLocalLinks(stripMdxComponents(r.content), SITE_URL))
-        sections.push('')
+    for (const [heading, articles] of [['Projects', projects], ['Research', research]]) {
+        sections.push(`## ${heading}`, '')
+        for (const { data, content, section } of articles) {
+            sections.push(`### ${data.title}`)
+            if (data.subtitle) sections.push(`*${data.subtitle}*`)
+            if (section === 'projects' && data.year) sections.push(`Year: ${data.year}`)
+            if (data.tags?.length) sections.push(`Tags: ${data.tags.join(', ')}`)
+            if (data.description) sections.push(`Summary: ${data.description}`)
+            const link = data.links?.[0]
+            if (link) sections.push(`Link: ${markdownLink(link.label, link.url)}`)
+            if (data.details) sections.push(data.details)
+            sections.push('')
+            if (data.masthead) sections.push(absolutizeLocalLinks(formatFigure(data.masthead)), '')
+            sections.push(absolutizeLocalLinks(nestHeadings(stripMdxComponents(content), 4)), '')
+        }
     }
 
     return sections.join('\n')

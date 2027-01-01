@@ -5,12 +5,12 @@ title: 'Visual Search Workbench: Interaction Reference'
 subtitle: One search in five steps, with screenshots and diagrams
 type: method
 status: running
-articleLayout: flow
-description: How to use Visual Search Workbench, a Mac app that searches your own photographs. One search in five steps, from the first words to a map, places, dates and a cutout.
-details: I designed and built Visual Search Workbench, a Mac app that searches the folders of photographs on your own computer. This page follows one search step by step, from the first words to a finished selection.
+articleLayout: study
+description: Follow one search for flowers in Visual Search Workbench, from the first query to a set of photographs.
+details: Use the color of a flower to look for other photographs on your Mac. Compare the matches and collect a set.
 thumbnail:
   src: work/sis-similarity-search.png
-  alt: Visual Search Workbench showing Find similar results with a flower photograph as the reference image.
+  alt: Visual Search Workbench showing Find similar results with a flower photograph as the reference photograph.
   position: center
 tags:
 - Visual Search
@@ -19,98 +19,124 @@ tags:
 - Interface Reference
 ---
 
-The example starts with a search for flowers. One of the results has a color that interests you. From there, [Visual Search Workbench](/projects/visual-search-workbench/) offers two ways to continue. You can use the photograph as your next query, which is what you search with. Or you can open the Similarity map, which puts similar photographs near each other. When you select a group of them there, they appear in the grid, the rows of photographs that show the results.
-
-The screenshots show version 0.2.x of the app. In the diagrams, a letter always stands for the same photograph, so you can follow it from one view to the next.
+This guide describes [Visual Search Workbench](/projects/visual-search-workbench/) 0.3.0, which is in development. The public download is still 0.2.10.
 
 <section>
 
-## 1. Give the search a starting point
+<Row>
 
-<SearchWorkflow kind="entry" label="Two boxes, Words and Reference image, join in one arrow with the label Search. The arrow leads to a box with three candidate photographs, A, B and C.">Schematic. A search can start with words or with a reference image, and both lead to a grid of photographs.</SearchWorkflow>
+## 1. Search for flowers
 
-The search uses an index, a file of what the app learned about each photograph in the folders that you choose. The photographs stay in those folders, and you do not have to tag them first.
+The search uses an index, a file that records what the app learned about each photograph in the folders you choose.
 
-Use words when you can describe the photograph that you remember. A photograph can also be the query, and then it is called a reference image. It helps when something is easier to show than to describe, for example the light on a face. You can drop such a photograph into the app.
+The sidebar on the left lists the workspaces. The app opens in **Search**.
+
+A query is what you give the app to start a search. For this query, type “flowers” and press **Search**. The results appear in the middle.
+
+If you already have a photograph to use as a query, choose **Image Search…** or drop the file into the app.
+
+<Side>
+
+<Drawing
+  name="search-start"
+  height={217} labelTop={2}
+  alt="Words or a photograph lead to a row of photo cards. The first card shows the closest match in red."
+/>
+
+</Side>
+
+</Row>
 
 </section>
 
-<section data-flow-layout="query">
+<section>
+
+<Row>
 
 ## 2. Make a result the next query
 
-<div data-flow-row="query">
+Select a flower photograph with a color you want to follow. The panel on the right shows the photograph and its details. Choose **Find similar** there.
 
-<div data-flow-copy="short">
+The flower photograph becomes your reference photograph. A heading above the results gives its name. Since you started with words, **Back to text results** takes you back to the first search.
 
-Open a result with a color or another quality that you want to follow, and choose **Find similar**. That photograph becomes the query.
+<Side>
 
-Its name stands above the new results. **Back to text results** returns you to the earlier search.
+<Drawing
+  name="search-similar"
+  height={241} labelTop={2}
+  alt="The red card in the first row becomes the query for similar photographs in the second row."
+/>
 
-</div>
+</Side>
 
-<SearchWorkflow kind="similar" label="Three steps, from top to bottom. The text results hold photographs A, B and C. The second step shows photograph B alone. Find similar leads from there to the new results E, F and G, and Back to text results leads to the first step again.">Schematic. Photograph B is first a search result and then the query for the next search.</SearchWorkflow>
+</Row>
 
-</div>
+<Band>
 
 <Figure
   src="work/sis-similarity-search.png"
-  alt="The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs."
-  caption="The same step in the app. The banner names the reference image and holds the button Back to text results."
-  layout="wide"
+  alt="A flower photograph appears above a map and rows of similar photographs."
+  caption="In version 0.2.0, an orange outline marks the reference photograph, 56740009.JPG. The large photograph is the second match."
 />
+
+</Band>
 
 </section>
 
 <section>
 
-## 3. Explore a region on the Similarity map
+<Row>
+
+## 3. Select an area on the map
+
+The **Similarity** view shows the collection on a map. Open it from the sidebar. Each dot shows the average color of one photograph. Larger previews with outlines mark the matches.
+
+Look near a match for dots with the color of the flower. Choose **Select area** and draw a rectangle around them. The **Matched photos** tray beside or below the map shows your selection.
+
+<Side>
+
+<Drawing
+  name="search-map"
+  height={288}
+  alt="A red frame encloses six marks on a map grid. The tray in front holds the six corresponding photographs."
+/>
+
+</Side>
+
+</Row>
+
+Click one photograph to select it. [Browsing Without Keywords](/research/visual-search-workbench-process/) explains what the distances on the map mean.
+
+<Band>
 
 <Figure
   src="work/sis-layers-umap.png"
-  alt="The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG."
-  caption="The Similarity view after Find similar. Blue outlines mark photographs that resemble the one with the orange outline."
-  side="left"
+  alt="Small photographs with outlines appear in several groups among colored dots."
+  caption="This second example from version 0.2.0 shows matches for a portrait."
 />
 
-The **Similarity** view shows the collection as a cloud of dots, one for each photograph. Dots that lie close together are a good place to look for photographs that resemble each other.
-
-The app places the dots with a layout in the style of UMAP, a published method that puts similar items close together on a map. It tries to keep neighbors together, but the large gaps between groups can stretch or shrink. [Browsing Without Keywords](/research/visual-search-workbench-process/) explains how to read the map and how it differs from a list of search results.
-
-<SearchWorkflow kind="selection" label="A region on the map holds photographs A, B, and C. An arrow leads to the image grid, which shows the same photographs. The other dots on the map lie outside the region.">Schematic. The photographs in the selected region of the map are the ones in the grid.</SearchWorkflow>
-
-Select a region, a part of the map, and its photographs fill the grid. There you can see what they have in common, the light or something else, and decide which one to follow.
+</Band>
 
 </section>
 
 <section>
 
-## 4. Examine the selection by place or time
+## 4. Check the place and date
 
-One group on the map may share the same late afternoon light. Select it in **Similarity**, then switch to **Places**. That view shows where you took the photographs. It reads the locations that are stored in the files. **Timeline** shows whether they come from one afternoon or from several visits. You can widen or narrow the period that it covers.
+If you recognize a garden, open **Places** to look for other photographs from that location. You can select photographs that the search missed. Those photographs have no rank in the results.
 
-The selection stays the same in every view, so you can ask both questions about the same photographs. Each view also keeps its position and its zoom while you are in another one. A new selection in **Places** can include photographs that the text search did not find. The grid shows them too, but they have no rank in the search results.
-
-</section>
-
-<section>
-
-## 5. Inspect a photograph or use a cutout
-
-<Figure
-  src="work/sis-cat-layers-detail.png"
-  alt="A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental."
-  caption="Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent."
-/>
-
-When you open a photograph, you see what its file records about it, such as the camera. If you want its subject, such as this cat, for a composition of your own, try the experimental cutout tool. It suggests a layer, which is the subject alone on a transparent background. Before you save a layer for use elsewhere, check its edges, such as the fur around the cat’s face.
+Open **Timeline** to look by date. Check for other photographs from the day of your visit.
 
 </section>
 
 <section>
 
-## How I use this page
+## 5. Collect a set
 
-I use these steps to review the running app. I follow one photograph through all the views, and then I check that I can return to the earlier search. If the position of a control needs more thought, I sketch the screen in text. The [product page](/projects/visual-search-workbench/) has the details on installation and releases.
+Open **Curation**. Use **Compare sharpness** to see similar photographs side by side. The app makes a suggestion and deletes nothing.
+
+Mark each photograph with **Pick** or **Reject**. Collect your picks in a set. View it as a contact sheet, a page of small photographs.
+
+The [project page](/projects/visual-search-workbench/) gives installation instructions.
 
 </section>

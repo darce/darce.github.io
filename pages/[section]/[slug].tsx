@@ -26,7 +26,9 @@ interface SectionPageProps {
 const SectionPage: NextPageWithLayout<SectionPageProps> = ({ section, selectedItem, items }) => {
     const title = selectedItem.metaData.title || ''
     const subtitle = selectedItem.metaData.subtitle || ''
-    const pageTitle = `${title} — ${SITE_NAME}`
+    const pageTitle = section === 'research'
+        ? `${title} by ${SITE_NAME}`
+        : `${title} in the portfolio of ${SITE_NAME}`
     const pageDescription = selectedItem.metaData.description || (subtitle ? `${title}: ${subtitle}` : title)
     const pageUrl = `${SITE_URL}/${section}/${selectedItem.slug}/`
     const sectionLabel = section === 'projects' ? 'Work' : 'Research'

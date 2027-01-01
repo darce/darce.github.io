@@ -14,13 +14,32 @@ const SQUARE_SIZE = tokens.spacing.small.$value.value
 const MOBILE_END = tokens.breakpoint['mobile-end'].$value.value
 
 /** Where the squares belong after a number of full turns from the first pose. */
-const poseAfter = (turnsX: number, turnsY: number) => transformPoints(
+const projected = (turnsX: number, turnsY: number) => transformPoints(
     CORNERS, FIRST_POSE.x + turnsX * Math.PI * 2, FIRST_POSE.y + turnsY * Math.PI * 2, 0, 500, 10,
-).map(({ x, y, z }) => [x, y, z].map(value => Number(value.toFixed(2))))
+)
+
+const headerPose = (x: number, y: number) => projected(x, y)
+    .map(({ x, y, z }) => [x, y, z].map(value => Number(value.toFixed(2))))
+
+// Compare the article's percentages in units of the original projection.
+const start = projected(0, 0)
+const left = Math.min(...start.map(point => point.x))
+const top = Math.min(...start.map(point => point.y))
+const scale = (240 - SQUARE_SIZE) / (Math.max(...start.map(point => point.x)) - left)
+const poseAfter = (x: number, y: number) => projected(x, y)
+    .map(point => [point.x - left, point.y - top].map(value => expect.closeTo(value, 3)))
+
+const center = (points: number[][]) => [0, 1].map(axis =>
+    points.reduce((sum, point) => sum + point[axis], 0) * scale / points.length,
+)
 
 const squares = (root: ParentNode) => Array.from(root.querySelectorAll<HTMLElement>('[data-vertex-id]'))
-const positions = (root: ParentNode) => squares(root).map(square =>
-    square.style.transform.replace('translate3d(', '').split(',').map(Number.parseFloat))
+const positions = (root: ParentNode) => squares(root).map(square => {
+    const point = square.style.transform.replace('translate3d(', '').split(',').map(Number.parseFloat)
+    if (!square.style.transform.includes('cqw')) return point
+    const field = Number.parseFloat(square.parentElement!.style.maxWidth)
+    return point.slice(0, 2).map(value => value * field / 100 / scale)
+})
 const distance = ([x1, y1]: number[], [x2, y2]: number[]) => Math.hypot(x1 - x2, y1 - y2)
 
 const moveMouse = (turnsX: number, turnsY: number) =>
@@ -60,17 +79,38 @@ describe('Cube', () => {
 
     it('is in the static HTML as eight squares that stand clear of each other', () => {
         const page = document.createElement('div')
-        page.innerHTML = renderToStaticMarkup(<Cube />)
+        page.innerHTML = renderToStaticMarkup(<Cube decorative />)
 
         expect(squares(page).map(square => square.dataset.vertexId)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7'])
         for (const square of squares(page)) {
             expect(square.getAttribute('style')).toMatch(/translate3d\(-?\d+(\.\d{1,2})?px, -?\d+(\.\d{1,2})?px, -?\d+(\.\d{1,2})?px\)/)
         }
         const corners = positions(page)
-        expect(corners).toEqual(poseAfter(0, 0))
+        expect(corners).toEqual(headerPose(0, 0))
         corners.forEach((corner, index) => corners.slice(index + 1).forEach(other => {
             expect(distance(corner, other)).toBeGreaterThan(2 * SQUARE_SIZE)
         }))
+    })
+
+    it('aligns the article cube at rest and keeps its center and field fixed as it turns', () => {
+        const { container } = render(<Cube />)
+        const field = container.firstElementChild as HTMLElement
+        const width = Number.parseFloat(field.style.maxWidth)
+        const points = positions(container)
+        const origin = center(points)
+        expect(Math.min(...points.map(([x]) => x))).toBe(0)
+        expect(Math.min(...points.map(([, y]) => y))).toBe(0)
+        expect(Math.max(...points.map(([x]) => x)) * scale + SQUARE_SIZE).toBeCloseTo(240)
+        for (let i = 1; i <= 12; i++) {
+            moveMouse(i / 12, i / 7)
+            settle()
+            expect(Number.parseFloat(field.style.maxWidth)).toBe(width)
+            // Opposite corners cancel the linear terms. Perspective and
+            // coordinate rounding shift the mean by less than 0.063px per axis.
+            center(positions(container)).forEach((value, axis) => {
+                expect(Math.abs(value - origin[axis])).toBeLessThan(0.063)
+            })
+        }
     })
 
     it('follows the mouse, comes to rest at the target, and is not rendered again for it', () => {
@@ -96,13 +136,40 @@ describe('Cube', () => {
 
     it('goes the short way round', () => {
         const { container } = render(<Cube />)
+        const start = positions(container)
         // The far edge of the window is a full turn, which is almost the first pose again.
         moveMouse(0, 0.999)
         for (let frame = 0; frame < 60; frame++) {
             vi.advanceTimersToNextFrame()
-            positions(container).forEach((corner, index) => expect(distance(corner, poseAfter(0, 0)[index])).toBeLessThan(1))
+            positions(container).forEach((corner, index) => expect(distance(corner, start[index])).toBeLessThan(1))
         }
         expect(positions(container)).toEqual(poseAfter(0, 0.999))
+    })
+
+    it('turns only the article cube when a reader scrolls in a wide window with a mouse', () => {
+        vi.stubGlobal('innerWidth', MOBILE_END + 1)
+        const article = render(<Cube />)
+        const header = render(<Cube decorative />)
+        vi.stubGlobal('scrollY', window.innerHeight / 16)
+        fireEvent.scroll(window)
+        settle()
+        expect(positions(article.container)).toEqual(poseAfter(1 / 8, 1 / 8))
+        expect(positions(header.container)).toEqual(headerPose(0, 0))
+    })
+
+    it.each(['mouse', 'scroll'])('adds both turns in the article with the %s first', first => {
+        vi.stubGlobal('innerWidth', MOBILE_END + 1)
+        const { container } = render(<Cube />)
+        const mouse = () => moveMouse(1 / 8, 1 / 4)
+        const scroll = () => {
+            vi.stubGlobal('scrollY', window.innerHeight / 16)
+            fireEvent.scroll(window)
+        }
+        for (const input of first === 'mouse' ? [mouse, scroll] : [scroll, mouse]) {
+            input()
+            settle()
+        }
+        expect(positions(container)).toEqual(poseAfter(1 / 4, 3 / 8))
     })
 
     it('turns with scrolling on a small screen, and opens in the pose of the scroll position', () => {
@@ -112,15 +179,15 @@ describe('Cube', () => {
         vi.stubGlobal('innerWidth', MOBILE_END)
         vi.stubGlobal('scrollY', window.innerHeight / 16)
 
-        const { container } = render(<Cube />)
-        expect(positions(container)).toEqual(poseAfter(1 / 8, 1 / 8))
+        const { container } = render(<Cube decorative />)
+        expect(positions(container)).toEqual(headerPose(1 / 8, 1 / 8))
         moveMouse(1 / 4, 1 / 4)
         expect(pendingFrames()).toBe(0)
 
         vi.stubGlobal('scrollY', window.innerHeight / 8)
         fireEvent.scroll(window)
         settle()
-        expect(positions(container)).toEqual(poseAfter(1 / 4, 1 / 4))
+        expect(positions(container)).toEqual(headerPose(1 / 4, 1 / 4))
 
         vi.stubGlobal('innerWidth', MOBILE_END + 1)
         fireEvent.scroll(window)
@@ -178,7 +245,7 @@ describe('Cube', () => {
         moveMouse(1 / 8, 1 / 4)
         expect(pendingFrames()).toBe(1)
         vi.advanceTimersToNextFrame()
-        expect(positions(decoration.container)).toEqual(poseAfter(0, 0))
+        expect(positions(decoration.container)).toEqual(headerPose(0, 0))
         expect(positions(content.container)).toEqual(poseAfter(1 / 8, 1 / 4))
         expect(pendingFrames()).toBe(0)
     })
@@ -190,14 +257,14 @@ describe('Cube', () => {
         settle()
 
         setting.change(true)
-        expect(positions(container)).toEqual(poseAfter(0, 0))
+        expect(positions(container)).toEqual(headerPose(0, 0))
         moveMouse(1 / 8, 1 / 4)
         expect(pendingFrames()).toBe(0)
 
         setting.change(false)
         moveMouse(1 / 8, 1 / 4)
         settle()
-        expect(positions(container)).toEqual(poseAfter(1 / 8, 1 / 4))
+        expect(positions(container)).toEqual(headerPose(1 / 8, 1 / 4))
     })
 
     it('does not lose a move that is on its way when the motion setting changes', () => {

@@ -1,0 +1,15 @@
+@import 'vars.scss';
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $s-small $s-large;
+    list-style: none;
+    padding: 0;
+
+    a {
+        display: flex;
+        align-items: center;
+        min-height: $s-large;
+    }
+}

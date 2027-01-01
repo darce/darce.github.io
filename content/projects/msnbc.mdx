@@ -1,5 +1,6 @@
 ---
 index: 12
+articleLayout: study
 year: 2014
 title: 'MSNBC Video: Browsing Around Continuous Playback'
 subtitle: Video that kept playing while viewers browsed
@@ -29,6 +30,7 @@ tags:
   - Drupal
   - Media Products
 ---
+
 ### Browsing during a live broadcast
 
 A viewer watches a live program and wants to find another story. If they have to leave the page to look for it, the video stops, and the program moves on while they decide. MSNBC needed its viewers to be able to look around and watch at the same time, with live programs and with archived ones.
@@ -41,13 +43,17 @@ A separate team had already rebuilt the whole MSNBC.com site, a project that [Lu
 
 I proposed to put the content around the player into collapsible panels, which a viewer could open and close. With them a viewer could bring up the comments beside the video, look through the latest coverage, or close everything and watch at full width. The video kept playing through all of these changes.
 
+Two lists led to other videos. An “Up next” row below the player held the next choices, close to the current clip. A second list, beside the player, showed the latest coverage and offered a wider choice. A viewer could browse a little or a lot and stay on the same page.
+
+<Band>
+
 <Figure
   src="msnbc-interface.png"
-  alt="MSNBC video interface with a large player, clip details and an Up next row on the left, and a list of latest videos on the right."
-  caption="A screenshot from December 2016, not from the day of the launch. The player, the “Up next” row and the list of the latest videos share one page."
+  alt="The MSNBC player, clip details and Up next row appear on the left. The latest videos appear on the right."
+  caption="A screenshot from December 2016."
 />
 
-Two lists led to other videos. An “Up next” row below the player held the next choices, close to the current clip. A second list, beside the player, showed the latest coverage and offered a wider choice. A viewer could browse a little or a lot and stay on the same page.
+</Band>
 
 <h3 id="my-role">What the prototypes settled</h3>
 
@@ -57,15 +63,24 @@ The prototypes had to settle the open questions before the production work, beca
 
 I went through several versions with MSNBC’s internal team, the external vendors and the stakeholders. What we agreed on went into the production interface, which was written in AngularJS, a JavaScript framework for interfaces.
 
+<Row>
+
 ### The layout on narrow screens
 
 The video pages were responsive, which means that the layout adapted to the width of the screen. A desktop screen had room for a large player and for horizontal rows of other videos. On narrower screens, those rows of recommendations became vertical lists, and the video stayed prominent. I worked out these arrangements in the prototypes and helped carry them into the production interface.
 
+<Side>
+
 <Figure
   src="msnbc-watch-full-mockup.webp"
+  width={1280}
+  height={695}
   alt="Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player."
-  caption="A mockup of the video page for three screen widths. The player stays prominent at each width. On the two narrow screens, the rows of videos become vertical lists."
 />
+
+</Side>
+
+</Row>
 
 <h3 id="through-production-to-launch">The finished interface and the launch</h3>
 

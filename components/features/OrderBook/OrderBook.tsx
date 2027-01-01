@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Box, Flex, Text, Callout } from '@radix-ui/themes'
+import { Box } from '@radix-ui/themes'
 import './radixStyles'
 import { useOrderBook } from './useOrderBook'
 import { useOrderBookContext } from './OrderBookProvider'
@@ -35,13 +35,12 @@ const OrderBook: React.FC<OrderBookProps> = ({
     const {
         data,
         loading,
+        error,
         isConnected,
         symbol,
         setSymbol,
         refresh
     } = sharedContext ?? ownHook
-
-    const error = sharedContext ? null : ownHook.error
 
     // After the first book, the view stays mounted, so a change of the pair keeps the menu and its focus.
     const [hasLoaded, setHasLoaded] = useState(false)
@@ -51,36 +50,24 @@ const OrderBook: React.FC<OrderBookProps> = ({
 
     if (!data && !hasLoaded) {
         return (
-            <Box className={`${styles.orderBook} ${className || ''}`}>
-                <Flex align="center" justify="center" py="9">
-                    <Text color="gray">Loading order book data...</Text>
-                </Flex>
+            <Box className={`${styles.orderBook} ${className || ''}`} role="status" data-book-unavailable={error ? true : undefined}>
+                {error ? 'Live prices are not available. Reload the page to try again.' : 'Loading order book data...'}
             </Box>
         )
     }
 
     return (
-        <>
-            <OrderBookView
-                className={className}
-                data={data}
-                symbol={symbol}
-                loading={loading}
-                isConnected={isConnected}
-                showConnectionStatus={true}
-                onSymbolChange={setSymbol}
-                onRefresh={refresh}
-            />
-            {error && (
-                <Callout.Root color="red" variant="soft" mt="4">
-                    <Callout.Text>
-                        <Text weight="bold">Error:</Text> {error}
-                        <br />
-                        <Text size="1" color="gray">Reload this page to try connecting again.</Text>
-                    </Callout.Text>
-                </Callout.Root>
-            )}
-        </>
+        <OrderBookView
+            className={className}
+            data={data}
+            symbol={symbol}
+            loading={loading && !error}
+            message={error ? 'Live prices are not available. Select Refresh to try again.' : undefined}
+            isConnected={isConnected}
+            showConnectionStatus={!error}
+            onSymbolChange={setSymbol}
+            onRefresh={refresh}
+        />
     )
 }
 

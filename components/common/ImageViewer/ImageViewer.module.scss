@@ -13,6 +13,7 @@
     border: $s-line solid;
     border-radius: 0;
     font: inherit;
+    font-family: system-ui, sans-serif;
 
     @include themeComponent($themes) {
         color: t('text');
@@ -35,17 +36,7 @@
 
 .toolbar {
     display: flex;
-    align-items: center;
-    gap: $s-small;
-
-    h2 {
-        flex: 1 1 0;
-        min-width: 0;
-        margin: 0;
-        font-size: $type-h3;
-        line-height: $type-lh-h3;
-        overflow-wrap: anywhere;
-    }
+    justify-content: flex-end;
 
     button {
         display: grid;
@@ -77,6 +68,9 @@
 }
 
 .viewport {
+    display: grid;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     min-width: 0;
     min-height: 0;
     overflow: auto;
@@ -86,6 +80,8 @@
         display: contents;
     }
 
+    // Some browsers give each source a grid row, which pushes the picture down.
+    source { display: none; }
 }
 
 .image {

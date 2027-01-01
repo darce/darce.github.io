@@ -1,26 +1,21 @@
 @import '../../../styles/vars.scss';
 @import '../../../styles/mixins.scss';
 
+.figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
 .video {
     display: block;
     width: 100%;
     height: auto;
 }
 
-.row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: $s-medium;
-
-    figcaption {
-        min-width: 0;
-    }
-}
-
 .button {
     box-sizing: border-box;
-    flex: none;
+    justify-self: start;
     // One width for "Play" and "Pause", so that the caption does not move.
     min-inline-size: calc(6ch + #{$s-small * 2} + #{$s-line * 2});
     min-block-size: 24px;
@@ -47,7 +42,11 @@
     }
 }
 
-// Without JavaScript the button does nothing, but it keeps its place.
+@media print {
+    .button { display: none; }
+}
+
+// Keep the caption in place when the button is unavailable.
 .waiting {
     visibility: hidden;
 }

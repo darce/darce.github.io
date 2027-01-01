@@ -1,38 +1,22 @@
-import { useState, useCallback, useMemo, useRef } from 'react'
-import { OrderBookData } from '../../../types'
+import { useState, useMemo } from 'react'
+import { OrderBookData, OrderBookEntry } from '../../../types'
 import { useWebSocket } from './useWebSocket'
 
 const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws'
 
-/**
- * Parse Binance WebSocket message into OrderBookData
- *
- * Binance sends depth updates in this format:
- * {
- *   "lastUpdateId": 160,
- *   "bids": [["0.0024", "10"], ["0.0023", "5"]],
- *   "asks": [["0.0025", "8"], ["0.0026", "12"]]
- * }
- *
- * We transform to: { symbol, lastUpdateId, bids: [{price, size}], asks: [{price, size}] }
- *
- * Binance uses "b"/"a" shorthand in some stream types and "bids"/"asks" in others.
- */
+const isNumber = (text: unknown) => typeof text === 'string' && text.trim() !== '' && Number.isFinite(Number(text))
+
+const parseSide = (side: unknown): OrderBookEntry[] | null =>
+    Array.isArray(side) && side.every(level => Array.isArray(level) && isNumber(level[0]) && isNumber(level[1]))
+        ? side.map(([price, size]) => ({ price: Number(price), size: Number(size) }))
+        : null
+
 const parseBinanceMessage = (symbol: string) => (event: MessageEvent): OrderBookData | null => {
     try {
         const wsData = JSON.parse(event.data)
-        return {
-            symbol,
-            lastUpdateId: wsData.lastUpdateId || wsData.u,
-            bids: (wsData.bids || wsData.b || []).map((b: string[]) => ({
-                price: parseFloat(b[0]),
-                size: parseFloat(b[1])
-            })),
-            asks: (wsData.asks || wsData.a || []).map((a: string[]) => ({
-                price: parseFloat(a[0]),
-                size: parseFloat(a[1])
-            })),
-        }
+        const bids = parseSide(wsData.bids ?? wsData.b)
+        const asks = parseSide(wsData.asks ?? wsData.a)
+        return bids && asks ? { symbol, bids, asks } : null
     } catch {
         return null
     }
@@ -70,23 +54,12 @@ export function useOrderBook({
     initialSymbol = 'XRPUSDT',
     enabled = true
 }: UseOrderBookOptions = {}): UseOrderBookResult {
-    const [symbol, setSymbolState] = useState(initialSymbol)
-    const selectedSymbol = useRef(initialSymbol)
-
-    const setSymbol = useCallback((next: string) => {
-        selectedSymbol.current = next
-        setSymbolState(next)
-    }, [])
-
+    const [symbol, setSymbol] = useState(initialSymbol)
     const wsUrl = useMemo(() => buildBinanceWsUrl(symbol), [symbol])
-    // A late message of an old connection must not replace the book of the selected symbol.
-    const parseMessage = useCallback(
-        (event: MessageEvent) => selectedSymbol.current === symbol ? parseBinanceMessage(symbol)(event) : null,
-        [symbol]
-    )
+    const parseMessage = useMemo(() => parseBinanceMessage(symbol), [symbol])
 
     const {
-        data: latestData,
+        data,
         isConnected,
         error,
         reconnect
@@ -96,12 +69,10 @@ export function useOrderBook({
         parseMessage
     })
 
-    // After a change of the symbol, the socket hook keeps the old book until a new message arrives.
-    const data = latestData?.symbol === symbol ? latestData : null
-
+    const currentData = data?.symbol === symbol ? data : null
     return {
-        data,
-        loading: !data,
+        data: currentData,
+        loading: !currentData,
         error,
         isConnected,
         symbol,

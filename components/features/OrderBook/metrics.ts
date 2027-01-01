@@ -1,7 +1,5 @@
 import { OrderBookData, OrderBookEntry, OrderBookMetrics } from '../../../types'
 
-const SIGNIFICANT_SIZE_THRESHOLD = 1
-
 /** An empty side has no best price, so the values that need it are null. */
 type CardMetric = 'bestBid' | 'bestAsk' | 'spread' | 'orderImbalance'
 export type ViewMetrics = Omit<OrderBookMetrics, CardMetric> & Record<CardMetric, number | null>
@@ -26,14 +24,9 @@ export const calculateMetrics = (data: OrderBookData | null): ViewMetrics => {
   const totalVolume = totalBidVolume + totalAskVolume
   const orderImbalance = totalVolume > 0 ? (totalBidVolume - totalAskVolume) / totalVolume : null
 
-  const significantBids = bids.filter(entry => entry.size > SIGNIFICANT_SIZE_THRESHOLD)
-  const significantAsks = asks.filter(entry => entry.size > SIGNIFICANT_SIZE_THRESHOLD)
-
   return {
     spread,
     orderImbalance,
-    significantBids,
-    significantAsks,
     bestBid,
     bestAsk,
     totalBidVolume,

@@ -1,26 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 234" width="312" height="234" role="img">
-<rect x="0" y="0" width="312" height="234" fill="#ffffff"/>
-<path d="M31.0,150.0 L300.0,150.0" fill="none" stroke="#b9bdc8" stroke-width="1"/>
-<path d="M104.0,26.0 L104.0,160.0" fill="none" stroke="#171920" stroke-width="1.5" id="screen"/>
-<polygon points="214.0,28.0 232.0,131.7 217.0,131.7 217.0,150.0 211.0,150.0 211.0,131.7 196.0,131.7" fill="#ffffff" stroke="#171920" stroke-width="1.5" id="tree"/>
-<path d="M104.0,150.0 L104.0,97.9" fill="none" stroke="#d9253f" stroke-width="4" id="image"/>
-<path d="M22.0,150.0 L214.0,28.0" fill="none" stroke="#171920" stroke-width="1.2" id="ray"/>
-<path d="M13,150 Q22,140 31,150 Q22,160 13,150 Z" fill="#ffffff" stroke="#171920" stroke-width="1.5"/>
-<circle cx="22" cy="150" r="2.5" fill="#171920" id="eye"/>
-<text x="22.0" y="133.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="middle">eye</text>
-<text x="104.0" y="18.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="middle">screen</text>
-<text x="113.0" y="123.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#d9253f" text-anchor="start">height</text>
-<text x="113.0" y="139.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#d9253f" text-anchor="start">on screen</text>
-<text x="239.0" y="90.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">height</text>
-<text x="239.0" y="106.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">in space</text>
-<path d="M22.0,180.0 L22.0,188.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<path d="M104.0,180.0 L104.0,188.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<path d="M22.0,184.0 L54.0,184.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<path d="M72.0,184.0 L104.0,184.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<text x="63.0" y="188.5" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#464c5c" text-anchor="middle">d</text>
-<path d="M22.0,208.0 L22.0,216.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<path d="M214.0,208.0 L214.0,216.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<path d="M22.0,212.0 L93.2,212.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<path d="M142.8,212.0 L214.0,212.0" fill="none" stroke="#464c5c" stroke-width="1"/>
-<text x="118.0" y="216.5" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#464c5c" text-anchor="middle">depth</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 287" width="336" height="287" role="img">
+<path d="M15.5,249.4L244.1,117.4" fill="none" stroke="#171920" stroke-width="0.75" stroke-dasharray="8 3 2 3"/>
+<path d="M129.8,51.4L206.0,7.4 282.2,51.4 206.0,95.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M129.8,139.4L206.0,183.4 206.0,95.4 129.8,51.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M206.0,183.4L282.2,139.4 282.2,51.4 206.0,95.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M206.0,95.4L282.2,139.4" fill="none" stroke="#171920" stroke-width="0.75" stroke-dasharray="4 3"/>
+<path d="M206.0,95.4L129.8,139.4" fill="none" stroke="#171920" stroke-width="0.75" stroke-dasharray="4 3"/>
+<path d="M206.0,95.4L206.0,7.4" fill="none" stroke="#171920" stroke-width="0.75" stroke-dasharray="4 3"/>
+<path d="M72.6,150.4L129.8,51.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M110.7,172.4L206.0,95.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M110.7,216.4L206.0,183.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M104.4,183.4L282.2,51.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M27.6,190.4L155.8,264.4 155.8,150.4 27.6,76.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25" fill-opacity="0.82"/>
+<path d="M155.8,264.4L159.2,262.4 159.2,148.4 155.8,150.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M27.6,76.4L155.8,150.4 159.2,148.4 31.1,74.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M79.0,198.1L104.4,212.7 104.4,183.4 79.0,168.7Z" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M72.6,194.4L79.0,198.1" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M110.7,216.4L104.4,212.7" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M110.7,172.4L104.4,183.4" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M72.6,150.4L79.0,168.7" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<path d="M72.6,194.4L110.7,216.4 110.7,172.4 72.6,150.4Z" fill="none" stroke="#b91c34" stroke-width="1.25"/>
+<path d="M15.5,249.4L72.6,150.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M15.5,249.4L110.7,172.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M15.5,249.4L110.7,216.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M15.5,249.4L104.4,183.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<path d="M2.5,249.4Q15.5,234.4 28.5,249.4Q15.5,264.4 2.5,249.4Z" fill="#e7eaef" stroke="#171920" stroke-width="1.25"/>
+<path d="M11.5,249.4Q11.5,245.4 15.5,245.4Q19.5,245.4 19.5,249.4Q19.5,253.4 15.5,253.4Q11.5,253.4 11.5,249.4Z" fill="#171920" stroke="#171920" stroke-width="1.25"/>
+<path d="M53.6,91.4C53.1,91.4 53.1,65.4 52.6,65.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="48.6" y="69.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="end">Screen</text>
+<path d="M244.1,29.4C252.1,29.4 252.1,7.4 260.1,7.4" fill="none" stroke="#171920" stroke-width="0.75"/>
+<text x="264.1" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Cube</text>
+<path d="M110.7,216.4C120.7,216.4 120.7,278.4 130.7,278.4" fill="none" stroke="#b91c34" stroke-width="0.75"/>
+<text x="134.7" y="282.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#b91c34" text-anchor="start">Image</text>
+<text x="1.5" y="281.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#171920" text-anchor="start">Eye</text>
 </svg>

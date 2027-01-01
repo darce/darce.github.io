@@ -1,17 +1,21 @@
 # Portfolio design tokens
 
-`portfolio.tokens.json` is the source for shared spacing, breakpoints, rail sizing, and article typography. It follows the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/): typed tokens, inherited group types, and curly-brace aliases.
+`portfolio.tokens.json` defines shared spacing, breakpoints, rail sizing and article typography. It follows the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) and uses typed tokens, inherited group types and curly-brace aliases.
 
-Run `npm run tokens` after editing it. Development, checks, tests, and builds also generate `styles/generated/_portfolio-tokens.scss`. Commit the JSON and generated Sass together. Existing Sass names in `spacing.scss`, `typography.scss`, and `breakpoints.module.scss` remain the public API; browser checks consume the same typed JSON.
+Run `npm run tokens` after editing the file. Development, checks, tests and builds also generate `styles/generated/_portfolio-tokens.scss`. Commit the JSON and generated Sass together. Use the existing Sass names in `spacing.scss`, `typography.scss` and `breakpoints.module.scss`. Browser checks read the same JSON.
 
-DTCG dimensions allow `px` and `rem`. Viewport shares, figure shares, character counts, and unitless leading are numeric tokens. Web styles convert the rail share with `* 100vw`, the figure share with `* 100%`, and the monospaced reading measure with `* 1ch`. CSS functions and responsive conditions stay in the consuming styles rather than being encoded as invalid dimension values.
+Dimensions use `px` or `rem`. The rail’s viewport share and line heights use numbers. Styles multiply the rail share by `100vw` and define responsive conditions.
 
-The exporter validates the dimension and number types used by this file, inherited types, alias targets, alias type agreement, cycles, and Sass name collisions. It is a portfolio-specific exporter, not an implementation of every DTCG token type. Palette and motion tokens retain their existing Sass sources.
+The exporter checks dimensions, numbers, inherited types, alias targets, type agreement, cycles and Sass name collisions. Sass defines the palette and motion settings.
 
-The article occupies the full available content canvas. The reading-measure token limits summary paragraphs and text-only or stacked article presentations; it does not constrain the article, media, tables, or diagrams. In desktop articles containing inset figures, paragraph boxes span the canvas so individual lines can flow around either side and continue below images. This contextual exception allows continuous prose; a separate paragraph cap would obstruct left-side wrapping.
+## Articles
 
-The shared article renderer supports `<Figure src="image.png" alt="…" caption="…" />` followed by ordinary narrative paragraphs. All work and research photographs and application captures use this component. Inset figures occupy half the full article canvas and alternate right/left with the article gallery. Consecutive paragraphs and subsection headings flow around them without image-and-paragraph wrappers. Legacy nested children remain supported as siblings in the same continuous flow. Use `layout="wide"` for evidence whose details require the full canvas and `side="left"` or `side="right"` for a deliberate placement. Diagrams use the shared component with a wide layout; diagram pairs retain their comparison grid. Code, tables, and ASCII drawings clear insets to preserve their complete structure. Supply intrinsic `width` and `height` for local images absent from the responsive image manifest. Narrow containers stack figures in the same reading order. Responsive image `sizes="auto, 100vw"` uses the rendered image width where supported and a conservative viewport fallback, independent of the prose measure.
+Set `articleLayout` to `steps` for a walkthrough or `study` for a case study. Both layouts use the available article width.
 
-All article captions share the masthead's token-based size and leading, italic style, body weight, and full contrast. Captions contain descriptive text without inspection controls. Selecting an article image opens its modal viewer by default; keyboard users can focus the image button and activate it with Enter or Space. Use `inspectable={false}` to opt out.
+- Use `Row` for a heading and text. Put related content in a `Side` inside the row.
+- Use `Band` to place items in two equal columns. Narrow articles stack both rows and bands into one column.
+- Use `Figure` for photographs and screenshots. Supply `width` and `height` if the image manifest lacks the image.
+- Use `Drawing` for light and dark SVG files. In `steps`, a single uncaptioned square or landscape drawing can stay in view as the text scrolls beside it.
+- Use `MoreCode` to let readers expand a code block. Set `label` to describe the code.
 
-The viewer fits the image to the available window, including images whose intrinsic size is smaller. `article.viewer` tokens set its edge spacing, padding, and minimum control size. Its toolbar contains a labelled close icon. Native modal dialog behavior makes background content inert and supports Escape; explicit Tab boundary handling cycles focus inside the viewer. Close restores focus to the opening button. The viewer retains the active light/dark theme.
+Select a figure or drawing to open the viewer. The image fits the window. A photograph never exceeds its original size. The `article.viewer` tokens set edge spacing, padding and minimum control size. Press Escape or select Close to return focus to the image button.

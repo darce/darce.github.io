@@ -83,6 +83,15 @@ const AppShell = ({ Component, pageProps }: AppPropsWithLayout) => {
         }
     }, [router.asPath, router.events])
 
+    // Next.js otherwise scrolls to the top after the browser restores the position.
+    useEffect(() => {
+        router.beforePopState(state => {
+            state.options.scroll = false
+            return true
+        })
+        return () => router.beforePopState(() => true)
+    }, [router])
+
     const rawPath = (router.asPath || '/').split(/[?#]/)[0] || '/'
     const canonicalPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`
     const getLayout = Component.getLayout ?? ((page) => page)

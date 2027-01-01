@@ -36,6 +36,7 @@ describe('featured cards through the actual page data loader', () => {
             } else {
                 expect(candidateSources).toContain(src)
                 expect(icon).toHaveAttribute('srcset')
+                expect(icon).toHaveAttribute('sizes', '(max-width: 640px) 100vw, 480px')
                 for (const candidate of icon!.getAttribute('srcset')!.split(', ')) {
                     const candidateUrl = candidate.split(' ')[0]
                     expect(candidateSources).toContain(candidateUrl)

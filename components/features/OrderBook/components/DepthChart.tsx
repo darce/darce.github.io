@@ -1,5 +1,5 @@
 import React from 'react'
-import { Card, Heading, Text } from '@radix-ui/themes'
+import { Card, Flex, Heading, Text } from '@radix-ui/themes'
 import { OrderBookEntry } from '../../../../types'
 import styles from '../OrderBook.module.scss'
 
@@ -84,7 +84,6 @@ const DepthChart: React.FC<DepthChartProps> = ({
               <DepthSide entry={bid} maxSize={maxSize} className={styles.bidSide} barClassName={styles.bidBar} />
               <div className={styles.priceColumn}>
                 {bid && <Text size="1" color="green" className={styles.bidPrice}>${formatPrice(bid.price)}</Text>}
-                {bid && ask && <Text size="1" color="gray" className={styles.priceDivider}>|</Text>}
                 {ask && <Text size="1" color="red" className={styles.askPrice}>${formatPrice(ask.price)}</Text>}
               </div>
               <DepthSide entry={ask} maxSize={maxSize} barClassName={styles.askBar} />
@@ -92,6 +91,10 @@ const DepthChart: React.FC<DepthChartProps> = ({
           )
         })}
       </div>
+      <Flex justify="between" mt="2">
+        <Text size="1" color="green">Bids</Text>
+        <Text size="1" color="red">Asks</Text>
+      </Flex>
     </Card>
   )
 }

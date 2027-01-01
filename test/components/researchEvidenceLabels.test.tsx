@@ -26,10 +26,11 @@ describe('research evidence labels', () => {
     })
 
     it.each([
-        { type: 'method', status: 'running', label: 'Method · In daily use' },
+        { type: 'method', status: 'running', label: 'Method, in daily use' },
         { type: 'experiment', status: 'registered', label: 'Proposed evaluation' },
         { type: 'note', status: 'closed', label: 'Interactive study' },
-        { type: 'note', status: 'running', label: 'Field note · In daily use' },
+        { type: 'note', status: 'running', label: 'Field note, in daily use' },
+        { type: 'method', status: 'rerun', label: 'Method, rerun planned' },
         { type: 'method', status: undefined, label: 'Method' },
         { type: undefined, status: 'measured', label: 'Measured' },
         { type: undefined, status: undefined, label: null },
@@ -41,6 +42,7 @@ describe('research evidence labels', () => {
         const credit = 'On Kawara, DEC. 29, 1977'
         const caption = 'Acrylic on canvas. Solomon R. Guggenheim Museum, New York.'
         const metaData = contentItemSchema.parse({
+            articleLayout: 'steps',
             title: 'Project Memory Outside the Conversation',
             subtitle: 'The record and retrieval layer behind WorkBay',
             type: 'method',
@@ -64,6 +66,7 @@ describe('research evidence labels', () => {
         const project = {
             slug: 'agent-memory',
             metaData: {
+                articleLayout: 'steps',
                 title: 'Project Memory Outside the Conversation',
                 type: 'method',
                 status: 'running',
@@ -73,6 +76,6 @@ describe('research evidence labels', () => {
         render(<ProjectDetails project={project} />)
 
         const heading = screen.getByRole('heading', { level: 2, name: project.metaData.title })
-        expect(heading.nextElementSibling).toBe(screen.getByText('Method · In daily use', { selector: 'p' }))
+        expect(heading.nextElementSibling).toBe(screen.getByText('Method, in daily use', { selector: 'p' }))
     })
 })

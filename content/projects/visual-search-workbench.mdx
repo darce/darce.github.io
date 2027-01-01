@@ -1,17 +1,11 @@
 ---
 index: 1
+articleLayout: study
 year: 2026
 title: Visual Search Workbench
 subtitle: A Mac app that searches photographs by words or example
-description: >-
-  Visual Search Workbench is a Mac app that searches the photographs in your own
-  folders, by words or by an example photograph. A map places photographs that
-  look alike near each other.
-details: >-
-  Visual Search Workbench is a Mac app that searches the folders of photographs
-  on your own computer. You can search with words or with an example photograph,
-  and a map of the collection shows which photographs look alike. I designed the
-  app and built it in SwiftUI, Apple’s toolkit for app interfaces.
+description: Visual Search Workbench searches photographs on a Mac by words or by a reference photograph.
+details: I designed and built Visual Search Workbench in SwiftUI, Apple’s toolkit for app interfaces. The app searches photographs in folders you choose.
 links:
   - url: 'https://dl.darce.xyz/'
     label: Download for macOS
@@ -27,74 +21,83 @@ tags:
   - Core ML
   - macOS Development
 ---
-You often remember what a photograph shows, but its file name may be only a number from the camera. Visual Search Workbench searches by what the photograph shows, so the name does not matter. Nobody has to add tags, the descriptive words that people attach to files, before the first search. The app reads the folders that you choose and keeps what it learned about each photograph in a separate file, the index. The photographs themselves stay where they are and do not change.
 
-The first screenshot shows a search for flowers in a collection of scanned film. The results fill a grid at the bottom of the window, and the selected photograph is open at the top. The dots between them are a map of the collection, with one dot for each photograph.
+This page describes version 0.3.0, which is in development. The public download is still 0.2.10.
+
+I wanted to find photographs by what they show, even when the camera gives each file a number. I built a search that needs no tags, the descriptive words you can add to a file.
+
+### Search by words or by photograph
+
+The app opens in **Search**. Type a word such as “flowers” and press **Search**. The results appear in the middle of the window.
+
+<Band>
 
 <Figure
   src="work/sis-search-layer.png"
-  alt="The app after a search for flowers. The photograph 56740009.JPG stands at the top, with its details and buttons beside it. Below are one experimental cutout, the Similarity map and a grid with the first results."
-  caption="A search for flowers. The screenshots on this page show version 0.2.0 of the app, which then had the name Semantic Image Search. The version that you can download is 0.2.10."
+  alt="A search for flowers shows a photograph from a roll of scanned film."
+  caption="In version 0.2.0, the app still had the name Semantic Image Search."
 />
 
-### Two ways to search
+</Band>
 
-A query, which is what you search with, can be words or a photograph. Words work well when you can describe what you remember. A photograph works well when the quality that you want is easier to show than to describe. You can drop a file into the app, or choose **Find similar** on a photograph that is already in the collection. That photograph is then the reference image, and the app looks for others that resemble it.
+Suppose one flower has a color that you want to see in other photographs. Select it and choose **Find similar** in the panel on the right. The app uses that result as the reference photograph. It becomes your next query, the starting point for a search.
 
-A search for flowers, for example, might find a photograph whose color makes you want to see others like it. I built the app so that this photograph can become the next query, and nobody has to invent words for the color. It can lead to photographs that would have been difficult to ask for in words. While a photograph is the query, a banner above the results names it, and the button **Back to text results** returns to the earlier search.
+### Browse the collection
 
-<Figure
-  src="work/sis-similarity-search.png"
-  alt="The app after Find similar. A brown banner names 56740009.JPG as the reference and holds the button Back to text results. Below are an open photograph, the Similarity map and a numbered grid of similar photographs."
-  caption="The banner names the photograph that is now the query. In the grid, the same photograph has the number 1 and an orange outline."
-/>
+I added a map so you can browse without a query. Open **Similarity** in the left sidebar. The map places dots for similar photographs near each other. Choose **Select area** and draw a rectangle to see the selection in the **Matched photos** tray.
 
-### A map of similar photographs
+**Grid snap** arranges photographs in a regular grid of up to 324 tiles. In **3D Space**, you can turn a cloud of photographs and group them by color or similarity.
 
-A search ranks its results, with the closest matches first. To look at the whole collection, you can open the part of the window called Explore. Its **Similarity** map draws each photograph as a dot, with similar photographs near each other.
+[Browsing Without Keywords](/research/visual-search-workbench-process/) explains how I built the map. The [interaction reference](/research/visual-search-workbench-screen-reference/) follows one search step by step.
 
-To compare photographs, the app uses a model, which is a program that learned from many images. The model describes each photograph with a list of numbers, called an embedding, and the app keeps these lists in the index. Photographs that look alike get similar lists. The app then turns these lists into a map, with a layout in the style of UMAP. This published method gives each list a place on a flat surface and tries to keep similar lists close together.
+<h3 id="look-at-the-selection-by-place-or-time">Browse by place or date</h3>
 
-When you select a region, which is any part of the map, the grid below shows the photographs in it. There you can look at the photographs themselves and choose one as the next reference image.
+**Places** shows photographs by location. **Timeline** shows them by date. The app reads both from the files.
 
-<Figure
-  src="work/sis-layers-umap.png"
-  alt="The app after Find similar. A portrait from a dark bar is open at the top. Below it, small previews with blue outlines stand in several places on a map of 2,314 dots. The grid at the bottom has the heading Similar to 40330007.JPG."
-  caption="The map after Find similar. Blue outlines mark photographs that resemble the chosen one, which has an orange outline. The grid below the map shows the same photographs."
-/>
+### Choose photographs for a set
 
-A region is not a named category, and the distance between two dots is not an exact measure of how different the photographs are. My essay [Browsing Without Keywords](/research/visual-search-workbench-process/) looks at what the map adds to a search. The [interaction reference](/research/visual-search-workbench-screen-reference/) is an illustrated guide to the views and controls.
+In **Curation**, use **Compare sharpness** to compare similar photographs side by side. The app suggests a choice. You decide which photographs to mark with **Pick** or **Reject**. Neither action deletes a file.
 
-<h3 id="look-at-the-selection-by-place-or-time">The same photographs by place and time</h3>
+Collect photographs in a set. You can export the set or show it as a series for social media.
 
-Explore has two more views, **Places** and **Timeline**, and your selection stays the same when you move between the three. Places shows where the photographs were taken, from the coordinates that are stored in their files. Timeline shows when, over a period that you can make longer or shorter. When you come back to a view, its zoom and its position are as you left them. If you select one photograph, the app shows the information in its file, such as the camera, the capture time and the location.
+For a collection that updates itself, set rules in **Smart Galleries**. For example, use **Photo note…** to type or dictate “garden” on a photograph. A gallery with a rule for that note collects the matching photographs.
 
-The app needs time to read the dates and locations of a whole collection. Before release 0.2.6, the whole view had to wait for them. Now the map and the timeline appear right away and fill in as the information arrives. The time slider, which sets the period, needed a correction as well. While you drag it, the app works on one period after another, and an older one can finish late. The selection and the results now always end on the period that you chose last.
+<Row>
 
-The [release notes](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.6) also describe smaller repairs, such as a crash of the preview on data from some cameras. Folders with the same name now show where they are stored. One count now has the right singular and plural, both on the screen and in VoiceOver, the screen reader that reads the Mac’s screen aloud.
+### Poses and cutouts
 
-### An experiment with cutouts
+The experimental workspace **Face & Pose** needs a scan of the library first. It finds photographs with a similar pose or head direction. It does not identify anyone.
 
-A search can lead to a photograph whose subject you want to use in a composition. As a side experiment, I added a function that proposes cutouts. It separates the subject from the background and offers it as a layer, on which everything else is transparent. You can inspect each layer and save it for use elsewhere.
+I added experimental cutouts that separate a subject from its background. Check the edges of each cutout. Then choose **Save layers…** under **Experimental tools**.
+
+<Side>
 
 <Figure
   src="work/sis-cat-layers-detail.png"
-  alt="A photograph of a cat in a garden, with file details and buttons beside it. Below are three cutouts on a checkerboard, named cat, plant and left plant. Each one is marked experimental."
-  caption="Three layers that the app proposed for one photograph. The checkerboard marks the parts of a layer that are transparent."
+  alt="Three cutouts show a cat and two plants from one garden photograph."
+  caption="In version 0.2.0, the checkerboard shows the transparent parts of each layer."
 />
 
-In this example, the app proposed three layers and gave each one a label, such as “cat” or “plant”. The result still needs your judgment, because an edge can be rough or a label can be wrong.
+</Side>
 
-### Where the photographs are processed
+</Row>
 
-The app processes the photographs on the Mac itself. Core ML, which is part of Apple’s own software, runs the models on the device. The models for search and for cutouts come with the app, so it does not have to download them at the first launch. I also checked the network traffic of the app. In the sequences of steps that I tested, I found no sign that data from the collection left the Mac.
+### Original files
 
-### What has been tested so far
+The app stores what it learns about each photograph in a separate file called the index. Neither search nor indexing changes the originals.
 
-My checks include a Mac with 8 GB of memory and Apple Silicon (a processor that Apple designs itself). I still have to measure how the app performs with larger collections and how much memory it uses at its peak. I have not yet run a study with people outside the project. Such a study must show whether the app helps people find photographs that they remember. It must also show whether they can collect useful references for a creative brief, the short text that describes a design job.
+Only **Fix Rotated Photos…** can write the correct orientation into an original file. The app asks you to confirm the change first. You can save an upright copy instead.
+
+### Processing on the Mac
+
+The app processes photographs on your Mac. It includes the models, programs that learned to recognize patterns in photographs.
+
+Three options stay off until you turn them on. Apple can supply detailed maps. For cutout names, you can use Ollama, a program on the same Mac, or enter a server address. Only the server option sends reduced copies of photographs to another computer. The app asks first.
+
+I checked the network traffic of an earlier version of the app. In the sequences of steps that I tested, I found no sign that data from the collection left the Mac.
 
 ### Download
 
-[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for a Mac with Apple Silicon or an Intel processor. It needs macOS 14 or later. The app is not notarized, which means that Apple has not scanned it for known malicious software. For this reason, macOS may block the first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain how to open the app in that case.
+[Download Visual Search Workbench 0.2.10](https://dl.darce.xyz/) for a Mac with an Apple Silicon (Apple’s own) or Intel processor. It needs macOS 14 or later. Apple has not scanned this release for known malicious software. For this reason, macOS may block the first launch. The [release instructions](https://github.com/darce/visual-search-workbench/releases/tag/v0.2.10) explain how to open the app in that case.
 
-The [GitHub repository](https://github.com/darce/visual-search-workbench), the public folder of the project, offers the app itself, the license information for the models, and checksums. A checksum is a number with which you can check that a download arrived unchanged. The source code of the app is not published there.
+The [GitHub repository](https://github.com/darce/visual-search-workbench) includes the model licenses and checksums, numbers you can use to verify the download. I have not published the source code there.

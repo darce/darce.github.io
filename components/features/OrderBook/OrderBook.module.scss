@@ -1,6 +1,8 @@
 @use "sass:math";
 @import '../../../styles/vars.scss';
 
+$dark-green: #1f7a52;
+
 // OrderBook SCSS - Styles for custom depth chart visualization
 // Most layout/typography now handled by Radix Themes components
 
@@ -25,7 +27,7 @@
 
 // The green text of Radix is slightly too light on a card in the light theme.
 :global(body[data-theme='light']) :is(.orderBook, .metricCard) [data-accent-color='green'] {
-    --accent-a11: #1f7a52;
+    --accent-a11: #{$dark-green};
 }
 
 // Depth Chart - Custom visualization (not replaceable with Radix)
@@ -61,25 +63,25 @@
     top: 0;
     bottom: 0;
     box-sizing: border-box;
+    border-bottom: $s solid;
 }
 
-// The solid line at the center keeps a bar of 1px visible.
 .bidBar {
     right: 0;
-    background: linear-gradient(to left, var(--green-a4), var(--green-a2));
-    border-right: $s-line solid var(--green-9);
+    background-color: var(--green-a4);
+    border-color: $dark-green;
 }
 
 .askBar {
     left: 0;
-    background: linear-gradient(to right, var(--red-a4), var(--red-a2));
-    border-left: $s-line solid var(--red-9);
+    background-color: var(--red-a4);
+    border-color: var(--red-9);
 }
 
 .priceColumn {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    column-gap: math.div($s-small, 2);
+    grid-template-columns: 1fr 1fr;
+    column-gap: $s-medium;
     align-items: center;
     font-weight: 500;
     white-space: nowrap;
@@ -90,12 +92,8 @@
     text-align: right;
 }
 
-.priceDivider {
-    grid-column: 2;
-}
-
 .askPrice {
-    grid-column: 3;
+    grid-column: 2;
 }
 
 .sizeText {
@@ -107,21 +105,14 @@
     white-space: nowrap;
 }
 
-// Loading & Error states
-.loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-    color: var(--gray-11);
-}
+// Keep the last book in the layout while the connection recovers.
+.levels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 
-.error {
-    padding: $s-medium;
-    background: var(--red-a3);
-    border: 1px solid var(--red-a6);
-    border-radius: var(--radius-2);
-    color: var(--red-11);
+    > * {
+        grid-area: 1 / 1;
+    }
 }
 
 // Two prices next to each other leave no room for the amounts on a phone.
@@ -136,8 +127,13 @@
         grid-column: 1;
         text-align: center;
     }
+}
 
-    .priceDivider {
-        display: none;
+@media print {
+    .metricCard { break-inside: avoid; }
+
+    .hiddenLevels {
+        display: none !important;
+        min-height: 0 !important;
     }
 }

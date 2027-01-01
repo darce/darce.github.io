@@ -2,7 +2,7 @@ import siteMeta from './siteMeta.json'
 
 export const SITE_URL = 'https://darce.xyz'
 export const SITE_NAME = 'Daniel Arcé'
-export const SITE_TITLE = 'Daniel Arcé — Software & Interfaces for Media and Archives'
+export const SITE_TITLE = 'Daniel Arcé: Software & Interfaces for Media and Archives'
 export const SITE_DESCRIPTION = siteMeta.description
 
 export const personJsonLd = {

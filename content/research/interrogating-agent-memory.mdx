@@ -1,6 +1,6 @@
 ---
 index: 4
-articleLayout: flow
+articleLayout: steps
 year: 2026
 title: Five Questions for a Cold Log
 subtitle: What I ask the project record before I change code
@@ -29,28 +29,33 @@ tags:
 
 <section>
 
-Before I change code, I ask the record of the project five questions, because the answers come from sessions that the present one never saw. The record is everything that [WorkBay](/projects/workbay/) has stored about one project. It is a file on my machine, so another session can still search it long after the conversation has ended. [The Record Outlives the Chat](/research/agent-memory/) explains how an entry, one item in the record, reaches a new session.
+Before I change code, I ask five questions of the project record. The record holds everything [WorkBay](/projects/workbay/) stores about one project. It lives in a file on my machine, so a session can search it long after an earlier conversation ends.
 
-The question decides which entries I read. If a failure looks familiar, I go to the earlier findings, the problems that reviewers reported. To see whether a task is ready to close, I go directly to its test records. A test is a small program that checks whether the code does what it should, and the test record keeps the command and the result.
+[The Record Outlives the Chat](/research/agent-memory/) explains how an entry, one item in the record, reaches a new session.
 
 </section>
 
 <section>
 
+<Row>
+
 ## Where does trouble repeat?
 
-<Diagram
-    src="/images/research/memory-window.svg?v=3"
-    layout="inset"
-    width={312}
-    height={252}
-    alt="Sixteen rows stand for the whole record. A bracket marks the first two rows as the ones that one session sees, and one of them has a red square. Farther down, five neighboring rows have red squares and the label failed reviews."
-    caption="Each row is one entry, and a red square marks a failed review. One session sees only two entries and misses the group of five farther down. The rows are only an example."
-/>
+In a review, a person or an AI program checks the work on a task. Each problem the reviewer reports is a finding. I read findings across tasks to see whether the same part of the code keeps causing trouble.
 
-A review, a check of the work by a person or an AI program, usually tells me how one task went. When I read the reviews of several tasks together, I can see whether one part of the code collects findings again and again. The drawing shows why the first few entries are not enough for this.
+A session first sees a short selection of entries, the context packet. In this example, the packet contains one failed review and misses a group of five farther down the record.
 
-On one small project, about three quarters of the recorded reviews had failed. I stepped back from the individual changes to check how the code fit together. The mix of tasks and the way they were reviewed could also have influenced that rate, so I read the findings for a common cause. Before I change the design because of them, I need to see that cause in the current code.
+On one small project, about three quarters of the recorded reviews had failed. I stepped back from individual changes to check how the code fit together.
+
+<Side>
+
+<Drawing name="memory-packet" height={280} alt="Two sheets slide out of a stack of sixteen. Tabs mark one failed review in the packet and five consecutive failures farther down." />
+
+</Side>
+
+</Row>
+
+The mix of tasks and how reviewers checked them could also have influenced that rate. I read the findings for a common cause. Before I change the design, I need to see that cause in the current code.
 
 </section>
 
@@ -58,9 +63,13 @@ On one small project, about three quarters of the recorded reviews had failed. I
 
 ## Does a useful fix already exist?
 
-A new report can describe an old problem in different words. WorkBay has an optional search by meaning, which can lead me to an earlier finding that uses none of the words in the report. If that problem was solved, the entry can say what was changed and why.
+A new report can describe an old problem in different words. WorkBay’s optional search by meaning can lead me to an earlier finding even when the two share no words. The entry can explain what someone changed and why.
 
-For example, a report says, “After I close the dialog, Tab starts at the top of the page.” A dialog is a small window that opens on top of the page. The search could find an older entry with the title “Restore focus to opener.” The opener is the button that opened the dialog, and focus means keyboard focus, the marker that shows which control the keyboard acts on. The entry could say that the change moved the focus back to this button, so that the Tab key continues from there. I check whether the finding is still open and press the same keys in the current code before I use the fix again.
+For example, a report says, “After I close the dialog, Tab starts at the top of the page.” A dialog is a small window that opens on top of the page. The search could find an older entry with the title “Restore focus to opener.”
+
+The opener is the button that opened the dialog. Keyboard focus marks the control that the keyboard acts on. The entry could say that the change moved focus back to this button so the Tab key continues from there.
+
+I check whether the finding remains open and press the same keys in the current code before I use the fix again.
 
 </section>
 
@@ -68,9 +77,9 @@ For example, a report says, “After I close the dialog, Tab starts at the top o
 
 ## Why was this approach chosen?
 
-The code shows what someone chose. The entry for the decision shows why, and so it also shows what would have to change before another approach makes sense.
+The code shows what someone chose. The decision entry gives the reason. I use it to see what would have to change for another approach to make sense.
 
-One example is a website whose pages were built as files in advance. The decision could give the reason: the web host, the service that delivers the site to its visitors, could only serve files at that time. If the host can now build a page on request, I have a specific reason to decide again.
+For example, a team could build website pages as files in advance. The web host, the service that delivers the site to visitors, might only have supported files at the time. If the host can now build a page on request, I have a specific reason to reconsider.
 
 </section>
 
@@ -78,9 +87,11 @@ One example is a website whose pages were built as files in advance. The decisio
 
 ## What supports the completion claim?
 
-By the time I read “the tests passed,” the code may already have changed, and the sentence is true for one version only. WorkBay therefore stores the test command and its result together with the task and the commit, which is one saved version of the code. WorkBay stores the verdict of the review there too. I look up which version each check covered. If the passed test belongs to an older version, I run the command again on the version that I want to release.
+A test is a small program that checks whether the code does what it should. By the time I read “the tests passed,” the code may already have changed.
 
-A second model can also check the work. A model is the AI program that an assistant runs on. I give it the changed code and the exact test records, so it can judge the work without the earlier conversation. If it needs the reasons, a search by meaning can lead it to the earlier decision.
+WorkBay ties the test command, its result and the review verdict to the task and the commit, one saved version of the code. I check which version each result covers. If the test passed on an older version, I run the command again on the version I want to release.
+
+A second model, the AI program behind an assistant, can also check the work. I give it the changed code and the exact test records so it can judge the work without the earlier conversation. If it needs the reasons, a search by meaning can lead it to the earlier decision.
 
 </section>
 
@@ -88,7 +99,9 @@ A second model can also check the work. A model is the AI program that an assist
 
 ## What has already failed?
 
-An attempt that was given up is still useful if its entry says why it stopped. Perhaps the change needed a library, a package of ready-made code, and the project could not install it at the time. Such an entry is a blocker, and it tells me what to check first: can the library be installed now? Another attempt may have run and given a wrong result. Its entry tells me which case to test before I try the same approach again.
+When someone abandons an attempt, I look for a blocker, an entry that explains what stopped the work. Perhaps the team could not install a library, a package of ready-made code. I check whether I can install it now.
+
+Another attempt may have run and given a wrong result. Its entry tells me which case to test before I try the same approach again.
 
 </section>
 
@@ -96,6 +109,8 @@ An attempt that was given up is still useful if its entry says why it stopped. P
 
 ## What is not known yet
 
-When I find the right entry, I have something specific to check in the code. I do not know how often a search finds that entry. I also do not know whether the record saves work when the quality of the result stays the same. [The Cost of Remembering](/research/economics-of-agent-memory/) proposes a trial for that second question: two attempts at the same task, one of them with entries from the record.
+When I find the right entry, I have something specific to check in the code. I do not know how often a search finds that entry. I also do not know whether the record saves work when the quality of the result stays the same.
+
+[The Cost of Remembering](/research/economics-of-agent-memory/) proposes a trial for that second question. Two sessions will attempt the same task, and one will receive entries from the record.
 
 </section>

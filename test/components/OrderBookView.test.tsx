@@ -9,7 +9,7 @@ const levels = (length: number, start: number, step: number) => Array.from({ len
 
 const show = (bids: OrderBookEntry[], asks: OrderBookEntry[]) => render(
     <OrderBookView
-        data={{ symbol: 'XRPUSDT', lastUpdateId: 1, bids, asks }}
+        data={{ symbol: 'XRPUSDT', bids, asks }}
         symbol="XRPUSDT"
         loading={false}
         isConnected
@@ -34,12 +34,19 @@ describe('OrderBookView', () => {
     afterEach(() => { vi.unstubAllGlobals() })
 
     it('shows each level of the chart in the tables', () => {
-        show(levels(20, 100, -1), levels(20, 101, 1))
+        const bids = levels(20, 100, -1)
+        const asks = levels(20, 101, 1).map(entry => ({ ...entry, size: entry.size * 2 }))
+        show(bids, asks)
         const chart = screen.getByRole('heading', { name: 'Order Book Depth' }).nextElementSibling!
         expect(chart.children).toHaveLength(15)
         for (const side of [0, 1] as const) {
-            expect(tableRows(side)).toHaveLength(15)
-            expect(tableRows(side)[14][1]).toBe('15.0000')
+            const rows = tableRows(side)
+            expect(rows).toHaveLength(chart.children.length)
+            for (const [index, row] of [...chart.children].entries()) {
+                const price = row.children[1].children[side].textContent
+                const amount = row.children[side === 0 ? 0 : 2].textContent
+                expect(rows[index]).toEqual([price, Number(amount).toFixed(4)])
+            }
         }
     })
 
