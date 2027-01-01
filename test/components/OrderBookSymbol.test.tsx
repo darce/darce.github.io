@@ -143,6 +143,26 @@ describe('order book connections', () => {
         expect(values('Best Bid')).toEqual(['$3.0000', '$3.0000'])
     })
 
+    it('shows the new connection attempt and keeps focus on Refresh', async () => {
+        showArticle()
+        const socket = FalseWebSocket.last('xrpusdt')
+        socket.send('2', '2.5')
+        socket.fail()
+        expect(screen.getByText(lostConnection)).toBeVisible()
+        const refresh = screen.getByRole('button', { name: 'Refresh' })
+        refresh.focus()
+        await userEvent.keyboard('{Enter}')
+        expect(screen.queryByText(lostConnection)).toBeNull()
+        expect(screen.getByText('Connecting...')).toBeVisible()
+        expect(cards()).toEqual(EMPTY)
+        expect(screen.getByRole('button', { name: 'Refresh' })).toBe(refresh)
+        expect(refresh).toBeEnabled()
+        expect(refresh).toHaveFocus()
+
+        FalseWebSocket.last('xrpusdt').fail()
+        expect(screen.getByText(lostConnection)).toBeVisible()
+    })
+
     it('hides the prices of the old pair until the first message of the new pair', async () => {
         const { container } = showArticle()
         FalseWebSocket.last('xrpusdt').send('2', '2.5')

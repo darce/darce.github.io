@@ -35,7 +35,8 @@ const SymbolSelector: React.FC<SymbolSelectorProps> = ({
       <Button
         variant="soft"
         onClick={onRefresh}
-        disabled={loading}
+        // Radix disables a loading button by default, which removes focus.
+        disabled={false}
         loading={loading}
       >
         Refresh

@@ -37,6 +37,7 @@ async function openOrderBook(page: Page) {
         requests,
         connected: (pair: Pair) => expect.poll(() => sockets.at(-1)?.url(), `the connection for ${pair.label}`)
             .toBe(`wss://stream.binance.com:9443/ws/${pair.stream}@depth20@100ms`),
+        close: () => sockets.pop()!.close(),
         send: ({ bids, asks }: Pair) => sockets.at(-1)!.send(JSON.stringify({ bids, asks })),
     }
 }
@@ -75,6 +76,29 @@ const nextHeadingTop = (page: Page) => page.getByRole('heading', { name: 'Bids a
     .evaluate(heading => heading.getBoundingClientRect().top + scrollY)
 
 for (const width of [1440, 390]) {
+    test(`Refresh keeps focus and the layout after a lost connection at ${width}px @viewport-matrix`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 1000 })
+        const book = await openOrderBook(page)
+        await book.connected(xrp)
+        book.send(xrp)
+        await expectBook(page, xrp)
+        const before = await nextHeadingTop(page)
+        await book.close()
+        const message = page.getByText('Live prices are not available. Select Refresh to try again.')
+        await expect(message).toBeVisible()
+        const refresh = page.getByRole('button', { name: 'Refresh' })
+        await refresh.press('Enter')
+        await book.connected(xrp)
+        await expect(message).toBeHidden()
+        await expect(refresh).toBeFocused()
+        await expectCards(page, CARDS.map(() => '–'))
+        expect(Math.abs(await nextHeadingTop(page) - before)).toBeLessThanOrEqual(MAX_SHIFT)
+
+        book.send(xrp)
+        await expectBook(page, xrp)
+        expect(Math.abs(await nextHeadingTop(page) - before)).toBeLessThanOrEqual(MAX_SHIFT)
+    })
+
     test(`a change of the pair hides the old prices and keeps the menu and the layout at ${width}px @viewport-matrix`, async ({ page }, testInfo) => {
         await page.setViewportSize({ width, height: 1000 })
         const book = await openOrderBook(page)

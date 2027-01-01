@@ -51,8 +51,9 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
   // While the new book loads, the empty chart and tables keep the height of the old ones.
   const levelsRef = useRef<HTMLDivElement>(null)
   const [reservedHeight, setReservedHeight] = useState(0)
+  const keepHeight = () => setReservedHeight(levelsRef.current?.offsetHeight ?? 0)
   const changeSymbol = (next: string) => {
-    setReservedHeight(levelsRef.current?.offsetHeight ?? 0)
+    keepHeight()
     onSymbolChange(next)
   }
 
@@ -62,7 +63,10 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
         symbol={symbol}
         loading={loading}
         onSymbolChange={changeSymbol}
-        onRefresh={onRefresh}
+        onRefresh={() => {
+          keepHeight()
+          onRefresh()
+        }}
       />
 
       <MetricsCards

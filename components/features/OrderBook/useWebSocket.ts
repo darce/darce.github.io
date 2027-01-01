@@ -163,10 +163,19 @@ export function useWebSocket<T>({
         }
     }, [enabled, connect, disconnect])
 
+    // After a lost connection the old data is out of date, so a new try starts without it.
+    const reconnect = useCallback(() => {
+        if (error) {
+            setData(null)
+            setError(null)
+        }
+        connect()
+    }, [error, connect])
+
     return {
         data,
         isConnected,
         error,
-        reconnect: connect
+        reconnect
     }
 }
