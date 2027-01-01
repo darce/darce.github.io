@@ -10,27 +10,26 @@ function points(path: Element) {
         ([, x, y]) => ({ x: Number(x), y: Number(y) }))
 }
 
-type Point = { x: number, y: number }
-
-function length(a: Point, b: Point) {
-    return Math.hypot(a.x - b.x, a.y - b.y)
-}
-
 describe.each(['', '-dark'])('memory drawings %s', suffix => {
-    it('fits ten average packets along each axis of the median task', () => {
+    it('shows 1,000 equal tiles with one red tile for the average packet', () => {
         const root = drawing('econ-tokens' + suffix)
-        const faces = [...root.querySelectorAll('path[stroke-width="1.25"]')].map(points)
-        expect(faces).toHaveLength(6)
-        function dimensions(top: Point[], front: Point[]) {
-            return [length(top[0], top[1]), length(top[0], top[3]), length(front[0], front[3])]
+        const lines = [...root.querySelectorAll('path[stroke-width="0.75"][d*="L"]')].map(points)
+        const depth = 1 + lines.filter(([a, b]) => b.y > a.y).length
+        const width = 1 + lines.filter(([a, b]) => b.y < a.y).length
+        expect([depth, width]).toEqual([25, 40])
+        expect(depth * width).toBe(1000)
+
+        const floor = points(root.querySelector('path')!)
+        const accent = [...root.querySelectorAll('text')].find(t => t.textContent === 'Average packet')!.getAttribute('fill')
+        const tiles = root.querySelectorAll(`path[fill="${accent}"]`)
+        expect(tiles).toHaveLength(1)
+        const tile = points(tiles[0])
+        for (const [end, count] of [[1, depth], [3, width]]) {
+            for (const axis of ['x', 'y'] as const) {
+                const step = (floor[end][axis] - floor[0][axis]) / count
+                expect(Math.abs(tile[end][axis] - tile[0][axis] - step)).toBeLessThan(0.11)
+            }
         }
-        const task = dimensions(faces[0], faces[1])
-        const packet = dimensions(faces[3], faces[4])
-        // The SVG rounds each projected endpoint to a tenth of a unit.
-        task.forEach((edge, i) => {
-            expect(Math.abs(edge / 10 - packet[i])).toBeLessThan(0.15)
-            expect(Math.abs(packet[i] - packet[0])).toBeLessThan(0.15)
-        })
     })
 
     it('places the question at 0.12 depth and 0.36 width on the map', () => {

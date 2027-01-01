@@ -27,7 +27,7 @@ tags:
 
 <Row>
 
-Move your mouse to turn the cube. On a phone or tablet, scroll. Each square marks one corner of the cube. Each is a `div`, a plain HTML box on a web page.
+Move your mouse or scroll to turn the cube. Each square marks one corner of the cube. Each is a `div`, a plain HTML box on a web page.
 
 Browsers usually draw 3D scenes with Canvas or WebGL. Canvas lets code fill an area with pixels. WebGL lets code use the graphics chip. This cube needs neither.
 
@@ -313,7 +313,7 @@ The code turns every corner of the cube around its center in the same way. The d
 
 ## The order of the turns
 
-Lay the letter L on the floor with its long arm along $y$. Each turn moves the letter through 90 degrees.
+Lay the letter L on the floor with its long arm along $y$. The three arrows show the axes. Each turn moves the letter through 90 degrees.
 
 **Turn, then tip**
 
@@ -329,7 +329,7 @@ The order changes which arm stands upright.
 
 <Side>
 
-<Drawing name="rotation-turns" height={284} labelTop={2} alt="Two identical L plates start flat on square grids. Turning first leaves the short arm upright, while tipping first leaves the long arm upright." />
+<Drawing name="rotation-turns" height={284} labelTop={2} alt="Two identical L plates start flat on square grids. Three arrows point down and right for x, up and right for y, and up for z. Turning first leaves the short arm upright, while tipping first leaves the long arm upright." />
 
 </Side>
 
@@ -518,7 +518,7 @@ An animation loop writes each new position directly to the squares. React, the c
 
 In this simpler version, React stores the projected corners and sets each square’s position relative to the center of the demo. The CSS function `translate3d` moves the square. You can inspect its coordinates in your browser’s developer tools.
 
-JSX lets you write HTML inside TypeScript. This example uses `vertices`, `styles` and `center` from the React component.
+JSX lets you write HTML inside TypeScript. Here, `vertices` holds the projected corners, `center` holds the middle of the demo, and `styles.vertex` is the CSS class of a square.
 
 <Side>
 

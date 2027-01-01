@@ -1,28 +1,27 @@
 #!/usr/bin/env python3
 """Isometric plates for the audit and the planned trial."""
 
-from diagrams.isometric import Figure, at
+from diagrams.isometric import ACCENT, Figure, at
 
 SHEET = (39, 56, 2)
 
 
 def tokens():
+    """One tile for each average packet, 1,000 tiles for the median task."""
     f = Figure()
-    unit, n = 12, 10
-    size = unit * n
-    f.box(0, 0, 0, (size, size, size))
-    for i in range(1, n):
-        k = i * unit
-        for start, middle, end in (((k, 0, size), None, (k, size, size)), ((0, k, size), None, (size, k, size)),
-                                   ((0, 0, k), (0, size, k), (size, size, k)), ((0, k, 0), None, (0, k, size)),
-                                   ((k, size, 0), None, (k, size, size))):
-            f.line(*(at(*p) for p in (start, middle, end) if p), thin=True)
-    faces = f.box(-46, 60, 0, (unit, unit, unit), accent=True)
-    f.hatch(faces[2], gap=3, accent=True)
-    x, y = at(-40, 73)
-    f.lead((x, y), (x + 24, y + 24), "Average packet", accent=True)
-    x, y = at(size, size, size * 0.7)
-    f.lead((x, y), (x + 22, y - 44), "Median task")
+    unit, deep, wide, thick = 5.9, 25, 40, 3
+    size = unit * deep, unit * wide
+    f.box(0, 0, -thick, (*size, thick))
+    for i in range(1, deep):
+        f.line(at(i * unit, 0), at(i * unit, size[1]), thin=True)
+    for i in range(1, wide):
+        f.line(at(0, i * unit), at(size[0], i * unit), thin=True)
+    d, w = 0, 29 * unit
+    f.face(at(d, w), at(d + unit, w), at(d + unit, w + unit), at(d, w + unit), fill=ACCENT, accent=True)
+    x, y = at(d + unit / 2, w + unit / 2)
+    f.lead((x, y), (x - 28, y + 44), "Average packet", accent=True)
+    x, y = at(size[0], 12 * unit)
+    f.lead((x, y), (x + 20, y - 26), "Median task")
     f.write("econ-tokens")
 
 

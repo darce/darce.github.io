@@ -91,6 +91,13 @@ def turns():
                 f.face(c, a, b, front[i - 1], accent=row == 2)
         f.face(*front, accent=row == 2)
 
+    # The axes of both columns, in the gap between the first two plates.
+    x, y = 74, 6
+    for end, name, tx, ty in ((at(0, 24), "x", 4, 5), (at(24, 0), "y", 4, 3), (at(0, 0, 24), "z", -4, -5)):
+        tip_x, tip_y = x + end[0], y + end[1]
+        f.arrow((x, y), (tip_x, tip_y), thin=True)
+        f.label((tip_x + tx, tip_y + ty), name)
+
     for column, (heading, first, second) in enumerate([
         ("Turn, then tip", turn, tip),
         ("Tip, then turn", tip, turn),
@@ -116,7 +123,7 @@ def seen(depth, width, height):
 
 def perspective():
     f = Figure()
-    near, far, half, tall = 2 * D, 3 * D, 42, 84
+    near, far, half, tall = 2 * D, 3 * D, D / 2, D
     f.line(at(0, 0), at(far, 0), thin=True, dash="axis")
     f.box(near, -half, 0, (D, 2 * half, tall))
     corner = at(far, -half)
@@ -138,7 +145,7 @@ def perspective():
     x, y = at(D, -44, 92)
     f.lead((x, y), (x - 1, y - 26), "Screen")
     x, y = at(far, 0, tall)
-    f.lead((x, y), (x + 16, y - 26), "Cube")
+    f.lead((x, y), (x + 16, y - 22), "Cube")
     x, y = front[1]
     f.lead((x, y), (x + 20, y + 62), "Image", accent=True)
     f.label((-14, 32), "Eye")

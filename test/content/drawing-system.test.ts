@@ -105,10 +105,23 @@ it('projects both orders of right-handed quarter turns onto the same floor', () 
         points: face.getAttribute('d')!.slice(1, -1).split(/[L ]/).map(pair => pair.split(',').map(Number)),
         thin: face.getAttribute('stroke-width') === '0.75',
     }))
-    const floors = faces.filter(face => face.thin)
+    const floors = faces.filter(face => face.thin && face.points.length === 4)
     const plates = faces.filter(face => face.points.length === 6)
     expect(floors).toHaveLength(6)
     expect(plates).toHaveLength(6)
+    const arrows = faces.filter(face => face.thin && face.points.length === 3)
+    expect(arrows).toHaveLength(3)
+    const [origin, x, , y] = floors[0].points
+    const directions = [x, y].map(end => end.map((value, i) => (value - origin[i]) / 78))
+    directions.push([0, -1])
+    for (const [index, arrow] of arrows.entries()) {
+        const [tip, left, right] = arrow.points
+        // Each arrowhead extends eight units from the middle of its base.
+        directions[index].forEach((direction, axis) => {
+            const extent = tip[axis] - (left[axis] + right[axis]) / 2
+            expect(Math.abs(extent - 8 * direction)).toBeLessThan(0.12)
+        })
+    }
     for (const [column, poses] of [
         [start, turned, turned.map(aroundX)],
         [start, tipped, tipped.map(aroundZ)],

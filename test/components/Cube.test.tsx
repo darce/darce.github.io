@@ -146,6 +146,32 @@ describe('Cube', () => {
         expect(positions(container)).toEqual(poseAfter(0, 0.999))
     })
 
+    it('turns only the article cube when a reader scrolls in a wide window with a mouse', () => {
+        vi.stubGlobal('innerWidth', MOBILE_END + 1)
+        const article = render(<Cube />)
+        const header = render(<Cube decorative />)
+        vi.stubGlobal('scrollY', window.innerHeight / 16)
+        fireEvent.scroll(window)
+        settle()
+        expect(positions(article.container)).toEqual(poseAfter(1 / 8, 1 / 8))
+        expect(positions(header.container)).toEqual(headerPose(0, 0))
+    })
+
+    it.each(['mouse', 'scroll'])('adds both turns in the article with the %s first', first => {
+        vi.stubGlobal('innerWidth', MOBILE_END + 1)
+        const { container } = render(<Cube />)
+        const mouse = () => moveMouse(1 / 8, 1 / 4)
+        const scroll = () => {
+            vi.stubGlobal('scrollY', window.innerHeight / 16)
+            fireEvent.scroll(window)
+        }
+        for (const input of first === 'mouse' ? [mouse, scroll] : [scroll, mouse]) {
+            input()
+            settle()
+        }
+        expect(positions(container)).toEqual(poseAfter(1 / 4, 3 / 8))
+    })
+
     it('turns with scrolling on a small screen, and opens in the pose of the scroll position', () => {
         const style = document.createElement('style')
         style.textContent = `div { --mobile-max: ${MOBILE_END}px }`
@@ -153,15 +179,15 @@ describe('Cube', () => {
         vi.stubGlobal('innerWidth', MOBILE_END)
         vi.stubGlobal('scrollY', window.innerHeight / 16)
 
-        const { container } = render(<Cube />)
-        expect(positions(container)).toEqual(poseAfter(1 / 8, 1 / 8))
+        const { container } = render(<Cube decorative />)
+        expect(positions(container)).toEqual(headerPose(1 / 8, 1 / 8))
         moveMouse(1 / 4, 1 / 4)
         expect(pendingFrames()).toBe(0)
 
         vi.stubGlobal('scrollY', window.innerHeight / 8)
         fireEvent.scroll(window)
         settle()
-        expect(positions(container)).toEqual(poseAfter(1 / 4, 1 / 4))
+        expect(positions(container)).toEqual(headerPose(1 / 4, 1 / 4))
 
         vi.stubGlobal('innerWidth', MOBILE_END + 1)
         fireEvent.scroll(window)

@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 284" width="336" height="284" role="img">
+<path d="M142.5,65.4L156.4,73.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M163.3,77.4L154.9,76.0 157.9,70.8Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="167.3" y="82.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">x</text>
+<path d="M142.5,65.4L156.4,57.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M163.3,53.4L157.9,60.0 154.9,54.8Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="167.3" y="56.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">y</text>
+<path d="M142.5,65.4L142.5,49.4" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
+<path d="M142.5,41.4L145.5,49.4 139.5,49.4Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
+<text x="138.5" y="36.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">z</text>
 <text x="68.5" y="11.4" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">Turn, then tip</text>
 <path d="M1.0,59.4L68.5,98.4 136.1,59.4 68.5,20.4Z" fill="#13151a" stroke="#e4e7ef" stroke-width="0.75"/>
 <path d="M17.9,69.2L85.4,30.1" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>

@@ -58,4 +58,12 @@
             mix-blend-mode: screen;
         }
     }
+
+    // Forced colours remove the background colour of the theme.
+    @media (forced-colors: active) {
+        :global(:is(.theme--default, .theme--dark)) & {
+            background-color: CanvasText;
+            mix-blend-mode: normal;
+        }
+    }
 }

@@ -74,7 +74,10 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
         const isSmallScreen = () => window.innerWidth <= mobileMax
         // A tablet can be wider than a small screen, but it has no mouse.
         const noHover = window.matchMedia('(hover: none)')
-        const followsScroll = () => isSmallScreen() || noHover.matches
+        // The header cube follows one input, so a desktop page can scroll without turning it.
+        const usesScroll = () => !decorative || isSmallScreen() || noHover.matches
+        const usesMouse = () => !noHover.matches && !(decorative && isSmallScreen())
+        let mouse = { x: 0, y: 0 }
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
         let current = START
         let target = START
@@ -105,15 +108,19 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
             if (!frame) frame = requestAnimationFrame(step)
         }
 
-        const scrolled = () => {
-            const turns = 2 * window.scrollY / window.innerHeight
-            return turned(turns, turns)
+        const aim = () => {
+            const turns = usesScroll() ? 2 * window.scrollY / window.innerHeight : 0
+            const { x, y } = usesMouse() ? mouse : { x: 0, y: 0 }
+            return turned(turns + x, turns + y)
         }
         const handleScroll = () => {
-            if (followsScroll()) follow(scrolled())
+            if (usesScroll()) follow(aim())
         }
         const handleMouseMove = (event: MouseEvent) => {
-            if (!followsScroll()) follow(turned(event.clientY / window.innerHeight, event.clientX / window.innerWidth))
+            const next = { x: event.clientY / window.innerHeight, y: event.clientX / window.innerWidth }
+            if (!usesMouse() || !Number.isFinite(next.x + next.y)) return
+            mouse = next
+            follow(aim())
         }
 
         const stop = () => {
@@ -129,8 +136,8 @@ const Cube: React.FC<CubeProps> = ({ className, decorative = false }) => {
             } else if (!onScreen) {
                 stop()
             } else {
-                if (followsScroll()) {
-                    const angles = scrolled()
+                if (usesScroll()) {
+                    const angles = aim()
                     if (Number.isFinite(angles.x + angles.y)) target = angles
                     place(target)
                 }
