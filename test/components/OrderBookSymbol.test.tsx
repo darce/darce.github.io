@@ -4,6 +4,7 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 import userEvent from '@testing-library/user-event'
 import { Theme } from '@radix-ui/themes'
 import { useOrderBook } from '../../components/features/OrderBook/useOrderBook'
+import styles from '../../components/features/OrderBook/OrderBook.module.scss'
 import OrderBook from '../../components/features/OrderBook/OrderBook'
 import { OrderBookProvider, useOrderBookContext } from '../../components/features/OrderBook/OrderBookProvider'
 import { BestAsk, BestBid, OrderImbalance, Spread } from '../../components/features/OrderBook/OrderBookMetrics'
@@ -172,6 +173,7 @@ describe('order book connections', () => {
         socket.send('2', '2.5')
         socket.fail()
         expect(screen.getByRole('status')).toHaveTextContent(lostConnection)
+        expect(screen.getByRole('status').nextElementSibling).toHaveClass(styles.hiddenLevels)
         expect(screen.getByText(lostConnection)).toBeVisible()
         expect(screen.queryByRole('cell', { name: '$2.0000' })).toBeNull()
         expect(container.textContent).not.toMatch(/WebSocket|Connecting/)
@@ -191,6 +193,33 @@ describe('order book connections', () => {
         expect(values('Best Bid')).toEqual(['$3.0000', '$3.0000'])
     })
 
+    it('clears live prices on Refresh until a valid book arrives', () => {
+        showArticle()
+        FalseWebSocket.last('xrpusdt').send('2', '2.5')
+        expect(screen.getByText('Live')).toBeVisible()
+        expect(cards()).toEqual(XRP)
+        expect(screen.getByRole('cell', { name: '$2.0000' })).toBeVisible()
+
+        fireEvent.click(screen.getByRole('button', { name: 'Refresh' }))
+        const expectCleared = () => {
+            expect(screen.getByText('Connecting...')).toBeVisible()
+            expect(screen.queryByText('Live')).toBeNull()
+            expect(cards()).toEqual(EMPTY)
+            expect(screen.queryAllByRole('cell', { name: /^\$/ })).toHaveLength(0)
+        }
+        expectCleared()
+        const retry = FalseWebSocket.last('xrpusdt')
+        act(() => {
+            retry.onopen!()
+            retry.onmessage!({ data: '{"error":{"code":1,"msg":"x"}}' })
+        })
+        expectCleared()
+        act(() => retry.onmessage!(bookMessage('3', '3.5')))
+        expect(screen.getByText('Live')).toBeVisible()
+        expect(cards()).toEqual(twice('$3.0000', '$3.5000', '$0.5000', '50.00%'))
+        expect(screen.getByRole('cell', { name: '$3.0000' })).toBeVisible()
+    })
+
     it('shows the new connection attempt and keeps focus on Refresh', async () => {
         showArticle()
         const socket = FalseWebSocket.last('xrpusdt')
@@ -201,6 +230,7 @@ describe('order book connections', () => {
         refresh.focus()
         await userEvent.keyboard('{Enter}')
         expect(screen.queryByText(lostConnection)).toBeNull()
+        expect(screen.getByRole('status').nextElementSibling).not.toHaveClass(styles.hiddenLevels)
         expect(screen.getByText('Connecting...')).toBeVisible()
         expect(cards()).toEqual(EMPTY)
         expect(screen.getByRole('button', { name: 'Refresh' })).toBe(refresh)
@@ -250,7 +280,10 @@ describe('order book connections', () => {
 
     it('ignores callbacks queued before a socket was replaced', () => {
         const { result } = renderHook(() => useOrderBook())
-        const { onopen, onerror, onmessage, onclose } = FalseWebSocket.last('xrpusdt')
+        const original = FalseWebSocket.last('xrpusdt')
+        original.send('1', '1.5')
+        expect(result.current.isConnected).toBe(true)
+        const { onopen, onerror, onmessage, onclose } = original
         act(() => result.current.refresh())
         act(() => onopen?.())
         expect(result.current.isConnected).toBe(false)

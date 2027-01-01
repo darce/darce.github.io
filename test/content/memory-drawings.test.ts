@@ -10,16 +10,48 @@ function points(path: Element) {
         ([, x, y]) => ({ x: Number(x), y: Number(y) }))
 }
 
+const depth = 25
+const width = 40
+
+function gridLines(root: Element) {
+    return [...root.querySelectorAll('path[stroke-width="0.75"][d*="L"]')].map(points)
+}
+
+function expectSubdivisions(floor: ReturnType<typeof points>, lines: ReturnType<typeof gridLines>) {
+    expect(lines).toHaveLength(depth - 1 + width - 1)
+    for (const [end, opposite, count] of [[1, 3, depth], [3, 1, width]]) {
+        const edges = [[floor[0], floor[end]], [floor[opposite], floor[2]]]
+        // Increasing x gives each line a unique subdivision index, independent of SVG order.
+        const parallel = lines.filter(([a, b]) => end === 1 ? b.y > a.y : b.y < a.y)
+            .sort(([a], [b]) => a.x - b.x)
+        expect(parallel).toHaveLength(count - 1)
+        for (const [index, line] of parallel.entries()) {
+            expect(line).toHaveLength(2)
+            const fraction = (index + 1) / count
+            for (const [side, [start, finish]] of edges.entries()) {
+                for (const axis of ['x', 'y'] as const) {
+                    const expected = start[axis] + fraction * (finish[axis] - start[axis])
+                    expect(Math.abs(line[side][axis] - expected)).toBeLessThan(0.11)
+                }
+            }
+        }
+    }
+}
+
+it('rejects coincident lines even when the number of grid lines is unchanged', () => {
+    const root = drawing('econ-tokens')
+    const lines = gridLines(root)
+    lines[1] = lines[0]
+    expect(() => expectSubdivisions(points(root.querySelector('path')!), lines)).toThrow()
+})
+
 describe.each(['', '-dark'])('memory drawings %s', suffix => {
     it('shows 1,000 equal tiles with one red tile for the average packet', () => {
         const root = drawing('econ-tokens' + suffix)
-        const lines = [...root.querySelectorAll('path[stroke-width="0.75"][d*="L"]')].map(points)
-        const depth = 1 + lines.filter(([a, b]) => b.y > a.y).length
-        const width = 1 + lines.filter(([a, b]) => b.y < a.y).length
-        expect([depth, width]).toEqual([25, 40])
+        const floor = points(root.querySelector('path')!)
+        expectSubdivisions(floor, gridLines(root))
         expect(depth * width).toBe(1000)
 
-        const floor = points(root.querySelector('path')!)
         const accent = [...root.querySelectorAll('text')].find(t => t.textContent === 'Average packet')!.getAttribute('fill')
         const tiles = root.querySelectorAll(`path[fill="${accent}"]`)
         expect(tiles).toHaveLength(1)

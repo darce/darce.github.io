@@ -167,6 +167,12 @@ test('a missing picture leaves room for several lines of text', async ({ page })
     expect((await button.boundingBox())!.height).toBeGreaterThan(line)
 })
 
+test('the heuristics article links the app name to its project', async ({ page }) => {
+    await page.goto('/research/heuristics-canon/')
+    await expect(page.getByRole('article').getByRole('link', { name: 'Visual Search Workbench', exact: true }))
+        .toHaveAttribute('href', '/projects/visual-search-workbench/')
+})
+
 test('full-size evidence opens a fitted modal with an icon close control and keyboard dismissal', async ({ page }) => {
     const firstAlt = 'The MSNBC player, clip details and Up next row appear on the left. The latest videos appear on the right.'
     const secondAlt = 'Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player.'
@@ -251,6 +257,14 @@ test('full-size evidence opens a fitted modal with an icon close control and key
     const closeBox = (await closeButton.boundingBox())!
     expect(closeBox.x).toBeGreaterThanOrEqual(0)
     expect(closeBox.x + closeBox.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    const mockup = secondDialog.locator('img')
+    await expect(mockup).toHaveCSS('max-width', '1280px')
+    await expect(mockup).toHaveCSS('max-height', '695px')
+    const painted = (await mockup.boundingBox())!
+    expect(painted.width).toBeLessThanOrEqual(1280)
+    expect(painted.height).toBeLessThanOrEqual(695)
     await closeButton.click()
     await expect(secondDialog).toHaveCount(0)
     await expect(secondOpener).toBeFocused()

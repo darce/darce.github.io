@@ -412,6 +412,14 @@ test('the site name and order book print in dark ink from the dark theme', async
     for (const { text, color } of texts) {
         expect.soft(contrastRatio(color, paper), text).toBeGreaterThanOrEqual(wcag.textContrast)
     }
+
+    await sockets.at(-1)!.close()
+    const message = page.getByText('Live prices are not available. Select Refresh to try again.')
+    await expect(message).toBeVisible()
+    await expect(message.locator('+ div')).toHaveCSS('display', 'none')
+    const heading = page.getByRole('heading', { name: 'Bids and asks', exact: true })
+    const bottom = await message.evaluate(element => element.getBoundingClientRect().bottom)
+    expect(await heading.evaluate(element => element.getBoundingClientRect().top) - bottom).toBeLessThan(150)
 })
 
 test('drawings keep their gap in one column and formulas print at the same size', async ({ page }) => {

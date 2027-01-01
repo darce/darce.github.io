@@ -35,6 +35,7 @@ async function openOrderBook(page: Page) {
     await page.evaluate(() => document.fonts.ready)
     return {
         requests,
+        latest: () => sockets.at(-1),
         connected: (pair: Pair) => expect.poll(() => sockets.at(-1)?.url(), `the connection for ${pair.label}`)
             .toBe(`wss://stream.binance.com:9443/ws/${pair.stream}@depth20@100ms`),
         close: () => sockets.pop()!.close(),
@@ -76,6 +77,42 @@ const nextHeadingTop = (page: Page) => page.getByRole('heading', { name: 'Bids a
     .evaluate(heading => heading.getBoundingClientRect().top + scrollY)
 
 for (const width of [1440, 390]) {
+    test(`Refresh clears a live book without moving the layout at ${width}px @viewport-matrix`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 1000 })
+        const book = await openOrderBook(page)
+        await book.connected(xrp)
+        const original = book.latest()
+        book.send(xrp)
+        await expectBook(page, xrp)
+        const live = page.getByText('Live', { exact: true })
+        await expect(live).toBeVisible()
+        const before = await nextHeadingTop(page)
+
+        await page.getByRole('button', { name: 'Refresh' }).click()
+        await expect.poll(() => book.latest() !== original).toBe(true)
+        await book.connected(xrp)
+        const expectCleared = async () => {
+            await expect(page.getByText('Connecting...', { exact: true })).toBeVisible()
+            await expect(live).toBeHidden()
+            await expectCards(page, CARDS.map(() => '–'))
+            await expect(page.locator('td').filter({ hasText: /\$/ })).toHaveCount(0)
+            expect(Math.abs(await nextHeadingTop(page) - before)).toBeLessThanOrEqual(MAX_SHIFT)
+        }
+        await expectCleared()
+        book.latest()!.send('{}')
+        await expectCleared()
+
+        const fresh = {
+            ...xrp,
+            bids: levels(3.35, -0.0001, 4, '1500'), asks: levels(3.36, 0.0001, 4, '500'),
+            cards: ['$3.3500', '$3.3600', '$0.0100', '50.00%'],
+        }
+        book.send(fresh)
+        await expectBook(page, fresh)
+        await expect(live).toBeVisible()
+        expect(Math.abs(await nextHeadingTop(page) - before)).toBeLessThanOrEqual(MAX_SHIFT)
+    })
+
     test(`Refresh keeps focus and the layout after a lost connection at ${width}px @viewport-matrix`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 })
         const book = await openOrderBook(page)

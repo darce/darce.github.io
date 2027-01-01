@@ -131,4 +131,9 @@ $dark-green: #1f7a52;
 
 @media print {
     .metricCard { break-inside: avoid; }
+
+    .hiddenLevels {
+        display: none !important;
+        min-height: 0 !important;
+    }
 }

@@ -81,6 +81,7 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
         <div role="status">{message}</div>
         <div
           ref={levelsRef}
+          className={message ? styles.hiddenLevels : undefined}
           style={{
             display: 'flow-root',
             minHeight: data ? undefined : reservedHeight,
@@ -95,7 +96,7 @@ const OrderBookView: React.FC<OrderBookViewProps> = ({
 
       <ConnectionStatus
         symbol={symbol}
-        isConnected={isConnected}
+        isConnected={isConnected && data !== null}
         showConnectionStatus={showConnectionStatus}
       />
     </Box>
