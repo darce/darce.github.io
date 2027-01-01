@@ -1,4 +1,5 @@
-import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
+import { expect, type Page, type WebSocketRoute } from '@playwright/test'
+import { test } from '../support/browser'
 
 const LEVELS = 20
 const SHOWN_LEVELS = 15

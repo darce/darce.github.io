@@ -1,8 +1,16 @@
 import { createRequire } from 'node:module'
 import path from 'node:path'
-import { expect, type Locator, type Page } from '@playwright/test'
+import { expect, test as base, type Locator, type Page } from '@playwright/test'
 import { NAV_ITEMS } from '../../lib/routes'
 import type { AxeResults } from 'axe-core'
+
+// Keep non-live browser tests off Binance; tests that drive the book register a page route.
+export const test = base.extend({
+    context: async ({ context }, provide) => {
+        await context.routeWebSocket(/binance/, () => {})
+        await provide(context)
+    },
+})
 
 // Independent WCAG requirements are the oracle, not values read from the site's CSS.
 export const wcag = { minimumTarget: 24, textContrast: 4.5, graphicContrast: 3 }

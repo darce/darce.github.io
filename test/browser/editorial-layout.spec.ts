@@ -1,7 +1,7 @@
-import { expect, test, type Locator } from '@playwright/test'
+import { expect, type Locator } from '@playwright/test'
 import { articles } from '../support/content'
 import { buildItemPath } from '../../lib/routes'
-import { themeButton } from '../support/browser'
+import { test, themeButton } from '../support/browser'
 
 /** An image has loaded, or the poster of a clip has, and its box has the authored ratio. */
 async function expectMediaReady(media: Locator) {

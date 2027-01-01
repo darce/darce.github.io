@@ -1,10 +1,10 @@
 import fs from 'node:fs'
 import matter from 'gray-matter'
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
 import { buildItemPath, resolveNavPath } from '../../lib/routes'
 import { articles } from '../support/content'
 import { breakpoints, spacing, themes, tokenPixels, typography } from '../support/designTokens'
-import { auditBrowser, changeTheme, contrastRatio, cssColor, expectMinimumHitTarget, paintedBackground, primaryNavigation, themeButton, wcag } from '../support/browser'
+import { auditBrowser, changeTheme, contrastRatio, cssColor, expectMinimumHitTarget, paintedBackground, primaryNavigation, test, themeButton, wcag } from '../support/browser'
 
 const projects = articles.filter(article => article.section === 'projects')
 const workRoute = resolveNavPath(buildItemPath(projects[0].section, projects[0].slug))

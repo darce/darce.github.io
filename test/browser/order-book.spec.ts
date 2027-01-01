@@ -1,5 +1,5 @@
-import { expect, test, type Locator, type Page, type WebSocketRoute } from '@playwright/test'
-import { changeTheme, contrastRatio, wcag } from '../support/browser'
+import { expect, type Locator, type Page, type WebSocketRoute } from '@playwright/test'
+import { changeTheme, contrastRatio, test, wcag } from '../support/browser'
 
 type Level = [price: string, size: string]
 type Book = { bids: Level[]; asks: Level[] }

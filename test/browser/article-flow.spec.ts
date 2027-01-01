@@ -1,11 +1,11 @@
 import fs from 'node:fs'
 import matter from 'gray-matter'
 import sharp from 'sharp'
-import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
+import { expect, type Page, type WebSocketRoute } from '@playwright/test'
 import tokens from '../../design-tokens/portfolio.tokens.json'
 import { buildItemPath } from '../../lib/routes'
 import { articles } from '../support/content'
-import { auditBrowser, changeTheme, expectCodeContrast, expectImagesReady, wcag, contrastRatio, paintedBackground, visibleTexts } from '../support/browser'
+import { auditBrowser, changeTheme, expectCodeContrast, expectImagesReady, test, wcag, contrastRatio, paintedBackground, visibleTexts } from '../support/browser'
 import { spacing, tokenPixels } from '../support/designTokens'
 
 for (const { section, slug, file } of articles) {

@@ -1,5 +1,5 @@
-import { expect, test, type Locator } from '@playwright/test'
-import { contrastRatio, paintedBackground, wcag } from '../support/browser'
+import { expect, type Locator } from '@playwright/test'
+import { contrastRatio, paintedBackground, test, wcag } from '../support/browser'
 
 const route = '/research/rotation-matrices/'
 const transforms = (corners: Locator) => corners.evaluateAll(elements =>
