@@ -38,6 +38,8 @@
 <path d="M240.2,194.0L306.0,156.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
 <path d="M312.9,152.0L307.5,158.6 304.5,153.4Z" fill="#e4e7ef" stroke="#e4e7ef" stroke-width="0.75"/>
 <text x="217.6" y="211.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="middle">d − z</text>
+<path d="M105.1,136.0C112.1,136.0 112.1,116.0 119.1,116.0" fill="none" stroke="#ff5270" stroke-width="0.75"/>
+<text x="123.1" y="120.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#ff5270" text-anchor="start">B<tspan dy="3" font-size="10">x</tspan></text>
 <path d="M79.1,71.0C67.1,71.0 67.1,49.0 55.1,49.0" fill="none" stroke="#e4e7ef" stroke-width="0.75"/>
 <text x="51.1" y="53.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="end">Screen</text>
 <text x="1.0" y="180.0" font-family="ui-monospace, GeistMonoVariableVF, Helvetica, monospace" font-size="13" fill="#e4e7ef" text-anchor="start">Eye</text>

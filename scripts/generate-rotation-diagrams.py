@@ -169,6 +169,8 @@ def projection():
         f.line(at(0, 18), at(0, offset + 5), thin=True)
         f.line(at(end, start), at(end, offset + 5), thin=True)
         f.dimension(at(0, offset), at(end, offset), text)
+    x, y = seen(deep, w / 2, h)
+    f.lead((x, y), (x + 14, y - 20), "B", index="x", accent=True)
     x, y = at(D, -14, 78)
     f.lead((x, y), (x - 24, y - 22), "Screen")
     f.label((-14, -20), "Eye")
