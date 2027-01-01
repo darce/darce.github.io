@@ -11,6 +11,8 @@ it('limits raster images to manifest dimensions and lets drawings fill the viewe
     const native = getImageEntry(src)!
     const props = { alt: 'Example', width: 336, height: 120, onClose: vi.fn() }
     const { rerender } = render(<ImageViewer src={src} {...props} />)
+    expect(screen.getByRole('dialog', { name: props.alt })).toBeVisible()
+    expect(screen.queryByRole('heading')).toBeNull()
     expect(screen.getByRole('img')).toHaveStyle({ maxWidth: `${native.width}px`, maxHeight: `${native.height}px` })
     rerender(<ImageViewer src="research/rotation-directions.svg" {...props} />)
     expect(screen.getByRole('img').style.maxWidth).toBe('')

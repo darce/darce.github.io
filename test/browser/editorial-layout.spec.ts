@@ -221,6 +221,8 @@ test('full-size evidence opens a fitted modal with an icon close control and key
     await secondOpener.click()
     const secondDialog = page.getByRole('dialog', { name: secondAlt, exact: true })
     await expect(secondDialog).toBeVisible()
+    const region = secondDialog.getByRole('region', { name: 'Image', exact: true })
+    expect((await region.boundingBox())!.height).toBeGreaterThan(page.viewportSize()!.height / 2)
     expect(await secondDialog.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1)
     const closeButton = secondDialog.getByRole('button', { name: 'Close', exact: true })
     const closeBox = (await closeButton.boundingBox())!
