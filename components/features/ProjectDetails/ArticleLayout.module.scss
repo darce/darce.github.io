@@ -195,6 +195,12 @@
         @media screen { @include align-capitals(-1); }
     }
 
+    .side > .drawing:first-child {
+        @media screen {
+            margin-top: calc(min(100%, var(--drawing-width)) / -336 * var(--label-top, 0));
+        }
+    }
+
     // Match KaTeX's display font for the measurement. A matrix or a fraction fills its box.
     .side > :global(.math-display):first-child:not(:has(:global(:is(.mtable, .mfrac)))) {
         font: 1.21em/1.2 KaTeX_Main, serif;
@@ -233,10 +239,6 @@
     width: 100%;
     max-width: var(--drawing-width);
 
-    .side > &:first-child {
-        margin-top: calc(min(100%, var(--drawing-width)) / -336 * var(--label-top, 0));
-    }
-
     img.dark { display: none; }
     :global(.theme--dark) & img.light { display: none; }
     :global(.theme--dark) & img.dark { display: block; }
@@ -269,7 +271,7 @@
     padding-block: $s-small;
     overflow-x: auto;
 
-    @media (max-width: $mobileMax) { font-size: 0.875em; }
+    @media screen and (max-width: $mobileMax) { font-size: 0.875em; }
 
     :global(.katex-display) {
         margin: 0;
@@ -348,6 +350,8 @@
 
     .row { display: block; }
     .heading { break-after: avoid; }
+    .source > p:last-child,
+    .source > section:last-child > p:last-child { break-before: avoid; }
 
     // Paper is light, also when the page is dark.
     .projectDetails.projectDetails {
@@ -365,7 +369,7 @@
     .projectDetails :is(.figure, .masthead) img {
         width: auto;
         max-width: 100%;
-        max-block-size: 12cm;
+        max-block-size: 9cm;
     }
 
     .projectDetails .drawing {

@@ -330,3 +330,27 @@ test('the site name and order book print in dark ink from the dark theme', async
         expect.soft(contrastRatio(color, paper), text).toBeGreaterThanOrEqual(wcag.textContrast)
     }
 })
+
+test('drawings keep their gap in one column and formulas print at the same size', async ({ page }) => {
+    await page.setViewportSize({ width: 718, height: 900 })
+    await openArticle(page, rotation)
+    const body = page.locator('[data-article-body]')
+    const drawings = body.locator('[data-article-side] > figure[data-square-or-wider]:first-child')
+
+    async function expectDrawingGaps() {
+        const gaps = await drawings.evaluateAll(figures => figures.map(figure => {
+            const text = figure.parentElement!.previousElementSibling!
+            return figure.getBoundingClientRect().top - text.getBoundingClientRect().bottom
+        }))
+        expect(gaps.length).toBeGreaterThan(0)
+        for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(tokenPixels(spacing['s-medium']) - 0.5)
+    }
+
+    await page.emulateMedia({ media: 'print' })
+    await expectDrawingGaps()
+    const inlineSize = await body.locator('p .math-inline .katex').first().evaluate(element => getComputedStyle(element).fontSize)
+    await expect(body.locator('.math-display .katex').first()).toHaveCSS('font-size', inlineSize)
+
+    await page.emulateMedia({ media: 'screen' })
+    await expectDrawingGaps()
+})
