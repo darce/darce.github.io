@@ -1,4 +1,5 @@
 import React, { Children, isValidElement, useState } from 'react'
+import { useTheme } from '../../../contexts/ThemeContext'
 import ImageViewer from '../../common/ImageViewer/ImageViewer'
 import styles from './ArticleLayout.module.scss'
 
@@ -52,19 +53,21 @@ interface DrawingProps {
 }
 
 export function Drawing({ name, folder = 'research', height, labelTop, alt, caption }: DrawingProps) {
-    const [viewing, setViewing] = useState<string>()
+    const [viewing, setViewing] = useState(false)
+    const { appearance } = useTheme()
     const base = `${folder}/${name}`
+    const src = appearance === 'dark' ? `${base}-dark.svg` : `${base}.svg`
     const size = { width: 336, height }
     return (
         <figure className={styles.drawing} data-square-or-wider={height <= size.width}
             style={labelTop ? { '--label-top': labelTop } as React.CSSProperties : undefined}>
             <button type="button" className={styles.imageTrigger} aria-label={`Expand image: ${alt}`} aria-haspopup="dialog"
-                onClick={event => setViewing(event.currentTarget.closest('.theme--dark') ? `${base}-dark.svg` : `${base}.svg`)}>
+                onClick={() => setViewing(true)}>
                 <img className={styles.light} src={`/images/${base}.svg`} alt={alt} {...size} />
                 <img className={styles.dark} src={`/images/${base}-dark.svg`} alt={alt} loading="lazy" {...size} />
             </button>
             {caption && <figcaption>{caption}</figcaption>}
-            {viewing && <ImageViewer src={viewing} alt={alt} {...size} onClose={() => setViewing(undefined)} />}
+            {viewing && <ImageViewer src={src} alt={alt} {...size} onClose={() => setViewing(false)} />}
         </figure>
     )
 }

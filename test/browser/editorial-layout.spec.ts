@@ -145,6 +145,28 @@ test('shared case studies use the full canvas and readable line spacing', async 
     }
 })
 
+test('a missing picture leaves room for several lines of text', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 })
+    await page.route('**/msnbc-watch-full-mockup.*', route => route.abort())
+    await page.goto('/projects/msnbc/')
+    const button = page.getByRole('button', { name: /^Expand image: Three layouts/ })
+    const image = button.locator('img')
+    await image.scrollIntoViewIfNeeded()
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 0)).toBe(true)
+    await expect(button).not.toHaveCSS('line-height', '0px')
+    const line = await button.evaluate(element => {
+        const sample = document.createElement('span')
+        sample.style.position = 'absolute'
+        sample.textContent = 'A'
+        element.append(sample)
+        const height = sample.getBoundingClientRect().height
+        sample.remove()
+        return height
+    })
+    expect(line).toBeGreaterThan(0)
+    expect((await button.boundingBox())!.height).toBeGreaterThan(line)
+})
+
 test('full-size evidence opens a fitted modal with an icon close control and keyboard dismissal', async ({ page }) => {
     const firstAlt = 'The MSNBC player, clip details and Up next row appear on the left. The latest videos appear on the right.'
     const secondAlt = 'Three layouts of the video page, for a phone, a tablet and a desktop screen. On the phone and the tablet, the lists of videos run down the page. On the desktop they are horizontal rows, and a panel with comments stands beside the player.'
@@ -163,7 +185,8 @@ test('full-size evidence opens a fitted modal with an icon close control and key
         await opener.scrollIntoViewIfNeeded()
         const inlineImage = page.getByRole('article').locator(`img[alt="${firstAlt}"]`)
         await expect.poll(() => inlineImage.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
-        const inlineWidth = (await inlineImage.boundingBox())!.width
+        const { width: inlineWidth, height } = (await inlineImage.boundingBox())!
+        expect(Math.abs((await opener.boundingBox())!.height - height)).toBeLessThanOrEqual(1)
         await opener.focus()
         await page.keyboard.press('Enter')
         const dialog = page.getByRole('dialog', { name: firstAlt, exact: true })
@@ -265,6 +288,31 @@ test.describe('the clips of the PhotoShelter menu', () => {
     })
     const starts = async (clip: Locator) => JSON.parse((await clip.getAttribute('data-starts'))!) as number[]
 
+    /** Wait for the browser to report the same threshold as the clip observer. */
+    const reported = (clip: Locator) => clip.evaluate(element => new Promise<void>(resolve => {
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.intersectionRatio >= 0.5)) return
+            observer.disconnect()
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+        }, { threshold: 0.5 })
+        observer.observe(element)
+    }))
+
+    test('keep the poster and caption and hide the button when both sources fail', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        await page.route('**/photoshelter-*.{webm,mp4}', route => route.abort())
+        await page.goto('/projects/photoshelter/')
+        const figure = page.getByRole('article').locator('figure:has(video)').first()
+        const clip = figure.locator('video')
+        const button = figure.locator('button')
+        await expect(button).toBeVisible()
+        await clip.scrollIntoViewIfNeeded()
+        await expect(button).toHaveCSS('visibility', 'hidden')
+        await expect(clip).toBeVisible()
+        await expectMediaReady(clip)
+        await expect(figure.locator('figcaption')).toBeVisible()
+    })
+
     test('play one time in view, stop on the last frame and start again with the button', async ({ page }) => {
         const errors: string[] = []
         page.on('pageerror', error => errors.push(error.message))
@@ -290,7 +338,7 @@ test.describe('the clips of the PhotoShelter menu', () => {
         await page.evaluate(() => scrollTo(0, 0))
         await expect(clip).not.toBeInViewport()
         await clip.scrollIntoViewIfNeeded()
-        await page.waitForTimeout(500)
+        await reported(clip)
         expect(await state(clip)).toEqual({ ended: true, paused: true, atEnd: true })
         expect(await starts(clip)).toHaveLength(1)
 
@@ -317,7 +365,7 @@ test.describe('the clips of the PhotoShelter menu', () => {
         await recordStarts(clip)
         await clip.scrollIntoViewIfNeeded()
         await expect(clip).toBeInViewport({ ratio: 0.5 })
-        await page.waitForTimeout(1000)
+        await reported(clip)
         expect(await starts(clip)).toEqual([])
         await expect(button).toHaveText('Play')
         await button.click()

@@ -42,7 +42,11 @@
     }
 }
 
-// Without JavaScript the button does nothing, but it keeps its place.
+@media print {
+    .button { display: none; }
+}
+
+// Keep the caption in place when the button is unavailable.
 .waiting {
     visibility: hidden;
 }

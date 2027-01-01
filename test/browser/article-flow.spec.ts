@@ -2,9 +2,10 @@ import fs from 'node:fs'
 import matter from 'gray-matter'
 import sharp from 'sharp'
 import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
+import tokens from '../../design-tokens/portfolio.tokens.json'
 import { buildItemPath } from '../../lib/routes'
 import { articles } from '../support/content'
-import { auditBrowser, changeTheme, expectCodeContrast, wcag, contrastRatio, paintedBackground, visibleTexts } from '../support/browser'
+import { auditBrowser, changeTheme, expectCodeContrast, expectImagesReady, wcag, contrastRatio, paintedBackground, visibleTexts } from '../support/browser'
 import { spacing, tokenPixels } from '../support/designTokens'
 
 for (const { section, slug, file } of articles) {
@@ -78,8 +79,25 @@ for (const { section, slug, file } of articles) {
                     const visible = figure.locator('img:visible')
                     await expect(visible).toHaveCount(1)
                     expect((await visible.getAttribute('src'))!.endsWith('-dark.svg')).toBe(theme === 'dark')
-                    expect((await visible.boundingBox())!.height).toBeLessThanOrEqual(page.viewportSize()!.height)
+                    const height = (await visible.boundingBox())!.height
+                    expect(height).toBeLessThanOrEqual(page.viewportSize()!.height)
+                    const button = figure.getByRole('button')
+                    expect(Math.abs((await button.boundingBox())!.height - height)).toBeLessThanOrEqual(1)
                 }
+            }
+
+            if (data.masthead && width >= 1280) {
+                const image = page.getByRole('article').getByRole('img', { name: data.masthead.alt, exact: true })
+                await expect(image).toHaveCount(1)
+                await expectImagesReady(image)
+                const box = (await image.boundingBox())!
+                const ratio = await image.evaluate((img: HTMLImageElement) => img.naturalWidth / img.naturalHeight)
+                expect(box.width / box.height).toBeCloseTo(ratio, 2)
+                const limit = tokens.article.flow['maximum-image-height'].$value
+                expect(limit.unit).toBe('rem')
+                const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))
+                // The generated images have whole pixel dimensions, which can change the height by a fraction of a pixel.
+                expect(Math.round(box.height)).toBeLessThanOrEqual(limit.value * rem)
             }
         })
     }
@@ -95,6 +113,15 @@ async function openArticle(page: Page, route: string) {
     // The cards of the order book arrive after the page.
     await expect(page.locator('[data-article-side]:empty')).toHaveCount(0)
 }
+
+test('code plates of an article have hard corners', async ({ page }) => {
+    for (const route of [rotation, buildItemPath('research', 'order-book')]) {
+        await openArticle(page, route)
+        const plates = page.getByRole('article').locator('pre')
+        expect(await plates.count()).toBeGreaterThan(0)
+        for (const plate of await plates.all()) await expect(plate).toHaveCSS('border-radius', '0px')
+    }
+})
 
 test.describe('first line of a row', () => {
     test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: { width: 1492, height: 900 } })
@@ -191,8 +218,6 @@ for (const { slug } of research) {
                     if (!text.textContent!.trim() || !parent.checkVisibility() || parent.closest('.katex-mathml, noscript, [class*="skip"]') || scrolls(parent)) continue
                     const range = document.createRange()
                     range.selectNodeContents(text)
-                    // The short titles of the previous and next page end with an ellipsis.
-                    if (getComputedStyle(parent).textOverflow === 'ellipsis') continue
                     for (const box of range.getClientRects()) {
                         if (box.width && (box.right > innerWidth + 1 || box.left < -1)) { found.push(`cut off: ${label(parent)}`); break }
                     }
@@ -311,6 +336,12 @@ test('text, cube vertices and card borders print with enough contrast from the d
         }
         await page.emulateMedia({ media: 'screen' })
     }
+
+    await page.goto('/projects/photoshelter/')
+    const buttons = page.locator('article video + button')
+    await expect(buttons.first()).toBeVisible()
+    await page.emulateMedia({ media: 'print' })
+    for (const button of await buttons.all()) await expect(button).toBeHidden()
 })
 
 test('print from the dark theme shows light drawings, dark text and the complete code', async ({ page }) => {

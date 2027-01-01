@@ -231,8 +231,9 @@
     padding: 0;
     background: transparent;
     cursor: zoom-in;
-    line-height: 0;
 }
+
+.imageTrigger :is(picture, img) { display: block; }
 
 .drawing {
     --drawing-width: 28rem;
